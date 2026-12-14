@@ -1,5 +1,5 @@
 dataset_id,sub_dataset,split,class_name,image_count,pct_within_dataset,condition_category,review_note
-chilli_kaggle,chilli_kaggle,test,Chilli __Whitefly,10,0.15%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
+chilli_kaggle,chilli_kaggle,test,Chilli __Whitefly,10,0.15%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
 chilli_kaggle,chilli_kaggle,test,Chilli __Yellowish,10,0.15%,mixed_or_uncertain,Generic label; needs manual review
 chilli_kaggle,chilli_kaggle,test,Chilli__Anthracnos,43,0.64%,fungal_disease,
 chilli_kaggle,chilli_kaggle,test,Chilli__Damping_Off,10,0.15%,fungal_disease,
@@ -7,7 +7,7 @@ chilli_kaggle,chilli_kaggle,test,Chilli__Leaf_Curl_Virus,10,0.15%,viral_disease,
 chilli_kaggle,chilli_kaggle,test,Chilli__Leaf_Spot,10,0.15%,fungal_disease,
 chilli_kaggle,chilli_kaggle,test,Chilli__Veinal_Mottle_Virus,10,0.15%,viral_disease,
 chilli_kaggle,chilli_kaggle,test,Chilli___healthy,10,0.15%,healthy,
-chilli_kaggle,chilli_kaggle,train,Chilli __Whitefly,500,7.40%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
+chilli_kaggle,chilli_kaggle,train,Chilli __Whitefly,500,7.40%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
 chilli_kaggle,chilli_kaggle,train,Chilli __Yellowish,500,7.40%,mixed_or_uncertain,Generic label; needs manual review
 chilli_kaggle,chilli_kaggle,train,Chilli__Anthracnos,430,6.37%,fungal_disease,
 chilli_kaggle,chilli_kaggle,train,Chilli__Damping_Off,168,2.49%,fungal_disease,
@@ -15,7 +15,7 @@ chilli_kaggle,chilli_kaggle,train,Chilli__Leaf_Curl_Virus,500,7.40%,viral_diseas
 chilli_kaggle,chilli_kaggle,train,Chilli__Leaf_Spot,500,7.40%,fungal_disease,
 chilli_kaggle,chilli_kaggle,train,Chilli__Veinal_Mottle_Virus,2000,29.61%,viral_disease,
 chilli_kaggle,chilli_kaggle,train,Chilli___healthy,1565,23.17%,healthy,
-chilli_kaggle,chilli_kaggle,val,Chilli __Whitefly,10,0.15%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
+chilli_kaggle,chilli_kaggle,val,Chilli __Whitefly,10,0.15%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
 chilli_kaggle,chilli_kaggle,val,Chilli __Yellowish,10,0.15%,mixed_or_uncertain,Generic label; needs manual review
 chilli_kaggle,chilli_kaggle,val,Chilli__Anthracnos,54,0.80%,fungal_disease,
 chilli_kaggle,chilli_kaggle,val,Chilli__Damping_Off,10,0.15%,fungal_disease,
@@ -25,70 +25,70 @@ chilli_kaggle,chilli_kaggle,val,Chilli__Veinal_Mottle_Virus,10,0.15%,viral_disea
 chilli_kaggle,chilli_kaggle,val,Chilli___healthy,365,5.40%,healthy,
 chilli_mendeley,cropped,unspecified,cercospora,152,1.09%,fungal_disease,
 chilli_mendeley,cropped,unspecified,healthy,69,0.49%,healthy,
-chilli_mendeley,cropped,unspecified,"murda complex(mites,trips)",107,0.77%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
-chilli_mendeley,cropped,unspecified,nutritional,102,0.73%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+chilli_mendeley,cropped,unspecified,"murda complex(mites,trips)",107,0.77%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+chilli_mendeley,cropped,unspecified,nutritional,102,0.73%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 chilli_mendeley,cropped,unspecified,powdery mildew,102,0.73%,fungal_disease,
 chilli_mendeley,cropped_resized/cropped_resized,test,cercospora,1264,9.04%,fungal_disease,
 chilli_mendeley,cropped_resized/cropped_resized,test,healthy,1035,7.40%,healthy,
-chilli_mendeley,cropped_resized/cropped_resized,test,mites_and_trips,1323,9.46%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
-chilli_mendeley,cropped_resized/cropped_resized,test,nutritional,980,7.01%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+chilli_mendeley,cropped_resized/cropped_resized,test,mites_and_trips,1323,9.46%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+chilli_mendeley,cropped_resized/cropped_resized,test,nutritional,980,7.01%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 chilli_mendeley,cropped_resized/cropped_resized,test,powdery mildew,979,7.00%,fungal_disease,
 chilli_mendeley,cropped_resized/cropped_resized,train,cercospora,1107,7.92%,fungal_disease,
 chilli_mendeley,cropped_resized/cropped_resized,train,healthy,1232,8.81%,healthy,
-chilli_mendeley,cropped_resized/cropped_resized,train,mites_and_trips,1291,9.23%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
-chilli_mendeley,cropped_resized/cropped_resized,train,nutritional,1154,8.25%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+chilli_mendeley,cropped_resized/cropped_resized,train,mites_and_trips,1291,9.23%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+chilli_mendeley,cropped_resized/cropped_resized,train,nutritional,1154,8.25%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 chilli_mendeley,cropped_resized/cropped_resized,train,powdery mildew,1154,8.25%,fungal_disease,
 chilli_mendeley,resized_raw_images,unspecified,cerocospora,899,6.43%,fungal_disease,
 chilli_mendeley,resized_raw_images,unspecified,healthy,329,2.35%,healthy,
-chilli_mendeley,resized_raw_images,unspecified,murda complex,275,1.97%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
-chilli_mendeley,resized_raw_images,unspecified,nutritional deficiency,267,1.91%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+chilli_mendeley,resized_raw_images,unspecified,murda complex,275,1.97%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+chilli_mendeley,resized_raw_images,unspecified,nutritional deficiency,267,1.91%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 chilli_mendeley,resized_raw_images,unspecified,powdery mildew,162,1.16%,fungal_disease,
 chilli_preexisting_loose,cropped,unspecified,cercospora,152,1.09%,fungal_disease,
 chilli_preexisting_loose,cropped,unspecified,healthy,69,0.49%,healthy,
-chilli_preexisting_loose,cropped,unspecified,"murda complex(mites,trips)",107,0.77%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
-chilli_preexisting_loose,cropped,unspecified,nutritional,102,0.73%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+chilli_preexisting_loose,cropped,unspecified,"murda complex(mites,trips)",107,0.77%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+chilli_preexisting_loose,cropped,unspecified,nutritional,102,0.73%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 chilli_preexisting_loose,cropped,unspecified,powdery mildew,102,0.73%,fungal_disease,
 chilli_preexisting_loose,cropped_resized/augment,test,cercospora,1164,8.32%,fungal_disease,
 chilli_preexisting_loose,cropped_resized/augment,test,healthy,1010,7.22%,healthy,
-chilli_preexisting_loose,cropped_resized/augment,test,mites_and_trips,1291,9.23%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
-chilli_preexisting_loose,cropped_resized/augment,test,nutritional,945,6.76%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+chilli_preexisting_loose,cropped_resized/augment,test,mites_and_trips,1291,9.23%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+chilli_preexisting_loose,cropped_resized/augment,test,nutritional,945,6.76%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 chilli_preexisting_loose,cropped_resized/augment,test,powdery mildew,944,6.75%,fungal_disease,
 chilli_preexisting_loose,cropped_resized/augment,train,cercospora,1055,7.54%,fungal_disease,
 chilli_preexisting_loose,cropped_resized/augment,train,healthy,1188,8.50%,healthy,
-chilli_preexisting_loose,cropped_resized/augment,train,mites_and_trips,1216,8.70%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
-chilli_preexisting_loose,cropped_resized/augment,train,nutritional,1087,7.77%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+chilli_preexisting_loose,cropped_resized/augment,train,mites_and_trips,1216,8.70%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+chilli_preexisting_loose,cropped_resized/augment,train,nutritional,1087,7.77%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 chilli_preexisting_loose,cropped_resized/augment,train,powdery mildew,1087,7.77%,fungal_disease,
 chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,test,cercospora,100,0.72%,fungal_disease,
 chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,test,healthy,25,0.18%,healthy,
-chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,test,mites_and_trips,32,0.23%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
-chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,test,nutritional,35,0.25%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,test,mites_and_trips,32,0.23%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,test,nutritional,35,0.25%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,test,powdery mildew,35,0.25%,fungal_disease,
 chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,train,cercospora,52,0.37%,fungal_disease,
 chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,train,healthy,44,0.31%,healthy,
-chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,train,mites_and_trips,75,0.54%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
-chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,train,nutritional,67,0.48%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,train,mites_and_trips,75,0.54%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,train,nutritional,67,0.48%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 chilli_preexisting_loose,cropped_resized/resized_cropped_chilly,train,powdery mildew,67,0.48%,fungal_disease,
 chilli_preexisting_loose,resized_raw images,unspecified,cerocospora,899,6.43%,fungal_disease,
 chilli_preexisting_loose,resized_raw images,unspecified,healthy,329,2.35%,healthy,
-chilli_preexisting_loose,resized_raw images,unspecified,murda complex,275,1.97%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
-chilli_preexisting_loose,resized_raw images,unspecified,nutritional deficiency,267,1.91%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+chilli_preexisting_loose,resized_raw images,unspecified,murda complex,275,1.97%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+chilli_preexisting_loose,resized_raw images,unspecified,nutritional deficiency,267,1.91%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 chilli_preexisting_loose,resized_raw images,unspecified,powdery mildew,162,1.16%,fungal_disease,
 groundnut_mendeley_10361,Groundnut_Leaf_dataset,test,early_leaf_spot_1,409,3.05%,fungal_disease,
 groundnut_mendeley_10361,Groundnut_Leaf_dataset,test,early_rust_1,409,3.05%,fungal_disease,
 groundnut_mendeley_10361,Groundnut_Leaf_dataset,test,healthy_leaf_1,409,3.05%,healthy,
 groundnut_mendeley_10361,Groundnut_Leaf_dataset,test,late_leaf_spot_1,405,3.02%,fungal_disease,
-groundnut_mendeley_10361,Groundnut_Leaf_dataset,test,nutrition_deficiency_1,410,3.06%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+groundnut_mendeley_10361,Groundnut_Leaf_dataset,test,nutrition_deficiency_1,410,3.06%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 groundnut_mendeley_10361,Groundnut_Leaf_dataset,test,rust_1,409,3.05%,fungal_disease,
 groundnut_mendeley_10361,Groundnut_Leaf_dataset,train,early_leaf_spot_1,1322,9.85%,fungal_disease,
 groundnut_mendeley_10361,Groundnut_Leaf_dataset,train,early_rust_1,1064,7.93%,fungal_disease,
 groundnut_mendeley_10361,Groundnut_Leaf_dataset,train,healthy_leaf_1,1462,10.90%,healthy,
 groundnut_mendeley_10361,Groundnut_Leaf_dataset,train,late_leaf_spot_1,1491,11.11%,fungal_disease,
-groundnut_mendeley_10361,Groundnut_Leaf_dataset,train,nutrition_deficiency_1,1255,9.35%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+groundnut_mendeley_10361,Groundnut_Leaf_dataset,train,nutrition_deficiency_1,1255,9.35%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 groundnut_mendeley_10361,Groundnut_Leaf_dataset,train,rust_1,1315,9.80%,fungal_disease,
 groundnut_mendeley_10361,Raw_Data,unspecified,early_leaf_spot,885,6.60%,fungal_disease,
 groundnut_mendeley_10361,Raw_Data,unspecified,healthy leaf,929,6.92%,healthy,
 groundnut_mendeley_10361,Raw_Data,unspecified,late leaf spot,689,5.13%,fungal_disease,
-groundnut_mendeley_10361,Raw_Data,unspecified,nutrition deficiency,329,2.45%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+groundnut_mendeley_10361,Raw_Data,unspecified,nutrition deficiency,329,2.45%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 groundnut_mendeley_10361,Raw_Data,unspecified,rust,226,1.68%,fungal_disease,
 groundnut_mendeley_1720,groundnut_mendeley_1720,unspecified,ALTERNARIA LEAF SPOT,450,26.16%,fungal_disease,
 groundnut_mendeley_1720,groundnut_mendeley_1720,unspecified,HEALTHY,600,34.88%,healthy,
@@ -99,17 +99,48 @@ wheat_mendeley_leaf,wheat_mendeley_leaf,unspecified,Healthy,102,25.06%,healthy,
 wheat_mendeley_leaf,wheat_mendeley_leaf,unspecified,septoria,97,23.83%,fungal_disease,
 wheat_mendeley_leaf,wheat_mendeley_leaf,unspecified,stripe_rust,208,51.11%,fungal_disease,
 wheat_mendeley_nitrogen_leaf_rust,Ndeficient,test,control,45,3.08%,healthy,
-wheat_mendeley_nitrogen_leaf_rust,Ndeficient,test,deficiency,45,3.08%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+wheat_mendeley_nitrogen_leaf_rust,Ndeficient,test,deficiency,45,3.08%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 wheat_mendeley_nitrogen_leaf_rust,Ndeficient,train,control,210,14.39%,healthy,
-wheat_mendeley_nitrogen_leaf_rust,Ndeficient,train,deficiency,210,14.39%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+wheat_mendeley_nitrogen_leaf_rust,Ndeficient,train,deficiency,210,14.39%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 wheat_mendeley_nitrogen_leaf_rust,Ndeficient,val,control,45,3.08%,healthy,
-wheat_mendeley_nitrogen_leaf_rust,Ndeficient,val,deficiency,45,3.08%,abiotic_stress,"Nutrient deficiency (abiotic stress, not fungal)"
+wheat_mendeley_nitrogen_leaf_rust,Ndeficient,val,deficiency,45,3.08%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
 wheat_mendeley_nitrogen_leaf_rust,WheatLeafRust,test,control,74,5.07%,healthy,
 wheat_mendeley_nitrogen_leaf_rust,WheatLeafRust,test,diseased,55,3.77%,fungal_disease,Folder 'diseased' in WheatLeafRust sub-dataset (leaf rust)
 wheat_mendeley_nitrogen_leaf_rust,WheatLeafRust,train,control,343,23.51%,healthy,
 wheat_mendeley_nitrogen_leaf_rust,WheatLeafRust,train,diseased,258,17.68%,fungal_disease,Folder 'diseased' in WheatLeafRust sub-dataset (leaf rust)
 wheat_mendeley_nitrogen_leaf_rust,WheatLeafRust,val,control,74,5.07%,healthy,
 wheat_mendeley_nitrogen_leaf_rust,WheatLeafRust,val,diseased,55,3.77%,fungal_disease,Folder 'diseased' in WheatLeafRust sub-dataset (leaf rust)
+tomato_mendeley_real_world,Tomato_Leaves_YOLO,train,yolo_train_unsplit_classes,870,84.47%,mixed_or_uncertain,Unmapped label; needs manual review
+tomato_mendeley_real_world,Tomato_Leaves_YOLO,val,yolo_val_unsplit_classes,160,15.53%,mixed_or_uncertain,Unmapped label; needs manual review
+tomato_mendeley_khan,tomato_mendeley_khan,unspecified,Alternaria,20,18.87%,fungal_disease,
+tomato_mendeley_khan,tomato_mendeley_khan,unspecified,Alternaria+Leafminer,17,16.04%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+tomato_mendeley_khan,tomato_mendeley_khan,unspecified,Insect attack,3,2.83%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+tomato_mendeley_khan,tomato_mendeley_khan,unspecified,Leaf miner,65,61.32%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+tomato_mendeley_khan,tomato_mendeley_khan,unspecified,Physiological disorder,1,0.94%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
+cotton_mendeley_sar_cld_2024,Augmented_Dataset,unspecified,Bacterial Blight,1000,10.94%,bacterial_disease,
+cotton_mendeley_sar_cld_2024,Augmented_Dataset,unspecified,Curl Virus,1000,10.94%,viral_disease,
+cotton_mendeley_sar_cld_2024,Augmented_Dataset,unspecified,Healthy Leaf,1000,10.94%,healthy,
+cotton_mendeley_sar_cld_2024,Augmented_Dataset,unspecified,Herbicide Growth Damage,1000,10.94%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
+cotton_mendeley_sar_cld_2024,Augmented_Dataset,unspecified,Leaf Hopper Jassids,1000,10.94%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+cotton_mendeley_sar_cld_2024,Augmented_Dataset,unspecified,Leaf Redding,1000,10.94%,mixed_or_uncertain,Unmapped label; needs manual review
+cotton_mendeley_sar_cld_2024,Augmented_Dataset,unspecified,Leaf Variegation,1000,10.94%,mixed_or_uncertain,Unmapped label; needs manual review
+cotton_mendeley_sar_cld_2024,Original_Dataset,unspecified,Bacterial Blight,250,2.74%,bacterial_disease,
+cotton_mendeley_sar_cld_2024,Original_Dataset,unspecified,Curl Virus,431,4.72%,viral_disease,
+cotton_mendeley_sar_cld_2024,Original_Dataset,unspecified,Healthy Leaf,257,2.81%,healthy,
+cotton_mendeley_sar_cld_2024,Original_Dataset,unspecified,Herbicide Growth Damage,280,3.06%,abiotic_stress,"Abiotic stress (nutrient deficiency / herbicide / physiological disorder, not fungal)"
+cotton_mendeley_sar_cld_2024,Original_Dataset,unspecified,Leaf Hopper Jassids,225,2.46%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
+cotton_mendeley_sar_cld_2024,Original_Dataset,unspecified,Leaf Redding,578,6.33%,mixed_or_uncertain,Unmapped label; needs manual review
+cotton_mendeley_sar_cld_2024,Original_Dataset,unspecified,Leaf Variegation,116,1.27%,mixed_or_uncertain,Unmapped label; needs manual review
+cotton_mendeley_ripon,Cotton_Augmented_Dataset,unspecified,aug_Alternaria_Leaf,987,15.58%,fungal_disease,
+cotton_mendeley_ripon,Cotton_Augmented_Dataset,unspecified,aug_Bacterial_Blight,1027,16.21%,bacterial_disease,
+cotton_mendeley_ripon,Cotton_Augmented_Dataset,unspecified,aug_Fusarium_Wilt,957,15.10%,fungal_disease,
+cotton_mendeley_ripon,Cotton_Augmented_Dataset,unspecified,aug_Healthy_Leaf,1015,16.02%,healthy,
+cotton_mendeley_ripon,Cotton_Augmented_Dataset,unspecified,aug_Verticillium_Wilt,977,15.42%,fungal_disease,
+cotton_mendeley_ripon,Cotton_Original_Dataset,unspecified,Alternaria Leaf Spot,173,2.73%,fungal_disease,
+cotton_mendeley_ripon,Cotton_Original_Dataset,unspecified,Bacterial Blight,218,3.44%,bacterial_disease,
+cotton_mendeley_ripon,Cotton_Original_Dataset,unspecified,Fusarium Wilt,337,5.32%,fungal_disease,
+cotton_mendeley_ripon,Cotton_Original_Dataset,unspecified,Healthy Leaf,333,5.26%,healthy,
+cotton_mendeley_ripon,Cotton_Original_Dataset,unspecified,Verticillium Wilt,312,4.92%,fungal_disease,
 plantdoc,plantdoc,test,Apple Scab Leaf,10,0.40%,fungal_disease,
 plantdoc,plantdoc,test,Apple leaf,9,0.36%,mixed_or_uncertain,Unmapped label; needs manual review
 plantdoc,plantdoc,test,Apple rust leaf,10,0.40%,fungal_disease,
@@ -162,6 +193,6 @@ plantdoc,plantdoc,train,Tomato leaf late blight,100,4.02%,fungal_disease,
 plantdoc,plantdoc,train,Tomato leaf mosaic virus,44,1.77%,viral_disease,
 plantdoc,plantdoc,train,Tomato leaf yellow virus,69,2.78%,viral_disease,
 plantdoc,plantdoc,train,Tomato mold leaf,79,3.18%,fungal_disease,
-plantdoc,plantdoc,train,Tomato two spotted spider mites leaf,2,0.08%,pest_or_mite,Pest/mite or complex (manual review if viral co-infection)
+plantdoc,plantdoc,train,Tomato two spotted spider mites leaf,2,0.08%,pest_or_mite,Pest/mite or complex (manual review if co-infection)
 plantdoc,plantdoc,train,grape leaf,54,2.17%,mixed_or_uncertain,Unmapped label; needs manual review
 plantdoc,plantdoc,train,grape leaf black rot,52,2.09%,fungal_disease,
