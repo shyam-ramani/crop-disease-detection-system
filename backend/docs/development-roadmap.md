@@ -24,10 +24,11 @@ This document tracks the incremental delivery plan owned by Member 2 (Backend, D
 - Idempotent seed script in `prisma/seed.ts`
 - Core repository layer in `src/repositories/` (`user.repository.ts`, `farm.repository.ts`, `crop.repository.ts`, `prediction.repository.ts`)
 
-## Phase 1.3 — Authentication and Authorization
+## Phase 1.3 — Authentication and Authorization _(Completed)_
 
-- Farmer registration, login, logout, token refresh, and role-based access control (`auth.routes.ts`, `auth.controller.ts`, `auth.service.ts`, `user.repository.ts`, `auth.middleware.ts`, `auth.validator.ts`)
-- Password hashing (`bcryptjs`), JWT access/refresh tokens, `HttpOnly` cookies, and CSRF protection middleware
+- Farmer registration, login, logout, refresh token rotation with reuse detection, and current-user endpoint (`auth.routes.ts`, `auth.controller.ts`, `auth.service.ts`, `auth.validator.ts`)
+- Password hashing (`bcryptjs`), JWT access & refresh tokens (`utils/token.ts`), `HttpOnly` refresh cookies, auth rate limiting, and CSRF origin protection (`csrf.middleware.ts`)
+- Bearer authentication and role-based access control (`authenticate`, `authorize` in `auth.middleware.ts`)
 
 ## Phase 1.4 — Farmer Profile
 
