@@ -1,0 +1,70 @@
+# Smart Crop Health — Development Roadmap
+
+This document tracks the incremental delivery plan owned by Member 2 (Backend, Database, Frontend, Integrations, Testing & Deployment), coordinated with Member 1 (ML, Datasets, Training, FastAPI Inference Service).
+
+---
+
+## Phase 1.1 — Backend Foundation _(Completed)_
+
+- Layered Modular Monolith folder structure (`config`, `routes`, `controllers`, `services`, `middlewares`, `errors`, `utils`, `docs`, `constants`, `types`)
+- Strict TypeScript configuration (`NodeNext` ESM), ESLint, Prettier, `tsx` dev runner
+- Zod environment validation (`config/env.ts`) and safe `.env.example`
+- Prisma 7 + PostgreSQL client foundation (`config/database.ts`, `prisma/schema.prisma`, `prisma.config.ts`)
+- Pino + `pino-http` structured logging with secret redaction & request IDs
+- Security baseline: Helmet, CORS allowlist (`credentials: true`), rate limiting, payload limits
+- Standardized API response helpers (`sendSuccess`, `sendPaginated`, `sendError`) and centralized `AppError` handling
+- `GET /api/v1/health` (liveness) and `GET /api/v1/health/ready` (readiness)
+- OpenAPI 3.0.3 spec & Swagger UI (`/api-docs` in non-production)
+- Vitest + Supertest unit and integration test suite
+
+## Phase 1.2 — Database Schema and Prisma
+
+- Design relational PostgreSQL schema in `prisma/schema.prisma`: Users, Farmer Profiles, Farms, Crops, Cultivation Cycles, Images, Predictions, Recommendations, and future IoT extension hooks
+- Initial Prisma migrations and idempotent `prisma/seed.ts`
+- Core repository pattern implementation in `src/repositories/`
+
+## Phase 1.3 — Authentication and Authorization
+
+- Farmer registration, login, logout, token refresh, and role-based access control (`auth.routes.ts`, `auth.controller.ts`, `auth.service.ts`, `user.repository.ts`, `auth.middleware.ts`, `auth.validator.ts`)
+- Password hashing (`bcryptjs`), JWT access/refresh tokens, `HttpOnly` cookies, and CSRF protection middleware
+
+## Phase 1.4 — Farmer Profile
+
+- Profile read/update endpoints (`user.routes.ts`, `user.controller.ts`, `user.service.ts`, `user.validator.ts`)
+- Language preference and account metadata management
+
+## Phase 1.5 — Farm Management
+
+- Multi-farm CRUD with strict farmer ownership enforcement (`farm.routes.ts`, `farm.controller.ts`, `farm.service.ts`, `farm.repository.ts`, `farm.validator.ts`)
+- Pagination, filtering, and location metadata
+
+## Phase 1.6 — Crop Management
+
+- Crop varieties and cultivation cycle CRUD scoped to owned farms (`crop.routes.ts`, `crop.controller.ts`, `crop.service.ts`, `crop.repository.ts`, `crop.validator.ts`)
+
+## Phase 1.7 — Image Upload and Storage
+
+- `upload.routes.ts`, `upload.controller.ts`, `storage.service.ts`, `integrations/storage/`
+- Multer validation (file size, MIME type), local storage adapter, and S3-ready storage abstraction
+
+## Phase 1.8 — Mock AI Integration
+
+- `integrations/ai/` client contract aligned with Member 1's FastAPI inference schema
+- Mock AI predictor mode so end-to-end backend/frontend flows work before ML model deployment, plus live FastAPI integration toggle
+
+## Phase 1.9 — Prediction History
+
+- `prediction.routes.ts`, `prediction.controller.ts`, `prediction.service.ts`, `prediction.repository.ts`, `prediction.validator.ts`
+- Persist disease predictions, confidence scores, model version metadata, and agricultural recommendations
+
+## Phase 1.10 — Frontend Foundation
+
+- React + Vite architecture, API client layer targeting Node.js `/api/v1`, routing, auth state, and reusable UI shell
+
+## Phase 1.11 — Frontend Integration
+
+- End-to-end farmer flows: auth, farm/crop management, crop image upload, disease diagnosis view, and prediction history
+
+## Phase 1.12 — Testing and Deployment
+
+- Expanded integration/E2E coverage, Docker Compose orchestration (PostgreSQL + Backend + Frontend + Member 1 FastAPI service), CI checks, and production deployment hardening
