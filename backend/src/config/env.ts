@@ -5,6 +5,9 @@ if (!process.env.VITEST) {
   dotenv.config({ quiet: true });
 }
 
+const DEV_ONLY_ACCESS_SECRET = "dev-only-access-secret-change-in-production-32chars";
+const DEV_ONLY_REFRESH_SECRET = "dev-only-refresh-secret-change-in-production-32chars";
+
 const optionalNonEmptyString = z.preprocess(
   (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
   z.string().optional(),
@@ -47,53 +50,126 @@ const isValidPostgresUrl = (value: string): boolean => {
   }
 };
 
-export const envSchema = z.object({
-  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-  PORT: z.coerce.number().int().min(1).max(65535).default(5000),
-  DATABASE_URL: optionalNonEmptyString.refine(
-    (value) => value === undefined || isValidPostgresUrl(value),
-    { message: "Must be a valid PostgreSQL connection URL (postgresql:// or postgres://)" },
-  ),
-  CLIENT_URL: z
-    .string()
-    .trim()
-    .min(1, "CLIENT_URL must not be empty")
-    .default("http://localhost:5173")
-    .refine(
-      (value) => {
-        const origins = value
-          .split(",")
-          .map((origin) => origin.trim())
-          .filter(Boolean);
-        return (
-          origins.length > 0 && origins.every((origin) => origin !== "*" && isValidHttpUrl(origin))
-        );
-      },
-      {
-        message:
-          "CLIENT_URL must contain one or more comma-separated http(s) origins without wildcards",
-      },
+const durationPattern = /^\d+[smhd]$/;
+
+export const envSchema = z
+  .object({
+    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    PORT: z.coerce.number().int().min(1).max(65535).default(5000),
+    DATABASE_URL: optionalNonEmptyString.refine(
+      (value) => value === undefined || isValidPostgresUrl(value),
+      { message: "Must be a valid PostgreSQL connection URL (postgresql:// or postgres://)" },
     ),
-  API_PREFIX: z
-    .string()
-    .trim()
-    .default("/api/v1")
-    .refine((value) => value.startsWith("/") && value.length > 1 && !value.endsWith("/"), {
-      message: "API_PREFIX must start with '/' and must not end with '/'",
-    }),
-  LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
-  RATE_LIMIT_WINDOW_MS: z.coerce
-    .number()
-    .int()
-    .positive()
-    .default(15 * 60 * 1000),
-  RATE_LIMIT_MAX: z.coerce.number().int().positive().default(100),
-  TRUST_PROXY: booleanOrStringSchema.default(false),
-});
+    CLIENT_URL: z
+      .string()
+      .trim()
+      .min(1, "CLIENT_URL must not be empty")
+      .default("http://localhost:5173")
+      .refine(
+        (value) => {
+          const origins = value
+            .split(",")
+            .map((origin) => origin.trim())
+            .filter(Boolean);
+          return (
+            origins.length > 0 &&
+            origins.every((origin) => origin !== "*" && isValidHttpUrl(origin))
+          );
+        },
+        {
+          message:
+            "CLIENT_URL must contain one or more comma-separated http(s) origins without wildcards",
+        },
+      ),
+    API_PREFIX: z
+      .string()
+      .trim()
+      .default("/api/v1")
+      .refine((value) => value.startsWith("/") && value.length > 1 && !value.endsWith("/"), {
+        message: "API_PREFIX must start with '/' and must not end with '/'",
+      }),
+    LOG_LEVEL: z
+      .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
+      .default("info"),
+    RATE_LIMIT_WINDOW_MS: z.coerce
+      .number()
+      .int()
+      .positive()
+      .default(15 * 60 * 1000),
+    RATE_LIMIT_MAX: z.coerce.number().int().positive().default(100),
+    AUTH_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(20),
+    TRUST_PROXY: booleanOrStringSchema.default(false),
+
+    // Phase 1.3 — Authentication & JWT
+    JWT_ACCESS_SECRET: optionalNonEmptyString,
+    JWT_REFRESH_SECRET: optionalNonEmptyString,
+    JWT_ACCESS_EXPIRES_IN: z
+      .string()
+      .trim()
+      .regex(durationPattern, "Must be a duration like 15m, 1h, or 7d")
+      .default("15m"),
+    JWT_REFRESH_EXPIRES_IN: z
+      .string()
+      .trim()
+      .regex(durationPattern, "Must be a duration like 15m, 1h, or 7d")
+      .default("7d"),
+    BCRYPT_ROUNDS: z.coerce.number().int().min(4).max(14).default(10),
+    AUTH_COOKIE_SECURE: booleanOrStringSchema.optional(),
+    AUTH_COOKIE_SAME_SITE: z.enum(["lax", "strict", "none"]).default("lax"),
+  })
+  .superRefine((data, ctx) => {
+    if (data.NODE_ENV === "production") {
+      if (!data.JWT_ACCESS_SECRET || data.JWT_ACCESS_SECRET.length < 32) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["JWT_ACCESS_SECRET"],
+          message: "Must be provided and at least 32 characters in production",
+        });
+      }
+      if (!data.JWT_REFRESH_SECRET || data.JWT_REFRESH_SECRET.length < 32) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["JWT_REFRESH_SECRET"],
+          message: "Must be provided and at least 32 characters in production",
+        });
+      }
+    }
+
+    const access = data.JWT_ACCESS_SECRET ?? DEV_ONLY_ACCESS_SECRET;
+    const refresh = data.JWT_REFRESH_SECRET ?? DEV_ONLY_REFRESH_SECRET;
+
+    if (access.length < 32) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["JWT_ACCESS_SECRET"],
+        message: "Must be at least 32 characters long",
+      });
+    }
+    if (refresh.length < 32) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["JWT_REFRESH_SECRET"],
+        message: "Must be at least 32 characters long",
+      });
+    }
+    if (access === refresh) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["JWT_REFRESH_SECRET"],
+        message: "Must be different from JWT_ACCESS_SECRET",
+      });
+    }
+  });
 
 export type RawEnvInput = Record<string, string | undefined>;
 
-export type EnvConfig = z.infer<typeof envSchema> & {
+export type EnvConfig = Omit<
+  z.infer<typeof envSchema>,
+  "JWT_ACCESS_SECRET" | "JWT_REFRESH_SECRET" | "AUTH_COOKIE_SECURE"
+> & {
+  JWT_ACCESS_SECRET: string;
+  JWT_REFRESH_SECRET: string;
+  AUTH_COOKIE_SECURE: boolean;
   corsOrigins: string[];
   isDevelopment: boolean;
   isProduction: boolean;
@@ -124,6 +200,9 @@ export function parseEnv(rawEnv: RawEnvInput): EnvConfig {
 
   return {
     ...data,
+    JWT_ACCESS_SECRET: data.JWT_ACCESS_SECRET ?? DEV_ONLY_ACCESS_SECRET,
+    JWT_REFRESH_SECRET: data.JWT_REFRESH_SECRET ?? DEV_ONLY_REFRESH_SECRET,
+    AUTH_COOKIE_SECURE: data.AUTH_COOKIE_SECURE ?? data.NODE_ENV === "production",
     corsOrigins,
     isDevelopment: data.NODE_ENV === "development",
     isProduction: data.NODE_ENV === "production",

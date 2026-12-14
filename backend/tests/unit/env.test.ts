@@ -17,7 +17,7 @@ describe("Environment configuration validation", () => {
     expect(config.isProduction).toBe(false);
   });
 
-  it("parses multiple comma-separated CORS origins and valid DATABASE_URL", () => {
+  it("parses multiple comma-separated CORS origins and valid DATABASE_URL in production", () => {
     const config = parseEnv({
       NODE_ENV: "production",
       PORT: "8080",
@@ -26,12 +26,33 @@ describe("Environment configuration validation", () => {
       API_PREFIX: "/api/v1",
       LOG_LEVEL: "warn",
       TRUST_PROXY: "true",
+      JWT_ACCESS_SECRET: "prod-access-secret-minimum-32-characters-long",
+      JWT_REFRESH_SECRET: "prod-refresh-secret-minimum-32-characters-long",
     });
 
     expect(config.PORT).toBe(8080);
     expect(config.corsOrigins).toEqual(["http://localhost:5173", "https://app.smartcrop.example"]);
     expect(config.TRUST_PROXY).toBe(true);
+    expect(config.AUTH_COOKIE_SECURE).toBe(true);
     expect(config.isProduction).toBe(true);
+  });
+
+  it("rejects missing, short, or identical JWT secrets in production", () => {
+    expect(() => parseEnv({ NODE_ENV: "production" })).toThrowError(/JWT_ACCESS_SECRET/);
+    expect(() =>
+      parseEnv({
+        NODE_ENV: "production",
+        JWT_ACCESS_SECRET: "short",
+        JWT_REFRESH_SECRET: "short-refresh",
+      }),
+    ).toThrowError(/at least 32 characters/);
+    expect(() =>
+      parseEnv({
+        NODE_ENV: "production",
+        JWT_ACCESS_SECRET: "identical-secret-that-is-over-32-characters",
+        JWT_REFRESH_SECRET: "identical-secret-that-is-over-32-characters",
+      }),
+    ).toThrowError(/Must be different/);
   });
 
   it("rejects invalid PORT values", () => {

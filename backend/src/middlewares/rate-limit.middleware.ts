@@ -20,3 +20,8 @@ export function createRateLimiter(options: RateLimiterOptions = {}): RateLimitRe
 }
 
 export const apiRateLimiter: RateLimitRequestHandler = createRateLimiter();
+
+export const authRateLimiter: RateLimitRequestHandler = createRateLimiter({
+  windowMs: env.RATE_LIMIT_WINDOW_MS,
+  max: env.AUTH_RATE_LIMIT_MAX,
+});

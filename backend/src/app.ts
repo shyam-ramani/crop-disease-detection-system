@@ -1,3 +1,4 @@
+import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { type Express } from "express";
 import type { RateLimitRequestHandler } from "express-rate-limit";
@@ -33,6 +34,7 @@ export function createApp(options: CreateAppOptions = {}): Express {
   app.use(httpLogger);
   app.use(express.json({ limit: REQUEST_BODY_LIMIT }));
   app.use(express.urlencoded({ extended: true, limit: REQUEST_BODY_LIMIT }));
+  app.use(cookieParser());
 
   const shouldExposeDocs = options.enableDocs ?? !env.isProduction;
   if (shouldExposeDocs) {
