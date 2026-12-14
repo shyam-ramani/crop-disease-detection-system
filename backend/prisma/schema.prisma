@@ -1,0 +1,10 @@
+// Prisma schema foundation for Smart Crop Health (Phase 1.1)
+// Domain models (User, Farm, Crop, Prediction, etc.) are reserved for Phase 1.2.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
