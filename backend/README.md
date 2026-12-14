@@ -102,11 +102,13 @@ DATABASE_URL=postgresql://postgres:yourpassword@localhost:5432/smart_crop_health
 
 ## 7. Prisma Setup
 
-Validate the Prisma schema and generate the Prisma Client:
+Validate the Prisma schema, generate the Prisma Client, apply migrations, and seed demo data:
 
 ```bash
 npm run prisma:validate
 npm run prisma:generate
+npm run prisma:migrate:deploy
+npm run prisma:seed
 ```
 
 To inspect the database in Prisma Studio (requires a valid `DATABASE_URL`):

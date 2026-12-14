@@ -1,5 +1,6 @@
-// Prisma schema foundation for Smart Crop Health (Phase 1.1)
-// Domain models (User, Farm, Crop, Prediction, etc.) are reserved for Phase 1.2.
+// Smart Crop Health — PostgreSQL Database Schema (Phase 1.2)
+// Supports multi-farmer auth, profiles, farms, crop varieties & cultivation cycles,
+// crop images, AI disease predictions & recommendations, and future IoT hooks.
 
 generator client {
   provider = "prisma-client-js"
@@ -7,4 +8,362 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+enum UserRole {
+  FARMER
+  AGRONOMIST
+  ADMIN
+}
+
+enum CropStatus {
+  PLANNED
+  ACTIVE
+  HARVESTED
+  FAILED
+}
+
+enum StorageProvider {
+  LOCAL
+  S3
+}
+
+enum PredictionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum DiseaseSeverity {
+  NONE
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum InferenceSource {
+  MOCK
+  FASTAPI
+}
+
+enum RecommendationCategory {
+  TREATMENT
+  PREVENTION
+  MONITORING
+  IRRIGATION
+  NUTRITION
+}
+
+enum RecommendationPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum IotDeviceStatus {
+  PROVISIONED
+  ONLINE
+  OFFLINE
+  MAINTENANCE
+}
+
+enum SensorType {
+  TEMPERATURE
+  HUMIDITY
+  SOIL_MOISTURE
+  SOIL_PH
+  LIGHT_INTENSITY
+  RAINFALL
+}
+
+enum AlertSeverity {
+  INFO
+  WARNING
+  CRITICAL
+}
+
+model User {
+  id              String   @id @default(uuid()) @db.Uuid
+  email           String   @unique
+  passwordHash    String   @map("password_hash")
+  role            UserRole @default(FARMER)
+  isActive        Boolean  @default(true) @map("is_active")
+  isEmailVerified Boolean  @default(false) @map("is_email_verified")
+  lastLoginAt     DateTime? @map("last_login_at")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  profile       FarmerProfile?
+  refreshTokens RefreshToken[]
+  farms         Farm[]
+  uploadedImages CropImage[]
+  predictions   Prediction[]
+  alerts        Alert[]
+
+  @@index([role])
+  @@index([isActive])
+  @@map("users")
+}
+
+model FarmerProfile {
+  id                String   @id @default(uuid()) @db.Uuid
+  userId            String   @unique @map("user_id") @db.Uuid
+  fullName          String   @map("full_name")
+  phone             String?
+  preferredLanguage String   @default("en") @map("preferred_language")
+  location          String?
+  region            String?
+  experienceYears   Int?     @map("experience_years")
+  avatarUrl         String?  @map("avatar_url")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("farmer_profiles")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  userAgent String?   @map("user_agent")
+  ipAddress String?   @map("ip_address")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model Farm {
+  id             String   @id @default(uuid()) @db.Uuid
+  ownerId        String   @map("owner_id") @db.Uuid
+  name           String
+  locationName   String?  @map("location_name")
+  latitude       Float?
+  longitude      Float?
+  areaHectares   Float?   @map("area_hectares")
+  soilType       String?  @map("soil_type")
+  irrigationType String?  @map("irrigation_type")
+  notes          String?
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  owner       User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  crops       Crop[]
+  images      CropImage[]
+  predictions Prediction[]
+  iotDevices  IotDevice[]
+  alerts      Alert[]
+
+  @@index([ownerId])
+  @@index([ownerId, name])
+  @@map("farms")
+}
+
+model CropVariety {
+  id                 String   @id @default(uuid()) @db.Uuid
+  name               String   @unique
+  scientificName     String?  @map("scientific_name")
+  category           String?
+  defaultGrowingDays Int?     @map("default_growing_days")
+  description        String?
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  crops Crop[]
+
+  @@map("crop_varieties")
+}
+
+model Crop {
+  id                String     @id @default(uuid()) @db.Uuid
+  farmId            String     @map("farm_id") @db.Uuid
+  varietyId         String?    @map("variety_id") @db.Uuid
+  cropName          String     @map("crop_name")
+  varietyName       String?    @map("variety_name")
+  status            CropStatus @default(ACTIVE)
+  plantedAt         DateTime?  @map("planted_at")
+  expectedHarvestAt DateTime?  @map("expected_harvest_at")
+  actualHarvestAt   DateTime?  @map("actual_harvest_at")
+  areaHectares      Float?     @map("area_hectares")
+  notes             String?
+  createdAt         DateTime   @default(now()) @map("created_at")
+  updatedAt         DateTime   @updatedAt @map("updated_at")
+
+  farm        Farm         @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  variety     CropVariety? @relation(fields: [varietyId], references: [id], onDelete: SetNull)
+  images      CropImage[]
+  predictions Prediction[]
+  alerts      Alert[]
+
+  @@index([farmId])
+  @@index([farmId, status])
+  @@index([varietyId])
+  @@map("crops")
+}
+
+model CropImage {
+  id               String          @id @default(uuid()) @db.Uuid
+  uploadedById     String          @map("uploaded_by_id") @db.Uuid
+  farmId           String?         @map("farm_id") @db.Uuid
+  cropId           String?         @map("crop_id") @db.Uuid
+  predictionId     String?         @map("prediction_id") @db.Uuid
+  storageProvider  StorageProvider @default(LOCAL) @map("storage_provider")
+  storageKey       String          @unique @map("storage_key")
+  publicUrl        String?         @map("public_url")
+  originalFilename String          @map("original_filename")
+  mimeType         String          @map("mime_type")
+  sizeBytes        Int             @map("size_bytes")
+  width            Int?
+  height           Int?
+  checksum         String?
+  createdAt        DateTime        @default(now()) @map("created_at")
+
+  uploadedBy User        @relation(fields: [uploadedById], references: [id], onDelete: Cascade)
+  farm       Farm?       @relation(fields: [farmId], references: [id], onDelete: SetNull)
+  crop       Crop?       @relation(fields: [cropId], references: [id], onDelete: SetNull)
+  prediction Prediction? @relation(fields: [predictionId], references: [id], onDelete: SetNull)
+
+  @@index([uploadedById])
+  @@index([farmId])
+  @@index([cropId])
+  @@index([predictionId])
+  @@map("crop_images")
+}
+
+model Prediction {
+  id               String           @id @default(uuid()) @db.Uuid
+  farmerId         String           @map("farmer_id") @db.Uuid
+  farmId           String?          @map("farm_id") @db.Uuid
+  cropId           String?          @map("crop_id") @db.Uuid
+  status           PredictionStatus @default(PENDING)
+  predictedDisease String?          @map("predicted_disease")
+  isHealthy        Boolean?         @map("is_healthy")
+  confidence       Float?
+  severity         DiseaseSeverity?
+  modelName        String?          @map("model_name")
+  modelVersion     String?          @map("model_version")
+  inferenceSource  InferenceSource  @default(MOCK) @map("inference_source")
+  rawResponse      Json?            @map("raw_response")
+  processingTimeMs Int?             @map("processing_time_ms")
+  errorMessage     String?          @map("error_message")
+  predictedAt      DateTime?        @map("predicted_at")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+
+  farmer          User             @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  farm            Farm?            @relation(fields: [farmId], references: [id], onDelete: SetNull)
+  crop            Crop?            @relation(fields: [cropId], references: [id], onDelete: SetNull)
+  images          CropImage[]
+  recommendations Recommendation[]
+
+  @@index([farmerId, createdAt])
+  @@index([farmId])
+  @@index([cropId])
+  @@index([status])
+  @@map("predictions")
+}
+
+model Recommendation {
+  id           String                 @id @default(uuid()) @db.Uuid
+  predictionId String                 @map("prediction_id") @db.Uuid
+  title        String
+  category     RecommendationCategory
+  description  String
+  priority     RecommendationPriority @default(MEDIUM)
+  isVerified   Boolean                @default(false) @map("is_verified")
+  source       String?
+  createdAt    DateTime               @default(now()) @map("created_at")
+
+  prediction Prediction @relation(fields: [predictionId], references: [id], onDelete: Cascade)
+
+  @@index([predictionId])
+  @@index([category])
+  @@map("recommendations")
+}
+
+// ============================================================================
+// Future IoT & Alerting Tables (Endpoints deferred to Phase 2+)
+// ============================================================================
+
+model IotDevice {
+  id              String          @id @default(uuid()) @db.Uuid
+  farmId          String          @map("farm_id") @db.Uuid
+  deviceKey       String          @unique @map("device_key")
+  name            String
+  firmwareVersion String?         @map("firmware_version")
+  status          IotDeviceStatus @default(PROVISIONED)
+  lastSeenAt      DateTime?       @map("last_seen_at")
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  farm    Farm     @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  sensors Sensor[]
+  alerts  Alert[]
+
+  @@index([farmId])
+  @@index([status])
+  @@map("iot_devices")
+}
+
+model Sensor {
+  id           String     @id @default(uuid()) @db.Uuid
+  deviceId     String     @map("device_id") @db.Uuid
+  sensorType   SensorType @map("sensor_type")
+  unit         String
+  minThreshold Float?     @map("min_threshold")
+  maxThreshold Float?     @map("max_threshold")
+  isActive     Boolean    @default(true) @map("is_active")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  device   IotDevice       @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  readings SensorReading[]
+
+  @@index([deviceId])
+  @@index([sensorType])
+  @@map("sensors")
+}
+
+model SensorReading {
+  id         String   @id @default(uuid()) @db.Uuid
+  sensorId   String   @map("sensor_id") @db.Uuid
+  value      Float
+  recordedAt DateTime @default(now()) @map("recorded_at")
+
+  sensor Sensor @relation(fields: [sensorId], references: [id], onDelete: Cascade)
+
+  @@index([sensorId, recordedAt])
+  @@map("sensor_readings")
+}
+
+model Alert {
+  id             String        @id @default(uuid()) @db.Uuid
+  userId         String        @map("user_id") @db.Uuid
+  farmId         String?       @map("farm_id") @db.Uuid
+  cropId         String?       @map("crop_id") @db.Uuid
+  deviceId       String?       @map("device_id") @db.Uuid
+  severity       AlertSeverity @default(INFO)
+  title          String
+  message        String
+  isAcknowledged Boolean       @default(false) @map("is_acknowledged")
+  acknowledgedAt DateTime?     @map("acknowledged_at")
+  createdAt      DateTime      @default(now()) @map("created_at")
+
+  user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  farm   Farm?      @relation(fields: [farmId], references: [id], onDelete: SetNull)
+  crop   Crop?      @relation(fields: [cropId], references: [id], onDelete: SetNull)
+  device IotDevice? @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+
+  @@index([userId, isAcknowledged])
+  @@index([farmId])
+  @@map("alerts")
 }

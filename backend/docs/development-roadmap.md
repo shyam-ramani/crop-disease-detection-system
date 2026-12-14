@@ -17,11 +17,12 @@ This document tracks the incremental delivery plan owned by Member 2 (Backend, D
 - OpenAPI 3.0.3 spec & Swagger UI (`/api-docs` in non-production)
 - Vitest + Supertest unit and integration test suite
 
-## Phase 1.2 — Database Schema and Prisma
+## Phase 1.2 — Database Schema and Prisma _(Completed)_
 
-- Design relational PostgreSQL schema in `prisma/schema.prisma`: Users, Farmer Profiles, Farms, Crops, Cultivation Cycles, Images, Predictions, Recommendations, and future IoT extension hooks
-- Initial Prisma migrations and idempotent `prisma/seed.ts`
-- Core repository pattern implementation in `src/repositories/`
+- Relational PostgreSQL schema in `prisma/schema.prisma`: `User`, `FarmerProfile`, `RefreshToken`, `Farm`, `CropVariety`, `Crop`, `CropImage`, `Prediction`, `Recommendation`, and future IoT tables (`IotDevice`, `Sensor`, `SensorReading`, `Alert`)
+- Initial SQL migration in `prisma/migrations/20261214000000_init/migration.sql`
+- Idempotent seed script in `prisma/seed.ts`
+- Core repository layer in `src/repositories/` (`user.repository.ts`, `farm.repository.ts`, `crop.repository.ts`, `prediction.repository.ts`)
 
 ## Phase 1.3 — Authentication and Authorization
 
