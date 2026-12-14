@@ -94,3 +94,26 @@ Desktop.ini
 .devin/
 .claude/
 .agents/
+
+
+# Machine Learning Datasets
+ml/datasets/raw/
+ml/datasets/processed/
+
+# Trained models
+ml/models/*.pth
+ml/models/*.pt
+
+# Raw datasets
+ml/datasets/raw/
+
+# Processed datasets
+ml/datasets/processed/
+
+# Model checkpoints
+ml/models/*.pth
+ml/models/*.pt
+
+# Keep dataset reports tracked
+!ml/datasets/reports/
+!ml/datasets/reports/**
