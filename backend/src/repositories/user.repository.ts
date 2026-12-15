@@ -92,6 +92,24 @@ export async function createUserWithProfile(
   });
 }
 
+export async function findUserWithPasswordById(id: string, db: DbClient = getPrismaClient()) {
+  return db.user.findUnique({
+    where: { id },
+    include: { profile: true },
+  });
+}
+
+export async function updateUserPassword(
+  userId: string,
+  passwordHash: string,
+  db: DbClient = getPrismaClient(),
+): Promise<void> {
+  await db.user.update({
+    where: { id: userId },
+    data: { passwordHash },
+  });
+}
+
 export async function updateUserLastLogin(
   userId: string,
   db: DbClient = getPrismaClient(),

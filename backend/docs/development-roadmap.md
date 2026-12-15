@@ -30,10 +30,10 @@ This document tracks the incremental delivery plan owned by Member 2 (Backend, D
 - Password hashing (`bcryptjs`), JWT access & refresh tokens (`utils/token.ts`), `HttpOnly` refresh cookies, auth rate limiting, and CSRF origin protection (`csrf.middleware.ts`)
 - Bearer authentication and role-based access control (`authenticate`, `authorize` in `auth.middleware.ts`)
 
-## Phase 1.4 — Farmer Profile
+## Phase 1.4 — Farmer Profile _(Completed)_
 
-- Profile read/update endpoints (`user.routes.ts`, `user.controller.ts`, `user.service.ts`, `user.validator.ts`)
-- Language preference and account metadata management
+- Profile read/update and password change endpoints (`user.routes.ts`, `user.controller.ts`, `user.service.ts`, `user.validator.ts`)
+- Language preference (`preferredLanguage`), location/region/experience metadata management, and owner/admin profile access (`GET /api/v1/users/:id`)
 
 ## Phase 1.5 — Farm Management
 
