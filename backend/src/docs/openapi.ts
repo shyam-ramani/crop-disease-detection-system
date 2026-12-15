@@ -4,6 +4,7 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
   const healthPath = `${apiPrefix}/health`;
   const readyPath = `${apiPrefix}/health/ready`;
   const authBasePath = `${apiPrefix}/auth`;
+  const usersBasePath = `${apiPrefix}/users`;
 
   return {
     openapi: "3.0.3",
@@ -11,7 +12,7 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
       title: "Smart Crop Health API",
       version: "1.0.0",
       description:
-        "Backend API for Smart Crop Health. Documents implemented Health (Phase 1.1) and Authentication (Phase 1.3) endpoints.",
+        "Backend API for Smart Crop Health. Documents implemented Health (Phase 1.1), Authentication (Phase 1.3), and Farmer Profile (Phase 1.4) endpoints.",
     },
     servers: [
       {
@@ -27,6 +28,10 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
       {
         name: "Auth",
         description: "Farmer registration, login, session refresh, and logout",
+      },
+      {
+        name: "Users",
+        description: "Farmer profile management and account password updates",
       },
     ],
     paths: {
@@ -219,6 +224,75 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
           },
         },
       },
+      [`${usersBasePath}/profile`]: {
+        get: {
+          tags: ["Users"],
+          summary: "Get the authenticated farmer's profile",
+          security: [{ bearerAuth: [] }],
+          responses: {
+            "200": { description: "Farmer profile fetched successfully" },
+            "401": { description: "Unauthorized" },
+          },
+        },
+        patch: {
+          tags: ["Users"],
+          summary: "Update the authenticated farmer's profile and language preference",
+          security: [{ bearerAuth: [] }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/UpdateProfileRequest" },
+              },
+            },
+          },
+          responses: {
+            "200": { description: "Farmer profile updated successfully" },
+            "400": { description: "Validation failed" },
+            "401": { description: "Unauthorized" },
+          },
+        },
+      },
+      [`${usersBasePath}/password`]: {
+        patch: {
+          tags: ["Users"],
+          summary: "Change the authenticated user's password and revoke active refresh sessions",
+          security: [{ bearerAuth: [] }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/ChangePasswordRequest" },
+              },
+            },
+          },
+          responses: {
+            "200": { description: "Password updated successfully" },
+            "400": { description: "Validation failed" },
+            "401": { description: "Incorrect current password or unauthorized" },
+          },
+        },
+      },
+      [`${usersBasePath}/{id}`]: {
+        get: {
+          tags: ["Users"],
+          summary: "Get a user profile by ID (owner, agronomist, or admin)",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            {
+              name: "id",
+              in: "path",
+              required: true,
+              schema: { type: "string", format: "uuid" },
+            },
+          ],
+          responses: {
+            "200": { description: "User profile fetched successfully" },
+            "403": { description: "Forbidden" },
+            "404": { description: "User not found" },
+          },
+        },
+      },
     },
     components: {
       securitySchemes: {
@@ -317,6 +391,26 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
                 accessToken: { type: "string" },
               },
             },
+          },
+        },
+        UpdateProfileRequest: {
+          type: "object",
+          properties: {
+            fullName: { type: "string", minLength: 2, maxLength: 120 },
+            phone: { type: "string", nullable: true },
+            preferredLanguage: { type: "string", example: "hi" },
+            location: { type: "string", nullable: true },
+            region: { type: "string", nullable: true },
+            experienceYears: { type: "integer", minimum: 0, maximum: 80, nullable: true },
+            avatarUrl: { type: "string", format: "uri", nullable: true },
+          },
+        },
+        ChangePasswordRequest: {
+          type: "object",
+          required: ["currentPassword", "newPassword"],
+          properties: {
+            currentPassword: { type: "string" },
+            newPassword: { type: "string", minLength: 8 },
           },
         },
         ErrorResponse: {
