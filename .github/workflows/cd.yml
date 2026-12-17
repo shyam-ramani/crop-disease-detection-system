@@ -1,0 +1,62 @@
+name: CD
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-package:
+    name: Build & Package Release Artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Build and verify backend
+        working-directory: backend
+        run: |
+          npm ci
+          npm run prisma:generate
+          npm run typecheck
+          npm test
+          npm run build
+
+      - name: Upload backend release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-release-${{ github.sha }}
+          path: |
+            backend/dist
+            backend/prisma
+            backend/prisma.config.ts
+            backend/package.json
+            backend/package-lock.json
+          retention-days: 14
+
+      - name: Build frontend when Phase 1.10 assets exist
+        working-directory: frontend
+        run: |
+          npm ci
+          if [ -f src/index.css ]; then
+            npm run build
+          else
+            echo "Frontend build deferred until Phase 1.10."
+          fi
