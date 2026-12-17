@@ -5,6 +5,7 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
   const readyPath = `${apiPrefix}/health/ready`;
   const authBasePath = `${apiPrefix}/auth`;
   const usersBasePath = `${apiPrefix}/users`;
+  const farmsBasePath = `${apiPrefix}/farms`;
 
   return {
     openapi: "3.0.3",
@@ -12,7 +13,7 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
       title: "Smart Crop Health API",
       version: "1.0.0",
       description:
-        "Backend API for Smart Crop Health. Documents implemented Health (Phase 1.1), Authentication (Phase 1.3), and Farmer Profile (Phase 1.4) endpoints.",
+        "Backend API for Smart Crop Health. Documents implemented Health (Phase 1.1), Auth (Phase 1.3), Farmer Profile (Phase 1.4), and Farm Management (Phase 1.5) endpoints.",
     },
     servers: [
       {
@@ -32,6 +33,10 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
       {
         name: "Users",
         description: "Farmer profile management and account password updates",
+      },
+      {
+        name: "Farms",
+        description: "Multi-farm CRUD, pagination, filtering, and ownership enforcement",
       },
     ],
     paths: {
@@ -293,6 +298,96 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
           },
         },
       },
+      [farmsBasePath]: {
+        get: {
+          tags: ["Farms"],
+          summary: "List farms owned by the authenticated farmer",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "page", in: "query", schema: { type: "integer", minimum: 1, default: 1 } },
+            {
+              name: "limit",
+              in: "query",
+              schema: { type: "integer", minimum: 1, maximum: 100, default: 10 },
+            },
+            { name: "search", in: "query", schema: { type: "string" } },
+            { name: "soilType", in: "query", schema: { type: "string" } },
+            { name: "irrigationType", in: "query", schema: { type: "string" } },
+          ],
+          responses: {
+            "200": { description: "Paginated list of farms" },
+            "401": { description: "Unauthorized" },
+          },
+        },
+        post: {
+          tags: ["Farms"],
+          summary: "Create a new farm for the authenticated farmer",
+          security: [{ bearerAuth: [] }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/CreateFarmRequest" },
+              },
+            },
+          },
+          responses: {
+            "201": { description: "Farm created successfully" },
+            "400": { description: "Validation failed" },
+            "401": { description: "Unauthorized" },
+          },
+        },
+      },
+      [`${farmsBasePath}/{id}`]: {
+        get: {
+          tags: ["Farms"],
+          summary: "Get a farm by ID",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "Farm fetched successfully" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Farm not found" },
+          },
+        },
+        patch: {
+          tags: ["Farms"],
+          summary: "Update a farm owned by the authenticated farmer",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/UpdateFarmRequest" },
+              },
+            },
+          },
+          responses: {
+            "200": { description: "Farm updated successfully" },
+            "400": { description: "Validation failed" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Farm not found" },
+          },
+        },
+        delete: {
+          tags: ["Farms"],
+          summary: "Delete a farm owned by the authenticated farmer",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "Farm deleted successfully" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Farm not found" },
+          },
+        },
+      },
     },
     components: {
       securitySchemes: {
@@ -411,6 +506,33 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
           properties: {
             currentPassword: { type: "string" },
             newPassword: { type: "string", minLength: 8 },
+          },
+        },
+        CreateFarmRequest: {
+          type: "object",
+          required: ["name"],
+          properties: {
+            name: { type: "string", minLength: 2, maxLength: 120 },
+            locationName: { type: "string", nullable: true },
+            latitude: { type: "number", minimum: -90, maximum: 90, nullable: true },
+            longitude: { type: "number", minimum: -180, maximum: 180, nullable: true },
+            areaHectares: { type: "number", exclusiveMinimum: 0, nullable: true },
+            soilType: { type: "string", nullable: true },
+            irrigationType: { type: "string", nullable: true },
+            notes: { type: "string", nullable: true },
+          },
+        },
+        UpdateFarmRequest: {
+          type: "object",
+          properties: {
+            name: { type: "string", minLength: 2, maxLength: 120 },
+            locationName: { type: "string", nullable: true },
+            latitude: { type: "number", minimum: -90, maximum: 90, nullable: true },
+            longitude: { type: "number", minimum: -180, maximum: 180, nullable: true },
+            areaHectares: { type: "number", exclusiveMinimum: 0, nullable: true },
+            soilType: { type: "string", nullable: true },
+            irrigationType: { type: "string", nullable: true },
+            notes: { type: "string", nullable: true },
           },
         },
         ErrorResponse: {

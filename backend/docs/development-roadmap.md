@@ -35,10 +35,10 @@ This document tracks the incremental delivery plan owned by Member 2 (Backend, D
 - Profile read/update and password change endpoints (`user.routes.ts`, `user.controller.ts`, `user.service.ts`, `user.validator.ts`)
 - Language preference (`preferredLanguage`), location/region/experience metadata management, and owner/admin profile access (`GET /api/v1/users/:id`)
 
-## Phase 1.5 — Farm Management
+## Phase 1.5 — Farm Management _(Completed)_
 
-- Multi-farm CRUD with strict farmer ownership enforcement (`farm.routes.ts`, `farm.controller.ts`, `farm.service.ts`, `farm.repository.ts`, `farm.validator.ts`)
-- Pagination, filtering, and location metadata
+- Multi-farm CRUD (`GET`, `POST`, `PATCH`, `DELETE`) with strict farmer ownership enforcement (`farm.routes.ts`, `farm.controller.ts`, `farm.service.ts`, `farm.repository.ts`, `farm.validator.ts`)
+- Pagination, search, soil/irrigation filtering, and paired coordinate validation
 
 ## Phase 1.6 — Crop Management
 

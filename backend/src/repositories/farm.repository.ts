@@ -30,6 +30,8 @@ export interface ListFarmsOptions {
   skip?: number;
   take?: number;
   search?: string;
+  soilType?: string;
+  irrigationType?: string;
 }
 
 export async function createFarm(
@@ -63,6 +65,10 @@ export async function listFarmsByOwner(
 ): Promise<{ items: Farm[]; total: number }> {
   const where: Prisma.FarmWhereInput = {
     ownerId,
+    ...(options.soilType ? { soilType: { equals: options.soilType, mode: "insensitive" } } : {}),
+    ...(options.irrigationType
+      ? { irrigationType: { equals: options.irrigationType, mode: "insensitive" } }
+      : {}),
     ...(options.search
       ? {
           OR: [
