@@ -1,0 +1,174 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+      - ramit
+      - "feature/**"
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  merge-check:
+    name: Merge Conflict & Base Sync Check
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR branch with full history
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Check mergeability against origin/main
+        run: |
+          git fetch origin main
+          if ! git merge-tree --write-tree origin/main HEAD >/dev/null 2>&1; then
+            echo "::error::This branch has merge conflicts with main. Run 'git pull origin main' or rebase onto origin/main before merging."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::warning::Branch is behind origin/main. Update your branch ('git merge origin/main') before merging to stay in sync."
+          fi
+          echo "Clean merge check passed against origin/main."
+
+  backend-ci:
+    name: Backend CI (Lint, Types, Prisma, Tests, Build)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres_ci_password
+          POSTGRES_DB: smart_crop_health
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres_ci_password@localhost:5432/smart_crop_health
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        run: npm ci
+
+      - name: Check code formatting
+        run: npm run format:check
+
+      - name: Validate Prisma schema
+        run: npm run prisma:validate
+
+      - name: Generate Prisma Client
+        run: npm run prisma:generate
+
+      - name: Apply Prisma migrations to CI PostgreSQL
+        run: npm run prisma:migrate:deploy
+
+      - name: Run idempotent database seed
+        env:
+          NODE_ENV: development
+        run: npm run prisma:seed
+
+      - name: Run TypeScript type check
+        run: npm run typecheck
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run Vitest unit & integration tests
+        run: npm test
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Smoke test production server with live PostgreSQL
+        env:
+          NODE_ENV: production
+          PORT: "5050"
+          JWT_ACCESS_SECRET: ci-access-secret-minimum-32-characters-long
+          JWT_REFRESH_SECRET: ci-refresh-secret-minimum-32-characters-long
+        run: |
+          node dist/server.js &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:5050/api/v1/health >/dev/null 2>&1; then
+              break
+            fi
+            sleep 0.5
+          done
+          curl -fsS http://127.0.0.1:5050/api/v1/health
+          echo ""
+          curl -fsS http://127.0.0.1:5050/api/v1/health/ready
+          echo ""
+
+  frontend-ci:
+    name: Frontend CI (Lint & Build Readiness)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Build frontend when entry assets exist
+        run: |
+          if [ -f src/index.css ]; then
+            npm run build
+          else
+            echo "Frontend Phase 1.10 entry assets not created yet; skipping Vite build."
+          fi
+
+  ai-service-check:
+    name: AI Service Syntax Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile-check Python FastAPI sources
+        run: python -m compileall -q ai-service/app

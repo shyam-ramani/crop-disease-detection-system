@@ -1,0 +1,10 @@
+# Smart Crop Health — Team Ownership
+# Clear directory boundaries minimize overlapping edits and prevent merge conflicts.
+
+# Member 2: Backend, Frontend, Database & CI/CD
+/backend/    @ramit7707
+/frontend/   @ramit7707
+/.github/    @ramit7707
+
+# Member 1: ML & FastAPI Inference Service
+/ai-service/ @shyam-ramani
