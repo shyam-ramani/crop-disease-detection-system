@@ -40,9 +40,10 @@ This document tracks the incremental delivery plan owned by Member 2 (Backend, D
 - Multi-farm CRUD (`GET`, `POST`, `PATCH`, `DELETE`) with strict farmer ownership enforcement (`farm.routes.ts`, `farm.controller.ts`, `farm.service.ts`, `farm.repository.ts`, `farm.validator.ts`)
 - Pagination, search, soil/irrigation filtering, and paired coordinate validation
 
-## Phase 1.6 — Crop Management
+## Phase 1.6 — Crop Management _(Completed)_
 
-- Crop varieties and cultivation cycle CRUD scoped to owned farms (`crop.routes.ts`, `crop.controller.ts`, `crop.service.ts`, `crop.repository.ts`, `crop.validator.ts`)
+- Crop varieties catalog (`GET /api/v1/crops/varieties`) and cultivation cycle CRUD (`GET`, `POST`, `PATCH`, `DELETE` under `/api/v1/crops`) scoped to owned farms (`crop.routes.ts`, `crop.controller.ts`, `crop.service.ts`, `crop.repository.ts`, `crop.validator.ts`)
+- Status filtering (`PLANNED`, `ACTIVE`, `HARVESTED`, `FAILED`), search, pagination, and planting/harvest date consistency checks
 
 ## Phase 1.7 — Image Upload and Storage
 

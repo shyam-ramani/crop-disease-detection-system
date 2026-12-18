@@ -6,6 +6,7 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
   const authBasePath = `${apiPrefix}/auth`;
   const usersBasePath = `${apiPrefix}/users`;
   const farmsBasePath = `${apiPrefix}/farms`;
+  const cropsBasePath = `${apiPrefix}/crops`;
 
   return {
     openapi: "3.0.3",
@@ -13,7 +14,7 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
       title: "Smart Crop Health API",
       version: "1.0.0",
       description:
-        "Backend API for Smart Crop Health. Documents implemented Health (Phase 1.1), Auth (Phase 1.3), Farmer Profile (Phase 1.4), and Farm Management (Phase 1.5) endpoints.",
+        "Backend API for Smart Crop Health. Documents implemented Health (Phase 1.1), Auth (Phase 1.3), Farmer Profile (Phase 1.4), Farm Management (Phase 1.5), and Crop Management (Phase 1.6) endpoints.",
     },
     servers: [
       {
@@ -37,6 +38,10 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
       {
         name: "Farms",
         description: "Multi-farm CRUD, pagination, filtering, and ownership enforcement",
+      },
+      {
+        name: "Crops",
+        description: "Crop varieties and cultivation cycle CRUD scoped to owned farms",
       },
     ],
     paths: {
@@ -388,6 +393,113 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
           },
         },
       },
+      [`${cropsBasePath}/varieties`]: {
+        get: {
+          tags: ["Crops"],
+          summary: "List supported crop varieties catalog",
+          security: [{ bearerAuth: [] }],
+          responses: {
+            "200": { description: "Crop varieties fetched successfully" },
+            "401": { description: "Unauthorized" },
+          },
+        },
+      },
+      [cropsBasePath]: {
+        get: {
+          tags: ["Crops"],
+          summary: "List crops across owned farms or filtered by farmId/status/search",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "page", in: "query", schema: { type: "integer", minimum: 1, default: 1 } },
+            {
+              name: "limit",
+              in: "query",
+              schema: { type: "integer", minimum: 1, maximum: 100, default: 10 },
+            },
+            { name: "farmId", in: "query", schema: { type: "string", format: "uuid" } },
+            {
+              name: "status",
+              in: "query",
+              schema: { type: "string", enum: ["PLANNED", "ACTIVE", "HARVESTED", "FAILED"] },
+            },
+            { name: "search", in: "query", schema: { type: "string" } },
+          ],
+          responses: {
+            "200": { description: "Paginated list of crops" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Farm not found (when farmId filter does not exist)" },
+          },
+        },
+        post: {
+          tags: ["Crops"],
+          summary: "Create a crop / cultivation cycle on an owned farm",
+          security: [{ bearerAuth: [] }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/CreateCropRequest" },
+              },
+            },
+          },
+          responses: {
+            "201": { description: "Crop created successfully" },
+            "400": { description: "Validation failed" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Farm or crop variety not found" },
+          },
+        },
+      },
+      [`${cropsBasePath}/{id}`]: {
+        get: {
+          tags: ["Crops"],
+          summary: "Get crop details by ID",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "Crop fetched successfully" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Crop not found" },
+          },
+        },
+        patch: {
+          tags: ["Crops"],
+          summary: "Update crop details or harvest status",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/UpdateCropRequest" },
+              },
+            },
+          },
+          responses: {
+            "200": { description: "Crop updated successfully" },
+            "400": { description: "Validation failed" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Crop or crop variety not found" },
+          },
+        },
+        delete: {
+          tags: ["Crops"],
+          summary: "Delete a crop from an owned farm",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "Crop deleted successfully" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Crop not found" },
+          },
+        },
+      },
     },
     components: {
       securitySchemes: {
@@ -532,6 +644,35 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
             areaHectares: { type: "number", exclusiveMinimum: 0, nullable: true },
             soilType: { type: "string", nullable: true },
             irrigationType: { type: "string", nullable: true },
+            notes: { type: "string", nullable: true },
+          },
+        },
+        CreateCropRequest: {
+          type: "object",
+          required: ["farmId", "cropName"],
+          properties: {
+            farmId: { type: "string", format: "uuid" },
+            varietyId: { type: "string", format: "uuid", nullable: true },
+            cropName: { type: "string", minLength: 2, maxLength: 120 },
+            varietyName: { type: "string", nullable: true },
+            status: { type: "string", enum: ["PLANNED", "ACTIVE", "HARVESTED", "FAILED"] },
+            plantedAt: { type: "string", format: "date-time", nullable: true },
+            expectedHarvestAt: { type: "string", format: "date-time", nullable: true },
+            areaHectares: { type: "number", exclusiveMinimum: 0, nullable: true },
+            notes: { type: "string", nullable: true },
+          },
+        },
+        UpdateCropRequest: {
+          type: "object",
+          properties: {
+            varietyId: { type: "string", format: "uuid", nullable: true },
+            cropName: { type: "string", minLength: 2, maxLength: 120 },
+            varietyName: { type: "string", nullable: true },
+            status: { type: "string", enum: ["PLANNED", "ACTIVE", "HARVESTED", "FAILED"] },
+            plantedAt: { type: "string", format: "date-time", nullable: true },
+            expectedHarvestAt: { type: "string", format: "date-time", nullable: true },
+            actualHarvestAt: { type: "string", format: "date-time", nullable: true },
+            areaHectares: { type: "number", exclusiveMinimum: 0, nullable: true },
             notes: { type: "string", nullable: true },
           },
         },
