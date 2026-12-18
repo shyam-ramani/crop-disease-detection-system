@@ -9,6 +9,7 @@ node_modules/
 # Build & test outputs
 dist/
 coverage/
+uploads/
 
 # Logs & temporary files
 logs/

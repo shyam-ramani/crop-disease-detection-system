@@ -7,6 +7,7 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
   const usersBasePath = `${apiPrefix}/users`;
   const farmsBasePath = `${apiPrefix}/farms`;
   const cropsBasePath = `${apiPrefix}/crops`;
+  const uploadsBasePath = `${apiPrefix}/uploads`;
 
   return {
     openapi: "3.0.3",
@@ -14,7 +15,7 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
       title: "Smart Crop Health API",
       version: "1.0.0",
       description:
-        "Backend API for Smart Crop Health. Documents implemented Health (Phase 1.1), Auth (Phase 1.3), Farmer Profile (Phase 1.4), Farm Management (Phase 1.5), and Crop Management (Phase 1.6) endpoints.",
+        "Backend API for Smart Crop Health. Documents implemented Health (Phase 1.1), Auth (Phase 1.3), Farmer Profile (Phase 1.4), Farm Management (Phase 1.5), Crop Management (Phase 1.6), and Image Upload/Storage (Phase 1.7) endpoints.",
     },
     servers: [
       {
@@ -42,6 +43,10 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
       {
         name: "Crops",
         description: "Crop varieties and cultivation cycle CRUD scoped to owned farms",
+      },
+      {
+        name: "Uploads",
+        description: "Crop image upload, validation, retrieval, and storage lifecycle",
       },
     ],
     paths: {
@@ -497,6 +502,96 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
             "200": { description: "Crop deleted successfully" },
             "403": { description: "Forbidden" },
             "404": { description: "Crop not found" },
+          },
+        },
+      },
+      [uploadsBasePath]: {
+        get: {
+          tags: ["Uploads"],
+          summary: "List crop images uploaded by the authenticated farmer",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "page", in: "query", schema: { type: "integer", minimum: 1, default: 1 } },
+            {
+              name: "limit",
+              in: "query",
+              schema: { type: "integer", minimum: 1, maximum: 100, default: 10 },
+            },
+            { name: "farmId", in: "query", schema: { type: "string", format: "uuid" } },
+            { name: "cropId", in: "query", schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "Paginated list of uploaded crop images" },
+          },
+        },
+        post: {
+          tags: ["Uploads"],
+          summary: "Upload a crop image (JPEG, PNG, or WebP)",
+          security: [{ bearerAuth: [] }],
+          requestBody: {
+            required: true,
+            content: {
+              "multipart/form-data": {
+                schema: {
+                  type: "object",
+                  required: ["image"],
+                  properties: {
+                    image: { type: "string", format: "binary" },
+                    farmId: { type: "string", format: "uuid" },
+                    cropId: { type: "string", format: "uuid" },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            "201": { description: "Crop image uploaded successfully" },
+            "400": { description: "Missing file, invalid MIME type, or corrupted signature" },
+            "403": { description: "Forbidden" },
+            "413": { description: "File exceeds maximum allowed upload size" },
+          },
+        },
+      },
+      [`${uploadsBasePath}/{id}`]: {
+        get: {
+          tags: ["Uploads"],
+          summary: "Get uploaded crop image metadata",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "Crop image metadata fetched successfully" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Crop image not found" },
+          },
+        },
+        delete: {
+          tags: ["Uploads"],
+          summary: "Delete an uploaded crop image and its stored file",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "Crop image deleted successfully" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Crop image not found" },
+          },
+        },
+      },
+      [`${uploadsBasePath}/{id}/file`]: {
+        get: {
+          tags: ["Uploads"],
+          summary: "Download/preview the uploaded crop image binary",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "Raw image binary stream" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Crop image not found" },
           },
         },
       },

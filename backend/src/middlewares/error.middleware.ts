@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
+import { MulterError } from "multer";
 import { ZodError } from "zod";
 import { env } from "../config/env.js";
 import { logger } from "../config/logger.js";
@@ -100,6 +101,23 @@ function normalizeError(error: unknown): NormalizedError {
       statusCode: HTTP_STATUS.PAYLOAD_TOO_LARGE,
       code: ERROR_CODES.PAYLOAD_TOO_LARGE,
       message: "Request payload exceeds the allowed size limit",
+      isOperational: true,
+    };
+  }
+
+  if (error instanceof MulterError) {
+    if (error.code === "LIMIT_FILE_SIZE") {
+      return {
+        statusCode: HTTP_STATUS.PAYLOAD_TOO_LARGE,
+        code: ERROR_CODES.PAYLOAD_TOO_LARGE,
+        message: "Uploaded image exceeds the maximum allowed file size",
+        isOperational: true,
+      };
+    }
+    return {
+      statusCode: HTTP_STATUS.BAD_REQUEST,
+      code: ERROR_CODES.BAD_REQUEST,
+      message: error.message || "Invalid file upload request",
       isOperational: true,
     };
   }
