@@ -116,6 +116,16 @@ export const envSchema = z
     BCRYPT_ROUNDS: z.coerce.number().int().min(4).max(14).default(10),
     AUTH_COOKIE_SECURE: booleanOrStringSchema.optional(),
     AUTH_COOKIE_SAME_SITE: z.enum(["lax", "strict", "none"]).default("lax"),
+
+    // Phase 1.7 — Image Upload & Storage
+    STORAGE_PROVIDER: z.enum(["local", "s3"]).default("local"),
+    UPLOAD_DIR: z.string().trim().min(1, "UPLOAD_DIR must not be empty").default("uploads"),
+    MAX_UPLOAD_SIZE_BYTES: z.coerce
+      .number()
+      .int()
+      .positive()
+      .max(25 * 1024 * 1024)
+      .default(5 * 1024 * 1024),
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === "production") {

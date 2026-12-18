@@ -45,10 +45,10 @@ This document tracks the incremental delivery plan owned by Member 2 (Backend, D
 - Crop varieties catalog (`GET /api/v1/crops/varieties`) and cultivation cycle CRUD (`GET`, `POST`, `PATCH`, `DELETE` under `/api/v1/crops`) scoped to owned farms (`crop.routes.ts`, `crop.controller.ts`, `crop.service.ts`, `crop.repository.ts`, `crop.validator.ts`)
 - Status filtering (`PLANNED`, `ACTIVE`, `HARVESTED`, `FAILED`), search, pagination, and planting/harvest date consistency checks
 
-## Phase 1.7 — Image Upload and Storage
+## Phase 1.7 — Image Upload and Storage _(Completed)_
 
-- `upload.routes.ts`, `upload.controller.ts`, `storage.service.ts`, `integrations/storage/`
-- Multer validation (file size, MIME type), local storage adapter, and S3-ready storage abstraction
+- `upload.routes.ts`, `upload.controller.ts`, `storage.service.ts`, `upload.middleware.ts`, `upload.validator.ts`, and `integrations/storage/` (`LocalStorageAdapter` + S3-ready `S3StorageAdapter`)
+- Multer memory buffering, MIME + magic-byte signature validation (`utils/image-validation.ts`), SHA-256 checksums, path-traversal protection, authenticated file download, and DB rollback cleanup on storage writes
 
 ## Phase 1.8 — Mock AI Integration
 

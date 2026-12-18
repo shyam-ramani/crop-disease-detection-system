@@ -75,6 +75,13 @@ export type PredictionWithRelations = Prisma.PredictionGetPayload<{
   include: typeof PREDICTION_WITH_RELATIONS;
 }>;
 
+export interface ListCropImagesOptions {
+  skip?: number;
+  take?: number;
+  farmId?: string;
+  cropId?: string;
+}
+
 export async function createCropImage(
   data: CreateCropImageData,
   db: DbClient = getPrismaClient(),
@@ -87,6 +94,37 @@ export async function findCropImageById(
   db: DbClient = getPrismaClient(),
 ): Promise<CropImage | null> {
   return db.cropImage.findUnique({ where: { id } });
+}
+
+export async function listCropImagesByUploader(
+  uploadedById: string,
+  options: ListCropImagesOptions = {},
+  db: DbClient = getPrismaClient(),
+): Promise<{ items: CropImage[]; total: number }> {
+  const where: Prisma.CropImageWhereInput = {
+    uploadedById,
+    ...(options.farmId ? { farmId: options.farmId } : {}),
+    ...(options.cropId ? { cropId: options.cropId } : {}),
+  };
+
+  const [items, total] = await Promise.all([
+    db.cropImage.findMany({
+      where,
+      skip: options.skip ?? 0,
+      take: options.take ?? DEFAULT_PAGE_SIZE,
+      orderBy: { createdAt: "desc" },
+    }),
+    db.cropImage.count({ where }),
+  ]);
+
+  return { items, total };
+}
+
+export async function deleteCropImage(
+  id: string,
+  db: DbClient = getPrismaClient(),
+): Promise<CropImage> {
+  return db.cropImage.delete({ where: { id } });
 }
 
 export async function createPrediction(

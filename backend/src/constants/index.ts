@@ -6,6 +6,9 @@ export const REQUEST_BODY_LIMIT = "1mb";
 
 export const REFRESH_TOKEN_COOKIE_NAME = "refreshToken";
 
+export const ALLOWED_IMAGE_MIME_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
+export type AllowedImageMimeType = (typeof ALLOWED_IMAGE_MIME_TYPES)[number];
+
 export const DEFAULT_PAGE = 1;
 export const DEFAULT_PAGE_SIZE = 10;
 export const MAX_PAGE_SIZE = 100;
