@@ -50,10 +50,10 @@ This document tracks the incremental delivery plan owned by Member 2 (Backend, D
 - `upload.routes.ts`, `upload.controller.ts`, `storage.service.ts`, `upload.middleware.ts`, `upload.validator.ts`, and `integrations/storage/` (`LocalStorageAdapter` + S3-ready `S3StorageAdapter`)
 - Multer memory buffering, MIME + magic-byte signature validation (`utils/image-validation.ts`), SHA-256 checksums, path-traversal protection, authenticated file download, and DB rollback cleanup on storage writes
 
-## Phase 1.8 — Mock AI Integration
+## Phase 1.8 — Mock AI Integration _(Completed)_
 
-- `integrations/ai/` client contract aligned with Member 1's FastAPI inference schema
-- Mock AI predictor mode so end-to-end backend/frontend flows work before ML model deployment, plus live FastAPI integration toggle
+- `integrations/ai/` client contract & Zod validation (`ai.types.ts`, `mock-ai.client.ts`, `fastapi-ai.client.ts`, `index.ts`) aligned with Member 1's FastAPI inference schema
+- Deterministic `MockAiClient` predictor mode + live `FastApiAiClient` toggle (`AI_PROVIDER=mock|fastapi`, optional `AI_FALLBACK_TO_MOCK`) coordinated via `services/ai.service.ts` and documented in `docs/ai-integration-contract.md`
 
 ## Phase 1.9 — Prediction History
 

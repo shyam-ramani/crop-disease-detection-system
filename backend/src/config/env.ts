@@ -126,6 +126,16 @@ export const envSchema = z
       .positive()
       .max(25 * 1024 * 1024)
       .default(5 * 1024 * 1024),
+
+    // Phase 1.8 — AI Service Integration (Mock / Member 1 FastAPI)
+    AI_PROVIDER: z.enum(["mock", "fastapi"]).default("mock"),
+    AI_SERVICE_URL: optionalNonEmptyString.refine(
+      (value) => value === undefined || isValidHttpUrl(value),
+      { message: "Must be a valid http(s) URL" },
+    ),
+    AI_SERVICE_API_KEY: optionalNonEmptyString,
+    AI_SERVICE_TIMEOUT_MS: z.coerce.number().int().min(500).max(60000).default(10000),
+    AI_FALLBACK_TO_MOCK: booleanOrStringSchema.default(false),
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === "production") {
@@ -167,6 +177,14 @@ export const envSchema = z
         code: z.ZodIssueCode.custom,
         path: ["JWT_REFRESH_SECRET"],
         message: "Must be different from JWT_ACCESS_SECRET",
+      });
+    }
+
+    if (data.AI_PROVIDER === "fastapi" && !data.AI_SERVICE_URL) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["AI_SERVICE_URL"],
+        message: "Must be provided when AI_PROVIDER is set to 'fastapi'",
       });
     }
   });
