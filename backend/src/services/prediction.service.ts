@@ -1,0 +1,208 @@
+import type { CropImage, Prisma } from "@prisma/client";
+import { AppError } from "../errors/AppError.js";
+import { getStorageAdapter, type StorageAdapter } from "../integrations/storage/index.js";
+import { findCropWithFarmById } from "../repositories/crop.repository.js";
+import { findFarmById } from "../repositories/farm.repository.js";
+import {
+  createPrediction as createPredictionRecord,
+  deletePrediction as deletePredictionRecord,
+  findCropImageById,
+  findPredictionById,
+  getPredictionSummaryStats,
+  listPredictionsByFarmer,
+  type PredictionSummaryStats,
+  type PredictionWithRelations,
+} from "../repositories/prediction.repository.js";
+import type { AuthenticatedUser } from "../types/express.d.js";
+import type { PaginationMeta } from "../utils/api-response.js";
+import { buildPaginationMeta, parsePaginationParams } from "../utils/pagination.js";
+import type {
+  CreatePredictionInput,
+  ListPredictionsQuery,
+} from "../validators/prediction.validator.js";
+import { type AiServiceStatus, getAiServiceStatus, runDiseaseInference } from "./ai.service.js";
+
+function assertPredictionAccess(
+  farmerId: string,
+  requester: AuthenticatedUser,
+  allowAgronomistRead = false,
+): void {
+  const isOwner = farmerId === requester.id;
+  const isAdmin = requester.role === "ADMIN";
+  const isAgronomist = allowAgronomistRead && requester.role === "AGRONOMIST";
+
+  if (!isOwner && !isAdmin && !isAgronomist) {
+    throw AppError.forbidden("You do not have permission to access this prediction");
+  }
+}
+
+async function resolveOwnedImages(
+  requester: AuthenticatedUser,
+  input: CreatePredictionInput,
+): Promise<CropImage[]> {
+  const combinedIds = [...(input.imageId ? [input.imageId] : []), ...(input.imageIds ?? [])];
+  const uniqueImageIds = Array.from(new Set(combinedIds));
+
+  const images: CropImage[] = [];
+  for (const imageId of uniqueImageIds) {
+    const image = await findCropImageById(imageId);
+    if (!image) {
+      throw AppError.notFound("Crop image not found");
+    }
+    if (image.uploadedById !== requester.id && requester.role !== "ADMIN") {
+      throw AppError.forbidden("You do not have permission to use this uploaded image");
+    }
+    images.push(image);
+  }
+
+  return images;
+}
+
+async function resolvePredictionContext(
+  requester: AuthenticatedUser,
+  input: CreatePredictionInput,
+  primaryImage: CropImage,
+): Promise<{ farmId: string | null; cropId: string | null; cropName: string | null }> {
+  let farmId = input.farmId ?? primaryImage.farmId ?? null;
+  const cropId = input.cropId ?? primaryImage.cropId ?? null;
+  let cropName = input.cropName ?? null;
+
+  if (farmId) {
+    const farm = await findFarmById(farmId);
+    if (!farm) {
+      throw AppError.notFound("Farm not found");
+    }
+    if (farm.ownerId !== requester.id && requester.role !== "ADMIN") {
+      throw AppError.forbidden("You do not have permission to create predictions for this farm");
+    }
+  }
+
+  if (cropId) {
+    const crop = await findCropWithFarmById(cropId);
+    if (!crop) {
+      throw AppError.notFound("Crop not found");
+    }
+    if (crop.farm.ownerId !== requester.id && requester.role !== "ADMIN") {
+      throw AppError.forbidden("You do not have permission to create predictions for this crop");
+    }
+    if (farmId && crop.farmId !== farmId) {
+      throw AppError.badRequest("Crop does not belong to the specified farm");
+    }
+    farmId = crop.farmId;
+    cropName = cropName ?? crop.cropName;
+  }
+
+  return { farmId, cropId, cropName };
+}
+
+export async function createDiseasePrediction(
+  requester: AuthenticatedUser,
+  input: CreatePredictionInput,
+  storage: StorageAdapter = getStorageAdapter(),
+): Promise<PredictionWithRelations> {
+  const images = await resolveOwnedImages(requester, input);
+  const primaryImage = images[0];
+  if (!primaryImage) {
+    throw AppError.badRequest("At least one crop image is required for prediction");
+  }
+
+  const context = await resolvePredictionContext(requester, input, primaryImage);
+  const imageBuffer = await storage.read(primaryImage.storageKey);
+
+  const inference = await runDiseaseInference({
+    imageBuffer,
+    filename: primaryImage.originalFilename,
+    mimeType: primaryImage.mimeType,
+    cropName: context.cropName,
+    checksum: primaryImage.checksum,
+  });
+
+  return createPredictionRecord({
+    farmerId: requester.id,
+    farmId: context.farmId,
+    cropId: context.cropId,
+    imageIds: images.map((img) => img.id),
+    status: "COMPLETED",
+    predictedDisease: inference.predictedDisease,
+    isHealthy: inference.isHealthy,
+    confidence: inference.confidence,
+    severity: inference.severity,
+    modelName: inference.modelName,
+    modelVersion: inference.modelVersion,
+    inferenceSource: inference.inferenceSource,
+    rawResponse: inference.rawResponse as Prisma.InputJsonValue,
+    processingTimeMs: inference.processingTimeMs,
+    predictedAt: new Date(),
+    recommendations: inference.recommendations.map((rec) => ({
+      title: rec.title,
+      category: rec.category,
+      description: rec.description,
+      priority: rec.priority,
+      isVerified: rec.isVerified,
+      source: rec.source ?? null,
+    })),
+  });
+}
+
+export async function listPredictionHistory(
+  requester: AuthenticatedUser,
+  query: Partial<ListPredictionsQuery> = {},
+): Promise<{ items: PredictionWithRelations[]; meta: PaginationMeta }> {
+  if (query.farmId) {
+    const farm = await findFarmById(query.farmId);
+    if (!farm) {
+      throw AppError.notFound("Farm not found");
+    }
+    assertPredictionAccess(farm.ownerId, requester, true);
+  }
+
+  const { page, limit, skip, take } = parsePaginationParams(query);
+  const { items, total } = await listPredictionsByFarmer(requester.id, {
+    skip,
+    take,
+    farmId: query.farmId,
+    cropId: query.cropId,
+    status: query.status,
+    isHealthy: query.isHealthy,
+    search: query.search,
+  });
+
+  return {
+    items,
+    meta: buildPaginationMeta(total, page, limit),
+  };
+}
+
+export async function getPredictionSummary(
+  requester: AuthenticatedUser,
+): Promise<PredictionSummaryStats> {
+  return getPredictionSummaryStats(requester.id);
+}
+
+export async function getPredictionByIdForUser(
+  predictionId: string,
+  requester: AuthenticatedUser,
+): Promise<PredictionWithRelations> {
+  const prediction = await findPredictionById(predictionId);
+  if (!prediction) {
+    throw AppError.notFound("Prediction not found");
+  }
+  assertPredictionAccess(prediction.farmerId, requester, true);
+  return prediction;
+}
+
+export async function deletePredictionForUser(
+  predictionId: string,
+  requester: AuthenticatedUser,
+): Promise<void> {
+  const prediction = await findPredictionById(predictionId);
+  if (!prediction) {
+    throw AppError.notFound("Prediction not found");
+  }
+  assertPredictionAccess(prediction.farmerId, requester, false);
+  await deletePredictionRecord(predictionId);
+}
+
+export async function getInferenceStatus(): Promise<AiServiceStatus> {
+  return getAiServiceStatus();
+}
