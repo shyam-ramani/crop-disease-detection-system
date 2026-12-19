@@ -3,6 +3,7 @@ import { authRouter } from "./auth.routes.js";
 import { cropRouter } from "./crop.routes.js";
 import { farmRouter } from "./farm.routes.js";
 import { healthRouter } from "./health.routes.js";
+import { predictionRouter } from "./prediction.routes.js";
 import { uploadRouter } from "./upload.routes.js";
 import { userRouter } from "./user.routes.js";
 
@@ -14,9 +15,9 @@ apiRouter.use("/users", userRouter);
 apiRouter.use("/farms", farmRouter);
 apiRouter.use("/crops", cropRouter);
 apiRouter.use("/uploads", uploadRouter);
+apiRouter.use("/predictions", predictionRouter);
 
-// Future Phase 1.8+ endpoint groups (not implemented yet):
-// apiRouter.use("/predictions", predictionRouter);
+// Future IoT Phase endpoint groups (not implemented yet):
 // apiRouter.use("/devices", deviceRouter);
 // apiRouter.use("/sensors", sensorRouter);
 // apiRouter.use("/alerts", alertRouter);

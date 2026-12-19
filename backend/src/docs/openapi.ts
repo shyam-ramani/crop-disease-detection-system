@@ -8,6 +8,7 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
   const farmsBasePath = `${apiPrefix}/farms`;
   const cropsBasePath = `${apiPrefix}/crops`;
   const uploadsBasePath = `${apiPrefix}/uploads`;
+  const predictionsBasePath = `${apiPrefix}/predictions`;
 
   return {
     openapi: "3.0.3",
@@ -15,7 +16,7 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
       title: "Smart Crop Health API",
       version: "1.0.0",
       description:
-        "Backend API for Smart Crop Health. Documents implemented Health (Phase 1.1), Auth (Phase 1.3), Farmer Profile (Phase 1.4), Farm Management (Phase 1.5), Crop Management (Phase 1.6), and Image Upload/Storage (Phase 1.7) endpoints.",
+        "Backend API for Smart Crop Health. Documents implemented Health, Auth, Farmer Profile, Farms, Crops, Uploads, and Disease Predictions & History endpoints.",
     },
     servers: [
       {
@@ -47,6 +48,10 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
       {
         name: "Uploads",
         description: "Crop image upload, validation, retrieval, and storage lifecycle",
+      },
+      {
+        name: "Predictions",
+        description: "AI disease inference, recommendations, and prediction history",
       },
     ],
     paths: {
@@ -592,6 +597,114 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
             "200": { description: "Raw image binary stream" },
             "403": { description: "Forbidden" },
             "404": { description: "Crop image not found" },
+          },
+        },
+      },
+      [`${predictionsBasePath}/ai-status`]: {
+        get: {
+          tags: ["Predictions"],
+          summary: "Check active AI inference provider (mock or FastAPI) and availability",
+          security: [{ bearerAuth: [] }],
+          responses: {
+            "200": { description: "AI inference status fetched successfully" },
+          },
+        },
+      },
+      [`${predictionsBasePath}/summary`]: {
+        get: {
+          tags: ["Predictions"],
+          summary: "Get farmer prediction summary counts for dashboard KPIs",
+          security: [{ bearerAuth: [] }],
+          responses: {
+            "200": { description: "Prediction summary fetched successfully" },
+          },
+        },
+      },
+      [predictionsBasePath]: {
+        get: {
+          tags: ["Predictions"],
+          summary: "List farmer disease prediction history with filters & pagination",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "page", in: "query", schema: { type: "integer", minimum: 1, default: 1 } },
+            {
+              name: "limit",
+              in: "query",
+              schema: { type: "integer", minimum: 1, maximum: 100, default: 10 },
+            },
+            { name: "farmId", in: "query", schema: { type: "string", format: "uuid" } },
+            { name: "cropId", in: "query", schema: { type: "string", format: "uuid" } },
+            {
+              name: "status",
+              in: "query",
+              schema: { type: "string", enum: ["PENDING", "COMPLETED", "FAILED"] },
+            },
+            { name: "isHealthy", in: "query", schema: { type: "boolean" } },
+            { name: "search", in: "query", schema: { type: "string" } },
+          ],
+          responses: {
+            "200": { description: "Paginated prediction history" },
+          },
+        },
+        post: {
+          tags: ["Predictions"],
+          summary: "Run AI disease diagnosis on uploaded crop image(s) and persist result",
+          security: [{ bearerAuth: [] }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    imageId: { type: "string", format: "uuid" },
+                    imageIds: {
+                      type: "array",
+                      items: { type: "string", format: "uuid" },
+                      maxItems: 5,
+                    },
+                    farmId: { type: "string", format: "uuid" },
+                    cropId: { type: "string", format: "uuid" },
+                    cropName: { type: "string" },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            "201": { description: "Disease prediction completed and saved" },
+            "400": { description: "Validation error" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Image, farm, or crop not found" },
+            "502": { description: "External AI inference service failure" },
+          },
+        },
+      },
+      [`${predictionsBasePath}/{id}`]: {
+        get: {
+          tags: ["Predictions"],
+          summary: "Get prediction details, images, and recommendations by ID",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "Prediction fetched successfully" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Prediction not found" },
+          },
+        },
+        delete: {
+          tags: ["Predictions"],
+          summary: "Delete a prediction from history",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": { description: "Prediction deleted successfully" },
+            "403": { description: "Forbidden" },
+            "404": { description: "Prediction not found" },
           },
         },
       },

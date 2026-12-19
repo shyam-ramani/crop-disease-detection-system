@@ -55,10 +55,10 @@ This document tracks the incremental delivery plan owned by Member 2 (Backend, D
 - `integrations/ai/` client contract & Zod validation (`ai.types.ts`, `mock-ai.client.ts`, `fastapi-ai.client.ts`, `index.ts`) aligned with Member 1's FastAPI inference schema
 - Deterministic `MockAiClient` predictor mode + live `FastApiAiClient` toggle (`AI_PROVIDER=mock|fastapi`, optional `AI_FALLBACK_TO_MOCK`) coordinated via `services/ai.service.ts` and documented in `docs/ai-integration-contract.md`
 
-## Phase 1.9 — Prediction History
+## Phase 1.9 — Prediction History _(Completed)_
 
 - `prediction.routes.ts`, `prediction.controller.ts`, `prediction.service.ts`, `prediction.repository.ts`, `prediction.validator.ts`
-- Persist disease predictions, confidence scores, model version metadata, and agricultural recommendations
+- End-to-end disease prediction orchestration (`POST /api/v1/predictions`), dashboard summary KPIs (`/summary`), AI provider status (`/ai-status`), filtered/paginated prediction history, and persisted agricultural recommendations
 
 ## Phase 1.10 — Frontend Foundation
 

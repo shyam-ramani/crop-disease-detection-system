@@ -41,6 +41,7 @@ export interface CreatePredictionData {
   farmerId: string;
   farmId?: string | null;
   cropId?: string | null;
+  imageIds?: string[];
   status?: PredictionStatus;
   predictedDisease?: string | null;
   isHealthy?: boolean | null;
@@ -62,6 +63,15 @@ export interface ListPredictionsOptions {
   farmId?: string;
   cropId?: string;
   status?: PredictionStatus;
+  isHealthy?: boolean;
+  search?: string;
+}
+
+export interface PredictionSummaryStats {
+  totalPredictions: number;
+  healthyCount: number;
+  diseasedCount: number;
+  highSeverityCount: number;
 }
 
 export const PREDICTION_WITH_RELATIONS = {
@@ -131,11 +141,18 @@ export async function createPrediction(
   data: CreatePredictionData,
   db: DbClient = getPrismaClient(),
 ): Promise<PredictionWithRelations> {
-  const { recommendations, ...predictionFields } = data;
+  const { recommendations, imageIds, ...predictionFields } = data;
 
   return db.prediction.create({
     data: {
       ...predictionFields,
+      ...(imageIds && imageIds.length > 0
+        ? {
+            images: {
+              connect: imageIds.map((id) => ({ id })),
+            },
+          }
+        : {}),
       ...(recommendations && recommendations.length > 0
         ? {
             recommendations: {
@@ -168,6 +185,10 @@ export async function listPredictionsByFarmer(
     ...(options.farmId ? { farmId: options.farmId } : {}),
     ...(options.cropId ? { cropId: options.cropId } : {}),
     ...(options.status ? { status: options.status } : {}),
+    ...(options.isHealthy !== undefined ? { isHealthy: options.isHealthy } : {}),
+    ...(options.search
+      ? { predictedDisease: { contains: options.search, mode: "insensitive" } }
+      : {}),
   };
 
   const [items, total] = await Promise.all([
@@ -182,4 +203,35 @@ export async function listPredictionsByFarmer(
   ]);
 
   return { items, total };
+}
+
+export async function getPredictionSummaryStats(
+  farmerId: string,
+  db: DbClient = getPrismaClient(),
+): Promise<PredictionSummaryStats> {
+  const [totalPredictions, healthyCount, diseasedCount, highSeverityCount] = await Promise.all([
+    db.prediction.count({ where: { farmerId } }),
+    db.prediction.count({ where: { farmerId, isHealthy: true } }),
+    db.prediction.count({ where: { farmerId, isHealthy: false } }),
+    db.prediction.count({
+      where: {
+        farmerId,
+        severity: { in: ["HIGH", "CRITICAL"] },
+      },
+    }),
+  ]);
+
+  return {
+    totalPredictions,
+    healthyCount,
+    diseasedCount,
+    highSeverityCount,
+  };
+}
+
+export async function deletePrediction(
+  id: string,
+  db: DbClient = getPrismaClient(),
+): Promise<void> {
+  await db.prediction.delete({ where: { id } });
 }
