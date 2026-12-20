@@ -1,16 +1,29 @@
-# React + Vite
+# Smart Crop Health — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite web application for **Smart Crop Health**, communicating exclusively with the Node.js backend API (`/api/v1`).
 
-Currently, two official plugins are available:
+## Setup & Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+cd frontend
+cp .env.example .env   # optional when using Vite's /api dev proxy
+npm install
+npm run dev
+```
 
-## React Compiler
+Build & lint checks:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run lint
+npm run build
+npm run preview
+```
 
-## Expanding the ESLint configuration
+## Architecture (Phase 1.10 Foundation)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/services/api.js`: Fetch wrapper targeting `VITE_API_BASE_URL` (or `/api/v1` proxy), attaching in-memory Bearer tokens, sending `HttpOnly` credentials (`credentials: "include"`), and performing single-flight `/auth/refresh` retries on `401`.
+- `src/services/auth.service.js`: Auth API methods (`register`, `login`, `logout`, `restoreSession`, `getHealth`).
+- `src/context/AuthContext.jsx` & `auth-context.js`: Session restoration and auth state context.
+- `src/layouts/AppLayout.jsx`: Responsive sidebar shell with API connectivity badge.
+- `src/components/ProtectedRoute.jsx`: Authenticated and public-only route guards.
+- `src/pages/`: Auth screens (`LoginPage`, `RegisterPage`) and foundation shells for `Dashboard`, `Farms`, `Crops`, `Diagnose`, `History`, and `Profile` (wired to full API workflows in Phase 1.11).

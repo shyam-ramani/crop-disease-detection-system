@@ -60,9 +60,11 @@ This document tracks the incremental delivery plan owned by Member 2 (Backend, D
 - `prediction.routes.ts`, `prediction.controller.ts`, `prediction.service.ts`, `prediction.repository.ts`, `prediction.validator.ts`
 - End-to-end disease prediction orchestration (`POST /api/v1/predictions`), dashboard summary KPIs (`/summary`), AI provider status (`/ai-status`), filtered/paginated prediction history, and persisted agricultural recommendations
 
-## Phase 1.10 — Frontend Foundation
+## Phase 1.10 — Frontend Foundation _(Completed)_
 
-- React + Vite architecture, API client layer targeting Node.js `/api/v1`, routing, auth state, and reusable UI shell
+- React 19 + Vite architecture (`frontend/`), Dev `/api` proxy, design system (`src/index.css`), and `.env.example`
+- In-memory Bearer token API client with `credentials: "include"` and automatic `/auth/refresh` retry (`src/services/api.js`, `auth.service.js`)
+- `AuthProvider`, `ProtectedRoute`, responsive `AppLayout`, functional `LoginPage`/`RegisterPage`, and foundation route shells for Dashboard, Farms, Crops, Diagnose, History, and Profile
 
 ## Phase 1.11 — Frontend Integration
 
