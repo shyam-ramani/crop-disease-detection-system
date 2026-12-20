@@ -66,9 +66,9 @@ This document tracks the incremental delivery plan owned by Member 2 (Backend, D
 - In-memory Bearer token API client with `credentials: "include"` and automatic `/auth/refresh` retry (`src/services/api.js`, `auth.service.js`)
 - `AuthProvider`, `ProtectedRoute`, responsive `AppLayout`, functional `LoginPage`/`RegisterPage`, and foundation route shells for Dashboard, Farms, Crops, Diagnose, History, and Profile
 
-## Phase 1.11 — Frontend Integration
+## Phase 1.11 — Frontend Integration _(Completed)_
 
-- End-to-end farmer flows: auth, farm/crop management, crop image upload, disease diagnosis view, and prediction history
+- End-to-end farmer flows: auth, profile & password management, farm/crop CRUD, crop image upload, disease diagnosis view, and prediction history with authenticated image previews
 
 ## Phase 1.12 — Testing and Deployment
 

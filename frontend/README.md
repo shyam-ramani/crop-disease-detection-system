@@ -19,11 +19,22 @@ npm run build
 npm run preview
 ```
 
-## Architecture (Phase 1.10 Foundation)
+## Architecture (Phase 1.11 Full Integration)
 
 - `src/services/api.js`: Fetch wrapper targeting `VITE_API_BASE_URL` (or `/api/v1` proxy), attaching in-memory Bearer tokens, sending `HttpOnly` credentials (`credentials: "include"`), and performing single-flight `/auth/refresh` retries on `401`.
 - `src/services/auth.service.js`: Auth API methods (`register`, `login`, `logout`, `restoreSession`, `getHealth`).
-- `src/context/AuthContext.jsx` & `auth-context.js`: Session restoration and auth state context.
+- `src/services/user.service.js`: Farmer profile fetch/update and password change API methods.
+- `src/services/farm.service.js`: Paginated Farm CRUD API methods.
+- `src/services/crop.service.js`: Crop variety catalog and paginated Crop CRUD API methods.
+- `src/services/upload.service.js`: Multipart leaf image upload, deletion, and authenticated image blob retrieval (`Authorization: Bearer`).
+- `src/services/prediction.service.js`: AI provider status, summary stats, disease diagnosis trigger, paginated prediction history, and deletion API methods.
+- `src/context/AuthContext.jsx` & `auth-context.js`: Session restoration, user state updates, and auth lifecycle.
 - `src/layouts/AppLayout.jsx`: Responsive sidebar shell with API connectivity badge.
-- `src/components/ProtectedRoute.jsx`: Authenticated and public-only route guards.
-- `src/pages/`: Auth screens (`LoginPage`, `RegisterPage`) and foundation shells for `Dashboard`, `Farms`, `Crops`, `Diagnose`, `History`, and `Profile` (wired to full API workflows in Phase 1.11).
+- `src/components/`: `ProtectedRoute.jsx`, `StatusBadge.jsx`, `EmptyState.jsx`, and `AuthImage.jsx` (secure authenticated image renderer with blob URL cleanup).
+- `src/pages/`:
+  - `LoginPage.jsx` & `RegisterPage.jsx`: Authentication workflows.
+  - `DashboardPage.jsx`: Live prediction KPIs, farm/crop counts, AI service mode badge, and recent diagnoses table.
+  - `FarmsPage.jsx` & `CropsPage.jsx`: Full CRUD with filtering, search, and pagination.
+  - `DiagnosePage.jsx`: Leaf photo drag-and-drop upload + AI diagnosis results & recommendations.
+  - `HistoryPage.jsx`: Filterable, paginated diagnosis history with authenticated leaf image preview and delete actions.
+  - `ProfilePage.jsx`: Farmer profile editing and password update.
