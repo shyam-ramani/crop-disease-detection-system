@@ -98,6 +98,43 @@ export class AppError extends Error {
     });
   }
 
+  static aiServiceUnavailable(
+    message = "AI inference service is currently unavailable",
+    cause?: unknown,
+  ): AppError {
+    return new AppError(message, {
+      statusCode: HTTP_STATUS.SERVICE_UNAVAILABLE,
+      code: ERROR_CODES.SERVICE_UNAVAILABLE,
+      cause,
+    });
+  }
+
+  static gatewayTimeout(
+    message = "AI inference service timed out",
+    cause?: unknown,
+  ): AppError {
+    return new AppError(message, {
+      statusCode: HTTP_STATUS.GATEWAY_TIMEOUT,
+      code: ERROR_CODES.GATEWAY_TIMEOUT,
+      cause,
+    });
+  }
+
+  static unsupportedMediaType(message = "Unsupported image format", details?: unknown): AppError {
+    return new AppError(message, {
+      statusCode: HTTP_STATUS.UNSUPPORTED_MEDIA_TYPE,
+      code: ERROR_CODES.UNSUPPORTED_MEDIA_TYPE,
+      details,
+    });
+  }
+
+  static payloadTooLarge(message = "Uploaded image exceeds the maximum allowed size"): AppError {
+    return new AppError(message, {
+      statusCode: HTTP_STATUS.PAYLOAD_TOO_LARGE,
+      code: ERROR_CODES.PAYLOAD_TOO_LARGE,
+    });
+  }
+
   static externalService(message = "External service request failed", cause?: unknown): AppError {
     return new AppError(message, {
       statusCode: HTTP_STATUS.BAD_GATEWAY,

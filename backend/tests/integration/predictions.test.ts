@@ -2,6 +2,7 @@ import type { CropImage, Farm } from "@prisma/client";
 import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
 import { app } from "../../src/app.js";
+import * as aiService from "../../src/services/ai.service.js";
 import * as storageModule from "../../src/integrations/storage/index.js";
 import * as cropRepository from "../../src/repositories/crop.repository.js";
 import * as farmRepository from "../../src/repositories/farm.repository.js";
@@ -151,6 +152,53 @@ describe("Prediction & history endpoints integration (mocked repositories/storag
         status: "COMPLETED",
       }),
     );
+  });
+
+  it("POST /api/v1/predictions requires authentication", async () => {
+    const res = await request(app).post("/api/v1/predictions").send({ imageId: IMAGE_ID });
+    expect(res.status).toBe(401);
+  });
+
+  it("POST /api/v1/predictions returns 503 and does not persist when AI service is unavailable", async () => {
+    vi.spyOn(predictionRepository, "findCropImageById").mockResolvedValueOnce(SAMPLE_IMAGE);
+    vi.spyOn(farmRepository, "findFarmById").mockResolvedValueOnce(SAMPLE_FARM);
+    vi.spyOn(cropRepository, "findCropWithFarmById").mockResolvedValueOnce({
+      id: CROP_ID,
+      farmId: FARM_ID,
+      varietyId: null,
+      cropName: "Cotton",
+      varietyName: null,
+      status: "ACTIVE",
+      plantedAt: null,
+      expectedHarvestAt: null,
+      actualHarvestAt: null,
+      areaHectares: 1,
+      notes: null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      farm: { id: FARM_ID, ownerId: OWNER_ID, name: "North Valley Farm" },
+      variety: null,
+    });
+    vi.spyOn(storageModule, "getStorageAdapter").mockReturnValueOnce({
+      provider: "LOCAL",
+      save: vi.fn(),
+      read: vi.fn().mockResolvedValueOnce(Buffer.from([0x89, 0x50, 0x4e, 0x47])),
+      delete: vi.fn(),
+    });
+    const { AppError } = await import("../../src/errors/AppError.js");
+    vi.spyOn(aiService, "runDiseaseInference").mockRejectedValueOnce(
+      AppError.aiServiceUnavailable("AI inference service is currently unavailable."),
+    );
+    const createSpy = vi.spyOn(predictionRepository, "createPrediction");
+
+    const res = await request(app)
+      .post("/api/v1/predictions")
+      .set("Authorization", `Bearer ${makeToken()}`)
+      .send({ imageId: IMAGE_ID, cropName: "cotton" });
+
+    expect(res.status).toBe(503);
+    expect(res.body.error.code).toBe("SERVICE_UNAVAILABLE");
+    expect(createSpy).not.toHaveBeenCalled();
   });
 
   it("POST /api/v1/predictions rejects using another farmer's uploaded image", async () => {
