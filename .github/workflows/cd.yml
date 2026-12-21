@@ -51,12 +51,20 @@ jobs:
             backend/package-lock.json
           retention-days: 14
 
-      - name: Build frontend when Phase 1.10 assets exist
+      - name: Test and build frontend
         working-directory: frontend
         run: |
           npm ci
-          if [ -f src/index.css ]; then
-            npm run build
-          else
-            echo "Frontend build deferred until Phase 1.10."
-          fi
+          npm run lint
+          npm test
+          npm run build
+
+      - name: Upload frontend release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-release-${{ github.sha }}
+          path: |
+            frontend/dist
+            frontend/nginx.conf
+            frontend/Dockerfile
+          retention-days: 14

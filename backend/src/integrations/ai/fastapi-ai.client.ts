@@ -1,3 +1,4 @@
+import type { DiseaseSeverity } from "@prisma/client";
 import { AppError } from "../../errors/AppError.js";
 import {
   type AiHealthStatus,
@@ -5,7 +6,80 @@ import {
   type AiInferenceInput,
   aiInferenceResponseSchema,
   type AiInferenceResult,
+  type AiRecommendationPayload,
+  fastApiCropResponseSchema,
 } from "./ai.types.js";
+
+const CROP_SPECIFIC_ROUTES = new Set(["cotton", "groundnut"]);
+
+function formatLabel(raw: string): string {
+  return raw
+    .split(/[_\s-]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+    .join(" ");
+}
+
+function inferSeverity(isHealthy: boolean, confidence: number): DiseaseSeverity {
+  if (isHealthy) return "NONE";
+  if (confidence >= 0.9) return "HIGH";
+  if (confidence >= 0.7) return "MEDIUM";
+  return "LOW";
+}
+
+function buildCropServiceRecommendations(
+  cropLabel: string,
+  diseaseLabel: string,
+  isHealthy: boolean,
+  lowConfidence: boolean,
+): AiRecommendationPayload[] {
+  if (lowConfidence) {
+    return [
+      {
+        title: "Retake clear close-up leaf photo",
+        category: "MONITORING",
+        description: `Model confidence is low for ${cropLabel}. Capture another well-lit, focused image of the affected leaf before applying treatment.`,
+        priority: "MEDIUM",
+        isVerified: true,
+        source: "FastAPI Inference Guidance",
+      },
+    ];
+  }
+
+  if (isHealthy) {
+    return [
+      {
+        title: `Continue routine ${cropLabel.toLowerCase()} monitoring`,
+        category: "MONITORING",
+        description:
+          "No visible disease symptoms were detected. Maintain balanced irrigation and inspect foliage weekly.",
+        priority: "LOW",
+        isVerified: true,
+        source: "FastAPI Inference Guidance",
+      },
+    ];
+  }
+
+  return [
+    {
+      title: `Inspect field for ${diseaseLabel}`,
+      category: "TREATMENT",
+      description: `Isolate heavily affected ${cropLabel.toLowerCase()} plants if localized and consult a local agronomy extension officer for targeted treatment.`,
+      priority: "HIGH",
+      isVerified: true,
+      source: "FastAPI Inference Guidance",
+    },
+    {
+      title: "Reduce prolonged leaf wetness",
+      category: "IRRIGATION",
+      description:
+        "Avoid overhead watering late in the day and ensure adequate spacing for canopy airflow.",
+      priority: "MEDIUM",
+      isVerified: true,
+      source: "FastAPI Inference Guidance",
+    },
+  ];
+}
 
 export interface FastApiAiClientConfig {
   baseUrl: string;
@@ -31,7 +105,13 @@ export class FastApiAiClient implements AiInferenceClient {
     const blob = new Blob([new Uint8Array(input.imageBuffer)], { type: input.mimeType });
     formData.append("file", blob, input.filename);
 
-    if (input.cropName) {
+    const normalizedCrop = input.cropName?.trim().toLowerCase() ?? "";
+    const usesCropRoute = CROP_SPECIFIC_ROUTES.has(normalizedCrop);
+    const endpoint = usesCropRoute
+      ? `${this.baseUrl}/predict/${normalizedCrop}`
+      : `${this.baseUrl}/predict`;
+
+    if (input.cropName && !usesCropRoute) {
       formData.append("crop_name", input.cropName);
     }
 
@@ -42,7 +122,7 @@ export class FastApiAiClient implements AiInferenceClient {
 
     let response: Response;
     try {
-      response = await fetch(`${this.baseUrl}/predict`, {
+      response = await fetch(endpoint, {
         method: "POST",
         headers,
         body: formData,
@@ -65,29 +145,58 @@ export class FastApiAiClient implements AiInferenceClient {
       throw AppError.externalService("AI inference service returned invalid JSON", error);
     }
 
-    const parsed = aiInferenceResponseSchema.safeParse(jsonBody);
-    if (!parsed.success) {
-      throw AppError.externalService("AI inference service response failed contract validation");
+    const rawResponse =
+      typeof jsonBody === "object" && jsonBody !== null
+        ? (jsonBody as Record<string, unknown>)
+        : {};
+    const elapsedMs = Date.now() - start;
+
+    const unifiedParsed = aiInferenceResponseSchema.safeParse(jsonBody);
+    if (unifiedParsed.success) {
+      const data = unifiedParsed.data;
+      return {
+        predictedDisease: data.predictedDisease,
+        isHealthy: data.isHealthy,
+        confidence: data.confidence,
+        severity: data.severity,
+        modelName: data.modelName,
+        modelVersion: data.modelVersion,
+        inferenceSource: this.source,
+        processingTimeMs: data.processingTimeMs > 0 ? data.processingTimeMs : elapsedMs,
+        recommendations: data.recommendations,
+        rawResponse,
+      };
     }
 
-    const elapsedMs = Date.now() - start;
-    const data = parsed.data;
+    const cropServiceParsed = fastApiCropResponseSchema.safeParse(jsonBody);
+    if (cropServiceParsed.success) {
+      const data = cropServiceParsed.data;
+      const cropLabel = formatLabel(data.crop);
+      const classLabel = formatLabel(data.predicted_class);
+      const isHealthy = data.predicted_class.toLowerCase().includes("healthy");
+      const predictedDisease = `${cropLabel} - ${classLabel}`;
 
-    return {
-      predictedDisease: data.predictedDisease,
-      isHealthy: data.isHealthy,
-      confidence: data.confidence,
-      severity: data.severity,
-      modelName: data.modelName,
-      modelVersion: data.modelVersion,
-      inferenceSource: this.source,
-      processingTimeMs: data.processingTimeMs > 0 ? data.processingTimeMs : elapsedMs,
-      recommendations: data.recommendations,
-      rawResponse:
-        typeof jsonBody === "object" && jsonBody !== null
-          ? (jsonBody as Record<string, unknown>)
-          : {},
-    };
+      return {
+        predictedDisease,
+        isHealthy,
+        confidence: data.confidence,
+        severity: inferSeverity(isHealthy, data.confidence),
+        modelName: data.model_name,
+        modelVersion: "1.0.0",
+        inferenceSource: this.source,
+        processingTimeMs:
+          data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
+        recommendations: buildCropServiceRecommendations(
+          cropLabel,
+          classLabel,
+          isHealthy,
+          data.low_confidence,
+        ),
+        rawResponse,
+      };
+    }
+
+    throw AppError.externalService("AI inference service response failed contract validation");
   }
 
   public async checkHealth(): Promise<AiHealthStatus> {

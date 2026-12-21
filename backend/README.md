@@ -263,3 +263,4 @@ Example `200 OK` response:
 - **`/api/v1/health/ready` returns 503:** Confirm PostgreSQL is running and `DATABASE_URL` in `backend/.env` points to an accessible database.
 - **Prisma client errors after changing `prisma/schema.prisma`:** Re-run `npm run prisma:generate`.
 - **Port already in use (`EADDRINUSE`):** Change `PORT` in `backend/.env` or stop the conflicting process.
+- **Full-stack Docker setup & cloud deployment:** See [Deployment Guide](docs/deployment.md) and root `docker-compose.yml`.

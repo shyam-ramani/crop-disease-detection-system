@@ -11,10 +11,11 @@ npm install
 npm run dev
 ```
 
-Build & lint checks:
+Build, test & lint checks:
 
 ```bash
 npm run lint
+npm test
 npm run build
 npm run preview
 ```

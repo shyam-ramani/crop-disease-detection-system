@@ -152,6 +152,52 @@ describe("FastApiAiClient", () => {
     expect(health.available).toBe(false);
     expect(health.provider).toBe("FASTAPI");
   });
+
+  it("supports Member 1 crop-specific FastAPI endpoints (/predict/cotton, /predict/groundnut)", async () => {
+    const mockFetch = vi.fn().mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          success: true,
+          crop: "cotton",
+          predicted_class: "bacterial_blight",
+          confidence: 0.9973,
+          low_confidence: false,
+          top_3: [{ class: "bacterial_blight", confidence: 0.9973 }],
+          model_name: "cotton_efficientnet_b0",
+          inference_time_ms: 24.51,
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      ),
+    );
+    globalThis.fetch = mockFetch as unknown as typeof fetch;
+
+    const client = new FastApiAiClient({
+      baseUrl: "http://ai-service.local:8000",
+      timeoutMs: 5000,
+    });
+
+    const result = await client.predictDisease({
+      imageBuffer: SAMPLE_BUFFER,
+      filename: "cotton-leaf.png",
+      mimeType: "image/png",
+      cropName: "Cotton",
+    });
+
+    expect(mockFetch).toHaveBeenCalledWith(
+      "http://ai-service.local:8000/predict/cotton",
+      expect.objectContaining({ method: "POST" }),
+    );
+    expect(result).toMatchObject({
+      predictedDisease: "Cotton - Bacterial Blight",
+      isHealthy: false,
+      confidence: 0.9973,
+      severity: "HIGH",
+      modelName: "cotton_efficientnet_b0",
+      inferenceSource: "FASTAPI",
+      processingTimeMs: 25,
+    });
+    expect(result.recommendations.length).toBeGreaterThan(0);
+  });
 });
 
 describe("ai.service orchestration & fallback", () => {

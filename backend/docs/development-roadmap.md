@@ -70,6 +70,8 @@ This document tracks the incremental delivery plan owned by Member 2 (Backend, D
 
 - End-to-end farmer flows: auth, profile & password management, farm/crop CRUD, crop image upload, disease diagnosis view, and prediction history with authenticated image previews
 
-## Phase 1.12 — Testing and Deployment
+## Phase 1.12 — Testing and Deployment _(Completed)_
 
-- Expanded integration/E2E coverage, Docker Compose orchestration (PostgreSQL + Backend + Frontend + Member 1 FastAPI service), CI checks, and production deployment hardening
+- End-to-end backend farmer workflow & isolation tests (`tests/integration/e2e-flow.test.ts`) and frontend API client unit tests (`frontend/tests/api.test.js`)
+- Production `backend/Dockerfile`, `frontend/Dockerfile` + `nginx.conf`, root `docker-compose.yml`, and `.env.example`
+- Live Member 1 FastAPI compatibility (`POST /predict/cotton`, `POST /predict/groundnut`), updated CI/CD pipelines, and deployment runbook (`docs/deployment.md`)
