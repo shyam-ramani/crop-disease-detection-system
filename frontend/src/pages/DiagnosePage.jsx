@@ -10,6 +10,38 @@ import { uploadService } from "../services/upload.service.js";
 
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+const AI_DISCLAIMER =
+  "AI-generated result. This prediction is an estimate and should be verified with field observations or expert advice.";
+
+function formatClassLabel(raw) {
+  if (!raw || typeof raw !== "string") return "Unknown";
+  return raw
+    .split(/[_\s-]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+    .join(" ");
+}
+
+function formatPredictionError(err) {
+  if (!(err instanceof ApiError)) {
+    return "Failed to run crop diagnosis. Please try again.";
+  }
+
+  switch (err.status) {
+    case 413:
+      return "Image is too large. Please upload a smaller image (5 MB or less).";
+    case 415:
+      return "Unsupported image format. Please upload a JPEG, PNG, or WebP image.";
+    case 503:
+      return err.message || "AI inference service is currently unavailable. Please try again later.";
+    case 504:
+      return err.message || "AI inference request timed out. Please try again.";
+    case 400:
+      return err.message || "Invalid request. Ensure you selected a supported crop (cotton or groundnut) and a valid leaf image.";
+    default:
+      return err.message || "Failed to run crop diagnosis. Please try again.";
+  }
+}
 
 function getSeverityVariant(severity) {
   switch (severity) {
@@ -124,7 +156,10 @@ export function DiagnosePage() {
         setFarmId(matched.farmId);
       }
       if (!cropName.trim()) {
-        setCropName(matched.cropName || matched.name || "");
+        const rawCrop = (matched.cropName || matched.name || "").trim().toLowerCase();
+        if (rawCrop === "cotton" || rawCrop === "groundnut") {
+          setCropName(rawCrop);
+        }
       }
     }
   };
@@ -190,11 +225,7 @@ export function DiagnosePage() {
       setStepStatus("");
     } catch (err) {
       setStepStatus("");
-      setError(
-        err instanceof ApiError
-          ? err.message
-          : "Failed to run crop diagnosis. Please try again.",
-      );
+      setError(formatPredictionError(err));
     } finally {
       setSubmitting(false);
     }
@@ -210,6 +241,9 @@ export function DiagnosePage() {
   const confidencePercent = prediction
     ? Math.round((prediction.confidence ?? 0) * 100)
     : 0;
+  const rawResponse = prediction?.rawResponse || {};
+  const isLowConfidence = Boolean(rawResponse.low_confidence);
+  const topPredictions = Array.isArray(rawResponse.top_3) ? rawResponse.top_3 : [];
 
   return (
     <section>
@@ -217,8 +251,8 @@ export function DiagnosePage() {
         <div>
           <h2 className="page-title">Diagnose Crop Health</h2>
           <p className="page-subtitle">
-            Upload a leaf photo to upload securely and analyze disease risk via
-            the Node.js backend AI integration.
+            Upload a cotton or groundnut leaf photo to run real AI disease
+            classification via the FastAPI inference service.
           </p>
         </div>
         <Link to="/history" className="btn btn-secondary">
@@ -332,18 +366,19 @@ export function DiagnosePage() {
 
             <div className="form-group">
               <label className="form-label" htmlFor="diagnose-crop-name">
-                Crop Label / Variety Hint (Optional)
+                Crop Type (Supported: Cotton, Groundnut)
               </label>
-              <input
+              <select
                 id="diagnose-crop-name"
-                type="text"
-                className="form-input"
-                placeholder="e.g., Tomato, Rice, Wheat"
+                className="form-select"
                 value={cropName}
                 onChange={(e) => setCropName(e.target.value)}
                 disabled={submitting}
-                maxLength={100}
-              />
+              >
+                <option value="">-- Select crop type --</option>
+                <option value="cotton">Cotton (EfficientNet-B0)</option>
+                <option value="groundnut">Groundnut (EfficientNet-B0)</option>
+              </select>
             </div>
 
             {stepStatus ? (
@@ -413,7 +448,7 @@ export function DiagnosePage() {
                     fontWeight: 600,
                   }}
                 >
-                  <span>Model Confidence</span>
+                  <span>Calibrated Model Confidence</span>
                   <span>{confidencePercent}%</span>
                 </div>
                 <div className="progress-track">
@@ -423,6 +458,52 @@ export function DiagnosePage() {
                   />
                 </div>
               </div>
+
+              {isLowConfidence ? (
+                <div
+                  className="alert alert-error"
+                  role="alert"
+                  style={{ marginTop: 14 }}
+                >
+                  <strong>Low Confidence Warning:</strong> The model is not
+                  strongly confident about this prediction. Please retake a
+                  clear, well-lit close-up leaf photo and consult an agronomist.
+                </div>
+              ) : null}
+
+              {topPredictions.length > 0 ? (
+                <div style={{ marginTop: 16 }}>
+                  <h4 style={{ margin: "0 0 8px" }}>Top-3 Predictions</h4>
+                  <div className="card-list">
+                    {topPredictions.map((entry, idx) => {
+                      const pct = Math.round((entry.confidence ?? 0) * 1000) / 10;
+                      return (
+                        <div key={`${entry.class}-${idx}`} className="rec-item">
+                          <div
+                            style={{
+                              display: "flex",
+                              justifyContent: "space-between",
+                              fontSize: "0.88rem",
+                              marginBottom: 4,
+                            }}
+                          >
+                            <strong>
+                              {idx + 1}. {formatClassLabel(entry.class)}
+                            </strong>
+                            <span>{pct}%</span>
+                          </div>
+                          <div className="progress-track">
+                            <div
+                              className="progress-fill"
+                              style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
 
               <div className="meta-row" style={{ marginTop: 14 }}>
                 <span>
@@ -436,6 +517,13 @@ export function DiagnosePage() {
                   <span>Latency: {prediction.processingTimeMs} ms</span>
                 ) : null}
               </div>
+
+              <p
+                className="page-subtitle"
+                style={{ margin: "12px 0 0", fontSize: "0.82rem" }}
+              >
+                {AI_DISCLAIMER}
+              </p>
 
               <h4 style={{ margin: "18px 0 10px" }}>
                 Agricultural Recommendations (

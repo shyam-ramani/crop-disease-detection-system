@@ -1,0 +1,169 @@
+{
+  "seed": 42,
+  "crops": {
+    "cotton": {
+      "raw_inspected": 3510,
+      "conflicting_hashes": 30,
+      "quarantined_files": 60,
+      "same_class_duplicates_excluded": 199,
+      "kept_unique_originals": 3251,
+      "mixed_class_near_dup_groups": 4,
+      "exact_sha_cross_split_leaks": 0,
+      "near_dup_cross_split_leaks": 0,
+      "static_augmented_files": 0,
+      "split_counts": {
+        "test": 486,
+        "train": 2275,
+        "val": 490
+      },
+      "split_sha256": "3f86b0ef7c49682b6b34b34eb1fbab5c7589ab96df8912f6ddce8b407f904d0b",
+      "per_class": {
+        "alternaria_leaf_spot": {
+          "before_quarantine": 173,
+          "after_quarantine_and_dedup": 158,
+          "train": 111,
+          "val": 24,
+          "test": 23
+        },
+        "bacterial_blight": {
+          "before_quarantine": 468,
+          "after_quarantine_and_dedup": 435,
+          "train": 305,
+          "val": 65,
+          "test": 65
+        },
+        "curl_virus": {
+          "before_quarantine": 431,
+          "after_quarantine_and_dedup": 426,
+          "train": 298,
+          "val": 64,
+          "test": 64
+        },
+        "fusarium_wilt": {
+          "before_quarantine": 337,
+          "after_quarantine_and_dedup": 316,
+          "train": 220,
+          "val": 49,
+          "test": 47
+        },
+        "healthy": {
+          "before_quarantine": 590,
+          "after_quarantine_and_dedup": 426,
+          "train": 298,
+          "val": 64,
+          "test": 64
+        },
+        "herbicide_growth_damage": {
+          "before_quarantine": 280,
+          "after_quarantine_and_dedup": 280,
+          "train": 196,
+          "val": 42,
+          "test": 42
+        },
+        "leaf_hopper_jassids": {
+          "before_quarantine": 225,
+          "after_quarantine_and_dedup": 225,
+          "train": 158,
+          "val": 34,
+          "test": 33
+        },
+        "leaf_reddening": {
+          "before_quarantine": 578,
+          "after_quarantine_and_dedup": 578,
+          "train": 404,
+          "val": 87,
+          "test": 87
+        },
+        "leaf_variegation": {
+          "before_quarantine": 116,
+          "after_quarantine_and_dedup": 116,
+          "train": 81,
+          "val": 17,
+          "test": 18
+        },
+        "verticillium_wilt": {
+          "before_quarantine": 312,
+          "after_quarantine_and_dedup": 291,
+          "train": 204,
+          "val": 44,
+          "test": 43
+        }
+      }
+    },
+    "groundnut": {
+      "raw_inspected": 4778,
+      "conflicting_hashes": 0,
+      "quarantined_files": 0,
+      "same_class_duplicates_excluded": 25,
+      "kept_unique_originals": 4753,
+      "mixed_class_near_dup_groups": 0,
+      "exact_sha_cross_split_leaks": 0,
+      "near_dup_cross_split_leaks": 0,
+      "static_augmented_files": 0,
+      "split_counts": {
+        "test": 715,
+        "train": 3326,
+        "val": 712
+      },
+      "split_sha256": "fa1d5d099edb0b4a8a2f4eb976fc0701b12b11b32b376d486dc815e323a57597",
+      "per_class": {
+        "alternaria_leaf_spot": {
+          "before_quarantine": 450,
+          "after_quarantine_and_dedup": 448,
+          "train": 314,
+          "val": 67,
+          "test": 67
+        },
+        "early_leaf_spot": {
+          "before_quarantine": 885,
+          "after_quarantine_and_dedup": 885,
+          "train": 620,
+          "val": 133,
+          "test": 132
+        },
+        "healthy": {
+          "before_quarantine": 1529,
+          "after_quarantine_and_dedup": 1529,
+          "train": 1070,
+          "val": 229,
+          "test": 230
+        },
+        "late_leaf_spot": {
+          "before_quarantine": 689,
+          "after_quarantine_and_dedup": 689,
+          "train": 482,
+          "val": 103,
+          "test": 104
+        },
+        "leaf_spot_combined": {
+          "before_quarantine": 450,
+          "after_quarantine_and_dedup": 432,
+          "train": 302,
+          "val": 65,
+          "test": 65
+        },
+        "nutrition_deficiency": {
+          "before_quarantine": 329,
+          "after_quarantine_and_dedup": 329,
+          "train": 230,
+          "val": 49,
+          "test": 50
+        },
+        "rosette_virus": {
+          "before_quarantine": 100,
+          "after_quarantine_and_dedup": 95,
+          "train": 66,
+          "val": 14,
+          "test": 15
+        },
+        "rust": {
+          "before_quarantine": 346,
+          "after_quarantine_and_dedup": 346,
+          "train": 242,
+          "val": 52,
+          "test": 52
+        }
+      }
+    }
+  }
+}

@@ -1,16 +1,24 @@
 import type { DiseaseSeverity } from "@prisma/client";
+import { logger } from "../../config/logger.js";
 import { AppError } from "../../errors/AppError.js";
 import {
   type AiHealthStatus,
   type AiInferenceClient,
   type AiInferenceInput,
-  aiInferenceResponseSchema,
   type AiInferenceResult,
   type AiRecommendationPayload,
   fastApiCropResponseSchema,
 } from "./ai.types.js";
 
-const CROP_SPECIFIC_ROUTES = new Set(["cotton", "groundnut"]);
+export const SUPPORTED_AI_CROPS = new Set(["cotton", "groundnut"]);
+
+export function normalizeSupportedCrop(cropName?: string | null): string | null {
+  const normalized = cropName?.trim().toLowerCase() ?? "";
+  if (!normalized) {
+    return null;
+  }
+  return SUPPORTED_AI_CROPS.has(normalized) ? normalized : null;
+}
 
 function formatLabel(raw: string): string {
   return raw
@@ -100,20 +108,23 @@ export class FastApiAiClient implements AiInferenceClient {
   }
 
   public async predictDisease(input: AiInferenceInput): Promise<AiInferenceResult> {
+    const normalizedCrop = normalizeSupportedCrop(input.cropName);
+    if (!normalizedCrop) {
+      throw AppError.badRequest(
+        "Unsupported crop type. Supported crops for AI prediction are: cotton, groundnut.",
+      );
+    }
+
+    if (!input.imageBuffer || input.imageBuffer.length === 0) {
+      throw AppError.badRequest("Invalid image provided for AI inference.");
+    }
+
     const start = Date.now();
     const formData = new FormData();
     const blob = new Blob([new Uint8Array(input.imageBuffer)], { type: input.mimeType });
     formData.append("file", blob, input.filename);
 
-    const normalizedCrop = input.cropName?.trim().toLowerCase() ?? "";
-    const usesCropRoute = CROP_SPECIFIC_ROUTES.has(normalizedCrop);
-    const endpoint = usesCropRoute
-      ? `${this.baseUrl}/predict/${normalizedCrop}`
-      : `${this.baseUrl}/predict`;
-
-    if (input.cropName && !usesCropRoute) {
-      formData.append("crop_name", input.cropName);
-    }
+    const endpoint = `${this.baseUrl}/predict/${normalizedCrop}`;
 
     const headers: Record<string, string> = {};
     if (this.apiKey) {
@@ -129,74 +140,116 @@ export class FastApiAiClient implements AiInferenceClient {
         signal: AbortSignal.timeout(this.timeoutMs),
       });
     } catch (error) {
-      throw AppError.externalService("AI inference service is unreachable or timed out", error);
+      const isTimeout =
+        error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
+      logger.error(
+        {
+          crop: normalizedCrop,
+          endpoint,
+          timeoutMs: this.timeoutMs,
+          errorName: error instanceof Error ? error.name : "UnknownError",
+        },
+        isTimeout ? "FastAPI AI inference timed out" : "FastAPI AI inference service unavailable",
+      );
+
+      if (isTimeout) {
+        throw AppError.gatewayTimeout(
+          "AI inference service timed out. Please try again later.",
+          error,
+        );
+      }
+      throw AppError.aiServiceUnavailable(
+        "AI inference service is currently unavailable. Please try again later.",
+        error,
+      );
     }
 
     if (!response.ok) {
-      throw AppError.externalService(
-        `AI inference service responded with status ${response.status}`,
+      logger.warn(
+        {
+          crop: normalizedCrop,
+          endpoint,
+          upstreamStatus: response.status,
+        },
+        "FastAPI AI inference returned non-OK status",
       );
+
+      switch (response.status) {
+        case 400:
+          throw AppError.badRequest("Invalid image provided for AI inference.");
+        case 413:
+          throw AppError.payloadTooLarge(
+            "Image exceeds the maximum file size accepted by the AI service.",
+          );
+        case 415:
+          throw AppError.unsupportedMediaType(
+            "Unsupported image format. Please upload a JPEG, PNG, or WebP image.",
+          );
+        case 503:
+          throw AppError.aiServiceUnavailable(
+            "AI inference model is currently unavailable. Please try again later.",
+          );
+        case 504:
+          throw AppError.gatewayTimeout(
+            "AI inference service timed out. Please try again later.",
+          );
+        default:
+          throw AppError.externalService(
+            "AI inference service failed to process the image. Please try again.",
+          );
+      }
     }
 
     let jsonBody: unknown;
     try {
       jsonBody = await response.json();
     } catch (error) {
-      throw AppError.externalService("AI inference service returned invalid JSON", error);
-    }
-
-    const rawResponse =
-      typeof jsonBody === "object" && jsonBody !== null
-        ? (jsonBody as Record<string, unknown>)
-        : {};
-    const elapsedMs = Date.now() - start;
-
-    const unifiedParsed = aiInferenceResponseSchema.safeParse(jsonBody);
-    if (unifiedParsed.success) {
-      const data = unifiedParsed.data;
-      return {
-        predictedDisease: data.predictedDisease,
-        isHealthy: data.isHealthy,
-        confidence: data.confidence,
-        severity: data.severity,
-        modelName: data.modelName,
-        modelVersion: data.modelVersion,
-        inferenceSource: this.source,
-        processingTimeMs: data.processingTimeMs > 0 ? data.processingTimeMs : elapsedMs,
-        recommendations: data.recommendations,
-        rawResponse,
-      };
+      logger.error({ crop: normalizedCrop, endpoint }, "FastAPI AI service returned invalid JSON");
+      throw AppError.externalService("AI inference service returned an invalid response.", error);
     }
 
     const cropServiceParsed = fastApiCropResponseSchema.safeParse(jsonBody);
-    if (cropServiceParsed.success) {
-      const data = cropServiceParsed.data;
-      const cropLabel = formatLabel(data.crop);
-      const classLabel = formatLabel(data.predicted_class);
-      const isHealthy = data.predicted_class.toLowerCase().includes("healthy");
-      const predictedDisease = `${cropLabel} - ${classLabel}`;
-
-      return {
-        predictedDisease,
-        isHealthy,
-        confidence: data.confidence,
-        severity: inferSeverity(isHealthy, data.confidence),
-        modelName: data.model_name,
-        modelVersion: "1.0.0",
-        inferenceSource: this.source,
-        processingTimeMs:
-          data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
-        recommendations: buildCropServiceRecommendations(
-          cropLabel,
-          classLabel,
-          isHealthy,
-          data.low_confidence,
-        ),
-        rawResponse,
-      };
+    if (!cropServiceParsed.success) {
+      logger.error(
+        {
+          crop: normalizedCrop,
+          endpoint,
+          issues: cropServiceParsed.error.issues.map((i) => ({
+            path: i.path.join("."),
+            code: i.code,
+          })),
+        },
+        "FastAPI AI service response failed schema validation",
+      );
+      throw AppError.externalService("AI inference service returned a malformed response.");
     }
 
-    throw AppError.externalService("AI inference service response failed contract validation");
+    const data = cropServiceParsed.data;
+    const elapsedMs = Date.now() - start;
+    const cropLabel = formatLabel(data.crop);
+    const classLabel = formatLabel(data.predicted_class);
+    const isHealthy = data.predicted_class.toLowerCase().includes("healthy");
+    const predictedDisease = `${cropLabel} - ${classLabel}`;
+    const rawResponse = jsonBody as Record<string, unknown>;
+
+    return {
+      predictedDisease,
+      isHealthy,
+      confidence: data.confidence,
+      severity: inferSeverity(isHealthy, data.confidence),
+      modelName: data.model_name,
+      modelVersion: "1.0.0",
+      inferenceSource: this.source,
+      processingTimeMs:
+        data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
+      recommendations: buildCropServiceRecommendations(
+        cropLabel,
+        classLabel,
+        isHealthy,
+        data.low_confidence,
+      ),
+      rawResponse,
+    };
   }
 
   public async checkHealth(): Promise<AiHealthStatus> {

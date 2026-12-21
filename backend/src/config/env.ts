@@ -127,14 +127,14 @@ export const envSchema = z
       .max(25 * 1024 * 1024)
       .default(5 * 1024 * 1024),
 
-    // Phase 1.8 — AI Service Integration (Mock / Member 1 FastAPI)
+    // Phase 1.8 — AI Service Integration (FastAPI / Mock for isolated tests)
     AI_PROVIDER: z.enum(["mock", "fastapi"]).default("mock"),
     AI_SERVICE_URL: optionalNonEmptyString.refine(
       (value) => value === undefined || isValidHttpUrl(value),
       { message: "Must be a valid http(s) URL" },
     ),
     AI_SERVICE_API_KEY: optionalNonEmptyString,
-    AI_SERVICE_TIMEOUT_MS: z.coerce.number().int().min(500).max(60000).default(10000),
+    AI_SERVICE_TIMEOUT_MS: z.coerce.number().int().min(500).max(60000).default(15000),
     AI_FALLBACK_TO_MOCK: booleanOrStringSchema.default(false),
   })
   .superRefine((data, ctx) => {

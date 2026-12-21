@@ -7,6 +7,18 @@ import { ApiError } from "../services/api.js";
 import { farmService } from "../services/farm.service.js";
 import { predictionService } from "../services/prediction.service.js";
 
+const AI_DISCLAIMER =
+  "AI-generated result. This prediction is an estimate and should be verified with field observations or expert advice.";
+
+function formatClassLabel(raw) {
+  if (!raw || typeof raw !== "string") return "Unknown";
+  return raw
+    .split(/[_\s-]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+    .join(" ");
+}
+
 function getSeverityVariant(severity) {
   switch (severity) {
     case "CRITICAL":
@@ -392,7 +404,7 @@ export function HistoryPage() {
                     fontWeight: 600,
                   }}
                 >
-                  <span>Confidence</span>
+                  <span>Calibrated Confidence</span>
                   <span>{confidencePercent}%</span>
                 </div>
                 <div className="progress-track">
@@ -402,6 +414,52 @@ export function HistoryPage() {
                   />
                 </div>
               </div>
+
+              {selectedPrediction.rawResponse?.low_confidence ? (
+                <div
+                  className="alert alert-error"
+                  role="alert"
+                  style={{ marginTop: 12 }}
+                >
+                  <strong>Low Confidence Warning:</strong> Verify this result
+                  with field observations or an agronomist.
+                </div>
+              ) : null}
+
+              {Array.isArray(selectedPrediction.rawResponse?.top_3) &&
+              selectedPrediction.rawResponse.top_3.length > 0 ? (
+                <div style={{ marginTop: 14 }}>
+                  <h4 style={{ margin: "0 0 8px" }}>Top-3 Predictions</h4>
+                  <div className="card-list">
+                    {selectedPrediction.rawResponse.top_3.map((entry, idx) => {
+                      const pct = Math.round((entry.confidence ?? 0) * 1000) / 10;
+                      return (
+                        <div key={`${entry.class}-${idx}`} className="rec-item">
+                          <div
+                            style={{
+                              display: "flex",
+                              justifyContent: "space-between",
+                              fontSize: "0.88rem",
+                              marginBottom: 4,
+                            }}
+                          >
+                            <strong>
+                              {idx + 1}. {formatClassLabel(entry.class)}
+                            </strong>
+                            <span>{pct}%</span>
+                          </div>
+                          <div className="progress-track">
+                            <div
+                              className="progress-fill"
+                              style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
 
               <div className="meta-row" style={{ marginTop: 12 }}>
                 <span>
@@ -416,7 +474,17 @@ export function HistoryPage() {
                   Model: {selectedPrediction.modelName} v
                   {selectedPrediction.modelVersion}
                 </span>
+                {selectedPrediction.processingTimeMs != null ? (
+                  <span>Latency: {selectedPrediction.processingTimeMs} ms</span>
+                ) : null}
               </div>
+
+              <p
+                className="page-subtitle"
+                style={{ margin: "10px 0 0", fontSize: "0.82rem" }}
+              >
+                {AI_DISCLAIMER}
+              </p>
 
               <h4 style={{ margin: "16px 0 10px" }}>Recommendations</h4>
               {selectedPrediction.recommendations &&
