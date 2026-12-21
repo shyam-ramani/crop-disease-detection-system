@@ -26,6 +26,25 @@ export const aiInferenceResponseSchema = z.object({
   recommendations: z.array(aiRecommendationSchema).default([]),
 });
 
+export const fastApiCropResponseSchema = z.object({
+  success: z.literal(true),
+  crop: z.string().trim().min(1).max(100),
+  predicted_class: z.string().trim().min(1).max(200),
+  confidence: z.number().min(0).max(1),
+  low_confidence: z.boolean().default(false),
+  confidence_note: z.string().optional(),
+  top_3: z
+    .array(
+      z.object({
+        class: z.string(),
+        confidence: z.number(),
+      }),
+    )
+    .optional(),
+  model_name: z.string().trim().min(1).max(120),
+  inference_time_ms: z.number().nonnegative().default(0),
+});
+
 export type AiRecommendationPayload = {
   title: string;
   category: RecommendationCategory;

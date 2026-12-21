@@ -52,6 +52,20 @@ const CROP_VARIETIES: CropVarietySeed[] = [
     defaultGrowingDays: 95,
     description: "Row grain crop monitored for northern leaf blight and common rust.",
   },
+  {
+    name: "Cotton",
+    scientificName: "Gossypium hirsutum",
+    category: "Fiber",
+    defaultGrowingDays: 160,
+    description: "Commercial fiber crop monitored for bacterial blight, boll rot, and leaf curl.",
+  },
+  {
+    name: "Groundnut",
+    scientificName: "Arachis hypogaea",
+    category: "Legume",
+    defaultGrowingDays: 115,
+    description: "Oilseed legume crop monitored for leaf spot, rust, and bud necrosis.",
+  },
 ];
 
 export async function runSeed(prisma: PrismaClient): Promise<void> {

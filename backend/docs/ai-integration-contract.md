@@ -30,7 +30,12 @@ Expected response: HTTP `200 OK`.
 
 ---
 
-## 3. Disease Prediction (`POST {AI_SERVICE_URL}/predict`)
+## 3. Disease Prediction
+
+Depending on the crop label, `FastApiAiClient` supports both Member 1's crop-specific FastAPI endpoints (`POST /predict/cotton`, `POST /predict/groundnut`) and a generic `POST /predict` endpoint:
+
+- When `cropName` is `"Cotton"` or `"Groundnut"` (case-insensitive), Node.js calls `POST {AI_SERVICE_URL}/predict/cotton` or `POST {AI_SERVICE_URL}/predict/groundnut` with multipart `file` and normalizes Member 1's `predicted_class`, `confidence`, `low_confidence`, `model_name`, and `inference_time_ms` into the database prediction format.
+- For all other crops or generic endpoints, Node.js calls `POST {AI_SERVICE_URL}/predict`.
 
 ### Request (`multipart/form-data`)
 

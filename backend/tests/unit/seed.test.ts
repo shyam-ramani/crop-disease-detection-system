@@ -37,7 +37,7 @@ describe("Database seed script", () => {
 
     await runSeed(mockPrisma as unknown as PrismaClient);
 
-    expect(mockPrisma.cropVariety.upsert).toHaveBeenCalledTimes(5);
+    expect(mockPrisma.cropVariety.upsert).toHaveBeenCalledTimes(7);
     expect(mockPrisma.user.upsert).toHaveBeenCalledTimes(1);
     expect(mockPrisma.farm.create).toHaveBeenCalledTimes(1);
     expect(mockPrisma.crop.create).toHaveBeenCalledTimes(1);

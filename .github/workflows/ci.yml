@@ -150,13 +150,11 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
-      - name: Build frontend when entry assets exist
-        run: |
-          if [ -f src/index.css ]; then
-            npm run build
-          else
-            echo "Frontend Phase 1.10 entry assets not created yet; skipping Vite build."
-          fi
+      - name: Run frontend unit tests
+        run: npm test
+
+      - name: Build frontend production bundle
+        run: npm run build
 
   ai-service-check:
     name: AI Service Syntax Check
@@ -166,9 +164,19 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Compile-check Python FastAPI sources
         run: python -m compileall -q ai-service/app
+
+  docker-compose-check:
+    name: Docker Compose Configuration Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml syntax
+        run: docker compose config >/dev/null
