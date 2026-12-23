@@ -62,6 +62,17 @@ enum RecommendationPriority {
   URGENT
 }
 
+enum CausalAgentType {
+  FUNGAL
+  BACTERIAL
+  VIRAL
+  PEST
+  ABIOTIC
+  NUTRIENT
+  MIXED
+  HEALTHY
+}
+
 enum IotDeviceStatus {
   PROVISIONED
   ONLINE
@@ -247,9 +258,11 @@ model Prediction {
   status           PredictionStatus @default(PENDING)
   predictedDisease String?          @map("predicted_disease")
   isHealthy        Boolean?         @map("is_healthy")
-  confidence       Float?
-  severity         DiseaseSeverity?
-  modelName        String?          @map("model_name")
+  confidence         Float?
+  severity           DiseaseSeverity?
+  severityAssessment Json?            @map("severity_assessment")
+  farmerExplanation  Json?            @map("farmer_explanation")
+  modelName          String?          @map("model_name")
   modelVersion     String?          @map("model_version")
   inferenceSource  InferenceSource  @default(MOCK) @map("inference_source")
   rawResponse      Json?            @map("raw_response")
@@ -273,21 +286,127 @@ model Prediction {
 }
 
 model Recommendation {
-  id           String                 @id @default(uuid()) @db.Uuid
-  predictionId String                 @map("prediction_id") @db.Uuid
-  title        String
-  category     RecommendationCategory
-  description  String
-  priority     RecommendationPriority @default(MEDIUM)
-  isVerified   Boolean                @default(false) @map("is_verified")
-  source       String?
-  createdAt    DateTime               @default(now()) @map("created_at")
+  id                String                 @id @default(uuid()) @db.Uuid
+  predictionId      String                 @map("prediction_id") @db.Uuid
+  knowledgeId       String?                @map("knowledge_id") @db.Uuid
+  title             String
+  category          RecommendationCategory
+  description       String
+  explanation       String?
+  actionSteps       Json?                  @map("action_steps")
+  safetyPrecautions Json?                  @map("safety_precautions")
+  priority          RecommendationPriority @default(MEDIUM)
+  isVerified        Boolean                @default(false) @map("is_verified")
+  source            String?
+  sourceUrl         String?                @map("source_url")
+  applicableCrop    String?                @map("applicable_crop")
+  applicableDisease String?                @map("applicable_disease")
+  createdAt         DateTime               @default(now()) @map("created_at")
 
-  prediction Prediction @relation(fields: [predictionId], references: [id], onDelete: Cascade)
+  prediction Prediction        @relation(fields: [predictionId], references: [id], onDelete: Cascade)
+  knowledge  DiseaseKnowledge? @relation(fields: [knowledgeId], references: [id], onDelete: SetNull)
 
   @@index([predictionId])
+  @@index([knowledgeId])
   @@index([category])
   @@map("recommendations")
+}
+
+// ============================================================================
+// Phase 2 — Agricultural Disease Knowledge Base
+// ============================================================================
+
+model DiseaseKnowledge {
+  id                   String          @id @default(uuid()) @db.Uuid
+  crop                 String
+  diseaseKey           String          @map("disease_key")
+  diseaseName          String          @map("disease_name")
+  scientificName       String?         @map("scientific_name")
+  causalAgentType      CausalAgentType @map("causal_agent_type")
+  summary              String
+  symptoms             String[]
+  affectedPlantParts   String[]        @map("affected_plant_parts")
+  causes               String
+  favorableConditions  String          @map("favorable_conditions")
+  preventionMethods    String[]        @map("prevention_methods")
+  inspectionGuidance   String[]        @map("inspection_guidance")
+  treatmentLimitations String[]        @map("treatment_limitations")
+  isVerified           Boolean         @default(false) @map("is_verified")
+  verifiedBy           String?         @map("verified_by")
+  lastVerifiedAt       DateTime?       @map("last_verified_at")
+  createdAt            DateTime        @default(now()) @map("created_at")
+  updatedAt            DateTime        @updatedAt @map("updated_at")
+
+  sources                   DiseaseReference[]
+  recommendations           DiseaseRecommendationTemplate[]
+  regionalGuidance          RegionalDiseaseGuidance[]
+  predictionRecommendations Recommendation[]
+
+  @@unique([crop, diseaseKey])
+  @@index([crop])
+  @@index([causalAgentType])
+  @@index([isVerified])
+  @@map("disease_knowledge_base")
+}
+
+model DiseaseReference {
+  id                 String   @id @default(uuid()) @db.Uuid
+  diseaseKnowledgeId String   @map("disease_knowledge_id") @db.Uuid
+  title              String
+  organization       String
+  url                String?
+  publishedYear      Int?     @map("published_year")
+  notes              String?
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  diseaseKnowledge DiseaseKnowledge @relation(fields: [diseaseKnowledgeId], references: [id], onDelete: Cascade)
+
+  @@index([diseaseKnowledgeId])
+  @@map("disease_references")
+}
+
+model DiseaseRecommendationTemplate {
+  id                 String                 @id @default(uuid()) @db.Uuid
+  diseaseKnowledgeId String                 @map("disease_knowledge_id") @db.Uuid
+  title              String
+  category           RecommendationCategory
+  priority           RecommendationPriority @default(MEDIUM)
+  explanation        String
+  actionSteps        String[]               @map("action_steps")
+  safetyPrecautions  String[]               @map("safety_precautions")
+  limitations        String?
+  sourceTitle        String                 @map("source_title")
+  sourceUrl          String?                @map("source_url")
+  isVerified         Boolean                @default(false) @map("is_verified")
+  lastVerifiedAt     DateTime?              @map("last_verified_at")
+  createdAt          DateTime               @default(now()) @map("created_at")
+  updatedAt          DateTime               @updatedAt @map("updated_at")
+
+  diseaseKnowledge DiseaseKnowledge @relation(fields: [diseaseKnowledgeId], references: [id], onDelete: Cascade)
+
+  @@index([diseaseKnowledgeId])
+  @@index([category])
+  @@map("disease_recommendation_templates")
+}
+
+model RegionalDiseaseGuidance {
+  id                 String   @id @default(uuid()) @db.Uuid
+  diseaseKnowledgeId String   @map("disease_knowledge_id") @db.Uuid
+  region             String
+  season             String?
+  guidanceNotes      String   @map("guidance_notes")
+  regulatoryNote     String?  @map("regulatory_note")
+  sourceTitle        String   @map("source_title")
+  sourceUrl          String?  @map("source_url")
+  isVerified         Boolean  @default(false) @map("is_verified")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  diseaseKnowledge DiseaseKnowledge @relation(fields: [diseaseKnowledgeId], references: [id], onDelete: Cascade)
+
+  @@unique([diseaseKnowledgeId, region])
+  @@index([region])
+  @@map("regional_disease_guidance")
 }
 
 // ============================================================================

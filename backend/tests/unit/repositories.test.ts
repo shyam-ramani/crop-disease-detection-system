@@ -1,6 +1,11 @@
 import type { PrismaClient } from "@prisma/client";
 import { describe, expect, it, vi } from "vitest";
 import { listCropsByFarm, listCropVarieties } from "../../src/repositories/crop.repository.js";
+import {
+  DISEASE_KNOWLEDGE_WITH_RELATIONS,
+  findDiseaseKnowledgeByCropAndKey,
+  listDiseaseKnowledge,
+} from "../../src/repositories/disease-knowledge.repository.js";
 import { findFarmByIdAndOwner, listFarmsByOwner } from "../../src/repositories/farm.repository.js";
 import {
   createPrediction,
@@ -52,6 +57,11 @@ function createMockDb() {
     cropImage: {
       create: vi.fn(),
       findUnique: vi.fn(),
+    },
+    diseaseKnowledge: {
+      findUnique: vi.fn(),
+      findMany: vi.fn(),
+      count: vi.fn(),
     },
     prediction: {
       create: vi.fn(),
@@ -211,5 +221,44 @@ describe("Prisma repository layer (mocked PrismaClient)", () => {
       mockDb as unknown as PrismaClient,
     );
     expect(history).toEqual({ items: [{ id: "pred-1" }], total: 1 });
+  });
+
+  it("queries disease knowledge base by normalized crop/key and filters catalog", async () => {
+    const mockDb = createMockDb();
+    mockDb.diseaseKnowledge.findUnique.mockResolvedValueOnce({ id: "kb-cotton-blight" });
+    mockDb.diseaseKnowledge.findMany.mockResolvedValueOnce([{ id: "kb-cotton-blight" }]);
+    mockDb.diseaseKnowledge.count.mockResolvedValueOnce(1);
+
+    const record = await findDiseaseKnowledgeByCropAndKey(
+      " Cotton ",
+      " Bacterial_Blight ",
+      mockDb as unknown as PrismaClient,
+    );
+    expect(record).toEqual({ id: "kb-cotton-blight" });
+    expect(mockDb.diseaseKnowledge.findUnique).toHaveBeenCalledWith({
+      where: {
+        crop_diseaseKey: {
+          crop: "cotton",
+          diseaseKey: "bacterial_blight",
+        },
+      },
+      include: DISEASE_KNOWLEDGE_WITH_RELATIONS,
+    });
+
+    const listResult = await listDiseaseKnowledge(
+      { crop: "GROUNDNUT", verifiedOnly: true, causalAgentType: "FUNGAL", search: "leaf spot" },
+      mockDb as unknown as PrismaClient,
+    );
+    expect(listResult).toEqual({ items: [{ id: "kb-cotton-blight" }], total: 1 });
+    expect(mockDb.diseaseKnowledge.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          crop: "groundnut",
+          isVerified: true,
+          causalAgentType: "FUNGAL",
+        }),
+        include: DISEASE_KNOWLEDGE_WITH_RELATIONS,
+      }),
+    );
   });
 });

@@ -4,6 +4,7 @@ import { CropStatus, PrismaClient, UserRole } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { Pool } from "pg";
 import { logger } from "../src/config/logger.js";
+import { seedDiseaseKnowledge } from "./knowledge-seed.js";
 
 const BCRYPT_ROUNDS = 10;
 const DEFAULT_DEMO_EMAIL = "farmer@smartcrop.local";
@@ -158,8 +159,15 @@ export async function runSeed(prisma: PrismaClient): Promise<void> {
     });
   }
 
+  const knowledgeCount = await seedDiseaseKnowledge(prisma);
+
   logger.info(
-    { varietiesCount: CROP_VARIETIES.length, demoUserId: demoUser.id, demoFarmId: demoFarm.id },
+    {
+      varietiesCount: CROP_VARIETIES.length,
+      knowledgeCount,
+      demoUserId: demoUser.id,
+      demoFarmId: demoFarm.id,
+    },
     "Database seed completed successfully",
   );
 }
