@@ -239,12 +239,19 @@ describe("End-to-end farmer journey integration (mocked repositories, live local
       const recs = (data.recommendations ?? []).map((rec) => ({
         id: crypto.randomUUID(),
         predictionId,
+        knowledgeId: null,
         title: rec.title,
         category: rec.category,
         description: rec.description,
+        explanation: null,
+        actionSteps: null,
+        safetyPrecautions: null,
         priority: rec.priority ?? "MEDIUM",
         isVerified: rec.isVerified ?? true,
         source: rec.source ?? null,
+        sourceUrl: null,
+        applicableCrop: null,
+        applicableDisease: null,
         createdAt: now,
       }));
 
@@ -258,6 +265,8 @@ describe("End-to-end farmer journey integration (mocked repositories, live local
         isHealthy: data.isHealthy ?? null,
         confidence: data.confidence ?? null,
         severity: data.severity ?? null,
+        severityAssessment: null,
+        farmerExplanation: null,
         modelName: data.modelName ?? null,
         modelVersion: data.modelVersion ?? null,
         inferenceSource: data.inferenceSource ?? "MOCK",
