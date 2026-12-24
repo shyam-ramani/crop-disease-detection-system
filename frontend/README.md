@@ -29,9 +29,10 @@ npm run preview
 - `src/services/crop.service.js`: Crop variety catalog and paginated Crop CRUD API methods.
 - `src/services/upload.service.js`: Multipart leaf image upload, deletion, and authenticated image blob retrieval (`Authorization: Bearer`).
 - `src/services/prediction.service.js`: AI provider status, summary stats, disease diagnosis trigger, paginated prediction history, and deletion API methods.
+- `src/services/intelligence.service.js`: Disease knowledge lookup, intelligence assessment, and optional field-scouting payload helper.
 - `src/context/AuthContext.jsx` & `auth-context.js`: Session restoration, user state updates, and auth lifecycle.
 - `src/layouts/AppLayout.jsx`: Responsive sidebar shell with API connectivity badge.
-- `src/components/`: `ProtectedRoute.jsx`, `StatusBadge.jsx`, `EmptyState.jsx`, and `AuthImage.jsx` (secure authenticated image renderer with blob URL cleanup).
+- `src/components/`: `ProtectedRoute.jsx`, `StatusBadge.jsx`, `EmptyState.jsx`, `AuthImage.jsx`, and `PredictionIntelligencePanel.jsx` (evidence-based severity, farmer explanation, and verified/sourced recommendations).
 - `src/pages/`:
   - `LoginPage.jsx` & `RegisterPage.jsx`: Authentication workflows.
   - `DashboardPage.jsx`: Live prediction KPIs, farm/crop counts, AI service mode badge, and recent diagnoses table.
