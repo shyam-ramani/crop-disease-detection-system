@@ -9,6 +9,7 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
   const cropsBasePath = `${apiPrefix}/crops`;
   const uploadsBasePath = `${apiPrefix}/uploads`;
   const predictionsBasePath = `${apiPrefix}/predictions`;
+  const intelligenceBasePath = `${apiPrefix}/intelligence`;
 
   return {
     openapi: "3.0.3",
@@ -52,6 +53,10 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
       {
         name: "Predictions",
         description: "AI disease inference, recommendations, and prediction history",
+      },
+      {
+        name: "Intelligence",
+        description: "Disease knowledge base, evidence-based severity, and grounded guidance",
       },
     ],
     paths: {
@@ -666,6 +671,22 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
                     farmId: { type: "string", format: "uuid" },
                     cropId: { type: "string", format: "uuid" },
                     cropName: { type: "string" },
+                    region: { type: "string" },
+                    fieldEvidence: {
+                      type: "object",
+                      properties: {
+                        estimatedAffectedLeafPercent: { type: "number", minimum: 0, maximum: 100 },
+                        fieldSpread: {
+                          type: "string",
+                          enum: ["SINGLE_LEAF", "ISOLATED_PLANTS", "PATCHY_AREA", "WIDESPREAD"],
+                        },
+                        symptomProgression: {
+                          type: "string",
+                          enum: ["EARLY", "MODERATE", "ADVANCED"],
+                        },
+                        systemicSymptomsObserved: { type: "boolean" },
+                      },
+                    },
                   },
                 },
               },
@@ -705,6 +726,94 @@ export function createOpenApiSpec(apiPrefix: string = env.API_PREFIX): Record<st
             "200": { description: "Prediction deleted successfully" },
             "403": { description: "Forbidden" },
             "404": { description: "Prediction not found" },
+          },
+        },
+      },
+      [`${intelligenceBasePath}/diseases`]: {
+        get: {
+          tags: ["Intelligence"],
+          summary: "List disease knowledge base entries with filters & pagination",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "page", in: "query", schema: { type: "integer", minimum: 1, default: 1 } },
+            {
+              name: "limit",
+              in: "query",
+              schema: { type: "integer", minimum: 1, maximum: 100, default: 10 },
+            },
+            { name: "crop", in: "query", schema: { type: "string" } },
+            {
+              name: "causalAgentType",
+              in: "query",
+              schema: {
+                type: "string",
+                enum: [
+                  "FUNGAL",
+                  "BACTERIAL",
+                  "VIRAL",
+                  "PEST",
+                  "ABIOTIC",
+                  "NUTRIENT",
+                  "MIXED",
+                  "HEALTHY",
+                ],
+              },
+            },
+            { name: "verifiedOnly", in: "query", schema: { type: "boolean" } },
+            { name: "search", in: "query", schema: { type: "string" } },
+          ],
+          responses: {
+            "200": { description: "Paginated disease knowledge entries" },
+            "401": { description: "Unauthorized" },
+          },
+        },
+      },
+      [`${intelligenceBasePath}/diseases/{crop}/{diseaseKey}`]: {
+        get: {
+          tags: ["Intelligence"],
+          summary: "Retrieve verified disease knowledge and grounded recommendations",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            { name: "crop", in: "path", required: true, schema: { type: "string" } },
+            { name: "diseaseKey", in: "path", required: true, schema: { type: "string" } },
+            { name: "region", in: "query", schema: { type: "string" } },
+          ],
+          responses: {
+            "200": { description: "Disease knowledge entry fetched successfully" },
+            "401": { description: "Unauthorized" },
+            "404": { description: "Disease knowledge entry not found" },
+          },
+        },
+      },
+      [`${intelligenceBasePath}/assess`]: {
+        post: {
+          tags: ["Intelligence"],
+          summary: "Assess severity, evidence-backed recommendations, and farmer explanation",
+          security: [{ bearerAuth: [] }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["predictedDisease", "isHealthy", "confidence"],
+                  properties: {
+                    crop: { type: "string" },
+                    predictedDisease: { type: "string" },
+                    isHealthy: { type: "boolean" },
+                    confidence: { type: "number", minimum: 0, maximum: 1 },
+                    lowConfidence: { type: "boolean" },
+                    region: { type: "string" },
+                    fieldEvidence: { type: "object" },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            "200": { description: "Agricultural intelligence assessment completed" },
+            "400": { description: "Validation error" },
+            "401": { description: "Unauthorized" },
           },
         },
       },
