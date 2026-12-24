@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE } from "../constants/index.js";
+import { fieldEvidenceSchema } from "./intelligence.validator.js";
 
 const optionalBooleanQuery = z.preprocess((value) => {
   if (value === undefined || value === "") {
@@ -33,6 +34,8 @@ export const createPredictionBodySchema = z
     farmId: z.string().uuid("Farm ID must be a valid UUID").optional(),
     cropId: z.string().uuid("Crop ID must be a valid UUID").optional(),
     cropName: z.string().trim().min(1).max(120).optional(),
+    region: z.string().trim().min(1).max(120).optional(),
+    fieldEvidence: fieldEvidenceSchema.optional(),
   })
   .refine(
     (data) => Boolean(data.imageId) || (Array.isArray(data.imageIds) && data.imageIds.length > 0),

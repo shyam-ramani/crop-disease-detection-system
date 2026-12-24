@@ -20,7 +20,9 @@ import type {
   CreatePredictionInput,
   ListPredictionsQuery,
 } from "../validators/prediction.validator.js";
+import { assessDiagnosisIntelligence } from "./agricultural-intelligence.service.js";
 import { type AiServiceStatus, getAiServiceStatus, runDiseaseInference } from "./ai.service.js";
+import { toPrismaRecommendationCreateInput } from "./recommendation-engine.service.js";
 
 function assertPredictionAccess(
   farmerId: string,
@@ -62,10 +64,16 @@ async function resolvePredictionContext(
   requester: AuthenticatedUser,
   input: CreatePredictionInput,
   primaryImage: CropImage,
-): Promise<{ farmId: string | null; cropId: string | null; cropName: string | null }> {
+): Promise<{
+  farmId: string | null;
+  cropId: string | null;
+  cropName: string | null;
+  farmRegion: string | null;
+}> {
   let farmId = input.farmId ?? primaryImage.farmId ?? null;
   const cropId = input.cropId ?? primaryImage.cropId ?? null;
   let cropName = input.cropName ?? null;
+  let farmRegion: string | null = null;
 
   if (farmId) {
     const farm = await findFarmById(farmId);
@@ -75,6 +83,7 @@ async function resolvePredictionContext(
     if (farm.ownerId !== requester.id && requester.role !== "ADMIN") {
       throw AppError.forbidden("You do not have permission to create predictions for this farm");
     }
+    farmRegion = farm.locationName ?? null;
   }
 
   if (cropId) {
@@ -92,7 +101,7 @@ async function resolvePredictionContext(
     cropName = cropName ?? crop.cropName;
   }
 
-  return { farmId, cropId, cropName };
+  return { farmId, cropId, cropName, farmRegion };
 }
 
 export async function createDiseasePrediction(
@@ -117,6 +126,19 @@ export async function createDiseasePrediction(
     checksum: primaryImage.checksum,
   });
 
+  // Never trust confidence-derived severity or unverified adapter templates.
+  // Run grounded knowledge lookup, disease evidence severity, and explanation synthesis.
+  const intelligence = await assessDiagnosisIntelligence({
+    crop: context.cropName,
+    predictedDisease: inference.predictedDisease,
+    isHealthy: inference.isHealthy,
+    confidence: inference.confidence,
+    lowConfidence: inference.rawResponse?.low_confidence === true,
+    region: input.region ?? context.farmRegion,
+    fieldEvidence: input.fieldEvidence ?? null,
+    rawResponse: inference.rawResponse,
+  });
+
   return createPredictionRecord({
     farmerId: requester.id,
     farmId: context.farmId,
@@ -126,21 +148,16 @@ export async function createDiseasePrediction(
     predictedDisease: inference.predictedDisease,
     isHealthy: inference.isHealthy,
     confidence: inference.confidence,
-    severity: inference.severity,
+    severity: intelligence.severityAssessment.severity,
+    severityAssessment: intelligence.severityAssessment as unknown as Prisma.InputJsonValue,
+    farmerExplanation: intelligence.farmerExplanation as unknown as Prisma.InputJsonValue,
     modelName: inference.modelName,
     modelVersion: inference.modelVersion,
     inferenceSource: inference.inferenceSource,
     rawResponse: inference.rawResponse as Prisma.InputJsonValue,
     processingTimeMs: inference.processingTimeMs,
     predictedAt: new Date(),
-    recommendations: inference.recommendations.map((rec) => ({
-      title: rec.title,
-      category: rec.category,
-      description: rec.description,
-      priority: rec.priority,
-      isVerified: rec.isVerified,
-      source: rec.source ?? null,
-    })),
+    recommendations: intelligence.recommendations.map(toPrismaRecommendationCreateInput),
   });
 }
 
