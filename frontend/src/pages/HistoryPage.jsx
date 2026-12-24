@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AuthImage } from "../components/AuthImage.jsx";
 import { EmptyState } from "../components/EmptyState.jsx";
+import { PredictionIntelligencePanel } from "../components/PredictionIntelligencePanel.jsx";
 import { StatusBadge } from "../components/StatusBadge.jsx";
 import { ApiError } from "../services/api.js";
 import { farmService } from "../services/farm.service.js";
@@ -296,9 +297,17 @@ export function HistoryPage() {
                         </td>
                         <td>
                           <StatusBadge
-                            variant={item.isHealthy ? "success" : "danger"}
+                            variant={
+                              item.isHealthy
+                                ? "success"
+                                : item.severity
+                                  ? getSeverityVariant(item.severity)
+                                  : "neutral"
+                            }
                           >
-                            {item.isHealthy ? "Healthy" : item.severity}
+                            {item.isHealthy
+                              ? "Healthy"
+                              : item.severity || "Undetermined"}
                           </StatusBadge>
                         </td>
                         <td>{Math.round((item.confidence ?? 0) * 100)}%</td>
@@ -380,7 +389,7 @@ export function HistoryPage() {
                   <StatusBadge
                     variant={getSeverityVariant(selectedPrediction.severity)}
                   >
-                    {selectedPrediction.severity}
+                    Severity: {selectedPrediction.severity || "Undetermined"}
                   </StatusBadge>
                 </div>
               </div>
@@ -486,38 +495,7 @@ export function HistoryPage() {
                 {AI_DISCLAIMER}
               </p>
 
-              <h4 style={{ margin: "16px 0 10px" }}>Recommendations</h4>
-              {selectedPrediction.recommendations &&
-              selectedPrediction.recommendations.length > 0 ? (
-                <div className="card-list">
-                  {selectedPrediction.recommendations.map((rec) => (
-                    <div key={rec.id} className="rec-item">
-                      <div
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          gap: 8,
-                        }}
-                      >
-                        <strong>{rec.title}</strong>
-                        <StatusBadge
-                          variant={rec.isVerified ? "success" : "info"}
-                        >
-                          {rec.category}
-                        </StatusBadge>
-                      </div>
-                      <p style={{ margin: "6px 0 0", fontSize: "0.9rem" }}>
-                        {rec.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="page-subtitle" style={{ margin: 0 }}>
-                  No recommendations recorded for this diagnosis.
-                </p>
-              )}
+              <PredictionIntelligencePanel prediction={selectedPrediction} />
             </div>
           ) : null}
         </div>
