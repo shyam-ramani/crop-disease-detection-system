@@ -136,6 +136,8 @@ export const envSchema = z
     AI_SERVICE_API_KEY: optionalNonEmptyString,
     AI_SERVICE_TIMEOUT_MS: z.coerce.number().int().min(500).max(60000).default(15000),
     AI_FALLBACK_TO_MOCK: booleanOrStringSchema.default(false),
+    ENABLE_AI_RELIABILITY_V2: booleanOrStringSchema.default(false),
+    AI_CIRCUIT_BREAKER_THRESHOLD: z.coerce.number().int().min(1).max(50).default(5),
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === "production") {

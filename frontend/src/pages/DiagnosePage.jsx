@@ -38,6 +38,8 @@ function formatPredictionError(err) {
       return err.message || "AI inference request timed out. Please try again.";
     case 400:
       return err.message || "Invalid request. Ensure you selected a supported crop (cotton or groundnut) and a valid leaf image.";
+    case 422:
+      return err.message || "Image was rejected by the AI reliability gate. Please upload a clear leaf photo of the selected crop.";
     default:
       return err.message || "Failed to run crop diagnosis. Please try again.";
   }
@@ -434,7 +436,7 @@ export function DiagnosePage() {
                     {prediction.isHealthy ? "Healthy" : "Disease Detected"}
                   </StatusBadge>
                   <StatusBadge variant={getSeverityVariant(prediction.severity)}>
-                    Severity: {prediction.severity}
+                    Severity: {prediction.severity ?? "Unavailable"}
                   </StatusBadge>
                 </div>
               </div>
