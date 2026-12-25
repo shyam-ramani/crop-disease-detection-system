@@ -2,6 +2,7 @@
 
 import time
 from fastapi import APIRouter, File, HTTPException, Request, UploadFile, status
+from fastapi.responses import JSONResponse
 
 from app.core.config import settings
 from app.schemas.prediction import HealthResponse, ModelsListResponse, PredictionResponse
@@ -28,6 +29,31 @@ def get_health(request: Request) -> HealthResponse:
         available_crops=crops,
         device=manager.device,
         v2_pipeline_ready=v2_ready,
+    )
+
+
+@router.get("/ready")
+def get_ready(request: Request):
+    manager = getattr(request.app.state, "model_manager", None)
+    loaded_map = (
+        {c: (manager.get_predictor(c) is not None) for c in ("cotton", "groundnut")}
+        if manager is not None
+        else {"cotton": False, "groundnut": False}
+    )
+    v2_enabled = bool(settings.enable_v2_reliability_pipeline)
+    rm = getattr(request.app.state, "reliability_manager", None)
+    v2_ready = bool(v2_enabled and rm is not None and rm.ready)
+    is_ready = all(loaded_map.values()) and (not v2_enabled or v2_ready)
+    payload = {
+        "ready": is_ready,
+        "status": "ready" if is_ready else "not_ready",
+        "models_loaded": loaded_map,
+        "v2_enabled": v2_enabled,
+        "v2_pipeline_ready": v2_ready,
+    }
+    return JSONResponse(
+        status_code=status.HTTP_200_OK if is_ready else status.HTTP_503_SERVICE_UNAVAILABLE,
+        content=payload,
     )
 
 
