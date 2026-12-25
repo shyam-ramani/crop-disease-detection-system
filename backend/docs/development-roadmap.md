@@ -75,3 +75,12 @@ This document tracks the incremental delivery plan owned by Member 2 (Backend, D
 - End-to-end backend farmer workflow & isolation tests (`tests/integration/e2e-flow.test.ts`) and frontend API client unit tests (`frontend/tests/api.test.js`)
 - Production `backend/Dockerfile`, `frontend/Dockerfile` + `nginx.conf`, root `docker-compose.yml`, and `.env.example`
 - Live Member 1 FastAPI compatibility (`POST /predict/cotton`, `POST /predict/groundnut`), updated CI/CD pipelines, and deployment runbook (`docs/deployment.md`)
+
+---
+
+## Phase 2 — Agricultural Intelligence & Recommendation Engine _(Completed)_
+
+- PostgreSQL Disease Knowledge Base (`disease_knowledge_base`, `disease_references`, `disease_recommendation_templates`, `regional_disease_guidance`) + migration and verified Cotton/Groundnut seed data (`prisma/knowledge-seed.ts`)
+- Evidence-based disease severity assessor (`severity-assessment.service.ts`) decoupled from softmax confidence
+- Grounded, source-verified recommendation engine (`recommendation-engine.service.ts`) and deterministic farmer explanation service (`explanation.service.ts`)
+- `/api/v1/intelligence/*` API routes, prediction orchestration integration, and frontend diagnosis/history panels (`docs/agricultural-intelligence/01..05`)
