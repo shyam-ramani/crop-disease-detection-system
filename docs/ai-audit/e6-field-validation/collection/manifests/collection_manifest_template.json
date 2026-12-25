@@ -1,0 +1,28 @@
+{
+  "manifest_version": "e6.1_collection_v1",
+  "program": "Smart Crop Health E6 Field Validation (Gujarat)",
+  "storage_location": "<EXTERNAL_LOCAL_DATA_DIR_OUTSIDE_GIT>",
+  "privacy_rules": {
+    "pii_allowed": false,
+    "exact_gps_required": false,
+    "consent_required_before_eval": true
+  },
+  "targets": {
+    "cotton_field_images": 200,
+    "groundnut_field_images": 160,
+    "other_local_crop_images": 100,
+    "real_soil_background_images": 100,
+    "unknown_disease_pest_damage_cases": 30,
+    "distinct_farms_min": 5,
+    "expert_reviewed_blinded_cases": 20
+  },
+  "actual_counts": {
+    "cotton_field_images": 0,
+    "groundnut_field_images": 0,
+    "other_local_crop_images": 0,
+    "real_soil_background_images": 0,
+    "unknown_disease_pest_damage_cases": 0,
+    "distinct_farms": 0,
+    "expert_reviewed_blinded_cases": 0
+  }
+}

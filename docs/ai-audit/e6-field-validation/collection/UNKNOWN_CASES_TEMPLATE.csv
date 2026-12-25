@@ -1,0 +1,2 @@
+unknown_case_id,image_id,farm_id,crop_type,unknown_category,suspected_condition,expert_confirmed_label,expert_review_status,disease_known_status,symptom_description,severity_notes,requires_lab_confirmation,notes
+UNK_GJ_0001,IMG_GJ_0002,FARM_GJ_001,cotton,suspected_new_disease,unusual_necrotic_spots,,pending,suspected_unknown,Irregular brown-purple margins not matching bacterial blight,,yes,Template example row - never force into supported class
