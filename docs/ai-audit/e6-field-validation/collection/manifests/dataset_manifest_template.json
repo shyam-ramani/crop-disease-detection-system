@@ -1,0 +1,20 @@
+{
+  "dataset_name": "smart_crop_health_e6_gujarat_field_holdout",
+  "dataset_version": "0.0.0-template",
+  "status": "TEMPLATE_NO_IMAGES_COLLECTED",
+  "farm_registry_file": "farm_registry.csv",
+  "image_metadata_file": "image_metadata.csv",
+  "unknown_cases_file": "unknown_cases.csv",
+  "audit_tool": "ml/experiments/e6_field_collection/audit_collection.py",
+  "partition_policy": "farm_group_holdout_no_split_within_farm",
+  "allowed_crop_types": ["cotton", "groundnut", "wheat", "chilli", "other", "unknown"],
+  "acceptance_buckets": [
+    "accepted_for_evaluation",
+    "pending_metadata",
+    "pending_expert_review",
+    "duplicate_candidate",
+    "consent_missing",
+    "corrupt_unreadable",
+    "excluded_documented"
+  ]
+}

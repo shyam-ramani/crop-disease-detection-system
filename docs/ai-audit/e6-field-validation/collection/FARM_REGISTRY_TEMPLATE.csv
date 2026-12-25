@@ -1,0 +1,2 @@
+farm_id,anonymized_farm_code,district,taluka,village_code,crop_types,collection_consent_status,collection_start_date,collection_end_date,collector_id,farm_group_id,notes
+FARM_GJ_001,FG_ANAND_01,Anand,Anand,VIL_001,cotton;groundnut,verified,2026-12-25,,COL_01,FGRP_GJ_001,Template example row - replace before collection

@@ -1,0 +1,18 @@
+# E6.2 — Agricultural Institution & Expert Outreach Directory
+
+**Date Checked:** 2026-12-25  
+**Status:** Public institutional details verified via web search; **zero institutions contacted or confirmed as participants**.
+
+| Official Institution | District / Location | Relevant Dept / Role | Relevance to E6 | Official Website | Public Contact (Phone / Email) | Source & Verification Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Anand Agricultural University (AAU)** | Anand | Dept. of Plant Pathology (B.A. College of Agriculture) | Expert plant pathologists; Central Gujarat extension | `https://www.aau.in` | Dean Agri: `deanagri@aau.in`, `02692-261076`; Registrar: `registrar@aau.in`, `02692-261310` | **VERIFIED** (2026-12-25; direct Plant Pathology generic email `UNVERIFIED`—route via Dean/Registrar) |
+| **KVK Vadodara** *(Mangalbharti NGO)* | Golagamdi, Ta. Sankheda, Dist. Chhotaudepur (Vadodara region) | Krishi Vigyan Kendra | Farmer introductions & field extension near Vadodara | `http://www.vadodara.kvk8.in` | `+91 8141150500`, `9429824313`; `kvkvdr@gmail.com` | **VERIFIED** (2026-12-25 via kvk8.in / kvkvadodara.org) |
+| **KVK Anand** *(AAU)* | Devataj, Ta. Sojitra, Dist. Anand | Krishi Vigyan Kendra | Anand district extension & AAU linkage | `https://www.aau.in` | `02697-233353`, `+91 9428153618`; `kalpeshpatel@aau.in` | **VERIFIED** (2026-12-25 via TNAU/AAU KVK directory) |
+| **KVK Bharuch** *(BAIF)* | Chaswad, Ta. Valiya, Dist. Bharuch | Krishi Vigyan Kendra | Cotton & Groundnut farmer network in Bharuch | `http://kvkbharuch.weebly.com` | `02643-285039`, `+91 8128691120`; `kvkbharuch@baif.org.in`, `kvkbharuch@yahoo.in` | **VERIFIED** (2026-12-25 via kvk8.in / weebly) |
+| **KVK Panchmahal** *(ICAR-CIAH)* | Vejalpur, Godhra, Dist. Panchmahal | Krishi Vigyan Kendra | Maize/paddy non-target crops & red/light soil sites | `https://ataripune.icar.gov.in` | `02676-234076`, `+91 09879722497`; Email: `UNVERIFIED` | **PARTIALLY VERIFIED** (2026-12-25; email `UNVERIFIED`) |
+| **KVK Kheda** *(Gujarat Vidyapith)* | Dethali, Ta. Matar, Dist. Kheda | Krishi Vigyan Kendra | Kheda non-target crops & extension | `http://kheda.kvk8.in` | `+91 8511738991`, `02694-291252`; `kvkkheda@gmail.com` | **VERIFIED** (2026-12-25 via kvk8.in) |
+| **ICAR–Indian Institute of Groundnut Research (IIGR)** | Junagadh | National Groundnut Research & Pathology | Groundnut disease experts & Saurashtra collaboration | `https://icar-iigr.org.in` | `0285-2677200`, `0285-2677201`; `director.iigr@icar.org.in` | **VERIFIED** (2026-12-25 via icar-iigr.org.in) |
+| **Main Cotton Research Station (MCRS), NAU** | Athwa Farm, Surat | Cotton Research & Pathology | Cotton disease experts (bacterial blight, wilt, CLCuV) | `https://www.nau.in` | `0261-2668045`, `+91 9638770772`; `cottonist@nau.in` | **VERIFIED** (2026-12-25 via indiascienceandtechnology.gov.in) |
+| **Junagadh Agricultural University (JAU)** | Junagadh | Dept. of Plant Pathology, College of Agriculture | Groundnut/Cotton pathology experts in Saurashtra | `https://www.jau.in` | `+91-285-2672080` (Ext. `303`); `registrar@jau.in` | **VERIFIED** (2026-12-25 via jau.in) |
+| **Directorate of Agriculture, Gujarat** | Gandhinagar / State Portal | State Extension & District Agriculture Offices | Policy/extension alignment (`iKhedut`) | `https://agri.gujarat.gov.in`, `https://ikhedut.gujarat.gov.in` | District office direct numbers: `UNVERIFIED` | **VERIFIED** (2026-12-25; district-level DAO emails `UNVERIFIED`) |
+| **ICAR-ATARI Zone-VIII** | Pune | Regional KVK Monitoring Body | Administrative oversight of Gujarat KVKs | `https://ataripune.icar.gov.in` | Official portal | **VERIFIED** (2026-12-25) |
