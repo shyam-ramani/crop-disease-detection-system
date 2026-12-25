@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { EmptyState } from "../components/EmptyState.jsx";
+import { PredictionIntelligencePanel } from "../components/PredictionIntelligencePanel.jsx";
 import { StatusBadge } from "../components/StatusBadge.jsx";
 import { ApiError } from "../services/api.js";
 import { cropService } from "../services/crop.service.js";
 import { farmService } from "../services/farm.service.js";
+import { buildFieldEvidencePayload } from "../services/intelligence.service.js";
 import { predictionService } from "../services/prediction.service.js";
 import { uploadService } from "../services/upload.service.js";
 
@@ -76,6 +78,11 @@ export function DiagnosePage() {
   const [farmId, setFarmId] = useState("");
   const [cropId, setCropId] = useState("");
   const [cropName, setCropName] = useState("");
+  const [region, setRegion] = useState("");
+  const [estimatedAffectedLeafPercent, setEstimatedAffectedLeafPercent] = useState("");
+  const [fieldSpread, setFieldSpread] = useState("");
+  const [symptomProgression, setSymptomProgression] = useState("");
+  const [systemicSymptomsObserved, setSystemicSymptomsObserved] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -216,11 +223,20 @@ export function DiagnosePage() {
       });
 
       setStepStatus("Running AI disease diagnosis...");
+      const fieldEvidence = buildFieldEvidencePayload({
+        estimatedAffectedLeafPercent,
+        fieldSpread,
+        symptomProgression,
+        systemicSymptomsObserved,
+      });
+
       const result = await predictionService.create({
         imageId: uploadedImage.id,
         farmId: farmId || undefined,
         cropId: cropId || undefined,
         cropName: cropName.trim() || undefined,
+        region: region.trim() || undefined,
+        fieldEvidence,
       });
 
       setPrediction(result);
@@ -238,6 +254,10 @@ export function DiagnosePage() {
     setPrediction(null);
     setError("");
     setStepStatus("");
+    setEstimatedAffectedLeafPercent("");
+    setFieldSpread("");
+    setSymptomProgression("");
+    setSystemicSymptomsObserved(false);
   };
 
   const confidencePercent = prediction
@@ -383,6 +403,93 @@ export function DiagnosePage() {
               </select>
             </div>
 
+            <div className="form-group">
+              <label className="form-label" htmlFor="diagnose-region">
+                Region / State (Optional)
+              </label>
+              <input
+                id="diagnose-region"
+                type="text"
+                className="form-input"
+                placeholder="e.g., India, Gujarat, Tamil Nadu"
+                value={region}
+                onChange={(e) => setRegion(e.target.value)}
+                disabled={submitting}
+                maxLength={120}
+              />
+            </div>
+
+            <details className="rec-item" style={{ padding: "10px 12px" }}>
+              <summary style={{ cursor: "pointer", fontWeight: 600, fontSize: "0.9rem" }}>
+                Field Scouting Observations (Optional — Required for Severity Assessment)
+              </summary>
+              <div className="form-grid" style={{ marginTop: 12 }}>
+                <div className="form-group">
+                  <label className="form-label" htmlFor="evidence-percent">
+                    Estimated Affected Leaf Area (%)
+                  </label>
+                  <input
+                    id="evidence-percent"
+                    type="number"
+                    min="0"
+                    max="100"
+                    className="form-input"
+                    placeholder="Leave blank if unknown"
+                    value={estimatedAffectedLeafPercent}
+                    onChange={(e) => setEstimatedAffectedLeafPercent(e.target.value)}
+                    disabled={submitting}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="evidence-spread">
+                    Observed Field Spread
+                  </label>
+                  <select
+                    id="evidence-spread"
+                    className="form-select"
+                    value={fieldSpread}
+                    onChange={(e) => setFieldSpread(e.target.value)}
+                    disabled={submitting}
+                  >
+                    <option value="">-- Not observed --</option>
+                    <option value="SINGLE_LEAF">Single leaf only</option>
+                    <option value="ISOLATED_PLANTS">Isolated plants</option>
+                    <option value="PATCHY_AREA">Patchy spots in field</option>
+                    <option value="WIDESPREAD">Widespread across plot</option>
+                  </select>
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="evidence-progression">
+                    Symptom Progression
+                  </label>
+                  <select
+                    id="evidence-progression"
+                    className="form-select"
+                    value={symptomProgression}
+                    onChange={(e) => setSymptomProgression(e.target.value)}
+                    disabled={submitting}
+                  >
+                    <option value="">-- Not assessed --</option>
+                    <option value="EARLY">Early / Mild</option>
+                    <option value="MODERATE">Moderate</option>
+                    <option value="ADVANCED">Advanced / Severe necrosis</option>
+                  </select>
+                </div>
+
+                <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.88rem" }}>
+                  <input
+                    type="checkbox"
+                    checked={systemicSymptomsObserved}
+                    onChange={(e) => setSystemicSymptomsObserved(e.target.checked)}
+                    disabled={submitting}
+                  />
+                  <span>Systemic signs observed (wilting, stem blackarm, boll rot, or stunting)</span>
+                </label>
+              </div>
+            </details>
+
             {stepStatus ? (
               <div className="alert alert-success" role="status">
                 {stepStatus}
@@ -527,48 +634,7 @@ export function DiagnosePage() {
                 {AI_DISCLAIMER}
               </p>
 
-              <h4 style={{ margin: "18px 0 10px" }}>
-                Agricultural Recommendations (
-                {prediction.recommendations?.length || 0})
-              </h4>
-
-              {prediction.recommendations &&
-              prediction.recommendations.length > 0 ? (
-                <div className="card-list">
-                  {prediction.recommendations.map((rec) => (
-                    <div key={rec.id} className="rec-item">
-                      <div
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          gap: 8,
-                          flexWrap: "wrap",
-                        }}
-                      >
-                        <strong>{rec.title}</strong>
-                        <StatusBadge
-                          variant={rec.isVerified ? "success" : "info"}
-                        >
-                          {rec.category}
-                        </StatusBadge>
-                      </div>
-                      <p style={{ margin: "6px 0 4px", fontSize: "0.9rem" }}>
-                        {rec.description}
-                      </p>
-                      {rec.source ? (
-                        <small style={{ color: "var(--color-muted)" }}>
-                          Source: {rec.source}
-                        </small>
-                      ) : null}
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="page-subtitle" style={{ margin: 0 }}>
-                  No additional recommendations were attached to this prediction.
-                </p>
-              )}
+              <PredictionIntelligencePanel prediction={prediction} />
             </div>
           ) : (
             <EmptyState

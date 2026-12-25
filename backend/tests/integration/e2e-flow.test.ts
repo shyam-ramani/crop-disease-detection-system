@@ -7,6 +7,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 import { app } from "../../src/app.js";
 import { env } from "../../src/config/env.js";
 import * as cropRepository from "../../src/repositories/crop.repository.js";
+import * as diseaseKnowledgeRepository from "../../src/repositories/disease-knowledge.repository.js";
 import * as farmRepository from "../../src/repositories/farm.repository.js";
 import * as predictionRepository from "../../src/repositories/prediction.repository.js";
 import * as userRepository from "../../src/repositories/user.repository.js";
@@ -239,12 +240,19 @@ describe("End-to-end farmer journey integration (mocked repositories, live local
       const recs = (data.recommendations ?? []).map((rec) => ({
         id: crypto.randomUUID(),
         predictionId,
+        knowledgeId: rec.knowledgeId ?? null,
         title: rec.title,
         category: rec.category,
         description: rec.description,
+        explanation: rec.explanation ?? null,
+        actionSteps: (rec.actionSteps as Prisma.JsonValue) ?? null,
+        safetyPrecautions: (rec.safetyPrecautions as Prisma.JsonValue) ?? null,
         priority: rec.priority ?? "MEDIUM",
         isVerified: rec.isVerified ?? true,
         source: rec.source ?? null,
+        sourceUrl: rec.sourceUrl ?? null,
+        applicableCrop: rec.applicableCrop ?? null,
+        applicableDisease: rec.applicableDisease ?? null,
         createdAt: now,
       }));
 
@@ -258,6 +266,8 @@ describe("End-to-end farmer journey integration (mocked repositories, live local
         isHealthy: data.isHealthy ?? null,
         confidence: data.confidence ?? null,
         severity: data.severity ?? null,
+        severityAssessment: (data.severityAssessment as Prisma.JsonValue) ?? null,
+        farmerExplanation: (data.farmerExplanation as Prisma.JsonValue) ?? null,
         modelName: data.modelName ?? null,
         modelVersion: data.modelVersion ?? null,
         inferenceSource: data.inferenceSource ?? "MOCK",
@@ -273,6 +283,10 @@ describe("End-to-end farmer journey integration (mocked repositories, live local
       predictions.set(pred.id, pred);
       return pred;
     });
+
+    vi.spyOn(diseaseKnowledgeRepository, "findDiseaseKnowledgeByCropAndKey").mockResolvedValue(
+      null,
+    );
 
     vi.spyOn(predictionRepository, "findPredictionById").mockImplementation(async (id) => {
       return predictions.get(id) ?? null;

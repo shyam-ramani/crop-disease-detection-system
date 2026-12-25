@@ -5,6 +5,7 @@ import { app } from "../../src/app.js";
 import * as aiService from "../../src/services/ai.service.js";
 import * as storageModule from "../../src/integrations/storage/index.js";
 import * as cropRepository from "../../src/repositories/crop.repository.js";
+import * as diseaseKnowledgeRepository from "../../src/repositories/disease-knowledge.repository.js";
 import * as farmRepository from "../../src/repositories/farm.repository.js";
 import * as predictionRepository from "../../src/repositories/prediction.repository.js";
 import { signAccessToken } from "../../src/utils/token.js";
@@ -59,6 +60,8 @@ const SAMPLE_PREDICTION: predictionRepository.PredictionWithRelations = {
   isHealthy: false,
   confidence: 0.91,
   severity: "MEDIUM",
+  severityAssessment: null,
+  farmerExplanation: null,
   modelName: "smart-crop-mock-cnn",
   modelVersion: "1.0.0-mock",
   inferenceSource: "MOCK",
@@ -73,12 +76,19 @@ const SAMPLE_PREDICTION: predictionRepository.PredictionWithRelations = {
     {
       id: "bb0e8400-e29b-41d4-a716-446655440006",
       predictionId: PREDICTION_ID,
+      knowledgeId: null,
       title: "Remove infected lower leaves",
       category: "TREATMENT",
       description: "Prune spotted lower foliage.",
+      explanation: null,
+      actionSteps: null,
+      safetyPrecautions: null,
       priority: "HIGH",
       isVerified: true,
       source: "Smart Crop Health Agronomy Guide",
+      sourceUrl: null,
+      applicableCrop: null,
+      applicableDisease: null,
       createdAt: new Date("2026-12-19T00:00:00.000Z"),
     },
   ],
@@ -130,6 +140,9 @@ describe("Prediction & history endpoints integration (mocked repositories/storag
       read: vi.fn().mockResolvedValueOnce(Buffer.from([0x89, 0x50, 0x4e, 0x47])),
       delete: vi.fn(),
     });
+    vi.spyOn(diseaseKnowledgeRepository, "findDiseaseKnowledgeByCropAndKey").mockResolvedValueOnce(
+      null,
+    );
     const createSpy = vi
       .spyOn(predictionRepository, "createPrediction")
       .mockResolvedValueOnce(SAMPLE_PREDICTION);
@@ -150,6 +163,85 @@ describe("Prediction & history endpoints integration (mocked repositories/storag
         cropId: CROP_ID,
         imageIds: [IMAGE_ID],
         status: "COMPLETED",
+        severity: null,
+        severityAssessment: expect.objectContaining({
+          status: "UNDETERMINED",
+          message: "Severity cannot be reliably determined from the available information.",
+        }),
+        farmerExplanation: expect.objectContaining({
+          doNotDoWithoutExpert: expect.any(Array),
+        }),
+      }),
+    );
+  });
+
+  it("POST /api/v1/predictions accepts optional fieldEvidence without coupling severity to confidence", async () => {
+    vi.spyOn(predictionRepository, "findCropImageById").mockResolvedValueOnce(SAMPLE_IMAGE);
+    vi.spyOn(farmRepository, "findFarmById").mockResolvedValueOnce(SAMPLE_FARM);
+    vi.spyOn(cropRepository, "findCropWithFarmById").mockResolvedValueOnce({
+      id: CROP_ID,
+      farmId: FARM_ID,
+      varietyId: null,
+      cropName: "Tomato",
+      varietyName: "Roma",
+      status: "ACTIVE",
+      plantedAt: null,
+      expectedHarvestAt: null,
+      actualHarvestAt: null,
+      areaHectares: 1,
+      notes: null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      farm: { id: FARM_ID, ownerId: OWNER_ID, name: "North Valley Farm" },
+      variety: null,
+    });
+    vi.spyOn(storageModule, "getStorageAdapter").mockReturnValueOnce({
+      provider: "LOCAL",
+      save: vi.fn(),
+      read: vi.fn().mockResolvedValueOnce(Buffer.from([0x89, 0x50, 0x4e, 0x47])),
+      delete: vi.fn(),
+    });
+    vi.spyOn(aiService, "runDiseaseInference").mockResolvedValueOnce({
+      predictedDisease: "Cotton - Bacterial Blight",
+      isHealthy: false,
+      confidence: 0.72,
+      severity: "MEDIUM",
+      modelName: "cotton_efficientnet_b0",
+      modelVersion: "1.0.0",
+      inferenceSource: "FASTAPI",
+      processingTimeMs: 40,
+      recommendations: [],
+      rawResponse: { crop: "cotton", predicted_class: "bacterial_blight", low_confidence: false },
+    });
+    vi.spyOn(diseaseKnowledgeRepository, "findDiseaseKnowledgeByCropAndKey").mockResolvedValueOnce(
+      null,
+    );
+    const createSpy = vi
+      .spyOn(predictionRepository, "createPrediction")
+      .mockResolvedValueOnce(SAMPLE_PREDICTION);
+
+    const res = await request(app)
+      .post("/api/v1/predictions")
+      .set("Authorization", `Bearer ${makeToken()}`)
+      .send({
+        imageId: IMAGE_ID,
+        cropName: "cotton",
+        fieldEvidence: {
+          estimatedAffectedLeafPercent: 65,
+          fieldSpread: "WIDESPREAD",
+          symptomProgression: "ADVANCED",
+          systemicSymptomsObserved: true,
+        },
+      });
+
+    expect(res.status).toBe(201);
+    expect(createSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        severity: "CRITICAL",
+        severityAssessment: expect.objectContaining({
+          status: "ASSESSED",
+          canDetermineFieldSeverity: true,
+        }),
       }),
     );
   });

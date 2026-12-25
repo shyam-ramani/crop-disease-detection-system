@@ -29,12 +29,19 @@ export interface CreateCropImageData {
 }
 
 export interface CreateRecommendationData {
+  knowledgeId?: string | null;
   title: string;
   category: RecommendationCategory;
   description: string;
+  explanation?: string | null;
+  actionSteps?: Prisma.InputJsonValue;
+  safetyPrecautions?: Prisma.InputJsonValue;
   priority?: RecommendationPriority;
   isVerified?: boolean;
   source?: string | null;
+  sourceUrl?: string | null;
+  applicableCrop?: string | null;
+  applicableDisease?: string | null;
 }
 
 export interface CreatePredictionData {
@@ -47,6 +54,8 @@ export interface CreatePredictionData {
   isHealthy?: boolean | null;
   confidence?: number | null;
   severity?: DiseaseSeverity | null;
+  severityAssessment?: Prisma.InputJsonValue;
+  farmerExplanation?: Prisma.InputJsonValue;
   modelName?: string | null;
   modelVersion?: string | null;
   inferenceSource?: InferenceSource;
