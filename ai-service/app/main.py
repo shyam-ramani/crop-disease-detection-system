@@ -9,8 +9,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.routes import router
+from app.api.v2_routes import v2_router
 from app.core.config import settings
 from app.services.model_manager import ModelManager
+from app.services.reliability_manager import ReliabilityManager
 
 logging.basicConfig(
     level=getattr(logging, settings.log_level.upper(), logging.INFO),
@@ -24,7 +26,22 @@ async def lifespan(app: FastAPI):
     manager = ModelManager(device_pref=settings.device, model_version=settings.model_version)
     manager.load_all()
     app.state.model_manager = manager
-    yield
+
+    rel_manager = None
+    if settings.enable_v2_reliability_pipeline:
+        rel_manager = ReliabilityManager(
+            artifacts_dir=settings.reliability_artifacts_dir,
+            gate_config_relpath=settings.reliability_gate_config_relpath,
+            device_pref=settings.device,
+        )
+        rel_manager.load_all()
+    app.state.reliability_manager = rel_manager
+    try:
+        yield
+    finally:
+        if getattr(app.state, "reliability_manager", None) is not None:
+            app.state.reliability_manager.unload()
+            app.state.reliability_manager = None
 
 
 app = FastAPI(
@@ -69,3 +86,4 @@ async def unhandled_exception_handler(_request: Request, exc: Exception):
 
 
 app.include_router(router)
+app.include_router(v2_router)

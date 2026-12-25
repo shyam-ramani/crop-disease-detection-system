@@ -30,6 +30,7 @@ class HealthResponse(BaseModel):
     models_loaded: Dict[str, bool]
     available_crops: List[str]
     device: str
+    v2_pipeline_ready: bool = False
 
 
 class ModelInfo(BaseModel):

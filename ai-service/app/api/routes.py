@@ -15,12 +15,19 @@ def get_health(request: Request) -> HealthResponse:
     manager = request.app.state.model_manager
     crops = manager.available_crops()
     loaded_map = {c: (manager.get_predictor(c) is not None) for c in ("cotton", "groundnut")}
-    svc_status = "healthy" if all(loaded_map.values()) else ("degraded" if crops else "unhealthy")
+    v2_enabled = bool(settings.enable_v2_reliability_pipeline)
+    rm = getattr(request.app.state, "reliability_manager", None)
+    v2_ready = bool(v2_enabled and rm is not None and rm.ready)
+    if all(loaded_map.values()):
+        svc_status = "degraded" if (v2_enabled and not v2_ready) else "healthy"
+    else:
+        svc_status = "degraded" if crops else "unhealthy"
     return HealthResponse(
         status=svc_status,
         models_loaded=loaded_map,
         available_crops=crops,
         device=manager.device,
+        v2_pipeline_ready=v2_ready,
     )
 
 
