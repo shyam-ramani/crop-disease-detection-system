@@ -1,0 +1,165 @@
+{
+  "crop": "cotton",
+  "experiment": "E3B",
+  "best_epoch": 11,
+  "val_macro_f1": 0.9577,
+  "test_samples": 486,
+  "total_errors": 19,
+  "accuracy": 0.9609,
+  "balanced_accuracy": 0.9628,
+  "macro_precision": 0.9648,
+  "macro_recall": 0.9628,
+  "macro_f1": 0.9634,
+  "temperature": 0.8641,
+  "val_nll_raw": 0.1565,
+  "val_nll_cal": 0.1533,
+  "val_ece_raw": 0.0225,
+  "val_ece_cal": 0.015,
+  "test_nll_raw": 0.1309,
+  "test_nll_cal": 0.1244,
+  "test_ece_raw": 0.0313,
+  "test_ece_cal": 0.0136,
+  "confused_pairs": [
+    [
+      3,
+      "bacterial_blight",
+      "healthy"
+    ],
+    [
+      2,
+      "leaf_reddening",
+      "herbicide_growth_damage"
+    ],
+    [
+      2,
+      "leaf_reddening",
+      "bacterial_blight"
+    ],
+    [
+      2,
+      "leaf_hopper_jassids",
+      "leaf_reddening"
+    ],
+    [
+      2,
+      "bacterial_blight",
+      "fusarium_wilt"
+    ],
+    [
+      1,
+      "verticillium_wilt",
+      "bacterial_blight"
+    ],
+    [
+      1,
+      "leaf_variegation",
+      "healthy"
+    ],
+    [
+      1,
+      "leaf_reddening",
+      "leaf_hopper_jassids"
+    ],
+    [
+      1,
+      "leaf_hopper_jassids",
+      "curl_virus"
+    ],
+    [
+      1,
+      "fusarium_wilt",
+      "verticillium_wilt"
+    ],
+    [
+      1,
+      "curl_virus",
+      "leaf_hopper_jassids"
+    ],
+    [
+      1,
+      "curl_virus",
+      "herbicide_growth_damage"
+    ],
+    [
+      1,
+      "bacterial_blight",
+      "leaf_reddening"
+    ]
+  ],
+  "per_class": [
+    {
+      "class": "alternaria_leaf_spot",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 23
+    },
+    {
+      "class": "bacterial_blight",
+      "precision": 0.9516,
+      "recall": 0.9077,
+      "f1": 0.9291,
+      "support": 65
+    },
+    {
+      "class": "curl_virus",
+      "precision": 0.9841,
+      "recall": 0.9688,
+      "f1": 0.9764,
+      "support": 64
+    },
+    {
+      "class": "fusarium_wilt",
+      "precision": 0.9583,
+      "recall": 0.9787,
+      "f1": 0.9684,
+      "support": 47
+    },
+    {
+      "class": "healthy",
+      "precision": 0.9412,
+      "recall": 1.0,
+      "f1": 0.9697,
+      "support": 64
+    },
+    {
+      "class": "herbicide_growth_damage",
+      "precision": 0.9333,
+      "recall": 1.0,
+      "f1": 0.9655,
+      "support": 42
+    },
+    {
+      "class": "leaf_hopper_jassids",
+      "precision": 0.9375,
+      "recall": 0.9091,
+      "f1": 0.9231,
+      "support": 33
+    },
+    {
+      "class": "leaf_reddening",
+      "precision": 0.9647,
+      "recall": 0.9425,
+      "f1": 0.9535,
+      "support": 87
+    },
+    {
+      "class": "leaf_variegation",
+      "precision": 1.0,
+      "recall": 0.9444,
+      "f1": 0.9714,
+      "support": 18
+    },
+    {
+      "class": "verticillium_wilt",
+      "precision": 0.9767,
+      "recall": 0.9767,
+      "f1": 0.9767,
+      "support": 43
+    }
+  ],
+  "classification_report": "                         precision    recall  f1-score   support\n\n   alternaria_leaf_spot     1.0000    1.0000    1.0000        23\n       bacterial_blight     0.9516    0.9077    0.9291        65\n             curl_virus     0.9841    0.9688    0.9764        64\n          fusarium_wilt     0.9583    0.9787    0.9684        47\n                healthy     0.9412    1.0000    0.9697        64\nherbicide_growth_damage     0.9333    1.0000    0.9655        42\n    leaf_hopper_jassids     0.9375    0.9091    0.9231        33\n         leaf_reddening     0.9647    0.9425    0.9535        87\n       leaf_variegation     1.0000    0.9444    0.9714        18\n      verticillium_wilt     0.9767    0.9767    0.9767        43\n\n               accuracy                         0.9609       486\n              macro avg     0.9648    0.9628    0.9634       486\n           weighted avg     0.9613    0.9609    0.9607       486\n",
+  "checkpoint_mb": 15.63,
+  "cm_png": "ml\\experiments\\e3\\outputs\\e3b_discriminative_lr\\cotton\\confusion_matrix.png",
+  "curves_png": "ml\\experiments\\e3\\outputs\\e3b_discriminative_lr\\cotton\\training_curves.png"
+}

@@ -1,0 +1,42 @@
+{
+  "total_downloaded_candidates": 682,
+  "total_rejected_license_or_meta": 2466,
+  "total_rejected_image_quality": 3,
+  "total_quarantined_duplicates": 28,
+  "total_usable_verified": 651,
+  "by_subcategory": {
+    "soil_ground": 212,
+    "other_objects": 121,
+    "hands_tools": 183,
+    "environment": 135
+  },
+  "by_split": {
+    "train": 326,
+    "val": 163,
+    "test": 162
+  },
+  "by_source": {
+    "mendeley_soilclass": 180,
+    "wikimedia_commons": 471
+  },
+  "by_license": {
+    "CC BY 4.0": 373,
+    "CC0": 278
+  },
+  "quality_stress_counts": {
+    "clean": 650,
+    "blurry_candidate": 1
+  },
+  "author_group_overlap_across_splits": 0,
+  "rejection_reasons": {
+    "unverified_or_other_license": 674,
+    "restrictive_license": 1792,
+    "invalid_dimensions_1280x148": 1,
+    "invalid_dimensions_413x79": 1,
+    "invalid_dimensions_1200x229": 1
+  },
+  "duplicate_types": {
+    "near_dhash_le5": 11,
+    "exact_sha256": 17
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "crop": "groundnut",
+  "method": "Combined_Energy_T_Mahalanobis_ZScore",
+  "selected_covariance": "diag_0.01",
+  "temperature": 0.8007,
+  "selected_w": 0.5,
+  "e_center": -4.525636482238769,
+  "e_scale": 1.3578423976898193,
+  "m_center": 2020.9321110031706,
+  "m_scale": 526.8874162536997,
+  "threshold_val95": 1.2782883201925583,
+  "params_npz": "ood\\groundnut_e5_ood_params.npz",
+  "params_npz_sha256": "c1926c8088ba9c53cf7ab37384e6ba5bcaedcf075f897c25fa6c47ce824e769a",
+  "train_samples_used": 3326
+}

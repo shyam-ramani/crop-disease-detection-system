@@ -1,0 +1,328 @@
+{
+  "cotton": {
+    "crop": "cotton",
+    "experiment": "E2",
+    "best_epoch": 10,
+    "val_macro_f1": 0.9759,
+    "test_samples": 486,
+    "total_errors": 23,
+    "accuracy": 0.9527,
+    "balanced_accuracy": 0.9577,
+    "macro_precision": 0.9631,
+    "macro_recall": 0.9577,
+    "macro_f1": 0.9587,
+    "temperature": 1.114,
+    "val_nll_raw": 0.1146,
+    "val_nll_cal": 0.1132,
+    "val_ece_raw": 0.0197,
+    "val_ece_cal": 0.0159,
+    "test_nll_raw": 0.1595,
+    "test_nll_cal": 0.1534,
+    "test_ece_raw": 0.0205,
+    "test_ece_cal": 0.0187,
+    "confused_pairs": [
+      [
+        8,
+        "bacterial_blight",
+        "healthy"
+      ],
+      [
+        3,
+        "bacterial_blight",
+        "leaf_reddening"
+      ],
+      [
+        2,
+        "verticillium_wilt",
+        "bacterial_blight"
+      ],
+      [
+        2,
+        "bacterial_blight",
+        "fusarium_wilt"
+      ],
+      [
+        1,
+        "leaf_variegation",
+        "healthy"
+      ],
+      [
+        1,
+        "leaf_reddening",
+        "leaf_hopper_jassids"
+      ],
+      [
+        1,
+        "leaf_reddening",
+        "healthy"
+      ],
+      [
+        1,
+        "leaf_hopper_jassids",
+        "curl_virus"
+      ],
+      [
+        1,
+        "fusarium_wilt",
+        "healthy"
+      ],
+      [
+        1,
+        "curl_virus",
+        "leaf_reddening"
+      ],
+      [
+        1,
+        "curl_virus",
+        "leaf_hopper_jassids"
+      ],
+      [
+        1,
+        "bacterial_blight",
+        "herbicide_growth_damage"
+      ]
+    ],
+    "per_class": [
+      {
+        "class": "alternaria_leaf_spot",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 23
+      },
+      {
+        "class": "bacterial_blight",
+        "precision": 0.9623,
+        "recall": 0.7846,
+        "f1": 0.8644,
+        "support": 65
+      },
+      {
+        "class": "curl_virus",
+        "precision": 0.9841,
+        "recall": 0.9688,
+        "f1": 0.9764,
+        "support": 64
+      },
+      {
+        "class": "fusarium_wilt",
+        "precision": 0.9583,
+        "recall": 0.9787,
+        "f1": 0.9684,
+        "support": 47
+      },
+      {
+        "class": "healthy",
+        "precision": 0.8533,
+        "recall": 1.0,
+        "f1": 0.9209,
+        "support": 64
+      },
+      {
+        "class": "herbicide_growth_damage",
+        "precision": 0.9767,
+        "recall": 1.0,
+        "f1": 0.9882,
+        "support": 42
+      },
+      {
+        "class": "leaf_hopper_jassids",
+        "precision": 0.9412,
+        "recall": 0.9697,
+        "f1": 0.9552,
+        "support": 33
+      },
+      {
+        "class": "leaf_reddening",
+        "precision": 0.9551,
+        "recall": 0.977,
+        "f1": 0.9659,
+        "support": 87
+      },
+      {
+        "class": "leaf_variegation",
+        "precision": 1.0,
+        "recall": 0.9444,
+        "f1": 0.9714,
+        "support": 18
+      },
+      {
+        "class": "verticillium_wilt",
+        "precision": 1.0,
+        "recall": 0.9535,
+        "f1": 0.9762,
+        "support": 43
+      }
+    ],
+    "classification_report": "                         precision    recall  f1-score   support\n\n   alternaria_leaf_spot     1.0000    1.0000    1.0000        23\n       bacterial_blight     0.9623    0.7846    0.8644        65\n             curl_virus     0.9841    0.9688    0.9764        64\n          fusarium_wilt     0.9583    0.9787    0.9684        47\n                healthy     0.8533    1.0000    0.9209        64\nherbicide_growth_damage     0.9767    1.0000    0.9882        42\n    leaf_hopper_jassids     0.9412    0.9697    0.9552        33\n         leaf_reddening     0.9551    0.9770    0.9659        87\n       leaf_variegation     1.0000    0.9444    0.9714        18\n      verticillium_wilt     1.0000    0.9535    0.9762        43\n\n               accuracy                         0.9527       486\n              macro avg     0.9631    0.9577    0.9587       486\n           weighted avg     0.9555    0.9527    0.9520       486\n",
+    "checkpoint_mb": 15.63,
+    "cm_png": "ml\\experiments\\e2\\outputs\\cotton\\confusion_matrix.png",
+    "curves_png": "ml\\experiments\\e2\\outputs\\cotton\\training_curves.png"
+  },
+  "groundnut": {
+    "crop": "groundnut",
+    "experiment": "E2",
+    "best_epoch": 13,
+    "val_macro_f1": 0.9244,
+    "test_samples": 715,
+    "total_errors": 64,
+    "accuracy": 0.9105,
+    "balanced_accuracy": 0.9275,
+    "macro_precision": 0.9363,
+    "macro_recall": 0.9275,
+    "macro_f1": 0.9311,
+    "temperature": 1.4858,
+    "val_nll_raw": 0.3587,
+    "val_nll_cal": 0.32,
+    "val_ece_raw": 0.0465,
+    "val_ece_cal": 0.0317,
+    "test_nll_raw": 0.2822,
+    "test_nll_cal": 0.2656,
+    "test_ece_raw": 0.0351,
+    "test_ece_cal": 0.0139,
+    "confused_pairs": [
+      [
+        24,
+        "healthy",
+        "early_leaf_spot"
+      ],
+      [
+        13,
+        "early_leaf_spot",
+        "healthy"
+      ],
+      [
+        5,
+        "alternaria_leaf_spot",
+        "leaf_spot_combined"
+      ],
+      [
+        3,
+        "leaf_spot_combined",
+        "healthy"
+      ],
+      [
+        3,
+        "late_leaf_spot",
+        "early_leaf_spot"
+      ],
+      [
+        3,
+        "early_leaf_spot",
+        "late_leaf_spot"
+      ],
+      [
+        2,
+        "rust",
+        "late_leaf_spot"
+      ],
+      [
+        2,
+        "nutrition_deficiency",
+        "late_leaf_spot"
+      ],
+      [
+        2,
+        "alternaria_leaf_spot",
+        "late_leaf_spot"
+      ],
+      [
+        1,
+        "rust",
+        "early_leaf_spot"
+      ],
+      [
+        1,
+        "nutrition_deficiency",
+        "rust"
+      ],
+      [
+        1,
+        "nutrition_deficiency",
+        "early_leaf_spot"
+      ],
+      [
+        1,
+        "leaf_spot_combined",
+        "alternaria_leaf_spot"
+      ],
+      [
+        1,
+        "late_leaf_spot",
+        "rust"
+      ],
+      [
+        1,
+        "healthy",
+        "late_leaf_spot"
+      ],
+      [
+        1,
+        "early_leaf_spot",
+        "leaf_spot_combined"
+      ]
+    ],
+    "per_class": [
+      {
+        "class": "alternaria_leaf_spot",
+        "precision": 0.9836,
+        "recall": 0.8955,
+        "f1": 0.9375,
+        "support": 67
+      },
+      {
+        "class": "early_leaf_spot",
+        "precision": 0.7986,
+        "recall": 0.8712,
+        "f1": 0.8333,
+        "support": 132
+      },
+      {
+        "class": "healthy",
+        "precision": 0.9276,
+        "recall": 0.8913,
+        "f1": 0.9091,
+        "support": 230
+      },
+      {
+        "class": "late_leaf_spot",
+        "precision": 0.9091,
+        "recall": 0.9615,
+        "f1": 0.9346,
+        "support": 104
+      },
+      {
+        "class": "leaf_spot_combined",
+        "precision": 0.9104,
+        "recall": 0.9385,
+        "f1": 0.9242,
+        "support": 65
+      },
+      {
+        "class": "nutrition_deficiency",
+        "precision": 1.0,
+        "recall": 0.92,
+        "f1": 0.9583,
+        "support": 50
+      },
+      {
+        "class": "rosette_virus",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 15
+      },
+      {
+        "class": "rust",
+        "precision": 0.9608,
+        "recall": 0.9423,
+        "f1": 0.9515,
+        "support": 52
+      }
+    ],
+    "classification_report": "                      precision    recall  f1-score   support\n\nalternaria_leaf_spot     0.9836    0.8955    0.9375        67\n     early_leaf_spot     0.7986    0.8712    0.8333       132\n             healthy     0.9276    0.8913    0.9091       230\n      late_leaf_spot     0.9091    0.9615    0.9346       104\n  leaf_spot_combined     0.9104    0.9385    0.9242        65\nnutrition_deficiency     1.0000    0.9200    0.9583        50\n       rosette_virus     1.0000    1.0000    1.0000        15\n                rust     0.9608    0.9423    0.9515        52\n\n            accuracy                         0.9105       715\n           macro avg     0.9363    0.9275    0.9311       715\n        weighted avg     0.9138    0.9105    0.9113       715\n",
+    "checkpoint_mb": 15.62,
+    "cm_png": "ml\\experiments\\e2\\outputs\\groundnut\\confusion_matrix.png",
+    "curves_png": "ml\\experiments\\e2\\outputs\\groundnut\\training_curves.png"
+  }
+}

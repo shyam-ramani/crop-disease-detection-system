@@ -1,0 +1,72 @@
+{
+  "name": "crop_leaf_gate",
+  "experiment": "E5-B2",
+  "variant": "weighted",
+  "arch": "mobilenet_v3_small",
+  "num_classes": 4,
+  "class_names": [
+    "cotton_leaf",
+    "groundnut_leaf",
+    "other_crop_leaf",
+    "non_plant"
+  ],
+  "temperature": 1.6212,
+  "abstention_threshold": 0.0,
+  "abstention_status": "CALIBRATED_ON_VAL_ONLY",
+  "checkpoint_relpath": "checkpoints\\mobilenet_v3_small_gate_weighted_best.pt",
+  "checkpoint_sha256": "ef001df63fbb7cb9ae854cdfcb0ed854532442db32822199ec31cceedf051474",
+  "preprocessing": {
+    "exif_transpose": true,
+    "color_mode": "RGB",
+    "crop_strategy": "CenterCrop",
+    "resize_short_side": 256,
+    "interpolation": "BILINEAR",
+    "crop_size": 224,
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "config_version": "calibrated_v2",
+  "abstention_margin_threshold": 0.3,
+  "calibration_val_metrics": {
+    "tau_conf": 0.0,
+    "tau_margin": 0.3,
+    "coverage": 0.9853,
+    "selective_acc": 0.9878,
+    "per_class_coverage": {
+      "cotton_leaf": 0.998,
+      "groundnut_leaf": 0.9874,
+      "other_crop_leaf": 0.9865,
+      "non_plant": 0.9325
+    },
+    "cotton_frr": 0.002,
+    "groundnut_frr": 0.014,
+    "other_crop_far": 0.0034,
+    "non_plant_target_leak": 0.0,
+    "non_plant_any_leaf_leak": 0.1288,
+    "abstain_count": 33,
+    "rejection_rate_by_source": {
+      "chilli_mendeley_resized_raw": 1.0,
+      "groundnut_mendeley_10361": 0.0197,
+      "groundnut_mendeley_1720": 0.0039,
+      "mendeley_cotton_ripon": 0.0,
+      "mendeley_sar_cld_2024": 0.0031,
+      "plantdoc": 0.9915,
+      "tomato_mendeley_khan": 1.0,
+      "tomato_mendeley_real_world": 1.0,
+      "wheat_mendeley_leaf": 1.0,
+      "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+      "wikimedia_commons:environment": 1.0,
+      "wikimedia_commons:hands_tools": 1.0,
+      "wikimedia_commons:other_objects": 1.0,
+      "wikimedia_commons:soil_ground": 1.0
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "experiment": "E5-B2",
+  "objective": "Initial 4-Class Crop/Leaf Gate (Experimental Only)",
+  "architecture": "mobilenet_v3_small",
+  "pretrained_weights": "MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+  "num_classes": 4,
+  "classes": [
+    "cotton_leaf",
+    "groundnut_leaf",
+    "other_crop_leaf",
+    "non_plant"
+  ],
+  "seed": 42,
+  "preprocessing": {
+    "exif_transpose": true,
+    "color_mode": "RGB",
+    "eval_transform": "Resize(256, BILINEAR) -> CenterCrop(224) -> ToTensor -> ImageNetNormalize",
+    "train_transform": "get_e1_train_transform()"
+  },
+  "training": {
+    "stage1_frozen_epochs": 3,
+    "stage1_lr": 0.001,
+    "stage2_finetune_max_epochs": 10,
+    "stage2_lr": 0.0002,
+    "early_stopping_patience": 4,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "scheduler": "CosineAnnealingLR(T_max=10)",
+    "batch_size": 32,
+    "variants_evaluated": [
+      "unweighted",
+      "weighted (sqrt inverse frequency)"
+    ]
+  },
+  "manifests": {
+    "gate_manifest": "ml/experiments/e5b2/data/gate_manifest.csv",
+    "stress_manifest": "ml/experiments/e5b2/data/gate_stress_manifest.csv",
+    "excluded_stress_ids": [
+      "np_00446"
+    ]
+  },
+  "reproduction_commands": [
+    "ml\\.venv\\Scripts\\python.exe ml\\experiments\\e5b2\\prepare_gate_data.py",
+    "ml\\.venv\\Scripts\\python.exe -m unittest -v ml/experiments/e5b2/test_gate_training.py",
+    "ml\\.venv\\Scripts\\python.exe ml\\experiments\\e5b2\\train_gate.py"
+  ]
+}

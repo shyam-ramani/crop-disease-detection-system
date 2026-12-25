@@ -1,0 +1,166 @@
+{
+  "crop": "groundnut",
+  "experiment": "E3B",
+  "best_epoch": 15,
+  "val_macro_f1": 0.8981,
+  "test_samples": 715,
+  "total_errors": 65,
+  "accuracy": 0.9091,
+  "balanced_accuracy": 0.9195,
+  "macro_precision": 0.9324,
+  "macro_recall": 0.9195,
+  "macro_f1": 0.9256,
+  "temperature": 1.0954,
+  "val_nll_raw": 0.3472,
+  "val_nll_cal": 0.3452,
+  "val_ece_raw": 0.0339,
+  "val_ece_cal": 0.0164,
+  "test_nll_raw": 0.271,
+  "test_nll_cal": 0.2745,
+  "test_ece_raw": 0.0177,
+  "test_ece_cal": 0.0309,
+  "confused_pairs": [
+    [
+      21,
+      "early_leaf_spot",
+      "healthy"
+    ],
+    [
+      14,
+      "healthy",
+      "early_leaf_spot"
+    ],
+    [
+      6,
+      "late_leaf_spot",
+      "early_leaf_spot"
+    ],
+    [
+      4,
+      "rust",
+      "early_leaf_spot"
+    ],
+    [
+      4,
+      "alternaria_leaf_spot",
+      "leaf_spot_combined"
+    ],
+    [
+      3,
+      "leaf_spot_combined",
+      "alternaria_leaf_spot"
+    ],
+    [
+      3,
+      "late_leaf_spot",
+      "rust"
+    ],
+    [
+      2,
+      "leaf_spot_combined",
+      "healthy"
+    ],
+    [
+      1,
+      "nutrition_deficiency",
+      "rust"
+    ],
+    [
+      1,
+      "nutrition_deficiency",
+      "late_leaf_spot"
+    ],
+    [
+      1,
+      "nutrition_deficiency",
+      "healthy"
+    ],
+    [
+      1,
+      "nutrition_deficiency",
+      "early_leaf_spot"
+    ],
+    [
+      1,
+      "leaf_spot_combined",
+      "rust"
+    ],
+    [
+      1,
+      "late_leaf_spot",
+      "nutrition_deficiency"
+    ],
+    [
+      1,
+      "healthy",
+      "late_leaf_spot"
+    ],
+    [
+      1,
+      "alternaria_leaf_spot",
+      "late_leaf_spot"
+    ]
+  ],
+  "per_class": [
+    {
+      "class": "alternaria_leaf_spot",
+      "precision": 0.9538,
+      "recall": 0.9254,
+      "f1": 0.9394,
+      "support": 67
+    },
+    {
+      "class": "early_leaf_spot",
+      "precision": 0.8162,
+      "recall": 0.8409,
+      "f1": 0.8284,
+      "support": 132
+    },
+    {
+      "class": "healthy",
+      "precision": 0.8996,
+      "recall": 0.9348,
+      "f1": 0.9168,
+      "support": 230
+    },
+    {
+      "class": "late_leaf_spot",
+      "precision": 0.9691,
+      "recall": 0.9038,
+      "f1": 0.9353,
+      "support": 104
+    },
+    {
+      "class": "leaf_spot_combined",
+      "precision": 0.9365,
+      "recall": 0.9077,
+      "f1": 0.9219,
+      "support": 65
+    },
+    {
+      "class": "nutrition_deficiency",
+      "precision": 0.9787,
+      "recall": 0.92,
+      "f1": 0.9485,
+      "support": 50
+    },
+    {
+      "class": "rosette_virus",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15
+    },
+    {
+      "class": "rust",
+      "precision": 0.9057,
+      "recall": 0.9231,
+      "f1": 0.9143,
+      "support": 52
+    }
+  ],
+  "classification_report": "                      precision    recall  f1-score   support\n\nalternaria_leaf_spot     0.9538    0.9254    0.9394        67\n     early_leaf_spot     0.8162    0.8409    0.8284       132\n             healthy     0.8996    0.9348    0.9168       230\n      late_leaf_spot     0.9691    0.9038    0.9353       104\n  leaf_spot_combined     0.9365    0.9077    0.9219        65\nnutrition_deficiency     0.9787    0.9200    0.9485        50\n       rosette_virus     1.0000    1.0000    1.0000        15\n                rust     0.9057    0.9231    0.9143        52\n\n            accuracy                         0.9091       715\n           macro avg     0.9324    0.9195    0.9256       715\n        weighted avg     0.9108    0.9091    0.9095       715\n",
+  "checkpoint_mb": 15.62,
+  "cm_png": "ml\\experiments\\e3\\outputs\\e3b_discriminative_lr\\groundnut\\confusion_matrix.png",
+  "curves_png": "ml\\experiments\\e3\\outputs\\e3b_discriminative_lr\\groundnut\\training_curves.png"
+}

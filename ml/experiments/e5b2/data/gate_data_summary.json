@@ -1,0 +1,35 @@
+{
+  "total_images": 15850,
+  "excluded_stress_samples": 1,
+  "other_crop_corrupt_skipped": 0,
+  "other_crop_exact_or_cross_dups_skipped": 104,
+  "sha256_overlap_across_splits": 0,
+  "dup_group_overlap_across_splits": 0,
+  "by_class_and_split": {
+    "cotton_leaf": {
+      "train": 2275,
+      "test": 486,
+      "val": 490
+    },
+    "groundnut_leaf": {
+      "train": 3326,
+      "val": 712,
+      "test": 715
+    },
+    "other_crop_leaf": {
+      "train": 4509,
+      "val": 886,
+      "test": 1801
+    },
+    "non_plant": {
+      "train": 325,
+      "val": 163,
+      "test": 162
+    }
+  },
+  "by_split_total": {
+    "train": 10435,
+    "test": 3164,
+    "val": 2251
+  }
+}
