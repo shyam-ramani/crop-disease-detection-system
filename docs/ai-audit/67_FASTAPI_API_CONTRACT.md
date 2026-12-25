@@ -1,0 +1,123 @@
+# E5-B6.1 FastAPI `/v2` Reliability API Contract & Test Matrix
+
+**Date:** 2026-12-25  
+**Scope:** Versioned `/v2/predict/{crop}` and `/v2/health` contracts + 16 API integration test scenarios.
+
+---
+
+## 1. Endpoints & HTTP Status Codes
+
+| Endpoint | Method | Status Codes | Purpose |
+| :--- | :---: | :--- | :--- |
+| `/predict/cotton`, `/predict/groundnut` | `POST` | `200, 400, 413, 415, 500, 503` | **Preserved v1 contract (untouched)** |
+| `/v2/predict/{crop}` (`cotton` \| `groundnut`) | `POST` | `200` (accepted OR safe pipeline rejection), `400` (empty/corrupt image), `404` (invalid `{crop}` or flag disabled), `413` (`> 10 MB`), `415` (non-JPEG/PNG/WebP), `500` (internal error), `503` (pipeline unavailable/failed init) | **New 5-stage reliability endpoint** |
+| `/health` | `GET` | `200` | Existing v1 health + optional `v2_pipeline_ready` boolean |
+
+*(Returning HTTP `200` with `success: false`, `gate_status`, and `disease_prediction: null` for business-level gate rejections distinguishes clean AI abstentions from HTTP transport/validation errors `400/413/415/503`.)*
+
+---
+
+## 2. `/v2/predict/{crop}` Request & Response Examples
+
+- **Request:** `POST /v2/predict/cotton` (`multipart/form-data`, field `file`).
+
+### 2.1 Accepted Response (`200 OK`, `status: "ACCEPTED"`)
+```json
+{
+  "success": true,
+  "crop": "cotton",
+  "gate_status": "ACCEPTED",
+  "detected_crop": "cotton_leaf",
+  "gate_confidence": 0.9961,
+  "gate_margin": 0.9932,
+  "rejection_reason": null,
+  "quality_flags": {
+    "laplacian_var": 148.21,
+    "mean_luma": 118.4,
+    "blur_min": 76.094838,
+    "luma_min": 35.0,
+    "luma_max": 225.0,
+    "passed": true
+  },
+  "disease_prediction": {
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.9412,
+    "low_confidence": false,
+    "top_3": [
+      {"class": "bacterial_blight", "confidence": 0.9412},
+      {"class": "healthy", "confidence": 0.0411},
+      {"class": "alternaria_leaf_spot", "confidence": 0.0102}
+    ],
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not disease severity or guaranteed correctness."
+  },
+  "ood_metrics": {
+    "energy_t": -3.91,
+    "mahalanobis": 2410.5,
+    "combined_score": -0.412,
+    "threshold": 1.6579,
+    "rejected": false
+  },
+  "model_versions": {
+    "quality_gate": "e5b1_v1",
+    "crop_gate": "e5b2_weighted_calibrated_v2",
+    "disease": "cotton_e3a",
+    "ood": "e5a_combined_w050"
+  },
+  "requires_expert_review": false,
+  "inference_time_ms": 26.4
+}
+```
+
+### 2.2 Rejected Response (`200 OK`, e.g. `REJECTED_UNSUPPORTED_CROP` or `REJECTED_OOD`)
+```json
+{
+  "success": false,
+  "crop": "cotton",
+  "gate_status": "REJECTED_UNSUPPORTED_CROP",
+  "detected_crop": "other_crop_leaf",
+  "gate_confidence": 0.941,
+  "gate_margin": 0.892,
+  "rejection_reason": "Detected 'other_crop_leaf' instead of expected 'cotton_leaf'.",
+  "quality_flags": {
+    "laplacian_var": 122.0,
+    "mean_luma": 114.2,
+    "blur_min": 76.094838,
+    "luma_min": 35.0,
+    "luma_max": 225.0,
+    "passed": true
+  },
+  "disease_prediction": null,
+  "ood_metrics": null,
+  "model_versions": {
+    "quality_gate": "e5b1_v1",
+    "crop_gate": "e5b2_weighted_calibrated_v2",
+    "disease": "cotton_e3a",
+    "ood": "e5a_combined_w050"
+  },
+  "requires_expert_review": true,
+  "inference_time_ms": 11.2
+}
+```
+
+---
+
+## 3. API Integration Test Scenarios (16 Scenarios)
+
+| # | Scenario | Endpoint / Setup | Expected HTTP | Expected `gate_status` / Behavior |
+| :-: | :--- | :--- | :---: | :--- |
+| 1 | v1 Cotton regression | `POST /predict/cotton` (flag `false`) | `200` | Exact existing v1 `PredictionResponse` |
+| 2 | v1 Groundnut regression | `POST /predict/groundnut` (flag `false`) | `200` | Exact existing v1 `PredictionResponse` |
+| 3 | Feature flag disabled | `POST /v2/predict/cotton` (flag `false`) | `404` / `503` | v2 disabled; zero v1 impact |
+| 4 | Valid Cotton leaf | `POST /v2/predict/cotton` (flag `true`) | `200` | `success=true`, `ACCEPTED`, `disease_prediction != null` |
+| 5 | Valid Groundnut leaf | `POST /v2/predict/groundnut` (flag `true`) | `200` | `success=true`, `ACCEPTED`, `disease_prediction != null` |
+| 6 | Unsupported crop (Tomato/Chilli/Wheat) | `POST /v2/predict/cotton` | `200` | `success=false`, `REJECTED_UNSUPPORTED_CROP`, `disease_prediction=null` |
+| 7 | Wrong target crop (Cotton on Groundnut) | `POST /v2/predict/groundnut` | `200` | `success=false`, `REJECTED_UNSUPPORTED_CROP`, `disease_prediction=null` |
+| 8 | Non-plant upload (soil / hands / sky) | `POST /v2/predict/cotton` | `200` | `success=false`, `REJECTED_NON_PLANT`, `disease_prediction=null` |
+| 9 | Blurry image | `POST /v2/predict/cotton` | `200` | `success=false`, `REJECTED_QUALITY`, `disease_prediction=null` |
+| 10 | Dark / overexposed image | `POST /v2/predict/groundnut` | `200` | `success=false`, `REJECTED_QUALITY`, `disease_prediction=null` |
+| 11 | Low gate margin (`< 0.30`) | `POST /v2/predict/cotton` (mocked probs) | `200` | `success=false`, `REJECTED_LOW_GATE_MARGIN`, `disease_prediction=null` |
+| 12 | OOD / unknown disease | `POST /v2/predict/cotton` (mocked OOD) | `200` | `success=false`, `REJECTED_OOD`, `disease_prediction=null` |
+| 13 | Corrupt / empty / unsupported file | `POST /v2/predict/cotton` | `400` / `415` | Structured HTTP error |
+| 14 | Oversized upload (`> 10 MB`) | `POST /v2/predict/cotton` | `413` | Payload too large |
+| 15 | Missing/tampered artifact at startup | `ReliabilityManager` init failure | `503` | Fails closed (`v2_ready=false`, never bypasses gates) |
+| 16 | Concurrent requests | 10 parallel `POST /v2/predict/*` calls | `200` | Event loop responsive, no race/OOM |
