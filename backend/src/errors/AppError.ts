@@ -47,6 +47,14 @@ export class AppError extends Error {
     });
   }
 
+  static unprocessableEntity(message: string, details?: unknown): AppError {
+    return new AppError(message, {
+      statusCode: 422,
+      code: ERROR_CODES.VALIDATION_ERROR,
+      details,
+    });
+  }
+
   static unauthorized(message = "Authentication required"): AppError {
     return new AppError(message, {
       statusCode: HTTP_STATUS.UNAUTHORIZED,

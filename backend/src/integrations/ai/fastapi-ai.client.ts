@@ -8,6 +8,7 @@ import {
   type AiInferenceResult,
   type AiRecommendationPayload,
   fastApiCropResponseSchema,
+  fastApiV2ResponseSchema,
 } from "./ai.types.js";
 
 export const SUPPORTED_AI_CROPS = new Set(["cotton", "groundnut"]);
@@ -93,6 +94,8 @@ export interface FastApiAiClientConfig {
   baseUrl: string;
   apiKey?: string;
   timeoutMs: number;
+  circuitBreakerThreshold?: number;
+  circuitResetMs?: number;
 }
 
 export class FastApiAiClient implements AiInferenceClient {
@@ -100,11 +103,174 @@ export class FastApiAiClient implements AiInferenceClient {
   private readonly baseUrl: string;
   private readonly apiKey?: string;
   private readonly timeoutMs: number;
+  private readonly circuitBreakerThreshold: number;
+  private readonly circuitResetMs: number;
+  private consecutiveFailures = 0;
+  private circuitOpenUntilMs = 0;
 
   constructor(config: FastApiAiClientConfig) {
     this.baseUrl = config.baseUrl.replace(/\/+$/, "");
     this.apiKey = config.apiKey;
     this.timeoutMs = config.timeoutMs;
+    this.circuitBreakerThreshold = config.circuitBreakerThreshold ?? 5;
+    this.circuitResetMs = config.circuitResetMs ?? 30_000;
+  }
+
+  private recordFailure(): void {
+    this.consecutiveFailures += 1;
+    if (this.consecutiveFailures >= this.circuitBreakerThreshold) {
+      this.circuitOpenUntilMs = Date.now() + this.circuitResetMs;
+    }
+  }
+
+  private resetCircuit(): void {
+    this.consecutiveFailures = 0;
+    this.circuitOpenUntilMs = 0;
+  }
+
+  public async predictDiseaseV2(input: AiInferenceInput): Promise<AiInferenceResult> {
+    if (Date.now() < this.circuitOpenUntilMs) {
+      throw AppError.aiServiceUnavailable(
+        "AI reliability service circuit breaker is open. Please try again shortly.",
+      );
+    }
+
+    const normalizedCrop = normalizeSupportedCrop(input.cropName);
+    if (!normalizedCrop) {
+      throw AppError.badRequest(
+        "Unsupported crop type. Supported crops for AI prediction are: cotton, groundnut.",
+      );
+    }
+
+    if (!input.imageBuffer || input.imageBuffer.length === 0) {
+      throw AppError.badRequest("Invalid image provided for AI inference.");
+    }
+
+    const start = Date.now();
+    const formData = new FormData();
+    const blob = new Blob([new Uint8Array(input.imageBuffer)], { type: input.mimeType });
+    formData.append("file", blob, input.filename);
+
+    const endpoint = `${this.baseUrl}/v2/predict/${normalizedCrop}`;
+    const headers: Record<string, string> = {};
+    if (this.apiKey) {
+      headers["X-API-Key"] = this.apiKey;
+    }
+
+    let response: Response;
+    try {
+      response = await fetch(endpoint, {
+        method: "POST",
+        headers,
+        body: formData,
+        signal: AbortSignal.timeout(this.timeoutMs),
+      });
+    } catch (error) {
+      this.recordFailure();
+      const isTimeout =
+        error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
+      if (isTimeout) {
+        throw AppError.gatewayTimeout(
+          "AI inference service timed out. Please try again later.",
+          error,
+        );
+      }
+      throw AppError.aiServiceUnavailable(
+        "AI inference service is currently unavailable. Please try again later.",
+        error,
+      );
+    }
+
+    if (!response.ok) {
+      if (response.status === 503 || response.status === 504) {
+        this.recordFailure();
+      }
+      switch (response.status) {
+        case 400:
+          throw AppError.badRequest("Invalid image provided for AI inference.");
+        case 413:
+          throw AppError.payloadTooLarge(
+            "Image exceeds the maximum file size accepted by the AI service.",
+          );
+        case 415:
+          throw AppError.unsupportedMediaType(
+            "Unsupported image format. Please upload a JPEG, PNG, or WebP image.",
+          );
+        case 503:
+          throw AppError.aiServiceUnavailable(
+            "AI reliability service is currently unavailable. Please try again later.",
+          );
+        case 504:
+          throw AppError.gatewayTimeout(
+            "AI inference service timed out. Please try again later.",
+          );
+        default:
+          throw AppError.externalService(
+            "AI reliability service failed to process the image.",
+          );
+      }
+    }
+
+    this.resetCircuit();
+
+    let jsonBody: unknown;
+    try {
+      jsonBody = await response.json();
+    } catch (error) {
+      throw AppError.externalService("AI inference service returned an invalid response.", error);
+    }
+
+    const parsed = fastApiV2ResponseSchema.safeParse(jsonBody);
+    if (!parsed.success) {
+      throw AppError.externalService("AI inference service returned a malformed v2 response.");
+    }
+
+    const data = parsed.data;
+    if (data.gate_status === "INTERNAL_ERROR") {
+      throw AppError.externalService(
+        data.rejection_reason ?? "AI reliability pipeline encountered an internal error.",
+      );
+    }
+
+    if (data.gate_status !== "ACCEPTED" || data.disease_prediction === null) {
+      throw AppError.unprocessableEntity(
+        data.rejection_reason ?? "Uploaded image was rejected by the AI reliability gate.",
+        {
+          gateStatus: data.gate_status,
+          detectedCrop: data.detected_crop ?? null,
+          requiresExpertReview: data.requires_expert_review,
+        },
+      );
+    }
+
+    const elapsedMs = Date.now() - start;
+    const pred = data.disease_prediction;
+    const cropLabel = formatLabel(data.crop);
+    const classLabel = formatLabel(pred.predicted_class);
+    const isHealthy = pred.predicted_class.toLowerCase().includes("healthy");
+    const predictedDisease = `${cropLabel} - ${classLabel}`;
+
+    return {
+      predictedDisease,
+      isHealthy,
+      confidence: pred.confidence,
+      severity: null,
+      modelName: data.model_versions.disease ?? `${data.crop}_efficientnet_b0`,
+      modelVersion: "2.0.0",
+      inferenceSource: this.source,
+      processingTimeMs:
+        data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
+      recommendations: buildCropServiceRecommendations(
+        cropLabel,
+        classLabel,
+        isHealthy,
+        pred.low_confidence,
+      ),
+      rawResponse: jsonBody as Record<string, unknown>,
+      gateStatus: data.gate_status,
+      detectedCrop: data.detected_crop ?? null,
+      requiresExpertReview: data.requires_expert_review,
+    };
   }
 
   public async predictDisease(input: AiInferenceInput): Promise<AiInferenceResult> {

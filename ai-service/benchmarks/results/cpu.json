@@ -1,0 +1,149 @@
+{
+  "environment": {
+    "device": "cpu",
+    "cpu": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "logical_cpus": 12,
+    "gpu": null,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.15.2",
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6
+  },
+  "settings": {
+    "batch_size": 1,
+    "model_input": "224x224",
+    "warmup": 10,
+    "iterations": 100,
+    "cold_runs": 3,
+    "photos": {
+      "small": "384 px side",
+      "phone": "4000x3000 (upscaled)"
+    }
+  },
+  "cold": {
+    "v1": {
+      "model_load": {
+        "iterations": 3,
+        "mean_ms": 266.71,
+        "median_ms": 271.63
+      },
+      "first_inference": {
+        "iterations": 3,
+        "mean_ms": 38.76,
+        "median_ms": 40.7
+      },
+      "process_peak_rss_mb": 380.5
+    },
+    "v2": {
+      "model_load": {
+        "iterations": 3,
+        "mean_ms": 602.4,
+        "median_ms": 621.06
+      },
+      "first_inference": {
+        "iterations": 3,
+        "mean_ms": 108.23,
+        "median_ms": 115.67
+      },
+      "process_peak_rss_mb": 416.0
+    }
+  },
+  "warm_inference": {
+    "v1_cotton": {
+      "iterations": 100,
+      "mean_ms": 68.36,
+      "median_ms": 65.9,
+      "p95_ms": 90.72
+    },
+    "v1_groundnut": {
+      "iterations": 100,
+      "mean_ms": 65.32,
+      "median_ms": 60.24,
+      "p95_ms": 83.32
+    },
+    "v2_cotton": {
+      "iterations": 100,
+      "mean_ms": 84.75,
+      "median_ms": 82.17,
+      "p95_ms": 106.99
+    },
+    "v2_groundnut": {
+      "iterations": 100,
+      "mean_ms": 86.63,
+      "median_ms": 84.49,
+      "p95_ms": 112.22
+    }
+  },
+  "preprocessing": {
+    "decode_small": {
+      "iterations": 100,
+      "mean_ms": 0.7,
+      "median_ms": 0.57,
+      "p95_ms": 1.27
+    },
+    "decode_phone": {
+      "iterations": 25,
+      "mean_ms": 157.2,
+      "median_ms": 152.45,
+      "p95_ms": 187.9
+    },
+    "v1_transform_small": {
+      "iterations": 100,
+      "mean_ms": 1.85,
+      "median_ms": 1.49,
+      "p95_ms": 4.0
+    },
+    "v2_transform_small": {
+      "iterations": 100,
+      "mean_ms": 2.35,
+      "median_ms": 1.75,
+      "p95_ms": 4.77
+    }
+  },
+  "model_versions": {
+    "v1": {
+      "cotton": "cotton_efficientnet_b0@1.0.0",
+      "groundnut": "groundnut_efficientnet_b0@1.0.0"
+    },
+    "v2": {
+      "cotton": {
+        "quality_gate": "e5b1_v1",
+        "crop_gate": "e5b2_weighted_calibrated_v2",
+        "ood": "e5a_combined_w050",
+        "disease": "cotton_e3a"
+      },
+      "groundnut": {
+        "quality_gate": "e5b1_v1",
+        "crop_gate": "e5b2_weighted_calibrated_v2",
+        "ood": "e5a_combined_w050",
+        "disease": "groundnut_e4"
+      }
+    }
+  },
+  "http_request": {
+    "v1_small": {
+      "iterations": 25,
+      "mean_ms": 87.26,
+      "median_ms": 77.39,
+      "p95_ms": 106.28
+    },
+    "v1_phone": {
+      "iterations": 25,
+      "mean_ms": 400.66,
+      "median_ms": 402.77,
+      "p95_ms": 426.37
+    },
+    "v2_small": {
+      "iterations": 25,
+      "mean_ms": 96.51,
+      "median_ms": 92.62,
+      "p95_ms": 103.81
+    },
+    "v2_phone": {
+      "iterations": 25,
+      "mean_ms": 402.8,
+      "median_ms": 392.49,
+      "p95_ms": 458.67
+    }
+  }
+}

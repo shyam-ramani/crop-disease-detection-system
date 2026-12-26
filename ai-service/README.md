@@ -1,83 +1,117 @@
-# Smart Crop Health — AI Inference Service
+# Smart Crop Health: AI Inference Service
 
-Independent FastAPI inference service exposing calibrated **EfficientNet-B0** classifiers for **Cotton** (10 classes) and **Groundnut** (8 classes), reusing `ml/inference/predictor.py`.
+FastAPI service that classifies Cotton (10 classes) and Groundnut (8 classes) leaf photos.
 
-## 1. Setup & Virtual Environment
+- **V1** (`/predict/{crop}`, always on): one EfficientNet-B0 per crop with temperature-scaled confidence.
+- **V2** (`/v2/predict/{crop}`, off by default): quality gate, crop/leaf gate, disease model and
+  out-of-distribution check. It refuses to name a disease when a stage fails.
 
-From `ai-service/`:
+Related documents: [API contract](../docs/ai-audit/67_FASTAPI_API_CONTRACT.md),
+[V1/V2 comparison, calibration, benchmarks and readiness](../docs/ai-audit/89_AI_SERVICE_PRODUCTION_READINESS.md).
+
+## 1. Setup
+
+Python 3.12 or 3.15. All commands run from `ai-service/`.
+
+| File | Use it for |
+| --- | --- |
+| `requirements.txt` | Running the service |
+| `requirements-test.txt` | Service plus tests, the `ml/experiments` unit tests and evaluation |
+| `../ml/requirements.txt` | Training and GPU work (Python 3.12, CUDA 12.4) in `ml/.venv` |
 
 ```powershell
-# Activate existing virtual environment
-.\venv\Scripts\Activate.ps1
-
-# Or create a fresh one
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+py -3.12 -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements-test.txt   # or requirements.txt
 ```
 
-## 2. Running the FastAPI Service
+```bash
+# Linux: install the CPU build of PyTorch first, or pip downloads the CUDA wheels
+python3.12 -m venv venv
+venv/bin/pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+venv/bin/pip install -r requirements-test.txt
+```
 
-From `ai-service/`:
+ML environment, from the repository root:
+
+```powershell
+py -3.12 -m venv ml\.venv
+ml\.venv\Scripts\python.exe -m pip install -r ml\requirements.txt
+```
+
+## 2. Model artifacts
+
+Trained weights are gitignored, so copy them from the team's artifact store or another machine:
+
+| Path (from the repository root) | Used by |
+| --- | --- |
+| `ml/models/{cotton,groundnut}_efficientnet_b0_best.pt` | V1 |
+| `ml/models/{cotton,groundnut}_efficientnet_b0_config.json` | V1 (also gitignored) |
+| `ml/experiments/e5b2/inference_artifacts/checkpoints/cotton_efficientnet_b0_e3a_best.pt` | V2 |
+| `ml/experiments/e5b2/inference_artifacts/checkpoints/groundnut_efficientnet_b0_e4_best.pt` | V2 |
+| `ml/experiments/e5b2/inference_artifacts/checkpoints/mobilenet_v3_small_gate_weighted_best.pt` | V2 |
+
+Every checkpoint's SHA-256 is verified at startup: V1 against [model_registry.json](model_registry.json), V2
+against its committed configs. V1 also compares class order, temperature, threshold and preprocessing with the
+registry. A mismatch disables that model with a logged reason; the service never falls back to another version.
+
+**Replacing a V1 model:** put the files in `ml/models/`, update its entry in `model_registry.json` (hash,
+version, classes, temperature) in the same reviewed change, then restart. Models load once, at startup.
+**Rolling back:** restore the previous files and registry entry, then restart.
+
+## 3. Running
 
 ```powershell
 .\venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+# with V2:
+$env:ENABLE_V2_RELIABILITY_PIPELINE = "true"
+.\venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 ```
 
-- Interactive Swagger UI: `http://localhost:8000/docs`
-- Health check: `http://localhost:8000/health`
+Settings are listed in [.env.example](.env.example). Swagger UI: `http://localhost:8000/docs`.
 
-## 3. CPU / CUDA Behavior
-
-- By default (`AI_DEVICE=auto`), `ModelManager` selects `cuda` if `torch.cuda.is_available()` else `cpu`.
-- Models are loaded **once** at application startup (`lifespan`), never per request.
-
-## 4. API Endpoints
-
-### `GET /health`
-Returns service status, per-crop model readiness, available crops, and active device.
-
-### `GET /models`
-Returns architecture, number of classes, version, and readiness for Cotton and Groundnut.
-
-### `POST /predict/cotton` & `POST /predict/groundnut`
-Accepts `multipart/form-data` (`file` field; JPEG, PNG, or WebP, max 10 MB).
-
-```bash
-curl -X POST "http://localhost:8000/predict/cotton" \
-  -F "file=@path/to/cotton_leaf.jpg"
-```
-
-Example JSON response:
-
-```json
-{
-  "success": true,
-  "crop": "cotton",
-  "predicted_class": "bacterial_blight",
-  "confidence": 0.9973,
-  "low_confidence": false,
-  "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
-  "top_3": [
-    {"class": "bacterial_blight", "confidence": 0.9973},
-    {"class": "leaf_hopper_jassids", "confidence": 0.0025},
-    {"class": "leaf_reddening", "confidence": 0.0001}
-  ],
-  "model_name": "cotton_efficientnet_b0",
-  "inference_time_ms": 24.51
-}
-```
-
-## 5. Testing
-
-From `ai-service/`:
+| Endpoint | Meaning |
+| --- | --- |
+| `GET /health` | The process is up. Always `200`; `status` may be `degraded` or `unhealthy` |
+| `GET /ready` | `200` only when every required model is loaded, otherwise `503` with a reason per crop |
+| `GET /models` | Version, classes, temperature and checkpoint hash of each V1 model |
+| `GET /v2/health` | Whether V2 is enabled and loaded |
 
 ```powershell
-.\venv\Scripts\python.exe -m pytest -v
+curl.exe -X POST "http://localhost:8000/predict/cotton" -F "file=@tests/fixtures/cotton_leaf.jpg"
+```
+
+Log lines carry a `request_id`, which is also returned as `X-Request-ID`. Image contents are never logged.
+
+## 4. Testing
+
+```powershell
+.\venv\Scripts\python.exe -m pytest -ra
+```
+
+There are two tiers, and neither needs a dataset:
+
+- **Most tests** run from a clean checkout. They use generated images and *untrained* models in the real file
+  format, so they check pipeline behaviour, not accuracy.
+- **`trained_weights` tests** use the real checkpoints and three committed CC BY 4.0 photos. Without the weights
+  they are skipped as `BLOCKED`. Before a release, make that a failure instead:
+
+```powershell
+$env:AI_REQUIRE_TRAINED_WEIGHTS = "1"; .\venv\Scripts\python.exe -m pytest -ra
+```
+
+Two platform skips are expected on a typical Windows PC: the symlink test needs Developer Mode or elevation,
+and the CPU/GPU agreement test needs a CUDA build of PyTorch.
+
+## 5. Benchmark and evaluation
+
+```powershell
+.\venv\Scripts\python.exe benchmarks\benchmark_inference.py --device cpu
+..\ml\.venv\Scripts\python.exe benchmarks\benchmark_inference.py --device cuda
+.\venv\Scripts\python.exe ..\ml\evaluation\compare_v1_v2.py   # needs the local datasets
 ```
 
 ## 6. Troubleshooting
 
-- **503 Model Unavailable:** Verify `ml/models/cotton_efficientnet_b0_best.pt` and `groundnut_efficientnet_b0_best.pt` exist.
-- **415 Unsupported Media Type:** Only actual JPEG, PNG, and WebP image bytes are accepted.
-- **413 Content Too Large:** Upload exceeds `MAX_UPLOAD_BYTES` (default 10 MB).
+- **`/ready` returns 503, "Model artifact is missing."** See section 2.
+- **"Model artifact failed verification or loading."** The file differs from the registry. The log names the field.
+- **V2 enabled but not ready:** look for `Failed to initialize V2 reliability pipeline` in the log.

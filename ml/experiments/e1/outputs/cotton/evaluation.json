@@ -1,0 +1,97 @@
+{
+  "crop": "cotton",
+  "experiment": "E1",
+  "best_epoch": 12,
+  "val_macro_f1": 0.969,
+  "test_samples": 486,
+  "accuracy": 0.963,
+  "balanced_accuracy": 0.9673,
+  "macro_precision": 0.9685,
+  "macro_recall": 0.9673,
+  "macro_f1": 0.9676,
+  "temperature": 1.0225,
+  "val_nll_raw": 0.1001,
+  "val_nll_cal": 0.1001,
+  "val_ece_raw": 0.0106,
+  "val_ece_cal": 0.0132,
+  "test_nll_raw": 0.1098,
+  "test_nll_cal": 0.1096,
+  "test_ece_raw": 0.0116,
+  "test_ece_cal": 0.0135,
+  "per_class": [
+    {
+      "class": "alternaria_leaf_spot",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 23
+    },
+    {
+      "class": "bacterial_blight",
+      "precision": 0.9206,
+      "recall": 0.8923,
+      "f1": 0.9062,
+      "support": 65
+    },
+    {
+      "class": "curl_virus",
+      "precision": 0.9841,
+      "recall": 0.9688,
+      "f1": 0.9764,
+      "support": 64
+    },
+    {
+      "class": "fusarium_wilt",
+      "precision": 0.9583,
+      "recall": 0.9787,
+      "f1": 0.9684,
+      "support": 47
+    },
+    {
+      "class": "healthy",
+      "precision": 0.9275,
+      "recall": 1.0,
+      "f1": 0.9624,
+      "support": 64
+    },
+    {
+      "class": "herbicide_growth_damage",
+      "precision": 0.9767,
+      "recall": 1.0,
+      "f1": 0.9882,
+      "support": 42
+    },
+    {
+      "class": "leaf_hopper_jassids",
+      "precision": 0.9412,
+      "recall": 0.9697,
+      "f1": 0.9552,
+      "support": 33
+    },
+    {
+      "class": "leaf_reddening",
+      "precision": 0.9762,
+      "recall": 0.9425,
+      "f1": 0.9591,
+      "support": 87
+    },
+    {
+      "class": "leaf_variegation",
+      "precision": 1.0,
+      "recall": 0.9444,
+      "f1": 0.9714,
+      "support": 18
+    },
+    {
+      "class": "verticillium_wilt",
+      "precision": 1.0,
+      "recall": 0.9767,
+      "f1": 0.9882,
+      "support": 43
+    }
+  ],
+  "classification_report": "                         precision    recall  f1-score   support\n\n   alternaria_leaf_spot     1.0000    1.0000    1.0000        23\n       bacterial_blight     0.9206    0.8923    0.9062        65\n             curl_virus     0.9841    0.9688    0.9764        64\n          fusarium_wilt     0.9583    0.9787    0.9684        47\n                healthy     0.9275    1.0000    0.9624        64\nherbicide_growth_damage     0.9767    1.0000    0.9882        42\n    leaf_hopper_jassids     0.9412    0.9697    0.9552        33\n         leaf_reddening     0.9762    0.9425    0.9591        87\n       leaf_variegation     1.0000    0.9444    0.9714        18\n      verticillium_wilt     1.0000    0.9767    0.9882        43\n\n               accuracy                         0.9630       486\n              macro avg     0.9685    0.9673    0.9676       486\n           weighted avg     0.9635    0.9630    0.9629       486\n",
+  "checkpoint_mb": 15.63,
+  "cm_png": "ml\\experiments\\e1\\outputs\\cotton\\confusion_matrix.png",
+  "curves_png": "ml\\experiments\\e1\\outputs\\cotton\\training_curves.png"
+}

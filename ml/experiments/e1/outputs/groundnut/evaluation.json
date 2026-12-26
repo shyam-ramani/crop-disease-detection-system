@@ -1,0 +1,83 @@
+{
+  "crop": "groundnut",
+  "experiment": "E1",
+  "best_epoch": 15,
+  "val_macro_f1": 0.9261,
+  "test_samples": 715,
+  "accuracy": 0.9217,
+  "balanced_accuracy": 0.9315,
+  "macro_precision": 0.9446,
+  "macro_recall": 0.9315,
+  "macro_f1": 0.9375,
+  "temperature": 1.5487,
+  "val_nll_raw": 0.3202,
+  "val_nll_cal": 0.2785,
+  "val_ece_raw": 0.0594,
+  "val_ece_cal": 0.0319,
+  "test_nll_raw": 0.2463,
+  "test_nll_cal": 0.227,
+  "test_ece_raw": 0.0351,
+  "test_ece_cal": 0.0177,
+  "per_class": [
+    {
+      "class": "alternaria_leaf_spot",
+      "precision": 1.0,
+      "recall": 0.9104,
+      "f1": 0.9531,
+      "support": 67
+    },
+    {
+      "class": "early_leaf_spot",
+      "precision": 0.8358,
+      "recall": 0.8485,
+      "f1": 0.8421,
+      "support": 132
+    },
+    {
+      "class": "healthy",
+      "precision": 0.9076,
+      "recall": 0.9391,
+      "f1": 0.9231,
+      "support": 230
+    },
+    {
+      "class": "late_leaf_spot",
+      "precision": 0.9703,
+      "recall": 0.9423,
+      "f1": 0.9561,
+      "support": 104
+    },
+    {
+      "class": "leaf_spot_combined",
+      "precision": 0.9403,
+      "recall": 0.9692,
+      "f1": 0.9545,
+      "support": 65
+    },
+    {
+      "class": "nutrition_deficiency",
+      "precision": 0.9783,
+      "recall": 0.9,
+      "f1": 0.9375,
+      "support": 50
+    },
+    {
+      "class": "rosette_virus",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15
+    },
+    {
+      "class": "rust",
+      "precision": 0.9245,
+      "recall": 0.9423,
+      "f1": 0.9333,
+      "support": 52
+    }
+  ],
+  "classification_report": "                      precision    recall  f1-score   support\n\nalternaria_leaf_spot     1.0000    0.9104    0.9531        67\n     early_leaf_spot     0.8358    0.8485    0.8421       132\n             healthy     0.9076    0.9391    0.9231       230\n      late_leaf_spot     0.9703    0.9423    0.9561       104\n  leaf_spot_combined     0.9403    0.9692    0.9545        65\nnutrition_deficiency     0.9783    0.9000    0.9375        50\n       rosette_virus     1.0000    1.0000    1.0000        15\n                rust     0.9245    0.9423    0.9333        52\n\n            accuracy                         0.9217       715\n           macro avg     0.9446    0.9315    0.9375       715\n        weighted avg     0.9232    0.9217    0.9220       715\n",
+  "checkpoint_mb": 15.62,
+  "cm_png": "ml\\experiments\\e1\\outputs\\groundnut\\confusion_matrix.png",
+  "curves_png": "ml\\experiments\\e1\\outputs\\groundnut\\training_curves.png"
+}

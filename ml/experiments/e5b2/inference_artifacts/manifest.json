@@ -1,0 +1,77 @@
+{
+  "experiment": "E5-B5",
+  "source_checkpoints": {
+    "cotton_e3a": {
+      "source_path": "ml\\experiments\\e3\\outputs\\e3a_label_smoothing\\cotton\\cotton_efficientnet_b0_e3a_best.pt",
+      "exported_path": "ml\\experiments\\e5b2\\inference_artifacts\\checkpoints\\cotton_efficientnet_b0_e3a_best.pt",
+      "sha256": "a9ce83b1f8b1a8fb10178ddc77c2e7ed21c2380fa8c69de618a5198455f22a6f"
+    },
+    "groundnut_e4": {
+      "source_path": "ml\\experiments\\e4\\outputs\\groundnut\\groundnut_efficientnet_b0_e4_best.pt",
+      "exported_path": "ml\\experiments\\e5b2\\inference_artifacts\\checkpoints\\groundnut_efficientnet_b0_e4_best.pt",
+      "sha256": "9ab0cf2c62f4c76d2099ad2f0a461c96f1ac38446d323ca770d00b20570ce5ce"
+    },
+    "crop_gate_e5b2_weighted": {
+      "source_path": "ml\\experiments\\e5b2\\outputs\\weighted\\mobilenet_v3_small_gate_weighted_best.pt",
+      "exported_path": "ml\\experiments\\e5b2\\inference_artifacts\\checkpoints\\mobilenet_v3_small_gate_weighted_best.pt",
+      "sha256": "ef001df63fbb7cb9ae854cdfcb0ed854532442db32822199ec31cceedf051474"
+    }
+  },
+  "exported_files": [
+    {
+      "relpath": "checkpoints/cotton_efficientnet_b0_e3a_best.pt",
+      "bytes": 16390914,
+      "sha256": "a9ce83b1f8b1a8fb10178ddc77c2e7ed21c2380fa8c69de618a5198455f22a6f"
+    },
+    {
+      "relpath": "checkpoints/groundnut_efficientnet_b0_e4_best.pt",
+      "bytes": 16381274,
+      "sha256": "9ab0cf2c62f4c76d2099ad2f0a461c96f1ac38446d323ca770d00b20570ce5ce"
+    },
+    {
+      "relpath": "checkpoints/mobilenet_v3_small_gate_weighted_best.pt",
+      "bytes": 6229018,
+      "sha256": "ef001df63fbb7cb9ae854cdfcb0ed854532442db32822199ec31cceedf051474"
+    },
+    {
+      "relpath": "configs/cotton_e3a_config.json",
+      "bytes": 954,
+      "sha256": "7db6c387aa104569eae7b96f55129d5ea123c33212d9bf4a3590ee40dc16f45a"
+    },
+    {
+      "relpath": "configs/crop_gate_e5b2_config.json",
+      "bytes": 907,
+      "sha256": "b46de296f5bcb2efe128c821ad14193e22b40176d7e3d1403fde9b96d71dcd96"
+    },
+    {
+      "relpath": "configs/groundnut_e4_config.json",
+      "bytes": 894,
+      "sha256": "7f228934bb1f90714bf6dd5d533fa69693fd2bbe42cb9c74059320a2cad978ce"
+    },
+    {
+      "relpath": "configs/quality_gate_e5b1_config.json",
+      "bytes": 646,
+      "sha256": "1db3cee93dfcfb9004f15fd8d262766855e3ae4e8533ad70057cc18e6b577daa"
+    },
+    {
+      "relpath": "ood/cotton_e5_ood_config.json",
+      "bytes": 514,
+      "sha256": "dc79b438a4cdf4fbbdc7a399081a773d3a55073543aec9d009c49f5a27722f16"
+    },
+    {
+      "relpath": "ood/cotton_e5_ood_params.npz",
+      "bytes": 13210134,
+      "sha256": "9451dbd88ba017dc93dde8d29746380abab2a63d3d1dfbffc7b4c889781cb052"
+    },
+    {
+      "relpath": "ood/groundnut_e5_ood_config.json",
+      "bytes": 522,
+      "sha256": "a811928d5faab8b8fa44c40001db02cd151ba7f7cf2b3a0387e1eea15118e835"
+    },
+    {
+      "relpath": "ood/groundnut_e5_ood_params.npz",
+      "bytes": 13189654,
+      "sha256": "c1926c8088ba9c53cf7ab37384e6ba5bcaedcf075f897c25fa6c47ce824e769a"
+    }
+  ]
+}

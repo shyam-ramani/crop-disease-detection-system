@@ -305,9 +305,7 @@ export function HistoryPage() {
                                   : "neutral"
                             }
                           >
-                            {item.isHealthy
-                              ? "Healthy"
-                              : item.severity || "Undetermined"}
+                            {item.isHealthy ? "Healthy" : (item.severity ?? "Unavailable")}
                           </StatusBadge>
                         </td>
                         <td>{Math.round((item.confidence ?? 0) * 100)}%</td>
@@ -389,7 +387,7 @@ export function HistoryPage() {
                   <StatusBadge
                     variant={getSeverityVariant(selectedPrediction.severity)}
                   >
-                    Severity: {selectedPrediction.severity || "Undetermined"}
+                    {selectedPrediction.severity ?? "Unavailable"}
                   </StatusBadge>
                 </div>
               </div>

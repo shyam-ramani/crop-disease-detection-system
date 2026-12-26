@@ -1,0 +1,78 @@
+{
+  "experiment": "E3A",
+  "description": "Label smoothing (0.05) only",
+  "crop": "groundnut",
+  "arch": "efficientnet_b0",
+  "pretrained_weights": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+  "seed": 42,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce GTX 1650",
+  "torch_version": "2.6.0+cu124",
+  "manifest_path": "ml\\experiments\\e1\\data\\groundnut\\metadata.csv",
+  "manifest_sha256": "b7f650084267fd1b20fbe06b75696744602c7f04fe20a7cded54542da5ddc36a",
+  "num_classes": 8,
+  "class_names": [
+    "alternaria_leaf_spot",
+    "early_leaf_spot",
+    "healthy",
+    "late_leaf_spot",
+    "leaf_spot_combined",
+    "nutrition_deficiency",
+    "rosette_virus",
+    "rust"
+  ],
+  "class_weights": [
+    0.9336,
+    0.6644,
+    0.5058,
+    0.7535,
+    0.952,
+    1.0909,
+    2.0364,
+    1.0635
+  ],
+  "label_smoothing": 0.05,
+  "batch_size": 32,
+  "num_workers": 2,
+  "stage1_epochs": 4,
+  "stage2_epochs": 12,
+  "patience": 4,
+  "optimizer": "AdamW",
+  "stage1_lr": 0.001,
+  "stage2_backbone_lr": 0.0002,
+  "stage2_head_lr": 0.0002,
+  "weight_decay": 0.0001,
+  "scheduler": "CosineAnnealingLR(T_max=stage2_epochs)",
+  "train_samples": 3326,
+  "val_samples": 712,
+  "test_samples": 715,
+  "preprocessing": {
+    "exif_transpose": true,
+    "exif_transpose_applied_once": true,
+    "color_mode": "RGB",
+    "resize_short_side": 256,
+    "resize_interpolation": "BILINEAR",
+    "crop_strategy": "CenterCrop",
+    "crop_size": 224,
+    "normalization_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalization_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "static_offline_augmentation": false,
+    "train_online_augmentation": [
+      "RandomHorizontalFlip(p=0.5)",
+      "ReflectRotate(max_degrees=10.0, padding_mode='reflect', interpolation='BILINEAR')"
+    ],
+    "val_test_augmentation": []
+  },
+  "best_epoch": 15,
+  "best_val_macro_f1": 0.9232,
+  "epochs_run": 16,
+  "elapsed_sec": 2803.62
+}

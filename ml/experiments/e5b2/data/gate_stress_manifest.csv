@@ -1,0 +1,2 @@
+gate_class,split,source_dataset,license,sha256,dhash_hex,dup_group_id,author_group,image_path,image_id,quality_stress_flag
+non_plant,train,wikimedia_commons:environment,CC0,8276f21beddd476d06d0f6ef690f5e4226549adcf9cc03f2e7dad75d32d0d239,67f7fa6cee1803b3,np_grp_00446,wm_c29b3fe215,ml\experiments\e5b2\data\splits\train\non_plant\environment\environment_0446_8276f21b.jpg,np_00446,blurry_candidate

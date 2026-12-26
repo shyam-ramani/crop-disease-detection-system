@@ -7,8 +7,9 @@ from typing import Dict, List, Optional, Union
 
 import torch
 import torch.nn as nn
-from PIL import Image
+from PIL import Image, ImageOps
 from torchvision import models, transforms
+from torchvision.transforms import InterpolationMode
 
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]
@@ -49,7 +50,7 @@ class CropDiseasePredictor:
         else:
             self.device = torch.device(device)
 
-        ckpt = torch.load(self.checkpoint_path, map_location=self.device, weights_only=False)
+        ckpt = torch.load(self.checkpoint_path, map_location=self.device, weights_only=True)
         if ckpt.get("class_names") != self.class_names:
             raise ValueError("Checkpoint class_names do not match config class_names.")
 
@@ -57,18 +58,29 @@ class CropDiseasePredictor:
         self.model.load_state_dict(ckpt["model_state_dict"])
         self.model.eval()
 
-        self.transform = transforms.Compose([
-            transforms.Resize(DEFAULT_INPUT_SIZE),
-            transforms.ToTensor(),
-            transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
-        ])
+        prep_cfg = self.config.get("preprocessing")
+        if isinstance(prep_cfg, dict) and prep_cfg.get("crop_strategy") == "CenterCrop":
+            short_side = int(prep_cfg.get("resize_short_side", 256))
+            crop_size = int(prep_cfg.get("crop_size", 224))
+            self.transform = transforms.Compose([
+                transforms.Resize(short_side, interpolation=InterpolationMode.BILINEAR),
+                transforms.CenterCrop(crop_size),
+                transforms.ToTensor(),
+                transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
+            ])
+        else:
+            self.transform = transforms.Compose([
+                transforms.Resize(DEFAULT_INPUT_SIZE),
+                transforms.ToTensor(),
+                transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
+            ])
 
     def _prepare_image(self, image_or_path: Union[str, Path, Image.Image]) -> Image.Image:
         if isinstance(image_or_path, (str, Path)):
             with Image.open(image_or_path) as im:
-                return im.convert("RGB")
+                return ImageOps.exif_transpose(im).convert("RGB")
         if isinstance(image_or_path, Image.Image):
-            return image_or_path.convert("RGB")
+            return ImageOps.exif_transpose(image_or_path).convert("RGB")
         raise TypeError("Expected a PIL.Image.Image or a file path (str/Path).")
 
     def predict(
@@ -85,6 +97,7 @@ class CropDiseasePredictor:
             logits = self.model(tensor)
             temp = self.temperature if use_temperature else 1.0
             probs = torch.softmax(logits / max(1e-6, temp), dim=1).squeeze(0)
+            raw_probs = torch.softmax(logits, dim=1).squeeze(0)
 
         k = min(top_k, len(self.class_names))
         top_probs, top_idxs = torch.topk(probs, k=k)
@@ -101,6 +114,7 @@ class CropDiseasePredictor:
             "crop": self.crop,
             "predicted_class": best["class"],
             "confidence": best["confidence"],
+            "raw_confidence": round(float(raw_probs[top_idxs[0]]), 4),
             "low_confidence": best["confidence"] < self.low_confidence_threshold,
             "temperature": round(temp, 4),
             "top_3": top_predictions,

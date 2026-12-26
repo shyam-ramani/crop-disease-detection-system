@@ -48,6 +48,9 @@ class _MockManager:
     def get_predictor(self, crop: str):
         return self.predictors.get(crop)
 
+    def model_version(self, crop: str):
+        return "1.0.0"
+
     def available_crops(self):
         return sorted(self.predictors.keys())
 
@@ -143,3 +146,18 @@ def test_model_unavailable_returns_503():
     client = TestClient(app)
     r = client.post("/predict/cotton", files={"file": ("leaf.jpg", _make_image_bytes(), "image/jpeg")})
     assert r.status_code == 503
+
+
+def test_ready_endpoint():
+    app.state.model_manager = _MockManager(cotton_ok=True, groundnut_ok=True)
+    client = TestClient(app)
+    r_ok = client.get("/ready")
+    assert r_ok.status_code == 200
+    assert r_ok.json()["ready"] is True
+    assert r_ok.json()["status"] == "ready"
+
+    app.state.model_manager = _MockManager(cotton_ok=False, groundnut_ok=True)
+    r_not = client.get("/ready")
+    assert r_not.status_code == 503
+    assert r_not.json()["ready"] is False
+    assert r_not.json()["status"] == "not_ready"

@@ -1,0 +1,2128 @@
+{
+  "cotton": {
+    "crop": "cotton",
+    "selected_covariance": "diag_0.01",
+    "quality_gate_224": {
+      "resolution": "224x224",
+      "luma_bounds": [
+        35.0,
+        225.0
+      ],
+      "val_selected_best_blur_metric_at_p2": "laplacian_var",
+      "clean_test_samples": 486,
+      "poor_quality_test_samples": 120,
+      "metrics": {
+        "laplacian_var": {
+          "val_p2_blur_rejection_rate": 1.0,
+          "test_blur_vs_clean_auroc": 1.0,
+          "operating_points": {
+            "val_p1": {
+              "threshold": 54.064004,
+              "clean_id_blur_frr": 0.0041,
+              "blur_rejection_rate": 1.0,
+              "combined_gate_clean_id_frr": 0.0041,
+              "combined_gate_pq_rejection_rate": 0.9833,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 0.95
+            },
+            "val_p2": {
+              "threshold": 76.094838,
+              "clean_id_blur_frr": 0.0144,
+              "blur_rejection_rate": 1.0,
+              "combined_gate_clean_id_frr": 0.0144,
+              "combined_gate_pq_rejection_rate": 0.9833,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 0.95
+            },
+            "val_p5": {
+              "threshold": 95.190252,
+              "clean_id_blur_frr": 0.0329,
+              "blur_rejection_rate": 1.0,
+              "combined_gate_clean_id_frr": 0.0329,
+              "combined_gate_pq_rejection_rate": 0.9833,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 0.95
+            }
+          }
+        },
+        "tenengrad": {
+          "val_p2_blur_rejection_rate": 0.7,
+          "test_blur_vs_clean_auroc": 0.9827,
+          "operating_points": {
+            "val_p1": {
+              "threshold": 1672.939306,
+              "clean_id_blur_frr": 0.0041,
+              "blur_rejection_rate": 0.7,
+              "combined_gate_clean_id_frr": 0.0041,
+              "combined_gate_pq_rejection_rate": 0.8833,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 0.95
+            },
+            "val_p2": {
+              "threshold": 1848.264447,
+              "clean_id_blur_frr": 0.0082,
+              "blur_rejection_rate": 0.75,
+              "combined_gate_clean_id_frr": 0.0082,
+              "combined_gate_pq_rejection_rate": 0.9,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 0.95
+            },
+            "val_p5": {
+              "threshold": 2354.740262,
+              "clean_id_blur_frr": 0.0288,
+              "blur_rejection_rate": 0.875,
+              "combined_gate_clean_id_frr": 0.0288,
+              "combined_gate_pq_rejection_rate": 0.9417,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 0.95
+            }
+          }
+        },
+        "fft_hf_ratio": {
+          "val_p2_blur_rejection_rate": 0.275,
+          "test_blur_vs_clean_auroc": 0.8198,
+          "operating_points": {
+            "val_p1": {
+              "threshold": 0.027925,
+              "clean_id_blur_frr": 0.0062,
+              "blur_rejection_rate": 0.425,
+              "combined_gate_clean_id_frr": 0.0062,
+              "combined_gate_pq_rejection_rate": 0.7917,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 0.95
+            },
+            "val_p2": {
+              "threshold": 0.030524,
+              "clean_id_blur_frr": 0.0144,
+              "blur_rejection_rate": 0.45,
+              "combined_gate_clean_id_frr": 0.0144,
+              "combined_gate_pq_rejection_rate": 0.8,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 0.95
+            },
+            "val_p5": {
+              "threshold": 0.034248,
+              "clean_id_blur_frr": 0.0391,
+              "blur_rejection_rate": 0.5,
+              "combined_gate_clean_id_frr": 0.0391,
+              "combined_gate_pq_rejection_rate": 0.8167,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 0.95
+            }
+          }
+        }
+      }
+    },
+    "fusion_calibration": {
+      "zscore": {
+        "norm_mode": "zscore",
+        "cv_auroc_by_w": {
+          "0.25": 0.9385,
+          "0.5": 0.9539,
+          "0.75": 0.9527
+        },
+        "selected_w": 0.5,
+        "e_center": -3.627409553527832,
+        "e_scale": 1.1545007228851318,
+        "m_center": 2943.445379733427,
+        "m_scale": 995.614636186537,
+        "threshold_val95": 1.6579386280412005
+      },
+      "robust": {
+        "norm_mode": "robust",
+        "cv_auroc_by_w": {
+          "0.25": 0.938,
+          "0.5": 0.9537,
+          "0.75": 0.9529
+        },
+        "selected_w": 0.5,
+        "e_center": -3.764163780212402,
+        "e_scale": 1.6001721620559692,
+        "m_center": 2815.1836812265055,
+        "m_scale": 1361.539384408136,
+        "threshold_val95": 1.293947380775861
+      }
+    },
+    "detectors": {
+      "MSP": {
+        "threshold_val95": 0.1742,
+        "overall": {
+          "auroc": 0.9533,
+          "aupr_ood": 0.9198,
+          "fpr_at_95tpr": 0.1749,
+          "ood_det_at_95id_ret": 0.7702,
+          "id_false_rejection_rate": 0.0617,
+          "ood_detection_rate": 0.7857
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9671,
+          "unfiltered_macro_f1": 0.9713,
+          "coverage": 0.9383,
+          "selective_acc": 0.9868,
+          "selective_macro_f1": 0.9874,
+          "aurc": 0.0039
+        },
+        "by_crop": {
+          "chilli": {
+            "auroc": 0.9359,
+            "aupr_ood": 0.6999,
+            "fpr_at_95tpr": 0.214,
+            "ood_det_at_95id_ret": 0.7531,
+            "id_false_rejection_rate": 0.0617,
+            "ood_detection_rate": 0.7531,
+            "n_ood": 81
+          },
+          "plantdoc_other": {
+            "auroc": 0.947,
+            "aupr_ood": 0.7459,
+            "fpr_at_95tpr": 0.1872,
+            "ood_det_at_95id_ret": 0.75,
+            "id_false_rejection_rate": 0.0617,
+            "ood_detection_rate": 0.775,
+            "n_ood": 80
+          },
+          "tomato": {
+            "auroc": 0.9494,
+            "aupr_ood": 0.7117,
+            "fpr_at_95tpr": 0.1296,
+            "ood_det_at_95id_ret": 0.6667,
+            "id_false_rejection_rate": 0.0617,
+            "ood_detection_rate": 0.6914,
+            "n_ood": 81
+          },
+          "wheat": {
+            "auroc": 0.9811,
+            "aupr_ood": 0.8795,
+            "fpr_at_95tpr": 0.0823,
+            "ood_det_at_95id_ret": 0.9125,
+            "id_false_rejection_rate": 0.0617,
+            "ood_detection_rate": 0.925,
+            "n_ood": 80
+          }
+        },
+        "by_source": {
+          "chilli_mendeley_cropped": {
+            "auroc": 0.943,
+            "aupr_ood": 0.2768,
+            "fpr_at_95tpr": 0.1193,
+            "ood_det_at_95id_ret": 0.625,
+            "id_false_rejection_rate": 0.0617,
+            "ood_detection_rate": 0.625,
+            "n_ood": 16
+          },
+          "chilli_mendeley_resized_raw": {
+            "auroc": 0.9342,
+            "aupr_ood": 0.6754,
+            "fpr_at_95tpr": 0.214,
+            "ood_det_at_95id_ret": 0.7846,
+            "id_false_rejection_rate": 0.0617,
+            "ood_detection_rate": 0.7846,
+            "n_ood": 65
+          },
+          "plantdoc": {
+            "auroc": 0.947,
+            "aupr_ood": 0.7459,
+            "fpr_at_95tpr": 0.1872,
+            "ood_det_at_95id_ret": 0.75,
+            "id_false_rejection_rate": 0.0617,
+            "ood_detection_rate": 0.775,
+            "n_ood": 80
+          },
+          "tomato_mendeley_khan": {
+            "auroc": 0.9511,
+            "aupr_ood": 0.3088,
+            "fpr_at_95tpr": 0.1173,
+            "ood_det_at_95id_ret": 0.7778,
+            "id_false_rejection_rate": 0.0617,
+            "ood_detection_rate": 0.7778,
+            "n_ood": 9
+          },
+          "tomato_mendeley_real_world": {
+            "auroc": 0.9492,
+            "aupr_ood": 0.687,
+            "fpr_at_95tpr": 0.1235,
+            "ood_det_at_95id_ret": 0.6528,
+            "id_false_rejection_rate": 0.0617,
+            "ood_detection_rate": 0.6806,
+            "n_ood": 72
+          },
+          "wheat_mendeley_leaf": {
+            "auroc": 0.9684,
+            "aupr_ood": 0.6527,
+            "fpr_at_95tpr": 0.0967,
+            "ood_det_at_95id_ret": 0.8333,
+            "id_false_rejection_rate": 0.0617,
+            "ood_detection_rate": 0.8571,
+            "n_ood": 42
+          },
+          "wheat_mendeley_nitrogen_leaf_rust": {
+            "auroc": 0.9952,
+            "aupr_ood": 0.9218,
+            "fpr_at_95tpr": 0.0103,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0617,
+            "ood_detection_rate": 1.0,
+            "n_ood": 38
+          }
+        }
+      },
+      "Energy_T": {
+        "threshold_val95": -1.6256,
+        "overall": {
+          "auroc": 0.9346,
+          "aupr_ood": 0.8907,
+          "fpr_at_95tpr": 0.2366,
+          "ood_det_at_95id_ret": 0.6304,
+          "id_false_rejection_rate": 0.0453,
+          "ood_detection_rate": 0.5932
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9671,
+          "unfiltered_macro_f1": 0.9713,
+          "coverage": 0.9547,
+          "selective_acc": 0.9849,
+          "selective_macro_f1": 0.9868,
+          "aurc": 0.0043
+        },
+        "by_crop": {
+          "chilli": {
+            "auroc": 0.9276,
+            "aupr_ood": 0.7189,
+            "fpr_at_95tpr": 0.2675,
+            "ood_det_at_95id_ret": 0.7037,
+            "id_false_rejection_rate": 0.0453,
+            "ood_detection_rate": 0.679,
+            "n_ood": 81
+          },
+          "plantdoc_other": {
+            "auroc": 0.9288,
+            "aupr_ood": 0.743,
+            "fpr_at_95tpr": 0.284,
+            "ood_det_at_95id_ret": 0.65,
+            "id_false_rejection_rate": 0.0453,
+            "ood_detection_rate": 0.6375,
+            "n_ood": 80
+          },
+          "tomato": {
+            "auroc": 0.9285,
+            "aupr_ood": 0.684,
+            "fpr_at_95tpr": 0.2263,
+            "ood_det_at_95id_ret": 0.5432,
+            "id_false_rejection_rate": 0.0453,
+            "ood_detection_rate": 0.5309,
+            "n_ood": 81
+          },
+          "wheat": {
+            "auroc": 0.9538,
+            "aupr_ood": 0.6287,
+            "fpr_at_95tpr": 0.1091,
+            "ood_det_at_95id_ret": 0.625,
+            "id_false_rejection_rate": 0.0453,
+            "ood_detection_rate": 0.525,
+            "n_ood": 80
+          }
+        },
+        "by_source": {
+          "chilli_mendeley_cropped": {
+            "auroc": 0.9573,
+            "aupr_ood": 0.4228,
+            "fpr_at_95tpr": 0.1379,
+            "ood_det_at_95id_ret": 0.75,
+            "id_false_rejection_rate": 0.0453,
+            "ood_detection_rate": 0.75,
+            "n_ood": 16
+          },
+          "chilli_mendeley_resized_raw": {
+            "auroc": 0.9203,
+            "aupr_ood": 0.6766,
+            "fpr_at_95tpr": 0.4259,
+            "ood_det_at_95id_ret": 0.6923,
+            "id_false_rejection_rate": 0.0453,
+            "ood_detection_rate": 0.6615,
+            "n_ood": 65
+          },
+          "plantdoc": {
+            "auroc": 0.9288,
+            "aupr_ood": 0.743,
+            "fpr_at_95tpr": 0.284,
+            "ood_det_at_95id_ret": 0.65,
+            "id_false_rejection_rate": 0.0453,
+            "ood_detection_rate": 0.6375,
+            "n_ood": 80
+          },
+          "tomato_mendeley_khan": {
+            "auroc": 0.9456,
+            "aupr_ood": 0.4717,
+            "fpr_at_95tpr": 0.2078,
+            "ood_det_at_95id_ret": 0.7778,
+            "id_false_rejection_rate": 0.0453,
+            "ood_detection_rate": 0.7778,
+            "n_ood": 9
+          },
+          "tomato_mendeley_real_world": {
+            "auroc": 0.9264,
+            "aupr_ood": 0.6447,
+            "fpr_at_95tpr": 0.2263,
+            "ood_det_at_95id_ret": 0.5139,
+            "id_false_rejection_rate": 0.0453,
+            "ood_detection_rate": 0.5,
+            "n_ood": 72
+          },
+          "wheat_mendeley_leaf": {
+            "auroc": 0.9523,
+            "aupr_ood": 0.507,
+            "fpr_at_95tpr": 0.1111,
+            "ood_det_at_95id_ret": 0.619,
+            "id_false_rejection_rate": 0.0453,
+            "ood_detection_rate": 0.5952,
+            "n_ood": 42
+          },
+          "wheat_mendeley_nitrogen_leaf_rust": {
+            "auroc": 0.9554,
+            "aupr_ood": 0.434,
+            "fpr_at_95tpr": 0.0679,
+            "ood_det_at_95id_ret": 0.6316,
+            "id_false_rejection_rate": 0.0453,
+            "ood_detection_rate": 0.4474,
+            "n_ood": 38
+          }
+        }
+      },
+      "Mahalanobis": {
+        "threshold_val95": 4764.9978,
+        "overall": {
+          "auroc": 0.9314,
+          "aupr_ood": 0.8988,
+          "fpr_at_95tpr": 0.2654,
+          "ood_det_at_95id_ret": 0.6801,
+          "id_false_rejection_rate": 0.0288,
+          "ood_detection_rate": 0.5528
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9671,
+          "unfiltered_macro_f1": 0.9713,
+          "coverage": 0.9712,
+          "selective_acc": 0.9703,
+          "selective_macro_f1": 0.9747,
+          "aurc": 0.0123
+        },
+        "by_crop": {
+          "chilli": {
+            "auroc": 0.9525,
+            "aupr_ood": 0.7954,
+            "fpr_at_95tpr": 0.2037,
+            "ood_det_at_95id_ret": 0.7778,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.6049,
+            "n_ood": 81
+          },
+          "plantdoc_other": {
+            "auroc": 0.9635,
+            "aupr_ood": 0.8315,
+            "fpr_at_95tpr": 0.1831,
+            "ood_det_at_95id_ret": 0.8125,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.6875,
+            "n_ood": 80
+          },
+          "tomato": {
+            "auroc": 0.8967,
+            "aupr_ood": 0.5843,
+            "fpr_at_95tpr": 0.286,
+            "ood_det_at_95id_ret": 0.5185,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.3951,
+            "n_ood": 81
+          },
+          "wheat": {
+            "auroc": 0.9131,
+            "aupr_ood": 0.7249,
+            "fpr_at_95tpr": 0.3519,
+            "ood_det_at_95id_ret": 0.6125,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.525,
+            "n_ood": 80
+          }
+        },
+        "by_source": {
+          "chilli_mendeley_cropped": {
+            "auroc": 0.9761,
+            "aupr_ood": 0.6802,
+            "fpr_at_95tpr": 0.1132,
+            "ood_det_at_95id_ret": 0.875,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.8125,
+            "n_ood": 16
+          },
+          "chilli_mendeley_resized_raw": {
+            "auroc": 0.9467,
+            "aupr_ood": 0.7396,
+            "fpr_at_95tpr": 0.2119,
+            "ood_det_at_95id_ret": 0.7538,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.5538,
+            "n_ood": 65
+          },
+          "plantdoc": {
+            "auroc": 0.9635,
+            "aupr_ood": 0.8315,
+            "fpr_at_95tpr": 0.1831,
+            "ood_det_at_95id_ret": 0.8125,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.6875,
+            "n_ood": 80
+          },
+          "tomato_mendeley_khan": {
+            "auroc": 0.9915,
+            "aupr_ood": 0.7005,
+            "fpr_at_95tpr": 0.0185,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 1.0,
+            "n_ood": 9
+          },
+          "tomato_mendeley_real_world": {
+            "auroc": 0.8848,
+            "aupr_ood": 0.4941,
+            "fpr_at_95tpr": 0.2881,
+            "ood_det_at_95id_ret": 0.4583,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.3194,
+            "n_ood": 72
+          },
+          "wheat_mendeley_leaf": {
+            "auroc": 0.9906,
+            "aupr_ood": 0.9086,
+            "fpr_at_95tpr": 0.0494,
+            "ood_det_at_95id_ret": 0.9524,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.8571,
+            "n_ood": 42
+          },
+          "wheat_mendeley_nitrogen_leaf_rust": {
+            "auroc": 0.8275,
+            "aupr_ood": 0.2643,
+            "fpr_at_95tpr": 0.3992,
+            "ood_det_at_95id_ret": 0.2368,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.1579,
+            "n_ood": 38
+          }
+        }
+      },
+      "Combined_ZScore": {
+        "threshold_val95": 1.6579,
+        "overall": {
+          "auroc": 0.9633,
+          "aupr_ood": 0.9363,
+          "fpr_at_95tpr": 0.1461,
+          "ood_det_at_95id_ret": 0.7329,
+          "id_false_rejection_rate": 0.0288,
+          "ood_detection_rate": 0.6491
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9671,
+          "unfiltered_macro_f1": 0.9713,
+          "coverage": 0.9712,
+          "selective_acc": 0.9725,
+          "selective_macro_f1": 0.9764,
+          "aurc": 0.0055
+        },
+        "by_crop": {
+          "chilli": {
+            "auroc": 0.9689,
+            "aupr_ood": 0.833,
+            "fpr_at_95tpr": 0.107,
+            "ood_det_at_95id_ret": 0.8025,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.7284,
+            "n_ood": 81
+          },
+          "plantdoc_other": {
+            "auroc": 0.9739,
+            "aupr_ood": 0.8633,
+            "fpr_at_95tpr": 0.1235,
+            "ood_det_at_95id_ret": 0.825,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.7625,
+            "n_ood": 80
+          },
+          "tomato": {
+            "auroc": 0.9452,
+            "aupr_ood": 0.7114,
+            "fpr_at_95tpr": 0.2016,
+            "ood_det_at_95id_ret": 0.6173,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.5062,
+            "n_ood": 81
+          },
+          "wheat": {
+            "auroc": 0.9654,
+            "aupr_ood": 0.813,
+            "fpr_at_95tpr": 0.1111,
+            "ood_det_at_95id_ret": 0.6875,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.6,
+            "n_ood": 80
+          }
+        },
+        "by_source": {
+          "chilli_mendeley_cropped": {
+            "auroc": 0.9856,
+            "aupr_ood": 0.678,
+            "fpr_at_95tpr": 0.0535,
+            "ood_det_at_95id_ret": 0.875,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.875,
+            "n_ood": 16
+          },
+          "chilli_mendeley_resized_raw": {
+            "auroc": 0.9648,
+            "aupr_ood": 0.7874,
+            "fpr_at_95tpr": 0.1461,
+            "ood_det_at_95id_ret": 0.7846,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.6923,
+            "n_ood": 65
+          },
+          "plantdoc": {
+            "auroc": 0.9739,
+            "aupr_ood": 0.8633,
+            "fpr_at_95tpr": 0.1235,
+            "ood_det_at_95id_ret": 0.825,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.7625,
+            "n_ood": 80
+          },
+          "tomato_mendeley_khan": {
+            "auroc": 0.9915,
+            "aupr_ood": 0.7159,
+            "fpr_at_95tpr": 0.0185,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 1.0,
+            "n_ood": 9
+          },
+          "tomato_mendeley_real_world": {
+            "auroc": 0.9394,
+            "aupr_ood": 0.6455,
+            "fpr_at_95tpr": 0.214,
+            "ood_det_at_95id_ret": 0.5694,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.4444,
+            "n_ood": 72
+          },
+          "wheat_mendeley_leaf": {
+            "auroc": 0.9921,
+            "aupr_ood": 0.9064,
+            "fpr_at_95tpr": 0.0267,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.9524,
+            "n_ood": 42
+          },
+          "wheat_mendeley_nitrogen_leaf_rust": {
+            "auroc": 0.9359,
+            "aupr_ood": 0.4249,
+            "fpr_at_95tpr": 0.1399,
+            "ood_det_at_95id_ret": 0.3421,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.2105,
+            "n_ood": 38
+          }
+        }
+      },
+      "Combined_Robust": {
+        "threshold_val95": 1.2939,
+        "overall": {
+          "auroc": 0.9632,
+          "aupr_ood": 0.9361,
+          "fpr_at_95tpr": 0.1461,
+          "ood_det_at_95id_ret": 0.7329,
+          "id_false_rejection_rate": 0.0288,
+          "ood_detection_rate": 0.646
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9671,
+          "unfiltered_macro_f1": 0.9713,
+          "coverage": 0.9712,
+          "selective_acc": 0.9725,
+          "selective_macro_f1": 0.9764,
+          "aurc": 0.0055
+        },
+        "by_crop": {
+          "chilli": {
+            "auroc": 0.9689,
+            "aupr_ood": 0.8324,
+            "fpr_at_95tpr": 0.107,
+            "ood_det_at_95id_ret": 0.8025,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.716,
+            "n_ood": 81
+          },
+          "plantdoc_other": {
+            "auroc": 0.9739,
+            "aupr_ood": 0.8632,
+            "fpr_at_95tpr": 0.1214,
+            "ood_det_at_95id_ret": 0.825,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.7625,
+            "n_ood": 80
+          },
+          "tomato": {
+            "auroc": 0.945,
+            "aupr_ood": 0.7112,
+            "fpr_at_95tpr": 0.2016,
+            "ood_det_at_95id_ret": 0.6173,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.5062,
+            "n_ood": 81
+          },
+          "wheat": {
+            "auroc": 0.9652,
+            "aupr_ood": 0.8127,
+            "fpr_at_95tpr": 0.1132,
+            "ood_det_at_95id_ret": 0.6875,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.6,
+            "n_ood": 80
+          }
+        },
+        "by_source": {
+          "chilli_mendeley_cropped": {
+            "auroc": 0.9856,
+            "aupr_ood": 0.678,
+            "fpr_at_95tpr": 0.0535,
+            "ood_det_at_95id_ret": 0.875,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.875,
+            "n_ood": 16
+          },
+          "chilli_mendeley_resized_raw": {
+            "auroc": 0.9647,
+            "aupr_ood": 0.7865,
+            "fpr_at_95tpr": 0.144,
+            "ood_det_at_95id_ret": 0.7846,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.6769,
+            "n_ood": 65
+          },
+          "plantdoc": {
+            "auroc": 0.9739,
+            "aupr_ood": 0.8632,
+            "fpr_at_95tpr": 0.1214,
+            "ood_det_at_95id_ret": 0.825,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.7625,
+            "n_ood": 80
+          },
+          "tomato_mendeley_khan": {
+            "auroc": 0.9915,
+            "aupr_ood": 0.7159,
+            "fpr_at_95tpr": 0.0185,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 1.0,
+            "n_ood": 9
+          },
+          "tomato_mendeley_real_world": {
+            "auroc": 0.9392,
+            "aupr_ood": 0.6453,
+            "fpr_at_95tpr": 0.214,
+            "ood_det_at_95id_ret": 0.5694,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.4444,
+            "n_ood": 72
+          },
+          "wheat_mendeley_leaf": {
+            "auroc": 0.9922,
+            "aupr_ood": 0.9068,
+            "fpr_at_95tpr": 0.0267,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.9524,
+            "n_ood": 42
+          },
+          "wheat_mendeley_nitrogen_leaf_rust": {
+            "auroc": 0.9353,
+            "aupr_ood": 0.4238,
+            "fpr_at_95tpr": 0.1399,
+            "ood_det_at_95id_ret": 0.3421,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.2105,
+            "n_ood": 38
+          }
+        }
+      }
+    },
+    "leave_one_source_out": {
+      "chilli_mendeley_cropped": {
+        "n_ood_test_split": 16,
+        "n_total_unseen_source": 31,
+        "zscore": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9856,
+            "aupr_ood": 0.678,
+            "fpr_at_95tpr": 0.0535,
+            "ood_det_at_95id_ret": 0.875,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.875
+          },
+          "all_unseen_source": {
+            "auroc": 0.982,
+            "aupr_ood": 0.7655,
+            "fpr_at_95tpr": 0.0617,
+            "ood_det_at_95id_ret": 0.8387,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.8387
+          }
+        },
+        "robust": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9856,
+            "aupr_ood": 0.678,
+            "fpr_at_95tpr": 0.0535,
+            "ood_det_at_95id_ret": 0.875,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.875
+          },
+          "all_unseen_source": {
+            "auroc": 0.982,
+            "aupr_ood": 0.7655,
+            "fpr_at_95tpr": 0.0617,
+            "ood_det_at_95id_ret": 0.8387,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.8387
+          }
+        }
+      },
+      "chilli_mendeley_resized_raw": {
+        "n_ood_test_split": 65,
+        "n_total_unseen_source": 129,
+        "zscore": {
+          "selected_w": 0.75,
+          "ood_test_split": {
+            "auroc": 0.9495,
+            "aupr_ood": 0.7531,
+            "fpr_at_95tpr": 0.2263,
+            "ood_det_at_95id_ret": 0.7692,
+            "id_false_rejection_rate": 0.035,
+            "ood_detection_rate": 0.7231
+          },
+          "all_unseen_source": {
+            "auroc": 0.9487,
+            "aupr_ood": 0.8391,
+            "fpr_at_95tpr": 0.2222,
+            "ood_det_at_95id_ret": 0.7752,
+            "id_false_rejection_rate": 0.035,
+            "ood_detection_rate": 0.7287
+          }
+        },
+        "robust": {
+          "selected_w": 0.75,
+          "ood_test_split": {
+            "auroc": 0.9496,
+            "aupr_ood": 0.7528,
+            "fpr_at_95tpr": 0.2202,
+            "ood_det_at_95id_ret": 0.7692,
+            "id_false_rejection_rate": 0.035,
+            "ood_detection_rate": 0.7231
+          },
+          "all_unseen_source": {
+            "auroc": 0.9489,
+            "aupr_ood": 0.8394,
+            "fpr_at_95tpr": 0.2202,
+            "ood_det_at_95id_ret": 0.7752,
+            "id_false_rejection_rate": 0.035,
+            "ood_detection_rate": 0.7287
+          }
+        }
+      },
+      "plantdoc": {
+        "n_ood_test_split": 80,
+        "n_total_unseen_source": 160,
+        "zscore": {
+          "selected_w": 0.75,
+          "ood_test_split": {
+            "auroc": 0.9609,
+            "aupr_ood": 0.8294,
+            "fpr_at_95tpr": 0.1955,
+            "ood_det_at_95id_ret": 0.8125,
+            "id_false_rejection_rate": 0.035,
+            "ood_detection_rate": 0.7875
+          },
+          "all_unseen_source": {
+            "auroc": 0.9609,
+            "aupr_ood": 0.8971,
+            "fpr_at_95tpr": 0.1749,
+            "ood_det_at_95id_ret": 0.7812,
+            "id_false_rejection_rate": 0.035,
+            "ood_detection_rate": 0.7625
+          }
+        },
+        "robust": {
+          "selected_w": 0.75,
+          "ood_test_split": {
+            "auroc": 0.9611,
+            "aupr_ood": 0.8294,
+            "fpr_at_95tpr": 0.1955,
+            "ood_det_at_95id_ret": 0.8125,
+            "id_false_rejection_rate": 0.035,
+            "ood_detection_rate": 0.7875
+          },
+          "all_unseen_source": {
+            "auroc": 0.9611,
+            "aupr_ood": 0.8973,
+            "fpr_at_95tpr": 0.1749,
+            "ood_det_at_95id_ret": 0.7812,
+            "id_false_rejection_rate": 0.035,
+            "ood_detection_rate": 0.7625
+          }
+        }
+      },
+      "tomato_mendeley_khan": {
+        "n_ood_test_split": 9,
+        "n_total_unseen_source": 17,
+        "zscore": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9915,
+            "aupr_ood": 0.7159,
+            "fpr_at_95tpr": 0.0185,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 1.0
+          },
+          "all_unseen_source": {
+            "auroc": 0.9877,
+            "aupr_ood": 0.7246,
+            "fpr_at_95tpr": 0.0329,
+            "ood_det_at_95id_ret": 0.9412,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.9412
+          }
+        },
+        "robust": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9915,
+            "aupr_ood": 0.7159,
+            "fpr_at_95tpr": 0.0185,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 1.0
+          },
+          "all_unseen_source": {
+            "auroc": 0.9877,
+            "aupr_ood": 0.7246,
+            "fpr_at_95tpr": 0.0309,
+            "ood_det_at_95id_ret": 0.9412,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.9412
+          }
+        }
+      },
+      "tomato_mendeley_real_world": {
+        "n_ood_test_split": 72,
+        "n_total_unseen_source": 143,
+        "zscore": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9394,
+            "aupr_ood": 0.6455,
+            "fpr_at_95tpr": 0.214,
+            "ood_det_at_95id_ret": 0.5694,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.4444
+          },
+          "all_unseen_source": {
+            "auroc": 0.9476,
+            "aupr_ood": 0.8048,
+            "fpr_at_95tpr": 0.1667,
+            "ood_det_at_95id_ret": 0.6294,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.4755
+          }
+        },
+        "robust": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9392,
+            "aupr_ood": 0.6453,
+            "fpr_at_95tpr": 0.214,
+            "ood_det_at_95id_ret": 0.5694,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.4444
+          },
+          "all_unseen_source": {
+            "auroc": 0.9474,
+            "aupr_ood": 0.8044,
+            "fpr_at_95tpr": 0.1708,
+            "ood_det_at_95id_ret": 0.6224,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.4755
+          }
+        }
+      },
+      "wheat_mendeley_leaf": {
+        "n_ood_test_split": 42,
+        "n_total_unseen_source": 84,
+        "zscore": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9921,
+            "aupr_ood": 0.9064,
+            "fpr_at_95tpr": 0.0267,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.9524
+          },
+          "all_unseen_source": {
+            "auroc": 0.9931,
+            "aupr_ood": 0.9569,
+            "fpr_at_95tpr": 0.0267,
+            "ood_det_at_95id_ret": 0.9881,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.9524
+          }
+        },
+        "robust": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9922,
+            "aupr_ood": 0.9068,
+            "fpr_at_95tpr": 0.0267,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.9524
+          },
+          "all_unseen_source": {
+            "auroc": 0.9932,
+            "aupr_ood": 0.9573,
+            "fpr_at_95tpr": 0.0267,
+            "ood_det_at_95id_ret": 0.9881,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.9524
+          }
+        }
+      },
+      "wheat_mendeley_nitrogen_leaf_rust": {
+        "n_ood_test_split": 38,
+        "n_total_unseen_source": 76,
+        "zscore": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9359,
+            "aupr_ood": 0.4249,
+            "fpr_at_95tpr": 0.1399,
+            "ood_det_at_95id_ret": 0.3421,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.2105
+          },
+          "all_unseen_source": {
+            "auroc": 0.935,
+            "aupr_ood": 0.5833,
+            "fpr_at_95tpr": 0.1461,
+            "ood_det_at_95id_ret": 0.3947,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.2237
+          }
+        },
+        "robust": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9353,
+            "aupr_ood": 0.4238,
+            "fpr_at_95tpr": 0.1399,
+            "ood_det_at_95id_ret": 0.3421,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.2105
+          },
+          "all_unseen_source": {
+            "auroc": 0.9346,
+            "aupr_ood": 0.5839,
+            "fpr_at_95tpr": 0.1461,
+            "ood_det_at_95id_ret": 0.3947,
+            "id_false_rejection_rate": 0.0288,
+            "ood_detection_rate": 0.2237
+          }
+        }
+      }
+    },
+    "other_ood_categories": {
+      "non_plant": {
+        "n": 0,
+        "status": "INSUFFICIENT_DATA_ON_DISK"
+      },
+      "unknown_disease": {
+        "n": 0,
+        "status": "INSUFFICIENT_DATA_ON_DISK"
+      }
+    }
+  },
+  "groundnut": {
+    "crop": "groundnut",
+    "selected_covariance": "diag_0.01",
+    "quality_gate_224": {
+      "resolution": "224x224",
+      "luma_bounds": [
+        35.0,
+        225.0
+      ],
+      "val_selected_best_blur_metric_at_p2": "laplacian_var",
+      "clean_test_samples": 715,
+      "poor_quality_test_samples": 120,
+      "metrics": {
+        "laplacian_var": {
+          "val_p2_blur_rejection_rate": 0.575,
+          "test_blur_vs_clean_auroc": 0.9044,
+          "operating_points": {
+            "val_p1": {
+              "threshold": 50.629734,
+              "clean_id_blur_frr": 0.0168,
+              "blur_rejection_rate": 0.6,
+              "combined_gate_clean_id_frr": 0.0168,
+              "combined_gate_pq_rejection_rate": 0.8667,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 1.0
+            },
+            "val_p2": {
+              "threshold": 57.950812,
+              "clean_id_blur_frr": 0.0252,
+              "blur_rejection_rate": 0.6,
+              "combined_gate_clean_id_frr": 0.0252,
+              "combined_gate_pq_rejection_rate": 0.8667,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 1.0
+            },
+            "val_p5": {
+              "threshold": 81.107797,
+              "clean_id_blur_frr": 0.0629,
+              "blur_rejection_rate": 0.625,
+              "combined_gate_clean_id_frr": 0.0629,
+              "combined_gate_pq_rejection_rate": 0.875,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 1.0
+            }
+          }
+        },
+        "tenengrad": {
+          "val_p2_blur_rejection_rate": 0.425,
+          "test_blur_vs_clean_auroc": 0.7878,
+          "operating_points": {
+            "val_p1": {
+              "threshold": 2106.15561,
+              "clean_id_blur_frr": 0.0154,
+              "blur_rejection_rate": 0.275,
+              "combined_gate_clean_id_frr": 0.0154,
+              "combined_gate_pq_rejection_rate": 0.7583,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 1.0
+            },
+            "val_p2": {
+              "threshold": 2580.903694,
+              "clean_id_blur_frr": 0.0266,
+              "blur_rejection_rate": 0.375,
+              "combined_gate_clean_id_frr": 0.0266,
+              "combined_gate_pq_rejection_rate": 0.7917,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 1.0
+            },
+            "val_p5": {
+              "threshold": 2952.577475,
+              "clean_id_blur_frr": 0.0531,
+              "blur_rejection_rate": 0.5,
+              "combined_gate_clean_id_frr": 0.0531,
+              "combined_gate_pq_rejection_rate": 0.8333,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 1.0
+            }
+          }
+        },
+        "fft_hf_ratio": {
+          "val_p2_blur_rejection_rate": 0.25,
+          "test_blur_vs_clean_auroc": 0.7793,
+          "operating_points": {
+            "val_p1": {
+              "threshold": 0.0596,
+              "clean_id_blur_frr": 0.0098,
+              "blur_rejection_rate": 0.175,
+              "combined_gate_clean_id_frr": 0.0098,
+              "combined_gate_pq_rejection_rate": 0.725,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 1.0
+            },
+            "val_p2": {
+              "threshold": 0.067181,
+              "clean_id_blur_frr": 0.0224,
+              "blur_rejection_rate": 0.25,
+              "combined_gate_clean_id_frr": 0.0224,
+              "combined_gate_pq_rejection_rate": 0.75,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 1.0
+            },
+            "val_p5": {
+              "threshold": 0.08062,
+              "clean_id_blur_frr": 0.0643,
+              "blur_rejection_rate": 0.375,
+              "combined_gate_clean_id_frr": 0.0643,
+              "combined_gate_pq_rejection_rate": 0.7917,
+              "dark_rejection_rate": 1.0,
+              "overexposed_rejection_rate": 1.0
+            }
+          }
+        }
+      }
+    },
+    "fusion_calibration": {
+      "zscore": {
+        "norm_mode": "zscore",
+        "cv_auroc_by_w": {
+          "0.25": 0.9541,
+          "0.5": 0.9732,
+          "0.75": 0.9681
+        },
+        "selected_w": 0.5,
+        "e_center": -4.525636482238769,
+        "e_scale": 1.3578423976898193,
+        "m_center": 2020.9321110031706,
+        "m_scale": 526.8874162536997,
+        "threshold_val95": 1.2782883201925583
+      },
+      "robust": {
+        "norm_mode": "robust",
+        "cv_auroc_by_w": {
+          "0.25": 0.955,
+          "0.5": 0.9736,
+          "0.75": 0.9678
+        },
+        "selected_w": 0.5,
+        "e_center": -4.528115940093994,
+        "e_scale": 1.776065194606781,
+        "m_center": 1976.8964354492466,
+        "m_scale": 713.7544212794194,
+        "threshold_val95": 0.9901356974276998
+      }
+    },
+    "detectors": {
+      "MSP": {
+        "threshold_val95": 0.4383,
+        "overall": {
+          "auroc": 0.7842,
+          "aupr_ood": 0.6757,
+          "fpr_at_95tpr": 0.9692,
+          "ood_det_at_95id_ret": 0.3727,
+          "id_false_rejection_rate": 0.0392,
+          "ood_detection_rate": 0.3075
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9259,
+          "unfiltered_macro_f1": 0.942,
+          "coverage": 0.9608,
+          "selective_acc": 0.9403,
+          "selective_macro_f1": 0.9548,
+          "aurc": 0.0129
+        },
+        "by_crop": {
+          "chilli": {
+            "auroc": 0.8224,
+            "aupr_ood": 0.404,
+            "fpr_at_95tpr": 0.5916,
+            "ood_det_at_95id_ret": 0.3333,
+            "id_false_rejection_rate": 0.0392,
+            "ood_detection_rate": 0.284,
+            "n_ood": 81
+          },
+          "plantdoc_other": {
+            "auroc": 0.8752,
+            "aupr_ood": 0.4931,
+            "fpr_at_95tpr": 0.4629,
+            "ood_det_at_95id_ret": 0.4375,
+            "id_false_rejection_rate": 0.0392,
+            "ood_detection_rate": 0.375,
+            "n_ood": 80
+          },
+          "tomato": {
+            "auroc": 0.8142,
+            "aupr_ood": 0.4382,
+            "fpr_at_95tpr": 0.6769,
+            "ood_det_at_95id_ret": 0.4198,
+            "id_false_rejection_rate": 0.0392,
+            "ood_detection_rate": 0.321,
+            "n_ood": 81
+          },
+          "wheat": {
+            "auroc": 0.6242,
+            "aupr_ood": 0.3072,
+            "fpr_at_95tpr": 1.0,
+            "ood_det_at_95id_ret": 0.3,
+            "id_false_rejection_rate": 0.0392,
+            "ood_detection_rate": 0.25,
+            "n_ood": 80
+          }
+        },
+        "by_source": {
+          "chilli_mendeley_cropped": {
+            "auroc": 0.8997,
+            "aupr_ood": 0.2463,
+            "fpr_at_95tpr": 0.2448,
+            "ood_det_at_95id_ret": 0.4375,
+            "id_false_rejection_rate": 0.0392,
+            "ood_detection_rate": 0.375,
+            "n_ood": 16
+          },
+          "chilli_mendeley_resized_raw": {
+            "auroc": 0.8034,
+            "aupr_ood": 0.3372,
+            "fpr_at_95tpr": 0.6573,
+            "ood_det_at_95id_ret": 0.3077,
+            "id_false_rejection_rate": 0.0392,
+            "ood_detection_rate": 0.2615,
+            "n_ood": 65
+          },
+          "plantdoc": {
+            "auroc": 0.8752,
+            "aupr_ood": 0.4931,
+            "fpr_at_95tpr": 0.4629,
+            "ood_det_at_95id_ret": 0.4375,
+            "id_false_rejection_rate": 0.0392,
+            "ood_detection_rate": 0.375,
+            "n_ood": 80
+          },
+          "tomato_mendeley_khan": {
+            "auroc": 0.8373,
+            "aupr_ood": 0.0878,
+            "fpr_at_95tpr": 0.3888,
+            "ood_det_at_95id_ret": 0.3333,
+            "id_false_rejection_rate": 0.0392,
+            "ood_detection_rate": 0.2222,
+            "n_ood": 9
+          },
+          "tomato_mendeley_real_world": {
+            "auroc": 0.8113,
+            "aupr_ood": 0.4246,
+            "fpr_at_95tpr": 0.6881,
+            "ood_det_at_95id_ret": 0.4306,
+            "id_false_rejection_rate": 0.0392,
+            "ood_detection_rate": 0.3333,
+            "n_ood": 72
+          },
+          "wheat_mendeley_leaf": {
+            "auroc": 0.9024,
+            "aupr_ood": 0.4139,
+            "fpr_at_95tpr": 0.2699,
+            "ood_det_at_95id_ret": 0.5238,
+            "id_false_rejection_rate": 0.0392,
+            "ood_detection_rate": 0.4286,
+            "n_ood": 42
+          },
+          "wheat_mendeley_nitrogen_leaf_rust": {
+            "auroc": 0.3169,
+            "aupr_ood": 0.0663,
+            "fpr_at_95tpr": 1.0,
+            "ood_det_at_95id_ret": 0.0526,
+            "id_false_rejection_rate": 0.0392,
+            "ood_detection_rate": 0.0526,
+            "n_ood": 38
+          }
+        }
+      },
+      "Energy_T": {
+        "threshold_val95": -2.3634,
+        "overall": {
+          "auroc": 0.8303,
+          "aupr_ood": 0.7483,
+          "fpr_at_95tpr": 1.0,
+          "ood_det_at_95id_ret": 0.5186,
+          "id_false_rejection_rate": 0.049,
+          "ood_detection_rate": 0.5155
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9259,
+          "unfiltered_macro_f1": 0.942,
+          "coverage": 0.951,
+          "selective_acc": 0.9324,
+          "selective_macro_f1": 0.9514,
+          "aurc": 0.0336
+        },
+        "by_crop": {
+          "chilli": {
+            "auroc": 0.8474,
+            "aupr_ood": 0.3915,
+            "fpr_at_95tpr": 0.5245,
+            "ood_det_at_95id_ret": 0.3704,
+            "id_false_rejection_rate": 0.049,
+            "ood_detection_rate": 0.3704,
+            "n_ood": 81
+          },
+          "plantdoc_other": {
+            "auroc": 0.9409,
+            "aupr_ood": 0.6278,
+            "fpr_at_95tpr": 0.2098,
+            "ood_det_at_95id_ret": 0.6625,
+            "id_false_rejection_rate": 0.049,
+            "ood_detection_rate": 0.65,
+            "n_ood": 80
+          },
+          "tomato": {
+            "auroc": 0.8802,
+            "aupr_ood": 0.5758,
+            "fpr_at_95tpr": 0.758,
+            "ood_det_at_95id_ret": 0.6296,
+            "id_false_rejection_rate": 0.049,
+            "ood_detection_rate": 0.6296,
+            "n_ood": 81
+          },
+          "wheat": {
+            "auroc": 0.6521,
+            "aupr_ood": 0.3822,
+            "fpr_at_95tpr": 1.0,
+            "ood_det_at_95id_ret": 0.4125,
+            "id_false_rejection_rate": 0.049,
+            "ood_detection_rate": 0.4125,
+            "n_ood": 80
+          }
+        },
+        "by_source": {
+          "chilli_mendeley_cropped": {
+            "auroc": 0.8755,
+            "aupr_ood": 0.1352,
+            "fpr_at_95tpr": 0.3413,
+            "ood_det_at_95id_ret": 0.4375,
+            "id_false_rejection_rate": 0.049,
+            "ood_detection_rate": 0.4375,
+            "n_ood": 16
+          },
+          "chilli_mendeley_resized_raw": {
+            "auroc": 0.8404,
+            "aupr_ood": 0.3445,
+            "fpr_at_95tpr": 0.5832,
+            "ood_det_at_95id_ret": 0.3538,
+            "id_false_rejection_rate": 0.049,
+            "ood_detection_rate": 0.3538,
+            "n_ood": 65
+          },
+          "plantdoc": {
+            "auroc": 0.9409,
+            "aupr_ood": 0.6278,
+            "fpr_at_95tpr": 0.2098,
+            "ood_det_at_95id_ret": 0.6625,
+            "id_false_rejection_rate": 0.049,
+            "ood_detection_rate": 0.65,
+            "n_ood": 80
+          },
+          "tomato_mendeley_khan": {
+            "auroc": 0.9064,
+            "aupr_ood": 0.2453,
+            "fpr_at_95tpr": 0.2741,
+            "ood_det_at_95id_ret": 0.6667,
+            "id_false_rejection_rate": 0.049,
+            "ood_detection_rate": 0.6667,
+            "n_ood": 9
+          },
+          "tomato_mendeley_real_world": {
+            "auroc": 0.8769,
+            "aupr_ood": 0.551,
+            "fpr_at_95tpr": 0.7734,
+            "ood_det_at_95id_ret": 0.625,
+            "id_false_rejection_rate": 0.049,
+            "ood_detection_rate": 0.625,
+            "n_ood": 72
+          },
+          "wheat_mendeley_leaf": {
+            "auroc": 0.8854,
+            "aupr_ood": 0.3461,
+            "fpr_at_95tpr": 0.4909,
+            "ood_det_at_95id_ret": 0.5,
+            "id_false_rejection_rate": 0.049,
+            "ood_detection_rate": 0.5,
+            "n_ood": 42
+          },
+          "wheat_mendeley_nitrogen_leaf_rust": {
+            "auroc": 0.3942,
+            "aupr_ood": 0.2306,
+            "fpr_at_95tpr": 1.0,
+            "ood_det_at_95id_ret": 0.3158,
+            "id_false_rejection_rate": 0.049,
+            "ood_detection_rate": 0.3158,
+            "n_ood": 38
+          }
+        }
+      },
+      "Mahalanobis": {
+        "threshold_val95": 2972.2379,
+        "overall": {
+          "auroc": 0.9346,
+          "aupr_ood": 0.8805,
+          "fpr_at_95tpr": 0.2979,
+          "ood_det_at_95id_ret": 0.6957,
+          "id_false_rejection_rate": 0.0448,
+          "ood_detection_rate": 0.6646
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9259,
+          "unfiltered_macro_f1": 0.942,
+          "coverage": 0.9552,
+          "selective_acc": 0.9283,
+          "selective_macro_f1": 0.9428,
+          "aurc": 0.0494
+        },
+        "by_crop": {
+          "chilli": {
+            "auroc": 0.9069,
+            "aupr_ood": 0.5637,
+            "fpr_at_95tpr": 0.3147,
+            "ood_det_at_95id_ret": 0.5556,
+            "id_false_rejection_rate": 0.0448,
+            "ood_detection_rate": 0.5185,
+            "n_ood": 81
+          },
+          "plantdoc_other": {
+            "auroc": 0.942,
+            "aupr_ood": 0.7328,
+            "fpr_at_95tpr": 0.3608,
+            "ood_det_at_95id_ret": 0.775,
+            "id_false_rejection_rate": 0.0448,
+            "ood_detection_rate": 0.7375,
+            "n_ood": 80
+          },
+          "tomato": {
+            "auroc": 0.9217,
+            "aupr_ood": 0.6559,
+            "fpr_at_95tpr": 0.2937,
+            "ood_det_at_95id_ret": 0.6173,
+            "id_false_rejection_rate": 0.0448,
+            "ood_detection_rate": 0.5802,
+            "n_ood": 81
+          },
+          "wheat": {
+            "auroc": 0.9683,
+            "aupr_ood": 0.8698,
+            "fpr_at_95tpr": 0.2112,
+            "ood_det_at_95id_ret": 0.8375,
+            "id_false_rejection_rate": 0.0448,
+            "ood_detection_rate": 0.825,
+            "n_ood": 80
+          }
+        },
+        "by_source": {
+          "chilli_mendeley_cropped": {
+            "auroc": 0.9601,
+            "aupr_ood": 0.4457,
+            "fpr_at_95tpr": 0.1119,
+            "ood_det_at_95id_ret": 0.75,
+            "id_false_rejection_rate": 0.0448,
+            "ood_detection_rate": 0.625,
+            "n_ood": 16
+          },
+          "chilli_mendeley_resized_raw": {
+            "auroc": 0.8939,
+            "aupr_ood": 0.4673,
+            "fpr_at_95tpr": 0.3287,
+            "ood_det_at_95id_ret": 0.5077,
+            "id_false_rejection_rate": 0.0448,
+            "ood_detection_rate": 0.4923,
+            "n_ood": 65
+          },
+          "plantdoc": {
+            "auroc": 0.942,
+            "aupr_ood": 0.7328,
+            "fpr_at_95tpr": 0.3608,
+            "ood_det_at_95id_ret": 0.775,
+            "id_false_rejection_rate": 0.0448,
+            "ood_detection_rate": 0.7375,
+            "n_ood": 80
+          },
+          "tomato_mendeley_khan": {
+            "auroc": 0.9434,
+            "aupr_ood": 0.2092,
+            "fpr_at_95tpr": 0.1483,
+            "ood_det_at_95id_ret": 0.6667,
+            "id_false_rejection_rate": 0.0448,
+            "ood_detection_rate": 0.5556,
+            "n_ood": 9
+          },
+          "tomato_mendeley_real_world": {
+            "auroc": 0.919,
+            "aupr_ood": 0.6396,
+            "fpr_at_95tpr": 0.3133,
+            "ood_det_at_95id_ret": 0.6111,
+            "id_false_rejection_rate": 0.0448,
+            "ood_detection_rate": 0.5833,
+            "n_ood": 72
+          },
+          "wheat_mendeley_leaf": {
+            "auroc": 0.9397,
+            "aupr_ood": 0.5893,
+            "fpr_at_95tpr": 0.2559,
+            "ood_det_at_95id_ret": 0.6905,
+            "id_false_rejection_rate": 0.0448,
+            "ood_detection_rate": 0.6667,
+            "n_ood": 42
+          },
+          "wheat_mendeley_nitrogen_leaf_rust": {
+            "auroc": 1.0,
+            "aupr_ood": 1.0,
+            "fpr_at_95tpr": 0.0,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0448,
+            "ood_detection_rate": 1.0,
+            "n_ood": 38
+          }
+        }
+      },
+      "Combined_ZScore": {
+        "threshold_val95": 1.2783,
+        "overall": {
+          "auroc": 0.9688,
+          "aupr_ood": 0.9318,
+          "fpr_at_95tpr": 0.1455,
+          "ood_det_at_95id_ret": 0.8323,
+          "id_false_rejection_rate": 0.0545,
+          "ood_detection_rate": 0.8354
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9259,
+          "unfiltered_macro_f1": 0.942,
+          "coverage": 0.9455,
+          "selective_acc": 0.9349,
+          "selective_macro_f1": 0.9495,
+          "aurc": 0.0298
+        },
+        "by_crop": {
+          "chilli": {
+            "auroc": 0.9442,
+            "aupr_ood": 0.6578,
+            "fpr_at_95tpr": 0.165,
+            "ood_det_at_95id_ret": 0.6543,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.6667,
+            "n_ood": 81
+          },
+          "plantdoc_other": {
+            "auroc": 0.9795,
+            "aupr_ood": 0.8459,
+            "fpr_at_95tpr": 0.1077,
+            "ood_det_at_95id_ret": 0.9,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.9,
+            "n_ood": 80
+          },
+          "tomato": {
+            "auroc": 0.9687,
+            "aupr_ood": 0.7903,
+            "fpr_at_95tpr": 0.1175,
+            "ood_det_at_95id_ret": 0.8765,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.8765,
+            "n_ood": 81
+          },
+          "wheat": {
+            "auroc": 0.9832,
+            "aupr_ood": 0.9071,
+            "fpr_at_95tpr": 0.0797,
+            "ood_det_at_95id_ret": 0.9,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.9,
+            "n_ood": 80
+          }
+        },
+        "by_source": {
+          "chilli_mendeley_cropped": {
+            "auroc": 0.9707,
+            "aupr_ood": 0.5585,
+            "fpr_at_95tpr": 0.1231,
+            "ood_det_at_95id_ret": 0.875,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.875,
+            "n_ood": 16
+          },
+          "chilli_mendeley_resized_raw": {
+            "auroc": 0.9376,
+            "aupr_ood": 0.5662,
+            "fpr_at_95tpr": 0.179,
+            "ood_det_at_95id_ret": 0.6,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.6154,
+            "n_ood": 65
+          },
+          "plantdoc": {
+            "auroc": 0.9795,
+            "aupr_ood": 0.8459,
+            "fpr_at_95tpr": 0.1077,
+            "ood_det_at_95id_ret": 0.9,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.9,
+            "n_ood": 80
+          },
+          "tomato_mendeley_khan": {
+            "auroc": 0.9786,
+            "aupr_ood": 0.3361,
+            "fpr_at_95tpr": 0.0531,
+            "ood_det_at_95id_ret": 0.8889,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.8889,
+            "n_ood": 9
+          },
+          "tomato_mendeley_real_world": {
+            "auroc": 0.9675,
+            "aupr_ood": 0.7743,
+            "fpr_at_95tpr": 0.1301,
+            "ood_det_at_95id_ret": 0.875,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.875,
+            "n_ood": 72
+          },
+          "wheat_mendeley_leaf": {
+            "auroc": 0.9681,
+            "aupr_ood": 0.7055,
+            "fpr_at_95tpr": 0.1483,
+            "ood_det_at_95id_ret": 0.8095,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.8095,
+            "n_ood": 42
+          },
+          "wheat_mendeley_nitrogen_leaf_rust": {
+            "auroc": 1.0,
+            "aupr_ood": 1.0,
+            "fpr_at_95tpr": 0.0,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 1.0,
+            "n_ood": 38
+          }
+        }
+      },
+      "Combined_Robust": {
+        "threshold_val95": 0.9901,
+        "overall": {
+          "auroc": 0.9689,
+          "aupr_ood": 0.932,
+          "fpr_at_95tpr": 0.1455,
+          "ood_det_at_95id_ret": 0.8323,
+          "id_false_rejection_rate": 0.0559,
+          "ood_detection_rate": 0.8354
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9259,
+          "unfiltered_macro_f1": 0.942,
+          "coverage": 0.9441,
+          "selective_acc": 0.9348,
+          "selective_macro_f1": 0.9495,
+          "aurc": 0.0297
+        },
+        "by_crop": {
+          "chilli": {
+            "auroc": 0.9441,
+            "aupr_ood": 0.6592,
+            "fpr_at_95tpr": 0.1748,
+            "ood_det_at_95id_ret": 0.6543,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.6667,
+            "n_ood": 81
+          },
+          "plantdoc_other": {
+            "auroc": 0.9796,
+            "aupr_ood": 0.8462,
+            "fpr_at_95tpr": 0.1091,
+            "ood_det_at_95id_ret": 0.9,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.9,
+            "n_ood": 80
+          },
+          "tomato": {
+            "auroc": 0.969,
+            "aupr_ood": 0.7918,
+            "fpr_at_95tpr": 0.1175,
+            "ood_det_at_95id_ret": 0.8765,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.8765,
+            "n_ood": 81
+          },
+          "wheat": {
+            "auroc": 0.9832,
+            "aupr_ood": 0.9063,
+            "fpr_at_95tpr": 0.0797,
+            "ood_det_at_95id_ret": 0.9,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.9,
+            "n_ood": 80
+          }
+        },
+        "by_source": {
+          "chilli_mendeley_cropped": {
+            "auroc": 0.9702,
+            "aupr_ood": 0.5582,
+            "fpr_at_95tpr": 0.1231,
+            "ood_det_at_95id_ret": 0.875,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.875,
+            "n_ood": 16
+          },
+          "chilli_mendeley_resized_raw": {
+            "auroc": 0.9377,
+            "aupr_ood": 0.5685,
+            "fpr_at_95tpr": 0.1748,
+            "ood_det_at_95id_ret": 0.6,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.6154,
+            "n_ood": 65
+          },
+          "plantdoc": {
+            "auroc": 0.9796,
+            "aupr_ood": 0.8462,
+            "fpr_at_95tpr": 0.1091,
+            "ood_det_at_95id_ret": 0.9,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.9,
+            "n_ood": 80
+          },
+          "tomato_mendeley_khan": {
+            "auroc": 0.9789,
+            "aupr_ood": 0.3433,
+            "fpr_at_95tpr": 0.0559,
+            "ood_det_at_95id_ret": 0.8889,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.8889,
+            "n_ood": 9
+          },
+          "tomato_mendeley_real_world": {
+            "auroc": 0.9677,
+            "aupr_ood": 0.7755,
+            "fpr_at_95tpr": 0.1273,
+            "ood_det_at_95id_ret": 0.875,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.875,
+            "n_ood": 72
+          },
+          "wheat_mendeley_leaf": {
+            "auroc": 0.9679,
+            "aupr_ood": 0.7004,
+            "fpr_at_95tpr": 0.1455,
+            "ood_det_at_95id_ret": 0.8095,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.8095,
+            "n_ood": 42
+          },
+          "wheat_mendeley_nitrogen_leaf_rust": {
+            "auroc": 1.0,
+            "aupr_ood": 1.0,
+            "fpr_at_95tpr": 0.0,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 1.0,
+            "n_ood": 38
+          }
+        }
+      }
+    },
+    "leave_one_source_out": {
+      "chilli_mendeley_cropped": {
+        "n_ood_test_split": 16,
+        "n_total_unseen_source": 31,
+        "zscore": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9707,
+            "aupr_ood": 0.5585,
+            "fpr_at_95tpr": 0.1231,
+            "ood_det_at_95id_ret": 0.875,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.875
+          },
+          "all_unseen_source": {
+            "auroc": 0.9741,
+            "aupr_ood": 0.6618,
+            "fpr_at_95tpr": 0.0923,
+            "ood_det_at_95id_ret": 0.871,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.871
+          }
+        },
+        "robust": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9702,
+            "aupr_ood": 0.5582,
+            "fpr_at_95tpr": 0.1231,
+            "ood_det_at_95id_ret": 0.875,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.875
+          },
+          "all_unseen_source": {
+            "auroc": 0.9739,
+            "aupr_ood": 0.6616,
+            "fpr_at_95tpr": 0.0937,
+            "ood_det_at_95id_ret": 0.871,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.871
+          }
+        }
+      },
+      "chilli_mendeley_resized_raw": {
+        "n_ood_test_split": 65,
+        "n_total_unseen_source": 129,
+        "zscore": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9376,
+            "aupr_ood": 0.5662,
+            "fpr_at_95tpr": 0.179,
+            "ood_det_at_95id_ret": 0.6,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.6154
+          },
+          "all_unseen_source": {
+            "auroc": 0.9411,
+            "aupr_ood": 0.7139,
+            "fpr_at_95tpr": 0.235,
+            "ood_det_at_95id_ret": 0.6589,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.6744
+          }
+        },
+        "robust": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9377,
+            "aupr_ood": 0.5685,
+            "fpr_at_95tpr": 0.1748,
+            "ood_det_at_95id_ret": 0.6,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.6154
+          },
+          "all_unseen_source": {
+            "auroc": 0.9411,
+            "aupr_ood": 0.7143,
+            "fpr_at_95tpr": 0.2364,
+            "ood_det_at_95id_ret": 0.6589,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.6744
+          }
+        }
+      },
+      "plantdoc": {
+        "n_ood_test_split": 80,
+        "n_total_unseen_source": 160,
+        "zscore": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9795,
+            "aupr_ood": 0.8459,
+            "fpr_at_95tpr": 0.1077,
+            "ood_det_at_95id_ret": 0.9,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.9
+          },
+          "all_unseen_source": {
+            "auroc": 0.975,
+            "aupr_ood": 0.8923,
+            "fpr_at_95tpr": 0.1077,
+            "ood_det_at_95id_ret": 0.8438,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.85
+          }
+        },
+        "robust": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9796,
+            "aupr_ood": 0.8462,
+            "fpr_at_95tpr": 0.1091,
+            "ood_det_at_95id_ret": 0.9,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.9
+          },
+          "all_unseen_source": {
+            "auroc": 0.9753,
+            "aupr_ood": 0.8926,
+            "fpr_at_95tpr": 0.1077,
+            "ood_det_at_95id_ret": 0.8438,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.85
+          }
+        }
+      },
+      "tomato_mendeley_khan": {
+        "n_ood_test_split": 9,
+        "n_total_unseen_source": 17,
+        "zscore": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9786,
+            "aupr_ood": 0.3361,
+            "fpr_at_95tpr": 0.0531,
+            "ood_det_at_95id_ret": 0.8889,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.8889
+          },
+          "all_unseen_source": {
+            "auroc": 0.9805,
+            "aupr_ood": 0.5316,
+            "fpr_at_95tpr": 0.0601,
+            "ood_det_at_95id_ret": 0.8824,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.8824
+          }
+        },
+        "robust": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9789,
+            "aupr_ood": 0.3433,
+            "fpr_at_95tpr": 0.0559,
+            "ood_det_at_95id_ret": 0.8889,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.8889
+          },
+          "all_unseen_source": {
+            "auroc": 0.9807,
+            "aupr_ood": 0.5361,
+            "fpr_at_95tpr": 0.0587,
+            "ood_det_at_95id_ret": 0.8824,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.8824
+          }
+        }
+      },
+      "tomato_mendeley_real_world": {
+        "n_ood_test_split": 72,
+        "n_total_unseen_source": 143,
+        "zscore": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9675,
+            "aupr_ood": 0.7743,
+            "fpr_at_95tpr": 0.1301,
+            "ood_det_at_95id_ret": 0.875,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.875
+          },
+          "all_unseen_source": {
+            "auroc": 0.9677,
+            "aupr_ood": 0.8606,
+            "fpr_at_95tpr": 0.1357,
+            "ood_det_at_95id_ret": 0.8741,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.8741
+          }
+        },
+        "robust": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9677,
+            "aupr_ood": 0.7755,
+            "fpr_at_95tpr": 0.1273,
+            "ood_det_at_95id_ret": 0.875,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.875
+          },
+          "all_unseen_source": {
+            "auroc": 0.9682,
+            "aupr_ood": 0.862,
+            "fpr_at_95tpr": 0.1315,
+            "ood_det_at_95id_ret": 0.8741,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.8741
+          }
+        }
+      },
+      "wheat_mendeley_leaf": {
+        "n_ood_test_split": 42,
+        "n_total_unseen_source": 84,
+        "zscore": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9681,
+            "aupr_ood": 0.7055,
+            "fpr_at_95tpr": 0.1483,
+            "ood_det_at_95id_ret": 0.8095,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.8095
+          },
+          "all_unseen_source": {
+            "auroc": 0.9748,
+            "aupr_ood": 0.8201,
+            "fpr_at_95tpr": 0.0783,
+            "ood_det_at_95id_ret": 0.881,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 0.881
+          }
+        },
+        "robust": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 0.9679,
+            "aupr_ood": 0.7004,
+            "fpr_at_95tpr": 0.1455,
+            "ood_det_at_95id_ret": 0.8095,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.8095
+          },
+          "all_unseen_source": {
+            "auroc": 0.9746,
+            "aupr_ood": 0.8181,
+            "fpr_at_95tpr": 0.0783,
+            "ood_det_at_95id_ret": 0.881,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 0.881
+          }
+        }
+      },
+      "wheat_mendeley_nitrogen_leaf_rust": {
+        "n_ood_test_split": 38,
+        "n_total_unseen_source": 76,
+        "zscore": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 1.0,
+            "aupr_ood": 1.0,
+            "fpr_at_95tpr": 0.0,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 1.0
+          },
+          "all_unseen_source": {
+            "auroc": 0.9999,
+            "aupr_ood": 0.9993,
+            "fpr_at_95tpr": 0.0,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0545,
+            "ood_detection_rate": 1.0
+          }
+        },
+        "robust": {
+          "selected_w": 0.5,
+          "ood_test_split": {
+            "auroc": 1.0,
+            "aupr_ood": 1.0,
+            "fpr_at_95tpr": 0.0,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 1.0
+          },
+          "all_unseen_source": {
+            "auroc": 0.9999,
+            "aupr_ood": 0.9993,
+            "fpr_at_95tpr": 0.0,
+            "ood_det_at_95id_ret": 1.0,
+            "id_false_rejection_rate": 0.0559,
+            "ood_detection_rate": 1.0
+          }
+        }
+      }
+    },
+    "other_ood_categories": {
+      "non_plant": {
+        "n": 0,
+        "status": "INSUFFICIENT_DATA_ON_DISK"
+      },
+      "unknown_disease": {
+        "n": 0,
+        "status": "INSUFFICIENT_DATA_ON_DISK"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# AI service test environment: runtime pins plus everything pytest needs,
+# including the ml/experiments unit tests (scipy, scikit-learn, matplotlib).
+-r requirements.txt
+pytest==9.2.0
+httpx==0.29.0
+scipy==1.18.1
+scikit-learn==1.10.0
+matplotlib==3.11.2

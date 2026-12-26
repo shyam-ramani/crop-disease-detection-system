@@ -1,0 +1,30 @@
+{
+  "unsupported_crop": {
+    "total": 640,
+    "ood_val": 318,
+    "ood_test": 322,
+    "by_crop": {
+      "chilli": 160,
+      "plantdoc_other": 160,
+      "tomato": 160,
+      "wheat": 160
+    }
+  },
+  "poor_quality": {
+    "total": 480,
+    "by_crop_and_split": {
+      "cotton_ood_val": 120,
+      "cotton_ood_test": 120,
+      "groundnut_ood_val": 120,
+      "groundnut_ood_test": 120
+    }
+  },
+  "non_plant": {
+    "total": 0,
+    "status": "INSUFFICIENT_DATA_ON_DISK"
+  },
+  "unknown_disease": {
+    "total": 0,
+    "status": "INSUFFICIENT_DATA_ON_DISK"
+  }
+}

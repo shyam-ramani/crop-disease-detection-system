@@ -1,0 +1,15 @@
+{
+  "crop": "cotton",
+  "method": "Combined_Energy_T_Mahalanobis_ZScore",
+  "selected_covariance": "diag_0.01",
+  "temperature": 0.6496,
+  "selected_w": 0.5,
+  "e_center": -3.627409553527832,
+  "e_scale": 1.1545007228851318,
+  "m_center": 2943.445379733427,
+  "m_scale": 995.614636186537,
+  "threshold_val95": 1.6579386280412005,
+  "params_npz": "ood\\cotton_e5_ood_params.npz",
+  "params_npz_sha256": "9451dbd88ba017dc93dde8d29746380abab2a63d3d1dfbffc7b4c889781cb052",
+  "train_samples_used": 2275
+}

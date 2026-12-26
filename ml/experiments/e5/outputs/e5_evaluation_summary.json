@@ -1,0 +1,520 @@
+{
+  "cotton": {
+    "crop": "cotton",
+    "frozen_checkpoint": "ml\\experiments\\e3\\outputs\\e3a_label_smoothing\\cotton\\cotton_efficientnet_b0_e3a_best.pt",
+    "temperature": 0.6496,
+    "train_samples": 2275,
+    "val_samples": 490,
+    "val_fold_counts": [
+      101,
+      101,
+      98,
+      98,
+      92
+    ],
+    "test_samples": 486,
+    "ood_val_unsupported_samples": 318,
+    "ood_test_unsupported_samples": 322,
+    "ood_test_poor_quality_samples": 120,
+    "mahalanobis_lw_shrinkage": 0.078,
+    "mahalanobis_cv_auroc_by_cov": {
+      "ledoit_wolf": 0.9098,
+      "diag_0.01": 0.915,
+      "diag_0.05": 0.9124,
+      "diag_0.1": 0.9081,
+      "diag_0.25": 0.8995
+    },
+    "selected_covariance": "diag_0.01",
+    "energy_cv_auroc": {
+      "Energy_Raw": 0.9138,
+      "Energy_T": 0.934
+    },
+    "selected_energy_for_fusion": "Energy_T",
+    "fusion_cv_auroc_by_w": {
+      "0.25": 0.9385,
+      "0.5": 0.9539,
+      "0.75": 0.9527
+    },
+    "selected_fusion_w": 0.5,
+    "detectors": {
+      "MSP": {
+        "threshold_val95": 0.1742,
+        "unsupported_crop": {
+          "auroc": 0.9533,
+          "aupr_ood": 0.9198,
+          "fpr_at_95tpr": 0.1749,
+          "ood_det_at_95id_ret": 0.7702,
+          "id_false_rejection_rate": 0.0617,
+          "ood_detection_rate": 0.7857
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9671,
+          "unfiltered_macro_f1": 0.9713,
+          "coverage": 0.9383,
+          "selective_acc": 0.9868,
+          "selective_macro_f1": 0.9874,
+          "aurc": 0.0039
+        },
+        "poor_quality_ood_only": {
+          "auroc": 0.9224,
+          "aupr_ood": 0.7272,
+          "fpr_at_95tpr": 0.284,
+          "ood_det_at_95id_ret": 0.6667,
+          "id_false_rejection_rate": 0.0617,
+          "ood_detection_rate": 0.7
+        },
+        "sensitivity": {
+          "id_ret_99": {
+            "id_frr": 0.0165,
+            "ood_det_rate": 0.5373
+          },
+          "id_ret_95": {
+            "id_frr": 0.0617,
+            "ood_det_rate": 0.7857
+          },
+          "id_ret_90": {
+            "id_frr": 0.1091,
+            "ood_det_rate": 0.8913
+          }
+        }
+      },
+      "Energy_Raw": {
+        "threshold_val95": -1.8689,
+        "unsupported_crop": {
+          "auroc": 0.9149,
+          "aupr_ood": 0.8492,
+          "fpr_at_95tpr": 0.2716,
+          "ood_det_at_95id_ret": 0.4565,
+          "id_false_rejection_rate": 0.037,
+          "ood_detection_rate": 0.4099
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9671,
+          "unfiltered_macro_f1": 0.9713,
+          "coverage": 0.963,
+          "selective_acc": 0.9765,
+          "selective_macro_f1": 0.9792,
+          "aurc": 0.0049
+        },
+        "poor_quality_ood_only": {
+          "auroc": 0.841,
+          "aupr_ood": 0.4692,
+          "fpr_at_95tpr": 0.4815,
+          "ood_det_at_95id_ret": 0.2083,
+          "id_false_rejection_rate": 0.037,
+          "ood_detection_rate": 0.1667
+        },
+        "sensitivity": {
+          "id_ret_99": {
+            "id_frr": 0.0144,
+            "ood_det_rate": 0.1522
+          },
+          "id_ret_95": {
+            "id_frr": 0.037,
+            "ood_det_rate": 0.4099
+          },
+          "id_ret_90": {
+            "id_frr": 0.0967,
+            "ood_det_rate": 0.6708
+          }
+        }
+      },
+      "Energy_T": {
+        "threshold_val95": -1.6256,
+        "unsupported_crop": {
+          "auroc": 0.9346,
+          "aupr_ood": 0.8907,
+          "fpr_at_95tpr": 0.2366,
+          "ood_det_at_95id_ret": 0.6304,
+          "id_false_rejection_rate": 0.0453,
+          "ood_detection_rate": 0.5932
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9671,
+          "unfiltered_macro_f1": 0.9713,
+          "coverage": 0.9547,
+          "selective_acc": 0.9849,
+          "selective_macro_f1": 0.9868,
+          "aurc": 0.0043
+        },
+        "poor_quality_ood_only": {
+          "auroc": 0.8701,
+          "aupr_ood": 0.5482,
+          "fpr_at_95tpr": 0.4506,
+          "ood_det_at_95id_ret": 0.3333,
+          "id_false_rejection_rate": 0.0453,
+          "ood_detection_rate": 0.2917
+        },
+        "sensitivity": {
+          "id_ret_99": {
+            "id_frr": 0.0062,
+            "ood_det_rate": 0.1708
+          },
+          "id_ret_95": {
+            "id_frr": 0.0453,
+            "ood_det_rate": 0.5932
+          },
+          "id_ret_90": {
+            "id_frr": 0.1008,
+            "ood_det_rate": 0.8137
+          }
+        }
+      },
+      "Mahalanobis": {
+        "threshold_val95": 4764.9978,
+        "unsupported_crop": {
+          "auroc": 0.9314,
+          "aupr_ood": 0.8988,
+          "fpr_at_95tpr": 0.2654,
+          "ood_det_at_95id_ret": 0.6801,
+          "id_false_rejection_rate": 0.0288,
+          "ood_detection_rate": 0.5528
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9671,
+          "unfiltered_macro_f1": 0.9713,
+          "coverage": 0.9712,
+          "selective_acc": 0.9703,
+          "selective_macro_f1": 0.9747,
+          "aurc": 0.0123
+        },
+        "poor_quality_ood_only": {
+          "auroc": 0.9427,
+          "aupr_ood": 0.8215,
+          "fpr_at_95tpr": 0.2737,
+          "ood_det_at_95id_ret": 0.7417,
+          "id_false_rejection_rate": 0.0288,
+          "ood_detection_rate": 0.6083
+        },
+        "sensitivity": {
+          "id_ret_99": {
+            "id_frr": 0.0103,
+            "ood_det_rate": 0.3851
+          },
+          "id_ret_95": {
+            "id_frr": 0.0288,
+            "ood_det_rate": 0.5528
+          },
+          "id_ret_90": {
+            "id_frr": 0.0658,
+            "ood_det_rate": 0.6832
+          }
+        }
+      },
+      "Combined": {
+        "threshold_val95": 1.6579,
+        "unsupported_crop": {
+          "auroc": 0.9633,
+          "aupr_ood": 0.9363,
+          "fpr_at_95tpr": 0.1461,
+          "ood_det_at_95id_ret": 0.7329,
+          "id_false_rejection_rate": 0.0288,
+          "ood_detection_rate": 0.6491
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9671,
+          "unfiltered_macro_f1": 0.9713,
+          "coverage": 0.9712,
+          "selective_acc": 0.9725,
+          "selective_macro_f1": 0.9764,
+          "aurc": 0.0055
+        },
+        "poor_quality_ood_only": {
+          "auroc": 0.9481,
+          "aupr_ood": 0.8046,
+          "fpr_at_95tpr": 0.1811,
+          "ood_det_at_95id_ret": 0.6667,
+          "id_false_rejection_rate": 0.0288,
+          "ood_detection_rate": 0.525
+        },
+        "sensitivity": {
+          "id_ret_99": {
+            "id_frr": 0.0123,
+            "ood_det_rate": 0.4317
+          },
+          "id_ret_95": {
+            "id_frr": 0.0288,
+            "ood_det_rate": 0.6491
+          },
+          "id_ret_90": {
+            "id_frr": 0.0679,
+            "ood_det_rate": 0.8199
+          }
+        }
+      }
+    },
+    "quality_gate": {
+      "thresholds": {
+        "blur_min": 35.0,
+        "luma_min": 35.0,
+        "luma_max": 225.0
+      },
+      "poor_quality_rejection_rate": 0.7083,
+      "clean_id_false_rejection_rate": 0.0,
+      "by_degradation": {
+        "blur": 0.125,
+        "dark": 1.0,
+        "overexposed": 1.0
+      }
+    }
+  },
+  "groundnut": {
+    "crop": "groundnut",
+    "frozen_checkpoint": "ml\\experiments\\e4\\outputs\\groundnut\\groundnut_efficientnet_b0_e4_best.pt",
+    "temperature": 0.8007,
+    "train_samples": 3326,
+    "val_samples": 712,
+    "val_fold_counts": [
+      145,
+      145,
+      143,
+      141,
+      138
+    ],
+    "test_samples": 715,
+    "ood_val_unsupported_samples": 318,
+    "ood_test_unsupported_samples": 322,
+    "ood_test_poor_quality_samples": 120,
+    "mahalanobis_lw_shrinkage": 0.0393,
+    "mahalanobis_cv_auroc_by_cov": {
+      "ledoit_wolf": 0.9219,
+      "diag_0.01": 0.9239,
+      "diag_0.05": 0.9216,
+      "diag_0.1": 0.9192,
+      "diag_0.25": 0.9118
+    },
+    "selected_covariance": "diag_0.01",
+    "energy_cv_auroc": {
+      "Energy_Raw": 0.8646,
+      "Energy_T": 0.8672
+    },
+    "selected_energy_for_fusion": "Energy_T",
+    "fusion_cv_auroc_by_w": {
+      "0.25": 0.9541,
+      "0.5": 0.9732,
+      "0.75": 0.9681
+    },
+    "selected_fusion_w": 0.5,
+    "detectors": {
+      "MSP": {
+        "threshold_val95": 0.4383,
+        "unsupported_crop": {
+          "auroc": 0.7842,
+          "aupr_ood": 0.6757,
+          "fpr_at_95tpr": 0.9692,
+          "ood_det_at_95id_ret": 0.3727,
+          "id_false_rejection_rate": 0.0392,
+          "ood_detection_rate": 0.3075
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9259,
+          "unfiltered_macro_f1": 0.942,
+          "coverage": 0.9608,
+          "selective_acc": 0.9403,
+          "selective_macro_f1": 0.9548,
+          "aurc": 0.0129
+        },
+        "poor_quality_ood_only": {
+          "auroc": 0.8341,
+          "aupr_ood": 0.6932,
+          "fpr_at_95tpr": 0.8014,
+          "ood_det_at_95id_ret": 0.6083,
+          "id_false_rejection_rate": 0.0392,
+          "ood_detection_rate": 0.55
+        },
+        "sensitivity": {
+          "id_ret_99": {
+            "id_frr": 0.0098,
+            "ood_det_rate": 0.1646
+          },
+          "id_ret_95": {
+            "id_frr": 0.0392,
+            "ood_det_rate": 0.3075
+          },
+          "id_ret_90": {
+            "id_frr": 0.0769,
+            "ood_det_rate": 0.4348
+          }
+        }
+      },
+      "Energy_Raw": {
+        "threshold_val95": -2.5169,
+        "unsupported_crop": {
+          "auroc": 0.8275,
+          "aupr_ood": 0.7401,
+          "fpr_at_95tpr": 1.0,
+          "ood_det_at_95id_ret": 0.5186,
+          "id_false_rejection_rate": 0.049,
+          "ood_detection_rate": 0.4907
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9259,
+          "unfiltered_macro_f1": 0.942,
+          "coverage": 0.951,
+          "selective_acc": 0.9309,
+          "selective_macro_f1": 0.9494,
+          "aurc": 0.0351
+        },
+        "poor_quality_ood_only": {
+          "auroc": 0.851,
+          "aupr_ood": 0.4823,
+          "fpr_at_95tpr": 0.7748,
+          "ood_det_at_95id_ret": 0.575,
+          "id_false_rejection_rate": 0.049,
+          "ood_detection_rate": 0.5
+        },
+        "sensitivity": {
+          "id_ret_99": {
+            "id_frr": 0.0112,
+            "ood_det_rate": 0.146
+          },
+          "id_ret_95": {
+            "id_frr": 0.049,
+            "ood_det_rate": 0.4907
+          },
+          "id_ret_90": {
+            "id_frr": 0.1007,
+            "ood_det_rate": 0.6553
+          }
+        }
+      },
+      "Energy_T": {
+        "threshold_val95": -2.3634,
+        "unsupported_crop": {
+          "auroc": 0.8303,
+          "aupr_ood": 0.7483,
+          "fpr_at_95tpr": 1.0,
+          "ood_det_at_95id_ret": 0.5186,
+          "id_false_rejection_rate": 0.049,
+          "ood_detection_rate": 0.5155
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9259,
+          "unfiltered_macro_f1": 0.942,
+          "coverage": 0.951,
+          "selective_acc": 0.9324,
+          "selective_macro_f1": 0.9514,
+          "aurc": 0.0336
+        },
+        "poor_quality_ood_only": {
+          "auroc": 0.8579,
+          "aupr_ood": 0.5276,
+          "fpr_at_95tpr": 0.7776,
+          "ood_det_at_95id_ret": 0.6167,
+          "id_false_rejection_rate": 0.049,
+          "ood_detection_rate": 0.6083
+        },
+        "sensitivity": {
+          "id_ret_99": {
+            "id_frr": 0.0126,
+            "ood_det_rate": 0.1677
+          },
+          "id_ret_95": {
+            "id_frr": 0.049,
+            "ood_det_rate": 0.5155
+          },
+          "id_ret_90": {
+            "id_frr": 0.0993,
+            "ood_det_rate": 0.6584
+          }
+        }
+      },
+      "Mahalanobis": {
+        "threshold_val95": 2972.2379,
+        "unsupported_crop": {
+          "auroc": 0.9346,
+          "aupr_ood": 0.8805,
+          "fpr_at_95tpr": 0.2979,
+          "ood_det_at_95id_ret": 0.6957,
+          "id_false_rejection_rate": 0.0448,
+          "ood_detection_rate": 0.6646
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9259,
+          "unfiltered_macro_f1": 0.942,
+          "coverage": 0.9552,
+          "selective_acc": 0.9283,
+          "selective_macro_f1": 0.9428,
+          "aurc": 0.0494
+        },
+        "poor_quality_ood_only": {
+          "auroc": 0.6537,
+          "aupr_ood": 0.5063,
+          "fpr_at_95tpr": 0.9874,
+          "ood_det_at_95id_ret": 0.425,
+          "id_false_rejection_rate": 0.0448,
+          "ood_detection_rate": 0.4083
+        },
+        "sensitivity": {
+          "id_ret_99": {
+            "id_frr": 0.0126,
+            "ood_det_rate": 0.4068
+          },
+          "id_ret_95": {
+            "id_frr": 0.0448,
+            "ood_det_rate": 0.6646
+          },
+          "id_ret_90": {
+            "id_frr": 0.1077,
+            "ood_det_rate": 0.8137
+          }
+        }
+      },
+      "Combined": {
+        "threshold_val95": 1.2783,
+        "unsupported_crop": {
+          "auroc": 0.9688,
+          "aupr_ood": 0.9318,
+          "fpr_at_95tpr": 0.1455,
+          "ood_det_at_95id_ret": 0.8323,
+          "id_false_rejection_rate": 0.0545,
+          "ood_detection_rate": 0.8354
+        },
+        "selective_id": {
+          "unfiltered_acc": 0.9259,
+          "unfiltered_macro_f1": 0.942,
+          "coverage": 0.9455,
+          "selective_acc": 0.9349,
+          "selective_macro_f1": 0.9495,
+          "aurc": 0.0298
+        },
+        "poor_quality_ood_only": {
+          "auroc": 0.8096,
+          "aupr_ood": 0.6131,
+          "fpr_at_95tpr": 0.8783,
+          "ood_det_at_95id_ret": 0.5083,
+          "id_false_rejection_rate": 0.0545,
+          "ood_detection_rate": 0.5083
+        },
+        "sensitivity": {
+          "id_ret_99": {
+            "id_frr": 0.0182,
+            "ood_det_rate": 0.6242
+          },
+          "id_ret_95": {
+            "id_frr": 0.0545,
+            "ood_det_rate": 0.8354
+          },
+          "id_ret_90": {
+            "id_frr": 0.1119,
+            "ood_det_rate": 0.9193
+          }
+        }
+      }
+    },
+    "quality_gate": {
+      "thresholds": {
+        "blur_min": 35.0,
+        "luma_min": 35.0,
+        "luma_max": 225.0
+      },
+      "poor_quality_rejection_rate": 0.65,
+      "clean_id_false_rejection_rate": 0.0,
+      "by_degradation": {
+        "blur": 0.0,
+        "dark": 1.0,
+        "overexposed": 0.95
+      }
+    }
+  }
+}

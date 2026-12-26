@@ -117,3 +117,7 @@ ml/models/*.pt
 # Keep dataset reports tracked
 !ml/datasets/reports/
 !ml/datasets/reports/**
+
+# Source code that tracked ML modules import, not data
+!ml/datasets/audit/
+!ml/datasets/audit_scripts/

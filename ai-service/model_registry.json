@@ -1,0 +1,50 @@
+{
+  "registry_version": 1,
+  "description": "Approved V1 models. A checkpoint or config that differs from this file is refused at startup. To replace a model, update this file in the same reviewed change.",
+  "models": {
+    "cotton": {
+      "model_name": "cotton_efficientnet_b0",
+      "model_version": "1.0.0",
+      "arch": "efficientnet_b0",
+      "checkpoint": "cotton_efficientnet_b0_best.pt",
+      "checkpoint_sha256": "f88e6e5e528f9cdd13cbc75e2a050272cabcb433e0ac1226b7942c3dc93c400a",
+      "config": "cotton_efficientnet_b0_config.json",
+      "class_names": [
+        "alternaria_leaf_spot",
+        "bacterial_blight",
+        "curl_virus",
+        "fusarium_wilt",
+        "healthy",
+        "herbicide_growth_damage",
+        "leaf_hopper_jassids",
+        "leaf_reddening",
+        "leaf_variegation",
+        "verticillium_wilt"
+      ],
+      "temperature": 1.0989,
+      "low_confidence_threshold": 0.7,
+      "preprocessing": null
+    },
+    "groundnut": {
+      "model_name": "groundnut_efficientnet_b0",
+      "model_version": "1.0.0",
+      "arch": "efficientnet_b0",
+      "checkpoint": "groundnut_efficientnet_b0_best.pt",
+      "checkpoint_sha256": "2945f7618795ae1fd344fc57f98cdf34a8a25148280587d22826bd17c7f9718f",
+      "config": "groundnut_efficientnet_b0_config.json",
+      "class_names": [
+        "alternaria_leaf_spot",
+        "early_leaf_spot",
+        "healthy",
+        "late_leaf_spot",
+        "leaf_spot_combined",
+        "nutrition_deficiency",
+        "rosette_virus",
+        "rust"
+      ],
+      "temperature": 1.4766,
+      "low_confidence_threshold": 0.7,
+      "preprocessing": null
+    }
+  }
+}

@@ -1,0 +1,1531 @@
+{
+  "val_analysis": {
+    "val_samples": 2251,
+    "val_accuracy_unabstained": 0.9827,
+    "top1_confidence_all": {
+      "n": 2251,
+      "min": 0.4188,
+      "p05": 0.8813,
+      "p25": 0.9947,
+      "median": 0.9994,
+      "mean": 0.9799
+    },
+    "margin_all": {
+      "n": 2251,
+      "min": 0.0012,
+      "p05": 0.782,
+      "p25": 0.9905,
+      "median": 0.999,
+      "mean": 0.9621
+    },
+    "correct_confidence": {
+      "n": 2212,
+      "min": 0.4188,
+      "p05": 0.9136,
+      "p25": 0.9953,
+      "median": 0.9995,
+      "mean": 0.9835
+    },
+    "incorrect_confidence": {
+      "n": 39,
+      "min": 0.4799,
+      "p05": 0.5056,
+      "p25": 0.6107,
+      "median": 0.7876,
+      "mean": 0.7724
+    },
+    "incorrect_margin": {
+      "n": 39,
+      "min": 0.0186,
+      "p05": 0.0509,
+      "p25": 0.2291,
+      "median": 0.5853,
+      "mean": 0.5695
+    },
+    "per_class_confidence": {
+      "cotton_leaf": {
+        "n": 490,
+        "min": 0.54,
+        "p05": 0.9883,
+        "p25": 0.9995,
+        "median": 1.0,
+        "mean": 0.9963
+      },
+      "groundnut_leaf": {
+        "n": 712,
+        "min": 0.4282,
+        "p05": 0.9225,
+        "p25": 0.9957,
+        "median": 0.9993,
+        "mean": 0.9831
+      },
+      "other_crop_leaf": {
+        "n": 886,
+        "min": 0.4188,
+        "p05": 0.8728,
+        "p25": 0.9919,
+        "median": 0.999,
+        "mean": 0.9784
+      },
+      "non_plant": {
+        "n": 163,
+        "min": 0.4583,
+        "p05": 0.6154,
+        "p25": 0.9137,
+        "median": 0.9886,
+        "mean": 0.9243
+      }
+    },
+    "confusion_counts": {
+      "groundnut_leaf->other_crop_leaf": 3,
+      "groundnut_leaf->non_plant": 1,
+      "non_plant->other_crop_leaf": 24,
+      "non_plant->cotton_leaf": 1,
+      "other_crop_leaf->cotton_leaf": 8,
+      "other_crop_leaf->non_plant": 2
+    },
+    "total_val_errors": 39,
+    "error_examples": [
+      {
+        "true": "groundnut_leaf",
+        "pred": "other_crop_leaf",
+        "conf": 0.6172,
+        "margin": 0.2761,
+        "source": "groundnut_mendeley_10361",
+        "image_path": "ml\\datasets\\raw\\groundnut\\mendeley_10361\\extracted\\Dataset of groundnut plant leaf images for classification and detection\\Raw_Data\\rust\\IMG_8998.JPG"
+      },
+      {
+        "true": "groundnut_leaf",
+        "pred": "other_crop_leaf",
+        "conf": 0.5004,
+        "margin": 0.1324,
+        "source": "groundnut_mendeley_10361",
+        "image_path": "ml\\datasets\\raw\\groundnut\\mendeley_10361\\extracted\\Dataset of groundnut plant leaf images for classification and detection\\Raw_Data\\late leaf spot\\IMG_6946.JPG"
+      },
+      {
+        "true": "groundnut_leaf",
+        "pred": "non_plant",
+        "conf": 0.8156,
+        "margin": 0.6988,
+        "source": "groundnut_mendeley_10361",
+        "image_path": "ml\\datasets\\raw\\groundnut\\mendeley_10361\\extracted\\Dataset of groundnut plant leaf images for classification and detection\\Raw_Data\\healthy leaf\\IMG_1211.JPG"
+      },
+      {
+        "true": "groundnut_leaf",
+        "pred": "other_crop_leaf",
+        "conf": 0.5268,
+        "margin": 0.0789,
+        "source": "groundnut_mendeley_10361",
+        "image_path": "ml\\datasets\\raw\\groundnut\\mendeley_10361\\extracted\\Dataset of groundnut plant leaf images for classification and detection\\Raw_Data\\late leaf spot\\IMG_6982.JPG"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.7876,
+        "margin": 0.5853,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0544_c037d2ab.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.759,
+        "margin": 0.5256,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0547_7f5e494a.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.8875,
+        "margin": 0.8021,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0571_7d642a19.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.939,
+        "margin": 0.8781,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0577_bd5286bd.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.882,
+        "margin": 0.7812,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0586_7368d306.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.6694,
+        "margin": 0.3393,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0598_90b567ed.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.7351,
+        "margin": 0.488,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0626_b9e4c118.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.9173,
+        "margin": 0.8567,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0627_33be8528.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.9942,
+        "margin": 0.9885,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0645_1c7ec5ac.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.9949,
+        "margin": 0.9926,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0647_1183f010.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.9388,
+        "margin": 0.8777,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0552_0069f7ec.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.9026,
+        "margin": 0.8052,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0581_16cbdf2f.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.843,
+        "margin": 0.7072,
+        "source": "wikimedia_commons:environment",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\environment\\environment_0452_789b4671.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.8385,
+        "margin": 0.7103,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0641_3f10501c.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.5478,
+        "margin": 0.1715,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0644_0064c795.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.7596,
+        "margin": 0.531,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0611_263d9cde.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.9116,
+        "margin": 0.8239,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0612_3188cdbe.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.7537,
+        "margin": 0.5075,
+        "source": "wikimedia_commons:environment",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\environment\\environment_0408_4b4fc717.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "cotton_leaf",
+        "conf": 0.5411,
+        "margin": 0.0852,
+        "source": "wikimedia_commons:environment",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\environment\\environment_0486_c7819f6b.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.6136,
+        "margin": 0.2326,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0643_a15ee6f1.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.9825,
+        "margin": 0.9656,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0617_018f7abb.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.9895,
+        "margin": 0.9821,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0538_589cd369.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.5261,
+        "margin": 0.0522,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0532_aaf47e27.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.9307,
+        "margin": 0.8763,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0579_8835b1f2.jpg"
+      },
+      {
+        "true": "non_plant",
+        "pred": "other_crop_leaf",
+        "conf": 0.9908,
+        "margin": 0.987,
+        "source": "wikimedia_commons:other_objects",
+        "image_path": "ml\\experiments\\e5b2\\data\\splits\\val\\non_plant\\other_objects\\other_objects_0568_1af51c3a.jpg"
+      },
+      {
+        "true": "other_crop_leaf",
+        "pred": "cotton_leaf",
+        "conf": 0.5061,
+        "margin": 0.1873,
+        "source": "plantdoc",
+        "image_path": "ml\\datasets\\raw\\plantdoc\\test\\grape leaf\\730-grape-leaf-2560x1600-nature-wallpaper.jpg"
+      },
+      {
+        "true": "other_crop_leaf",
+        "pred": "cotton_leaf",
+        "conf": 0.9983,
+        "margin": 0.9966,
+        "source": "plantdoc",
+        "image_path": "ml\\datasets\\raw\\plantdoc\\train\\Potato leaf early blight\\IMG_0014.jpg"
+      },
+      {
+        "true": "other_crop_leaf",
+        "pred": "cotton_leaf",
+        "conf": 0.4799,
+        "margin": 0.0756,
+        "source": "plantdoc",
+        "image_path": "ml\\datasets\\raw\\plantdoc\\train\\Apple Scab Leaf\\applescab004.jpg"
+      },
+      {
+        "true": "other_crop_leaf",
+        "pred": "cotton_leaf",
+        "conf": 0.6078,
+        "margin": 0.2256,
+        "source": "plantdoc",
+        "image_path": "ml\\datasets\\raw\\plantdoc\\train\\grape leaf black rot\\bad_grapes21.jpg"
+      },
+      {
+        "true": "other_crop_leaf",
+        "pred": "cotton_leaf",
+        "conf": 0.5092,
+        "margin": 0.0186,
+        "source": "plantdoc",
+        "image_path": "ml\\datasets\\raw\\plantdoc\\train\\Apple leaf\\June%2B2010%2B022.JPG.jpg"
+      },
+      {
+        "true": "other_crop_leaf",
+        "pred": "cotton_leaf",
+        "conf": 0.9932,
+        "margin": 0.9863,
+        "source": "plantdoc",
+        "image_path": "ml\\datasets\\raw\\plantdoc\\train\\Potato leaf early blight\\IMG_0020.jpg"
+      },
+      {
+        "true": "other_crop_leaf",
+        "pred": "cotton_leaf",
+        "conf": 0.9808,
+        "margin": 0.9617,
+        "source": "plantdoc",
+        "image_path": "ml\\datasets\\raw\\plantdoc\\train\\Apple Scab Leaf\\apple-scab-venturia-inaequalis-early-leaf-infection-and-mycelium-bxbd23.jpg"
+      },
+      {
+        "true": "other_crop_leaf",
+        "pred": "cotton_leaf",
+        "conf": 0.5191,
+        "margin": 0.0399,
+        "source": "plantdoc",
+        "image_path": "ml\\datasets\\raw\\plantdoc\\train\\Raspberry leaf\\img_0509.jpg"
+      },
+      {
+        "true": "other_crop_leaf",
+        "pred": "non_plant",
+        "conf": 0.7184,
+        "margin": 0.5294,
+        "source": "plantdoc",
+        "image_path": "ml\\datasets\\raw\\plantdoc\\train\\Potato leaf early blight\\potato-blight-leaf.jpg"
+      },
+      {
+        "true": "other_crop_leaf",
+        "pred": "non_plant",
+        "conf": 0.715,
+        "margin": 0.4518,
+        "source": "tomato_mendeley_khan",
+        "image_path": "ml\\datasets\\raw\\tomato\\mendeley_tomato_khan\\extracted\\Real world data\\Leaf miner\\LM58.jpg"
+      }
+    ]
+  },
+  "baseline_no_abstention": {
+    "tau_conf": 0.0,
+    "tau_margin": 0.0,
+    "coverage": 1.0,
+    "selective_acc": 0.9827,
+    "per_class_coverage": {
+      "cotton_leaf": 1.0,
+      "groundnut_leaf": 1.0,
+      "other_crop_leaf": 1.0,
+      "non_plant": 1.0
+    },
+    "cotton_frr": 0.0,
+    "groundnut_frr": 0.0056,
+    "other_crop_far": 0.009,
+    "non_plant_target_leak": 0.0061,
+    "non_plant_any_leaf_leak": 0.1534,
+    "abstain_count": 0,
+    "rejection_rate_by_source": {
+      "chilli_mendeley_resized_raw": 1.0,
+      "groundnut_mendeley_10361": 0.0087,
+      "groundnut_mendeley_1720": 0.0,
+      "mendeley_cotton_ripon": 0.0,
+      "mendeley_sar_cld_2024": 0.0,
+      "plantdoc": 0.9773,
+      "tomato_mendeley_khan": 1.0,
+      "tomato_mendeley_real_world": 1.0,
+      "wheat_mendeley_leaf": 1.0,
+      "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+      "wikimedia_commons:environment": 0.9828,
+      "wikimedia_commons:hands_tools": 1.0,
+      "wikimedia_commons:other_objects": 1.0,
+      "wikimedia_commons:soil_ground": 1.0
+    }
+  },
+  "confidence_only": [
+    {
+      "tau_conf": 0.55,
+      "tau_margin": 0.0,
+      "coverage": 0.9929,
+      "selective_acc": 0.9866,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9958,
+        "other_crop_leaf": 0.9932,
+        "non_plant": 0.9632
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.007,
+      "other_crop_far": 0.0045,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.135,
+      "abstain_count": 16,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0109,
+        "groundnut_mendeley_1720": 0.0,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9887,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.6,
+      "tau_margin": 0.0,
+      "coverage": 0.9907,
+      "selective_acc": 0.9865,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.993,
+        "other_crop_leaf": 0.9921,
+        "non_plant": 0.9509
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0098,
+      "other_crop_far": 0.0045,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.135,
+      "abstain_count": 21,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0153,
+        "groundnut_mendeley_1720": 0.0,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9887,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.65,
+      "tau_margin": 0.0,
+      "coverage": 0.9845,
+      "selective_acc": 0.9878,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.986,
+        "other_crop_leaf": 0.9853,
+        "non_plant": 0.9325
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0154,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1288,
+      "abstain_count": 35,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0218,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.7,
+      "tau_margin": 0.0,
+      "coverage": 0.98,
+      "selective_acc": 0.9882,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9817,
+        "other_crop_leaf": 0.9797,
+        "non_plant": 0.9202
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0197,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1227,
+      "abstain_count": 45,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0284,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.75,
+      "tau_margin": 0.0,
+      "coverage": 0.9769,
+      "selective_acc": 0.9895,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9803,
+        "other_crop_leaf": 0.9752,
+        "non_plant": 0.908
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0211,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1166,
+      "abstain_count": 52,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0306,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.8,
+      "tau_margin": 0.0,
+      "coverage": 0.9685,
+      "selective_acc": 0.9913,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9733,
+        "other_crop_leaf": 0.9707,
+        "non_plant": 0.8466
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0281,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.092,
+      "abstain_count": 71,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0415,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.85,
+      "tau_margin": 0.0,
+      "coverage": 0.9582,
+      "selective_acc": 0.9926,
+      "per_class_coverage": {
+        "cotton_leaf": 0.9959,
+        "groundnut_leaf": 0.9677,
+        "other_crop_leaf": 0.9571,
+        "non_plant": 0.8098
+      },
+      "cotton_frr": 0.0041,
+      "groundnut_frr": 0.0323,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.0798,
+      "abstain_count": 94,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.048,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0059,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.9,
+      "tau_margin": 0.0,
+      "coverage": 0.9445,
+      "selective_acc": 0.9934,
+      "per_class_coverage": {
+        "cotton_leaf": 0.9918,
+        "groundnut_leaf": 0.9551,
+        "other_crop_leaf": 0.9436,
+        "non_plant": 0.7607
+      },
+      "cotton_frr": 0.0082,
+      "groundnut_frr": 0.0449,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.0675,
+      "abstain_count": 125,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0633,
+        "groundnut_mendeley_1720": 0.0118,
+        "mendeley_cotton_ripon": 0.0059,
+        "mendeley_sar_cld_2024": 0.0094,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    }
+  ],
+  "margin_only": [
+    {
+      "tau_conf": 0.0,
+      "tau_margin": 0.1,
+      "coverage": 0.9951,
+      "selective_acc": 0.9853,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9986,
+        "other_crop_leaf": 0.9944,
+        "non_plant": 0.9755
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0056,
+      "other_crop_far": 0.0056,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1411,
+      "abstain_count": 11,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0087,
+        "groundnut_mendeley_1720": 0.0,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9858,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.0,
+      "tau_margin": 0.2,
+      "coverage": 0.9907,
+      "selective_acc": 0.9865,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.993,
+        "other_crop_leaf": 0.9921,
+        "non_plant": 0.9509
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0098,
+      "other_crop_far": 0.0045,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.135,
+      "abstain_count": 21,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0153,
+        "groundnut_mendeley_1720": 0.0,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9887,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.0,
+      "tau_margin": 0.3,
+      "coverage": 0.9853,
+      "selective_acc": 0.9878,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9874,
+        "other_crop_leaf": 0.9865,
+        "non_plant": 0.9325
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.014,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1288,
+      "abstain_count": 33,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0197,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.0,
+      "tau_margin": 0.4,
+      "coverage": 0.9805,
+      "selective_acc": 0.9882,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9831,
+        "other_crop_leaf": 0.9797,
+        "non_plant": 0.9202
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0183,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1227,
+      "abstain_count": 44,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0262,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.0,
+      "tau_margin": 0.5,
+      "coverage": 0.9782,
+      "selective_acc": 0.9891,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9817,
+        "other_crop_leaf": 0.9774,
+        "non_plant": 0.908
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0197,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1166,
+      "abstain_count": 49,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0284,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.0,
+      "tau_margin": 0.6,
+      "coverage": 0.9698,
+      "selective_acc": 0.9913,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9761,
+        "other_crop_leaf": 0.9718,
+        "non_plant": 0.8466
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0253,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.092,
+      "abstain_count": 68,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0371,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.0,
+      "tau_margin": 0.7,
+      "coverage": 0.9622,
+      "selective_acc": 0.9917,
+      "per_class_coverage": {
+        "cotton_leaf": 0.9959,
+        "groundnut_leaf": 0.9677,
+        "other_crop_leaf": 0.9639,
+        "non_plant": 0.8282
+      },
+      "cotton_frr": 0.0041,
+      "groundnut_frr": 0.0323,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.092,
+      "abstain_count": 85,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.048,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0059,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    }
+  ],
+  "combined": [
+    {
+      "tau_conf": 0.65,
+      "tau_margin": 0.2,
+      "coverage": 0.9845,
+      "selective_acc": 0.9878,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.986,
+        "other_crop_leaf": 0.9853,
+        "non_plant": 0.9325
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0154,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1288,
+      "abstain_count": 35,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0218,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.65,
+      "tau_margin": 0.3,
+      "coverage": 0.9845,
+      "selective_acc": 0.9878,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.986,
+        "other_crop_leaf": 0.9853,
+        "non_plant": 0.9325
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0154,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1288,
+      "abstain_count": 35,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0218,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.65,
+      "tau_margin": 0.4,
+      "coverage": 0.9805,
+      "selective_acc": 0.9882,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9831,
+        "other_crop_leaf": 0.9797,
+        "non_plant": 0.9202
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0183,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1227,
+      "abstain_count": 44,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0262,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.65,
+      "tau_margin": 0.5,
+      "coverage": 0.9782,
+      "selective_acc": 0.9891,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9817,
+        "other_crop_leaf": 0.9774,
+        "non_plant": 0.908
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0197,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1166,
+      "abstain_count": 49,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0284,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.7,
+      "tau_margin": 0.2,
+      "coverage": 0.98,
+      "selective_acc": 0.9882,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9817,
+        "other_crop_leaf": 0.9797,
+        "non_plant": 0.9202
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0197,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1227,
+      "abstain_count": 45,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0284,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.7,
+      "tau_margin": 0.3,
+      "coverage": 0.98,
+      "selective_acc": 0.9882,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9817,
+        "other_crop_leaf": 0.9797,
+        "non_plant": 0.9202
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0197,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1227,
+      "abstain_count": 45,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0284,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.7,
+      "tau_margin": 0.4,
+      "coverage": 0.98,
+      "selective_acc": 0.9882,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9817,
+        "other_crop_leaf": 0.9797,
+        "non_plant": 0.9202
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0197,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1227,
+      "abstain_count": 45,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0284,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.7,
+      "tau_margin": 0.5,
+      "coverage": 0.9782,
+      "selective_acc": 0.9891,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9817,
+        "other_crop_leaf": 0.9774,
+        "non_plant": 0.908
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0197,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1166,
+      "abstain_count": 49,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0284,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.75,
+      "tau_margin": 0.2,
+      "coverage": 0.9769,
+      "selective_acc": 0.9895,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9803,
+        "other_crop_leaf": 0.9752,
+        "non_plant": 0.908
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0211,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1166,
+      "abstain_count": 52,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0306,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.75,
+      "tau_margin": 0.3,
+      "coverage": 0.9769,
+      "selective_acc": 0.9895,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9803,
+        "other_crop_leaf": 0.9752,
+        "non_plant": 0.908
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0211,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1166,
+      "abstain_count": 52,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0306,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.75,
+      "tau_margin": 0.4,
+      "coverage": 0.9769,
+      "selective_acc": 0.9895,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9803,
+        "other_crop_leaf": 0.9752,
+        "non_plant": 0.908
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0211,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1166,
+      "abstain_count": 52,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0306,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.75,
+      "tau_margin": 0.5,
+      "coverage": 0.9769,
+      "selective_acc": 0.9895,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9803,
+        "other_crop_leaf": 0.9752,
+        "non_plant": 0.908
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0211,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.1166,
+      "abstain_count": 52,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0306,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.8,
+      "tau_margin": 0.2,
+      "coverage": 0.9685,
+      "selective_acc": 0.9913,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9733,
+        "other_crop_leaf": 0.9707,
+        "non_plant": 0.8466
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0281,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.092,
+      "abstain_count": 71,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0415,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.8,
+      "tau_margin": 0.3,
+      "coverage": 0.9685,
+      "selective_acc": 0.9913,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9733,
+        "other_crop_leaf": 0.9707,
+        "non_plant": 0.8466
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0281,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.092,
+      "abstain_count": 71,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0415,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.8,
+      "tau_margin": 0.4,
+      "coverage": 0.9685,
+      "selective_acc": 0.9913,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9733,
+        "other_crop_leaf": 0.9707,
+        "non_plant": 0.8466
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0281,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.092,
+      "abstain_count": 71,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0415,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    },
+    {
+      "tau_conf": 0.8,
+      "tau_margin": 0.5,
+      "coverage": 0.9685,
+      "selective_acc": 0.9913,
+      "per_class_coverage": {
+        "cotton_leaf": 0.998,
+        "groundnut_leaf": 0.9733,
+        "other_crop_leaf": 0.9707,
+        "non_plant": 0.8466
+      },
+      "cotton_frr": 0.002,
+      "groundnut_frr": 0.0281,
+      "other_crop_far": 0.0034,
+      "non_plant_target_leak": 0.0,
+      "non_plant_any_leaf_leak": 0.092,
+      "abstain_count": 71,
+      "rejection_rate_by_source": {
+        "chilli_mendeley_resized_raw": 1.0,
+        "groundnut_mendeley_10361": 0.0415,
+        "groundnut_mendeley_1720": 0.0039,
+        "mendeley_cotton_ripon": 0.0,
+        "mendeley_sar_cld_2024": 0.0031,
+        "plantdoc": 0.9915,
+        "tomato_mendeley_khan": 1.0,
+        "tomato_mendeley_real_world": 1.0,
+        "wheat_mendeley_leaf": 1.0,
+        "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+        "wikimedia_commons:environment": 1.0,
+        "wikimedia_commons:hands_tools": 1.0,
+        "wikimedia_commons:other_objects": 1.0,
+        "wikimedia_commons:soil_ground": 1.0
+      }
+    }
+  ],
+  "selected_policy": {
+    "tau_conf": 0.0,
+    "tau_margin": 0.5,
+    "coverage": 0.9782,
+    "selective_acc": 0.9891,
+    "per_class_coverage": {
+      "cotton_leaf": 0.998,
+      "groundnut_leaf": 0.9817,
+      "other_crop_leaf": 0.9774,
+      "non_plant": 0.908
+    },
+    "cotton_frr": 0.002,
+    "groundnut_frr": 0.0197,
+    "other_crop_far": 0.0034,
+    "non_plant_target_leak": 0.0,
+    "non_plant_any_leaf_leak": 0.1166,
+    "abstain_count": 49,
+    "rejection_rate_by_source": {
+      "chilli_mendeley_resized_raw": 1.0,
+      "groundnut_mendeley_10361": 0.0284,
+      "groundnut_mendeley_1720": 0.0039,
+      "mendeley_cotton_ripon": 0.0,
+      "mendeley_sar_cld_2024": 0.0031,
+      "plantdoc": 0.9915,
+      "tomato_mendeley_khan": 1.0,
+      "tomato_mendeley_real_world": 1.0,
+      "wheat_mendeley_leaf": 1.0,
+      "wheat_mendeley_nitrogen_leaf_rust": 1.0,
+      "wikimedia_commons:environment": 1.0,
+      "wikimedia_commons:hands_tools": 1.0,
+      "wikimedia_commons:other_objects": 1.0,
+      "wikimedia_commons:soil_ground": 1.0
+    }
+  }
+}

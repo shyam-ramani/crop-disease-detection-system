@@ -1,0 +1,36 @@
+{
+  "name": "crop_leaf_gate",
+  "experiment": "E5-B2",
+  "variant": "weighted",
+  "arch": "mobilenet_v3_small",
+  "num_classes": 4,
+  "class_names": [
+    "cotton_leaf",
+    "groundnut_leaf",
+    "other_crop_leaf",
+    "non_plant"
+  ],
+  "temperature": 1.6212,
+  "abstention_threshold": null,
+  "abstention_status": "NOT_CALIBRATED_IN_E5B2_BLOCKER_FOR_ABSTENTION",
+  "checkpoint_relpath": "checkpoints\\mobilenet_v3_small_gate_weighted_best.pt",
+  "checkpoint_sha256": "ef001df63fbb7cb9ae854cdfcb0ed854532442db32822199ec31cceedf051474",
+  "preprocessing": {
+    "exif_transpose": true,
+    "color_mode": "RGB",
+    "crop_strategy": "CenterCrop",
+    "resize_short_side": 256,
+    "interpolation": "BILINEAR",
+    "crop_size": 224,
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  }
+}
