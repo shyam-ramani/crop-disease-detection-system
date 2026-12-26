@@ -121,3 +121,37 @@
 | 14 | Oversized upload (`> 10 MB`) | `POST /v2/predict/cotton` | `413` | Payload too large |
 | 15 | Missing/tampered artifact at startup | `ReliabilityManager` init failure | `503` | Fails closed (`v2_ready=false`, never bypasses gates) |
 | 16 | Concurrent requests | 10 parallel `POST /v2/predict/*` calls | `200` | Event loop responsive, no race/OOM |
+
+---
+
+## 4. Additions on 2026-12-26 (backward compatible)
+
+No existing field, type or status code was removed or changed. The backend's Zod schemas ignore unknown keys.
+
+**V1 `200` response, new fields**
+
+| Field | Meaning |
+| --- | --- |
+| `raw_confidence` | Top-1 softmax before temperature scaling. For diagnostics; show users `confidence` |
+| `model_version` | From `model_registry.json` |
+| `quality_warnings` | Any of `BLURRY`, `TOO_DARK`, `OVEREXPOSED`. Advisory: the prediction is still returned |
+| `requires_expert_review` | `true` when `low_confidence` is true or there is a quality warning |
+
+**V2:** `disease_prediction.raw_confidence`, same meaning as above.
+**`GET /ready`:** `errors`, a map of crop to safe reason.
+**`GET /models`:** `model_name`, `class_names`, `temperature`, `low_confidence_threshold`, `checkpoint_sha256`.
+**Every response:** `X-Request-ID` header. A caller's own id is kept if it matches `[A-Za-z0-9_-]{1,64}`.
+
+**Error bodies** keep `success: false` and `error`, and add a stable `error_code`:
+
+| Status | `error_code` |
+| :---: | --- |
+| `400` | `NO_IMAGE`, `EMPTY_FILE`, `INVALID_IMAGE`, `IMAGE_TOO_SMALL` (a side under 32 px, new check), `INVALID_DIMENSIONS` (sides differ by more than 20 times, new check), `IMAGE_TOO_LARGE` (over 50 MP) |
+| `404` | `UNSUPPORTED_CROP`, `V2_DISABLED`, `NOT_FOUND` |
+| `413` / `415` | `FILE_TOO_LARGE` / `UNSUPPORTED_FORMAT` |
+| `422` | `INVALID_REQUEST` (keeps FastAPI's `detail` list, without echoing the submitted value) |
+| `500` | `INFERENCE_FAILED`, `INTERNAL_ERROR` |
+| `503` | `MODEL_UNAVAILABLE` |
+
+Two bodies changed shape: unknown routes (`404`) and `/predict/{unsupported crop}` (`404`) used to return
+FastAPI's default `{"detail": "Not Found"}` and now use the error format above.

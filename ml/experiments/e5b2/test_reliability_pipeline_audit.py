@@ -1,6 +1,5 @@
 """Additional independent audit tests for E5-B5.6 ReliabilityPipeline."""
 
-import csv
 import os
 import shutil
 import tempfile
@@ -13,27 +12,19 @@ from PIL import ImageFilter
 
 from ml.experiments.e1.transforms import load_rgb_exif
 from ml.experiments.e5b2.reliability_pipeline import DEFAULT_ARTIFACTS_DIR, ReliabilityPipeline
+from ml.experiments.e5b2.sample_images import BLOCKED_REASON, leaf_photo, non_plant_image, trained_weights_available
 
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 
-def _first_test_img(crop: str) -> str:
-    with open(os.path.join(_REPO_ROOT, "ml", "experiments", "e1", "data", crop, "metadata.csv"), "r", encoding="utf-8") as f:
-        return os.path.join(_REPO_ROOT, next(r["original_image_path"] for r in csv.DictReader(f) if r["split"] == "test"))
-
-
+@unittest.skipUnless(trained_weights_available(), BLOCKED_REASON)
 class TestReliabilityPipelineAudit(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.pipeline = ReliabilityPipeline(DEFAULT_ARTIFACTS_DIR, device="cpu")
-        cls.cotton_img = _first_test_img("cotton")
-        with open(os.path.join(_REPO_ROOT, "ml", "experiments", "e5b2", "data", "gate_manifest.csv"), "r", encoding="utf-8") as f:
-            rows = [r for r in csv.DictReader(f) if r["split"] == "test"]
-        cls.other_img = os.path.join(_REPO_ROOT, next(r["image_path"] for r in rows if r["gate_class"] == "other_crop_leaf"))
-        cls.non_plant_img = os.path.join(
-            _REPO_ROOT,
-            next(r["image_path"] for r in rows if r["gate_class"] == "non_plant" and r["source_dataset"] == "wikimedia_commons:environment"),
-        )
+        cls.cotton_img = leaf_photo("cotton")
+        cls.other_img = leaf_photo("other_crop")
+        cls.non_plant_img = non_plant_image()
 
     def test_individual_artifact_hash_mismatches(self) -> None:
         targets = [

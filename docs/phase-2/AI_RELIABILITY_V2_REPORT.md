@@ -6,6 +6,9 @@
 
 ---
 
+> **Update 2026-12-26:** V1 and V2 were compared on the same photos, with benchmarks and a staging decision, in
+> [89_AI_SERVICE_PRODUCTION_READINESS.md](../ai-audit/89_AI_SERVICE_PRODUCTION_READINESS.md).
+
 ## 1. Experiment Progression (`E1`–`E5-B8.1`)
 
 | Stage | Objective | Dataset / Model | Key Metrics | Decision & Limitations |

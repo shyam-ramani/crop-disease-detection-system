@@ -1,0 +1,1022 @@
+{
+  "device": "cpu",
+  "sample_seed": 42,
+  "crops": {
+    "cotton": {
+      "all": {
+        "v1_model": {
+          "n": 486,
+          "accuracy": 0.9918,
+          "macro_precision": 0.9931,
+          "macro_recall": 0.9929,
+          "macro_f1": 0.993,
+          "ece_raw": 0.0081,
+          "ece_calibrated": 0.0082,
+          "brier_raw": 0.0149,
+          "brier_calibrated": 0.0152,
+          "per_class": {
+            "alternaria_leaf_spot": {
+              "support": 23,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0002
+            },
+            "bacterial_blight": {
+              "support": 65,
+              "precision": 0.9697,
+              "recall": 0.9846,
+              "f1": 0.9771,
+              "calibration_gap": -0.0034
+            },
+            "curl_virus": {
+              "support": 64,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0014
+            },
+            "fusarium_wilt": {
+              "support": 47,
+              "precision": 1.0,
+              "recall": 0.9787,
+              "f1": 0.9892,
+              "calibration_gap": -0.0007
+            },
+            "healthy": {
+              "support": 64,
+              "precision": 0.9846,
+              "recall": 1.0,
+              "f1": 0.9922,
+              "calibration_gap": 0.0024
+            },
+            "herbicide_growth_damage": {
+              "support": 42,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0009
+            },
+            "leaf_hopper_jassids": {
+              "support": 33,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0019
+            },
+            "leaf_reddening": {
+              "support": 87,
+              "precision": 1.0,
+              "recall": 0.9885,
+              "f1": 0.9942,
+              "calibration_gap": -0.0042
+            },
+            "leaf_variegation": {
+              "support": 18,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0007
+            },
+            "verticillium_wilt": {
+              "support": 43,
+              "precision": 0.9767,
+              "recall": 0.9767,
+              "f1": 0.9767,
+              "calibration_gap": 0.0008
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin": "0.2-0.3",
+              "n": 1,
+              "mean_confidence": 0.2522,
+              "accuracy": 0.0
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 1,
+              "mean_confidence": 0.4412,
+              "accuracy": 1.0
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 4,
+              "mean_confidence": 0.529,
+              "accuracy": 0.75
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 3,
+              "mean_confidence": 0.7725,
+              "accuracy": 1.0
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 3,
+              "mean_confidence": 0.8359,
+              "accuracy": 1.0
+            },
+            {
+              "bin": "0.9-1.0",
+              "n": 474,
+              "mean_confidence": 0.9982,
+              "accuracy": 0.9958
+            }
+          ]
+        },
+        "v2_model": {
+          "n": 486,
+          "accuracy": 0.9671,
+          "macro_precision": 0.9695,
+          "macro_recall": 0.9738,
+          "macro_f1": 0.9713,
+          "ece_raw": 0.0705,
+          "ece_calibrated": 0.0136,
+          "brier_raw": 0.0598,
+          "brier_calibrated": 0.0507,
+          "per_class": {
+            "alternaria_leaf_spot": {
+              "support": 23,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0019
+            },
+            "bacterial_blight": {
+              "support": 65,
+              "precision": 0.9516,
+              "recall": 0.9077,
+              "f1": 0.9291,
+              "calibration_gap": -0.0118
+            },
+            "curl_virus": {
+              "support": 64,
+              "precision": 0.9839,
+              "recall": 0.9531,
+              "f1": 0.9683,
+              "calibration_gap": -0.0036
+            },
+            "fusarium_wilt": {
+              "support": 47,
+              "precision": 0.9592,
+              "recall": 1.0,
+              "f1": 0.9792,
+              "calibration_gap": 0.0039
+            },
+            "healthy": {
+              "support": 64,
+              "precision": 0.9552,
+              "recall": 1.0,
+              "f1": 0.9771,
+              "calibration_gap": 0.0093
+            },
+            "herbicide_growth_damage": {
+              "support": 42,
+              "precision": 0.9545,
+              "recall": 1.0,
+              "f1": 0.9767,
+              "calibration_gap": 0.0025
+            },
+            "leaf_hopper_jassids": {
+              "support": 33,
+              "precision": 0.9143,
+              "recall": 0.9697,
+              "f1": 0.9412,
+              "calibration_gap": 0.0057
+            },
+            "leaf_reddening": {
+              "support": 87,
+              "precision": 0.9765,
+              "recall": 0.954,
+              "f1": 0.9651,
+              "calibration_gap": -0.009
+            },
+            "leaf_variegation": {
+              "support": 18,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0016
+            },
+            "verticillium_wilt": {
+              "support": 43,
+              "precision": 1.0,
+              "recall": 0.9535,
+              "f1": 0.9762,
+              "calibration_gap": -0.0004
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin": "0.2-0.3",
+              "n": 2,
+              "mean_confidence": 0.2484,
+              "accuracy": 0.0
+            },
+            {
+              "bin": "0.3-0.4",
+              "n": 1,
+              "mean_confidence": 0.376,
+              "accuracy": 0.0
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 2,
+              "mean_confidence": 0.4361,
+              "accuracy": 0.5
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 6,
+              "mean_confidence": 0.5598,
+              "accuracy": 0.8333
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 7,
+              "mean_confidence": 0.6663,
+              "accuracy": 0.7143
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 6,
+              "mean_confidence": 0.744,
+              "accuracy": 0.8333
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 23,
+              "mean_confidence": 0.8568,
+              "accuracy": 0.7826
+            },
+            {
+              "bin": "0.9-1.0",
+              "n": 439,
+              "mean_confidence": 0.9899,
+              "accuracy": 0.9932
+            }
+          ]
+        },
+        "v2_pipeline": {
+          "status_counts": {
+            "ACCEPTED": 464,
+            "REJECTED_LOW_GATE_MARGIN": 1,
+            "REJECTED_OOD": 14,
+            "REJECTED_QUALITY": 7
+          },
+          "coverage": 0.9547,
+          "accuracy_when_accepted": 0.972,
+          "accuracy_when_rejected": 0.8636
+        },
+        "low_confidence": {
+          "v1_flagged": 6,
+          "v1_errors": 4,
+          "v1_errors_flagged": 2,
+          "v2_flagged": 15,
+          "v2_accepted_errors": 13,
+          "v2_accepted_errors_flagged": 7
+        }
+      },
+      "unseen": {
+        "v1_model": {
+          "n": 82,
+          "accuracy": 0.9634,
+          "macro_precision": 0.9598,
+          "macro_recall": 0.9598,
+          "macro_f1": 0.9594,
+          "ece_raw": 0.0363,
+          "ece_calibrated": 0.0355,
+          "brier_raw": 0.0669,
+          "brier_calibrated": 0.0671,
+          "per_class": {
+            "alternaria_leaf_spot": {
+              "support": 3,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0001
+            },
+            "bacterial_blight": {
+              "support": 9,
+              "precision": 0.8889,
+              "recall": 0.8889,
+              "f1": 0.8889,
+              "calibration_gap": -0.0199
+            },
+            "curl_virus": {
+              "support": 12,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0065
+            },
+            "fusarium_wilt": {
+              "support": 11,
+              "precision": 1.0,
+              "recall": 0.9091,
+              "f1": 0.9524,
+              "calibration_gap": -0.004
+            },
+            "healthy": {
+              "support": 10,
+              "precision": 0.9091,
+              "recall": 1.0,
+              "f1": 0.9524,
+              "calibration_gap": 0.0117
+            },
+            "herbicide_growth_damage": {
+              "support": 10,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0042
+            },
+            "leaf_hopper_jassids": {
+              "support": 3,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0014
+            },
+            "leaf_reddening": {
+              "support": 15,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0002
+            },
+            "leaf_variegation": {
+              "support": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0007
+            },
+            "verticillium_wilt": {
+              "support": 5,
+              "precision": 0.8,
+              "recall": 0.8,
+              "f1": 0.8,
+              "calibration_gap": -0.0008
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin": "0.4-0.5",
+              "n": 1,
+              "mean_confidence": 0.4412,
+              "accuracy": 1.0
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 2,
+              "mean_confidence": 0.5233,
+              "accuracy": 0.5
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 2,
+              "mean_confidence": 0.7859,
+              "accuracy": 1.0
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 1,
+              "mean_confidence": 0.8041,
+              "accuracy": 1.0
+            },
+            {
+              "bin": "0.9-1.0",
+              "n": 76,
+              "mean_confidence": 0.9958,
+              "accuracy": 0.9737
+            }
+          ]
+        },
+        "v2_model": {
+          "n": 82,
+          "accuracy": 0.9756,
+          "macro_precision": 0.9806,
+          "macro_recall": 0.9689,
+          "macro_f1": 0.9734,
+          "ece_raw": 0.0738,
+          "ece_calibrated": 0.029,
+          "brier_raw": 0.0673,
+          "brier_calibrated": 0.0539,
+          "per_class": {
+            "alternaria_leaf_spot": {
+              "support": 3,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0013
+            },
+            "bacterial_blight": {
+              "support": 9,
+              "precision": 0.8889,
+              "recall": 0.8889,
+              "f1": 0.8889,
+              "calibration_gap": -0.004
+            },
+            "curl_virus": {
+              "support": 12,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0001
+            },
+            "fusarium_wilt": {
+              "support": 11,
+              "precision": 0.9167,
+              "recall": 1.0,
+              "f1": 0.9565,
+              "calibration_gap": 0.0056
+            },
+            "healthy": {
+              "support": 10,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0068
+            },
+            "herbicide_growth_damage": {
+              "support": 10,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": -0.0029
+            },
+            "leaf_hopper_jassids": {
+              "support": 3,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0038
+            },
+            "leaf_reddening": {
+              "support": 15,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": -0.0057
+            },
+            "leaf_variegation": {
+              "support": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0019
+            },
+            "verticillium_wilt": {
+              "support": 5,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8889,
+              "calibration_gap": -0.0067
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin": "0.5-0.6",
+              "n": 1,
+              "mean_confidence": 0.545,
+              "accuracy": 1.0
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 2,
+              "mean_confidence": 0.6716,
+              "accuracy": 1.0
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 2,
+              "mean_confidence": 0.7533,
+              "accuracy": 1.0
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 3,
+              "mean_confidence": 0.84,
+              "accuracy": 0.6667
+            },
+            {
+              "bin": "0.9-1.0",
+              "n": 74,
+              "mean_confidence": 0.9899,
+              "accuracy": 0.9865
+            }
+          ]
+        },
+        "v2_pipeline": {
+          "status_counts": {
+            "ACCEPTED": 78,
+            "REJECTED_LOW_GATE_MARGIN": 1,
+            "REJECTED_OOD": 1,
+            "REJECTED_QUALITY": 2
+          },
+          "coverage": 0.9512,
+          "accuracy_when_accepted": 0.9744,
+          "accuracy_when_rejected": 1.0
+        },
+        "low_confidence": {
+          "v1_flagged": 3,
+          "v1_errors": 3,
+          "v1_errors_flagged": 1,
+          "v2_flagged": 2,
+          "v2_accepted_errors": 2,
+          "v2_accepted_errors_flagged": 0
+        }
+      }
+    },
+    "groundnut": {
+      "all": {
+        "v1_model": {
+          "n": 715,
+          "accuracy": 0.9846,
+          "macro_precision": 0.9897,
+          "macro_recall": 0.9865,
+          "macro_f1": 0.988,
+          "ece_raw": 0.0113,
+          "ece_calibrated": 0.0084,
+          "brier_raw": 0.0246,
+          "brier_calibrated": 0.0241,
+          "per_class": {
+            "alternaria_leaf_spot": {
+              "support": 67,
+              "precision": 0.9851,
+              "recall": 0.9851,
+              "f1": 0.9851,
+              "calibration_gap": -0.0002
+            },
+            "early_leaf_spot": {
+              "support": 132,
+              "precision": 0.9921,
+              "recall": 0.947,
+              "f1": 0.969,
+              "calibration_gap": -0.0084
+            },
+            "healthy": {
+              "support": 230,
+              "precision": 0.9745,
+              "recall": 0.9957,
+              "f1": 0.9849,
+              "calibration_gap": 0.0072
+            },
+            "late_leaf_spot": {
+              "support": 104,
+              "precision": 0.9811,
+              "recall": 1.0,
+              "f1": 0.9905,
+              "calibration_gap": 0.0018
+            },
+            "leaf_spot_combined": {
+              "support": 65,
+              "precision": 0.9846,
+              "recall": 0.9846,
+              "f1": 0.9846,
+              "calibration_gap": 0.0002
+            },
+            "nutrition_deficiency": {
+              "support": 50,
+              "precision": 1.0,
+              "recall": 0.98,
+              "f1": 0.9899,
+              "calibration_gap": -0.0013
+            },
+            "rosette_virus": {
+              "support": 15,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0001
+            },
+            "rust": {
+              "support": 52,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0006
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin": "0.4-0.5",
+              "n": 1,
+              "mean_confidence": 0.4914,
+              "accuracy": 0.0
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 7,
+              "mean_confidence": 0.5551,
+              "accuracy": 0.8571
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 8,
+              "mean_confidence": 0.6473,
+              "accuracy": 0.625
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 6,
+              "mean_confidence": 0.7256,
+              "accuracy": 0.6667
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 17,
+              "mean_confidence": 0.8578,
+              "accuracy": 0.8824
+            },
+            {
+              "bin": "0.9-1.0",
+              "n": 676,
+              "mean_confidence": 0.9934,
+              "accuracy": 0.997
+            }
+          ]
+        },
+        "v2_model": {
+          "n": 715,
+          "accuracy": 0.9259,
+          "macro_precision": 0.9445,
+          "macro_recall": 0.94,
+          "macro_f1": 0.942,
+          "ece_raw": 0.0593,
+          "ece_calibrated": 0.0253,
+          "brier_raw": 0.1234,
+          "brier_calibrated": 0.1172,
+          "per_class": {
+            "alternaria_leaf_spot": {
+              "support": 67,
+              "precision": 0.9697,
+              "recall": 0.9552,
+              "f1": 0.9624,
+              "calibration_gap": -0.0032
+            },
+            "early_leaf_spot": {
+              "support": 132,
+              "precision": 0.8594,
+              "recall": 0.8333,
+              "f1": 0.8462,
+              "calibration_gap": 0.0054
+            },
+            "healthy": {
+              "support": 230,
+              "precision": 0.9079,
+              "recall": 0.9435,
+              "f1": 0.9254,
+              "calibration_gap": 0.0012
+            },
+            "late_leaf_spot": {
+              "support": 104,
+              "precision": 0.9798,
+              "recall": 0.9327,
+              "f1": 0.9557,
+              "calibration_gap": -0.0096
+            },
+            "leaf_spot_combined": {
+              "support": 65,
+              "precision": 0.9538,
+              "recall": 0.9538,
+              "f1": 0.9538,
+              "calibration_gap": 0.002
+            },
+            "nutrition_deficiency": {
+              "support": 50,
+              "precision": 0.9592,
+              "recall": 0.94,
+              "f1": 0.9495,
+              "calibration_gap": -0.0011
+            },
+            "rosette_virus": {
+              "support": 15,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0019
+            },
+            "rust": {
+              "support": 52,
+              "precision": 0.9259,
+              "recall": 0.9615,
+              "f1": 0.9434,
+              "calibration_gap": 0.0033
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin": "0.3-0.4",
+              "n": 2,
+              "mean_confidence": 0.3805,
+              "accuracy": 0.0
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 9,
+              "mean_confidence": 0.466,
+              "accuracy": 0.7778
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 24,
+              "mean_confidence": 0.5384,
+              "accuracy": 0.5417
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 45,
+              "mean_confidence": 0.6491,
+              "accuracy": 0.7111
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 58,
+              "mean_confidence": 0.7549,
+              "accuracy": 0.8103
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 82,
+              "mean_confidence": 0.865,
+              "accuracy": 0.9024
+            },
+            {
+              "bin": "0.9-1.0",
+              "n": 495,
+              "mean_confidence": 0.977,
+              "accuracy": 0.9879
+            }
+          ]
+        },
+        "v2_pipeline": {
+          "status_counts": {
+            "ACCEPTED": 652,
+            "REJECTED_LOW_GATE_MARGIN": 7,
+            "REJECTED_NON_PLANT": 1,
+            "REJECTED_OOD": 33,
+            "REJECTED_QUALITY": 18,
+            "REJECTED_UNSUPPORTED_CROP": 4
+          },
+          "coverage": 0.9119,
+          "accuracy_when_accepted": 0.9371,
+          "accuracy_when_rejected": 0.8095
+        },
+        "low_confidence": {
+          "v1_flagged": 16,
+          "v1_errors": 11,
+          "v1_errors_flagged": 5,
+          "v2_flagged": 63,
+          "v2_accepted_errors": 41,
+          "v2_accepted_errors_flagged": 21
+        }
+      },
+      "unseen": {
+        "v1_model": {
+          "n": 96,
+          "accuracy": 0.9583,
+          "macro_precision": 0.9726,
+          "macro_recall": 0.9694,
+          "macro_f1": 0.9702,
+          "ece_raw": 0.0431,
+          "ece_calibrated": 0.0433,
+          "brier_raw": 0.0654,
+          "brier_calibrated": 0.0635,
+          "per_class": {
+            "alternaria_leaf_spot": {
+              "support": 13,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": -0.0043
+            },
+            "early_leaf_spot": {
+              "support": 14,
+              "precision": 0.9167,
+              "recall": 0.7857,
+              "f1": 0.8462,
+              "calibration_gap": -0.0224
+            },
+            "healthy": {
+              "support": 33,
+              "precision": 0.9412,
+              "recall": 0.9697,
+              "f1": 0.9552,
+              "calibration_gap": 0.0121
+            },
+            "late_leaf_spot": {
+              "support": 12,
+              "precision": 0.9231,
+              "recall": 1.0,
+              "f1": 0.96,
+              "calibration_gap": 0.009
+            },
+            "leaf_spot_combined": {
+              "support": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0043
+            },
+            "nutrition_deficiency": {
+              "support": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0039
+            },
+            "rosette_virus": {
+              "support": 3,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": -0.0
+            },
+            "rust": {
+              "support": 8,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": -0.0025
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin": "0.4-0.5",
+              "n": 1,
+              "mean_confidence": 0.4914,
+              "accuracy": 0.0
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 2,
+              "mean_confidence": 0.5654,
+              "accuracy": 1.0
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 2,
+              "mean_confidence": 0.6304,
+              "accuracy": 1.0
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 2,
+              "mean_confidence": 0.7202,
+              "accuracy": 0.5
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 9,
+              "mean_confidence": 0.8532,
+              "accuracy": 0.7778
+            },
+            {
+              "bin": "0.9-1.0",
+              "n": 80,
+              "mean_confidence": 0.9883,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "v2_model": {
+          "n": 96,
+          "accuracy": 0.9583,
+          "macro_precision": 0.9652,
+          "macro_recall": 0.9679,
+          "macro_f1": 0.9655,
+          "ece_raw": 0.0965,
+          "ece_calibrated": 0.0617,
+          "brier_raw": 0.0918,
+          "brier_calibrated": 0.0791,
+          "per_class": {
+            "alternaria_leaf_spot": {
+              "support": 13,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": -0.0026
+            },
+            "early_leaf_spot": {
+              "support": 14,
+              "precision": 0.9231,
+              "recall": 0.8571,
+              "f1": 0.8889,
+              "calibration_gap": 0.0113
+            },
+            "healthy": {
+              "support": 33,
+              "precision": 0.9412,
+              "recall": 0.9697,
+              "f1": 0.9552,
+              "calibration_gap": -0.0091
+            },
+            "late_leaf_spot": {
+              "support": 12,
+              "precision": 1.0,
+              "recall": 0.9167,
+              "f1": 0.9565,
+              "calibration_gap": -0.0101
+            },
+            "leaf_spot_combined": {
+              "support": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": -0.005
+            },
+            "nutrition_deficiency": {
+              "support": 6,
+              "precision": 0.8571,
+              "recall": 1.0,
+              "f1": 0.9231,
+              "calibration_gap": 0.0132
+            },
+            "rosette_virus": {
+              "support": 3,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": 0.0037
+            },
+            "rust": {
+              "support": 8,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "calibration_gap": -0.0015
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin": "0.4-0.5",
+              "n": 2,
+              "mean_confidence": 0.489,
+              "accuracy": 1.0
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 2,
+              "mean_confidence": 0.5115,
+              "accuracy": 0.5
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 5,
+              "mean_confidence": 0.6264,
+              "accuracy": 0.8
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 11,
+              "mean_confidence": 0.7573,
+              "accuracy": 0.8182
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 13,
+              "mean_confidence": 0.8626,
+              "accuracy": 1.0
+            },
+            {
+              "bin": "0.9-1.0",
+              "n": 63,
+              "mean_confidence": 0.9753,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "v2_pipeline": {
+          "status_counts": {
+            "ACCEPTED": 87,
+            "REJECTED_OOD": 6,
+            "REJECTED_QUALITY": 3
+          },
+          "coverage": 0.9062,
+          "accuracy_when_accepted": 0.977,
+          "accuracy_when_rejected": 0.7778
+        },
+        "low_confidence": {
+          "v1_flagged": 5,
+          "v1_errors": 4,
+          "v1_errors_flagged": 1,
+          "v2_flagged": 7,
+          "v2_accepted_errors": 2,
+          "v2_accepted_errors_flagged": 1
+        }
+      }
+    }
+  },
+  "unsupported_crop": {
+    "n": 200,
+    "v1_labelled_without_low_confidence_flag": 53,
+    "v2_status_counts": {
+      "REJECTED_LOW_GATE_MARGIN": 2,
+      "REJECTED_QUALITY": 108,
+      "REJECTED_UNSUPPORTED_CROP": 90
+    }
+  }
+}

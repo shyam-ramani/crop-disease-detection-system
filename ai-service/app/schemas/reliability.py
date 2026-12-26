@@ -17,6 +17,7 @@ class DiseasePredictionV2(BaseModel):
     predicted_class: str
     confidence: float
     low_confidence: bool
+    raw_confidence: Optional[float] = None
     top_3: List[Dict[str, object]]
     confidence_note: str = (
         "Calibrated model confidence (temperature-scaled); not disease severity or guaranteed correctness."

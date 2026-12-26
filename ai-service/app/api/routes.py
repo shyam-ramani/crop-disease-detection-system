@@ -1,14 +1,25 @@
 """API routes for health, model metadata, and Cotton/Groundnut prediction."""
 
+import logging
+import threading
 import time
-from fastapi import APIRouter, File, HTTPException, Request, UploadFile, status
+from typing import Any, Dict, List, Tuple
+
+import anyio
+from fastapi import APIRouter, File, Request, UploadFile, status
 from fastapi.responses import JSONResponse
 
 from app.core.config import settings
+from app.core.errors import ServiceError
 from app.schemas.prediction import HealthResponse, ModelsListResponse, PredictionResponse
+from app.services.quality import quality_warnings
 from app.utils.image_validation import validate_and_load_rgb
 
 router = APIRouter()
+logger = logging.getLogger("ai_service.v1")
+
+# One V1 inference at a time: PyTorch already uses every core for a single image.
+_inference_lock = threading.Lock()
 
 
 @router.get("/health", response_model=HealthResponse)
@@ -51,6 +62,10 @@ def get_ready(request: Request):
         "v2_enabled": v2_enabled,
         "v2_pipeline_ready": v2_ready,
     }
+    # Per-crop reasons are fixed safe strings; paths and exceptions stay in the logs.
+    payload["errors"] = dict(getattr(manager, "errors", None) or {})
+    if not is_ready:
+        logger.warning("not_ready models_loaded=%s v2_enabled=%s v2_ready=%s", loaded_map, v2_enabled, v2_ready)
     return JSONResponse(
         status_code=status.HTTP_200_OK if is_ready else status.HTTP_503_SERVICE_UNAVAILABLE,
         content=payload,
@@ -63,27 +78,51 @@ def get_models(request: Request) -> ModelsListResponse:
     return ModelsListResponse(models=manager.list_models_metadata())
 
 
+def _run_inference(
+    predictor: Any, rgb_image: Any, crop: str, quality_cfg: Dict[str, Any] | None
+) -> Tuple[Dict[str, Any], List[str], float]:
+    with _inference_lock:
+        t0 = time.perf_counter()
+        result = predictor.predict(rgb_image, top_k=3, use_temperature=True)
+        elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+    return result, (quality_warnings(rgb_image, crop, quality_cfg) if quality_cfg else []), elapsed_ms
+
+
 async def _predict_for_crop(crop: str, request: Request, file: UploadFile) -> PredictionResponse:
     manager = request.app.state.model_manager
     predictor = manager.get_predictor(crop)
     if predictor is None:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=f"Model for crop '{crop}' is currently unavailable.",
+        logger.warning("v1_model_unavailable crop=%s", crop)
+        raise ServiceError(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "MODEL_UNAVAILABLE",
+            f"Model for crop '{crop}' is currently unavailable.",
         )
 
     rgb_image, _ = await validate_and_load_rgb(file, settings.max_upload_bytes)
-    t0 = time.perf_counter()
+    quality_cfg = getattr(request.app.state, "quality_config", None)
     try:
-        result = predictor.predict(rgb_image, top_k=3, use_temperature=True)
+        # Off the event loop, so /health and /ready still answer during inference.
+        result, warnings, elapsed_ms = await anyio.to_thread.run_sync(
+            _run_inference, predictor, rgb_image, crop, quality_cfg
+        )
     except Exception:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Inference failed due to an internal processing error.",
+        logger.exception("v1_inference_failed crop=%s", crop)
+        raise ServiceError(
+            status.HTTP_500_INTERNAL_SERVER_ERROR,
+            "INFERENCE_FAILED",
+            "Inference failed due to an internal processing error.",
         )
     finally:
         rgb_image.close()
-    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+
+    needs_review = bool(result["low_confidence"] or warnings)
+    logger.info(
+        "v1_predict crop=%s predicted=%s confidence=%.4f low_confidence=%s quality_warnings=%s "
+        "expert_review=%s time_ms=%.2f",
+        crop, result["predicted_class"], result["confidence"], result["low_confidence"],
+        ",".join(warnings) or "none", needs_review, elapsed_ms,
+    )
 
     arch = predictor.config.get("arch", "efficientnet_b0")
     return PredictionResponse(
@@ -95,6 +134,10 @@ async def _predict_for_crop(crop: str, request: Request, file: UploadFile) -> Pr
         top_3=result["top_3"],
         model_name=f"{crop}_{arch}",
         inference_time_ms=elapsed_ms,
+        raw_confidence=result.get("raw_confidence"),
+        model_version=manager.model_version(crop),
+        quality_warnings=warnings,
+        requires_expert_review=needs_review,
     )
 
 
@@ -106,3 +149,12 @@ async def predict_cotton(request: Request, file: UploadFile = File(...)) -> Pred
 @router.post("/predict/groundnut", response_model=PredictionResponse)
 async def predict_groundnut(request: Request, file: UploadFile = File(...)) -> PredictionResponse:
     return await _predict_for_crop("groundnut", request, file)
+
+
+@router.post("/predict/{crop}", include_in_schema=False)
+async def predict_unsupported_crop(crop: str) -> None:
+    raise ServiceError(
+        status.HTTP_404_NOT_FOUND,
+        "UNSUPPORTED_CROP",
+        "Unsupported crop. Supported crops: cotton, groundnut.",
+    )

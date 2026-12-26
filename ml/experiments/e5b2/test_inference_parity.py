@@ -1,6 +1,5 @@
 """Inference parity tests for E5-B5 exported frozen reliability artifacts."""
 
-import csv
 import json
 import os
 import shutil
@@ -15,6 +14,7 @@ from ml.experiments.e1.train_e1 import build_efficientnet_b0
 from ml.experiments.e1.transforms import get_e1_eval_transform, load_rgb_exif
 from ml.experiments.e5.run_e5 import score_energy, score_mahalanobis
 from ml.experiments.e5b2.exported_inference import ExportedReliabilityBundle
+from ml.experiments.e5b2.sample_images import BLOCKED_REASON, leaf_photo, trained_weights_available
 from ml.experiments.e5b2.train_gate import CLASSES as GATE_CLASSES
 from ml.experiments.e5b2.train_gate import build_mobilenet_v3_small
 
@@ -22,15 +22,14 @@ _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..",
 _ART_DIR = os.path.join(_REPO_ROOT, "ml", "experiments", "e5b2", "inference_artifacts")
 
 
-def _first_test_image(crop: str) -> str:
-    meta = os.path.join(_REPO_ROOT, "ml", "experiments", "e1", "data", crop, "metadata.csv")
-    with open(meta, "r", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r["split"] == "test":
-                return os.path.join(_REPO_ROOT, r["original_image_path"])
-    raise FileNotFoundError(f"No test image for {crop}")
+_SOURCE_CHECKPOINTS = (
+    "ml/experiments/e3/outputs/e3a_label_smoothing/cotton/cotton_efficientnet_b0_e3a_best.pt",
+    "ml/experiments/e4/outputs/groundnut/groundnut_efficientnet_b0_e4_best.pt",
+    "ml/experiments/e5b2/outputs/weighted/mobilenet_v3_small_gate_weighted_best.pt",
+)
 
 
+@unittest.skipUnless(trained_weights_available(*_SOURCE_CHECKPOINTS), BLOCKED_REASON)
 class TestInferenceParity(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -44,7 +43,7 @@ class TestInferenceParity(unittest.TestCase):
             ("cotton", "ml/experiments/e3/outputs/e3a_label_smoothing/cotton/cotton_efficientnet_b0_e3a_best.pt", 0.6496),
             ("groundnut", "ml/experiments/e4/outputs/groundnut/groundnut_efficientnet_b0_e4_best.pt", 0.8007),
         ]:
-            img_path = _first_test_image(crop)
+            img_path = leaf_photo(crop)
             rgb = load_rgb_exif(img_path)
 
             # Original experiment calculation on CPU
@@ -83,7 +82,7 @@ class TestInferenceParity(unittest.TestCase):
             )
 
     def test_cpu_crop_gate_parity(self) -> None:
-        rgb = load_rgb_exif(_first_test_image("cotton"))
+        rgb = load_rgb_exif(leaf_photo("cotton"))
         tf = get_e1_eval_transform()
         src_ckpt = os.path.join(_REPO_ROOT, "ml", "experiments", "e5b2", "outputs", "weighted", "mobilenet_v3_small_gate_weighted_best.pt")
         ckpt = torch.load(src_ckpt, map_location="cpu", weights_only=False)
@@ -100,7 +99,7 @@ class TestInferenceParity(unittest.TestCase):
         self.assertIsNone(self.bundle_cpu.gate_cfg["abstention_threshold"])
 
     def test_quality_gate_threshold_parity(self) -> None:
-        rgb = load_rgb_exif(_first_test_image("cotton"))
+        rgb = load_rgb_exif(leaf_photo("cotton"))
         q = self.bundle_cpu.check_quality(rgb, "cotton")
         self.assertAlmostEqual(q["blur_min"], 76.094838, places=6)
         self.assertTrue(isinstance(q["passed"], bool))

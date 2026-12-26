@@ -3,7 +3,6 @@
 Clearly distinguishes [GENUINE] model inference tests from [SIMULATED] fixture tests.
 """
 
-import csv
 import json
 import os
 import shutil
@@ -17,29 +16,21 @@ from PIL import ImageFilter
 
 from ml.experiments.e1.transforms import load_rgb_exif
 from ml.experiments.e5b2.reliability_pipeline import DEFAULT_ARTIFACTS_DIR, ReliabilityPipeline
+from ml.experiments.e5b2.sample_images import BLOCKED_REASON, leaf_photo, non_plant_image, trained_weights_available
 
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 
-def _find_manifest_sample(csv_rel: str, filters: dict) -> str:
-    with open(os.path.join(_REPO_ROOT, csv_rel), "r", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if all(r.get(k) == v for k, v in filters.items()):
-                return os.path.join(_REPO_ROOT, r["image_path"])
-    raise FileNotFoundError(f"No sample matching {filters} in {csv_rel}")
-
-
+@unittest.skipUnless(trained_weights_available(), BLOCKED_REASON)
 class TestReliabilityPipeline(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.pipeline = ReliabilityPipeline(DEFAULT_ARTIFACTS_DIR, device="cpu")
-        # Genuine test-split images
-        with open(os.path.join(_REPO_ROOT, "ml", "experiments", "e1", "data", "cotton", "metadata.csv"), "r", encoding="utf-8") as f:
-            cls.cotton_test_img = os.path.join(_REPO_ROOT, next(r["original_image_path"] for r in csv.DictReader(f) if r["split"] == "test"))
-        with open(os.path.join(_REPO_ROOT, "ml", "experiments", "e1", "data", "groundnut", "metadata.csv"), "r", encoding="utf-8") as f:
-            cls.groundnut_test_img = os.path.join(_REPO_ROOT, next(r["original_image_path"] for r in csv.DictReader(f) if r["split"] == "test"))
-        cls.other_crop_test_img = _find_manifest_sample("ml/experiments/e5b2/data/gate_manifest.csv", {"split": "test", "gate_class": "other_crop_leaf"})
-        cls.non_plant_test_img = _find_manifest_sample("ml/experiments/e5b2/data/gate_manifest.csv", {"split": "test", "gate_class": "non_plant", "source_dataset": "wikimedia_commons:environment"})
+        # Real photos committed with the AI service tests, so no dataset is needed
+        cls.cotton_test_img = leaf_photo("cotton")
+        cls.groundnut_test_img = leaf_photo("groundnut")
+        cls.other_crop_test_img = leaf_photo("other_crop")
+        cls.non_plant_test_img = non_plant_image()
 
     # 1. [GENUINE] Valid Cotton leaf
     def test_01_genuine_valid_cotton_leaf(self) -> None:
@@ -80,8 +71,8 @@ class TestReliabilityPipeline(unittest.TestCase):
         self.assertEqual(res["status"], "REJECTED_UNSUPPORTED_CROP")
         self.assertIsNone(res["disease_prediction"])
 
-    # 6. [GENUINE] Non-plant image
-    def test_06_genuine_non_plant_image(self) -> None:
+    # 6. Real model on a synthetic non-plant image
+    def test_06_synthetic_non_plant_image(self) -> None:
         res = self.pipeline.predict(self.non_plant_test_img, target_crop="cotton")
         self.assertEqual(res["status"], "REJECTED_NON_PLANT")
         self.assertIsNone(res["disease_prediction"])

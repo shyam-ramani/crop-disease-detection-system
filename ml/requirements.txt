@@ -1,0 +1,12 @@
+# ML training / evaluation environment (Python 3.12, CUDA 12.4 build of torch).
+# Direct dependencies only; the inference service has its own pins in
+# ai-service/requirements.txt. No NVIDIA GPU: use ai-service/requirements-test.txt.
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+numpy==2.5.4
+pillow==13.0.0
+scipy==1.18.1
+scikit-learn==1.10.0
+matplotlib==3.11.2
+pytest==9.2.0

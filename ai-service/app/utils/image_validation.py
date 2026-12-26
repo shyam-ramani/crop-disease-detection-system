@@ -4,18 +4,66 @@ import io
 import warnings
 from typing import Tuple
 
-from fastapi import HTTPException, UploadFile, status
+import anyio
+from fastapi import UploadFile, status
 from PIL import Image, ImageOps
+
+from app.core.errors import ServiceError
 
 ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP"}
 # Guard against decompression bombs (~50 MP max)
 Image.MAX_IMAGE_PIXELS = 50_000_000
+# Below this there is no usable leaf detail: the models would upscale 7x or more.
+MIN_IMAGE_SIDE = 32
+# Preprocessing scales the short side to 256 px, so a long thin image within the pixel limit
+# (e.g. 32 x 1,500,000) would grow to gigabytes.
+MAX_ASPECT_RATIO = 20
+
+
+def _bad_request(code: str, detail: str) -> ServiceError:
+    return ServiceError(status.HTTP_400_BAD_REQUEST, code, detail)
+
+
+def decode_rgb(raw_bytes: bytes) -> Tuple[Image.Image, str]:
+    """Verify format and integrity, then return an EXIF-corrected RGB image."""
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            with Image.open(io.BytesIO(raw_bytes)) as im:
+                fmt = (im.format or "").upper()
+                if fmt not in ALLOWED_FORMATS:
+                    raise ServiceError(
+                        status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+                        "UNSUPPORTED_FORMAT",
+                        f"Unsupported image format '{fmt or 'unknown'}'. Allowed: JPEG, PNG, WebP.",
+                    )
+                if min(im.size) < MIN_IMAGE_SIDE:
+                    raise _bad_request(
+                        "IMAGE_TOO_SMALL",
+                        f"Image is too small. Each side must be at least {MIN_IMAGE_SIDE} pixels.",
+                    )
+                if max(im.size) > MAX_ASPECT_RATIO * min(im.size):
+                    raise _bad_request(
+                        "INVALID_DIMENSIONS",
+                        f"Image is too long and thin. The sides may differ by at most {MAX_ASPECT_RATIO} times.",
+                    )
+                im.verify()
+
+            with Image.open(io.BytesIO(raw_bytes)) as im:
+                im.load()
+                return ImageOps.exif_transpose(im).convert("RGB"), fmt
+    except ServiceError:
+        raise
+    except (Image.DecompressionBombWarning, Image.DecompressionBombError):
+        raise _bad_request("IMAGE_TOO_LARGE", "Image resolution exceeds safe processing limits.")
+    except Exception:
+        raise _bad_request("INVALID_IMAGE", "Invalid or corrupted image file.")
 
 
 async def validate_and_load_rgb(file: UploadFile, max_bytes: int) -> Tuple[Image.Image, str]:
     """Read uploaded bytes in memory, validate format & integrity, and return an RGB PIL Image."""
     if file is None or not file.filename:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No image file provided.")
+        raise _bad_request("NO_IMAGE", "No image file provided.")
 
     chunks = []
     total = 0
@@ -26,47 +74,17 @@ async def validate_and_load_rgb(file: UploadFile, max_bytes: int) -> Tuple[Image
                 break
             total += len(chunk)
             if total > max_bytes:
-                raise HTTPException(
-                    status_code=status.HTTP_413_CONTENT_TOO_LARGE,
-                    detail=f"Uploaded file exceeds maximum allowed size of {max_bytes // (1024 * 1024)} MB.",
+                raise ServiceError(
+                    status.HTTP_413_CONTENT_TOO_LARGE,
+                    "FILE_TOO_LARGE",
+                    f"Uploaded file exceeds maximum allowed size of {max_bytes // (1024 * 1024)} MB.",
                 )
             chunks.append(chunk)
     finally:
         await file.close()
 
     if total == 0:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Uploaded file is empty.")
+        raise _bad_request("EMPTY_FILE", "Uploaded file is empty.")
 
-    raw_bytes = b"".join(chunks)
-    buf = io.BytesIO(raw_bytes)
-    try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("error", Image.DecompressionBombWarning)
-            with Image.open(buf) as im:
-                fmt = (im.format or "").upper()
-                if fmt not in ALLOWED_FORMATS:
-                    raise HTTPException(
-                        status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-                        detail=f"Unsupported image format '{fmt or 'unknown'}'. Allowed: JPEG, PNG, WebP.",
-                    )
-                im.verify()
-
-            buf.seek(0)
-            with Image.open(buf) as im:
-                im.load()
-                rgb = ImageOps.exif_transpose(im).convert("RGB")
-                return rgb, fmt
-    except HTTPException:
-        raise
-    except (Image.DecompressionBombWarning, Image.DecompressionBombError):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Image resolution exceeds safe processing limits.",
-        )
-    except Exception:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Invalid or corrupted image file.",
-        )
-    finally:
-        buf.close()
+    # Decoding a large photo takes long enough to stall other requests, so keep it off the event loop.
+    return await anyio.to_thread.run_sync(decode_rgb, b"".join(chunks))

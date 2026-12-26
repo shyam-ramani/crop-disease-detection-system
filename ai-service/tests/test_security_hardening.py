@@ -18,9 +18,9 @@ from app.main import app
 from app.services.reliability_manager import ReliabilityManager
 
 
-def test_valid_relative_paths_and_hashes_succeed():
+def test_valid_relative_paths_and_hashes_succeed(v2_bundle):
     rm = ReliabilityManager(
-        artifacts_dir=settings.reliability_artifacts_dir,
+        artifacts_dir=v2_bundle,
         gate_config_relpath=settings.reliability_gate_config_relpath,
         device_pref="cpu",
     )
@@ -30,82 +30,74 @@ def test_valid_relative_paths_and_hashes_succeed():
     rm.unload()
 
 
-def test_dotdot_traversal_rejected_and_fails_closed():
-    with tempfile.TemporaryDirectory() as tmp:
-        art = os.path.join(tmp, "art")
-        shutil.copytree(settings.reliability_artifacts_dir, art)
-        outside = os.path.join(tmp, "outside.json")
-        with open(outside, "w", encoding="utf-8") as f:
-            json.dump({"malicious": True}, f)
+def test_dotdot_traversal_rejected_and_fails_closed(v2_bundle):
+    art, tmp = v2_bundle, os.path.dirname(v2_bundle)
+    outside = os.path.join(tmp, "outside.json")
+    with open(outside, "w", encoding="utf-8") as f:
+        json.dump({"malicious": True}, f)
 
-        # 1. Traversal via gate_config_relpath
-        rm1 = ReliabilityManager(art, os.path.join("..", "outside.json"), device_pref="cpu")
-        rm1.load_all()
-        assert rm1.ready is False
-        assert ".." not in (rm1.error or "")
+    # 1. Traversal via gate_config_relpath
+    rm1 = ReliabilityManager(art, os.path.join("..", "outside.json"), device_pref="cpu")
+    rm1.load_all()
+    assert rm1.ready is False
+    assert ".." not in (rm1.error or "")
 
-        # 2. Traversal via checkpoint_relpath inside gate config
-        gate_cfg_p = os.path.join(art, settings.reliability_gate_config_relpath)
-        with open(gate_cfg_p, "r", encoding="utf-8") as f:
-            cfg = json.load(f)
-        cfg["checkpoint_relpath"] = os.path.join("..", "outside.json")
-        with open(gate_cfg_p, "w", encoding="utf-8") as f:
-            json.dump(cfg, f)
+    # 2. Traversal via checkpoint_relpath inside gate config
+    gate_cfg_p = os.path.join(art, settings.reliability_gate_config_relpath)
+    with open(gate_cfg_p, "r", encoding="utf-8") as f:
+        cfg = json.load(f)
+    cfg["checkpoint_relpath"] = os.path.join("..", "outside.json")
+    with open(gate_cfg_p, "w", encoding="utf-8") as f:
+        json.dump(cfg, f)
 
-        rm2 = ReliabilityManager(art, settings.reliability_gate_config_relpath, device_pref="cpu")
-        rm2.load_all()
-        assert rm2.ready is False
+    rm2 = ReliabilityManager(art, settings.reliability_gate_config_relpath, device_pref="cpu")
+    rm2.load_all()
+    assert rm2.ready is False
 
 
-def test_absolute_path_outside_root_rejected():
-    with tempfile.TemporaryDirectory() as tmp:
-        art = os.path.join(tmp, "art")
-        shutil.copytree(settings.reliability_artifacts_dir, art)
-        outside_npz = os.path.join(tmp, "outside.npz")
-        shutil.copy2(os.path.join(art, "ood", "cotton_e5_ood_params.npz"), outside_npz)
+def test_absolute_path_outside_root_rejected(v2_bundle):
+    art, tmp = v2_bundle, os.path.dirname(v2_bundle)
+    outside_npz = os.path.join(tmp, "outside.npz")
+    shutil.copy2(os.path.join(art, "ood", "cotton_e5_ood_params.npz"), outside_npz)
 
-        ood_cfg_p = os.path.join(art, "ood", "cotton_e5_ood_config.json")
-        with open(ood_cfg_p, "r", encoding="utf-8") as f:
-            ocfg = json.load(f)
-        ocfg["params_npz"] = os.path.abspath(outside_npz)
-        with open(ood_cfg_p, "w", encoding="utf-8") as f:
-            json.dump(ocfg, f)
+    ood_cfg_p = os.path.join(art, "ood", "cotton_e5_ood_config.json")
+    with open(ood_cfg_p, "r", encoding="utf-8") as f:
+        ocfg = json.load(f)
+    ocfg["params_npz"] = os.path.abspath(outside_npz)
+    with open(ood_cfg_p, "w", encoding="utf-8") as f:
+        json.dump(ocfg, f)
 
-        rm = ReliabilityManager(art, settings.reliability_gate_config_relpath, device_pref="cpu")
-        rm.load_all()
-        assert rm.ready is False
+    rm = ReliabilityManager(art, settings.reliability_gate_config_relpath, device_pref="cpu")
+    rm.load_all()
+    assert rm.ready is False
 
 
-def test_symlink_escape_rejected():
-    with tempfile.TemporaryDirectory() as tmp:
-        art = os.path.join(tmp, "art")
-        shutil.copytree(settings.reliability_artifacts_dir, art)
-        outside_ckpt = os.path.join(tmp, "outside.pt")
-        ckpt_rel = os.path.join("checkpoints", "mobilenet_v3_small_gate_weighted_best.pt")
-        ckpt_dst = os.path.join(art, ckpt_rel)
-        shutil.move(ckpt_dst, outside_ckpt)
-        try:
-            os.symlink(outside_ckpt, ckpt_dst)
-        except OSError:
-            pytest.skip("OS does not permit creating symlinks without elevated privileges.")
+def test_symlink_escape_rejected(v2_bundle):
+    art, tmp = v2_bundle, os.path.dirname(v2_bundle)
+    outside_ckpt = os.path.join(tmp, "outside.pt")
+    ckpt_rel = os.path.join("checkpoints", "mobilenet_v3_small_gate_weighted_best.pt")
+    ckpt_dst = os.path.join(art, ckpt_rel)
+    shutil.move(ckpt_dst, outside_ckpt)
+    try:
+        os.symlink(outside_ckpt, ckpt_dst)
+    except OSError:
+        pytest.skip("OS does not permit creating symlinks without elevated privileges.")
 
-        rm = ReliabilityManager(art, settings.reliability_gate_config_relpath, device_pref="cpu")
-        rm.load_all()
-        assert rm.ready is False
+    rm = ReliabilityManager(art, settings.reliability_gate_config_relpath, device_pref="cpu")
+    rm.load_all()
+    assert rm.ready is False
 
 
-def test_missing_artifact_fails_closed():
-    with tempfile.TemporaryDirectory() as tmp:
-        art = os.path.join(tmp, "art")
-        shutil.copytree(settings.reliability_artifacts_dir, art)
-        os.remove(os.path.join(art, "ood", "groundnut_e5_ood_params.npz"))
+def test_missing_artifact_fails_closed(v2_bundle):
+    art, tmp = v2_bundle, os.path.dirname(v2_bundle)
+    os.remove(os.path.join(art, "ood", "groundnut_e5_ood_params.npz"))
 
-        rm = ReliabilityManager(art, settings.reliability_gate_config_relpath, device_pref="cpu")
-        rm.load_all()
-        assert rm.ready is False
+    rm = ReliabilityManager(art, settings.reliability_gate_config_relpath, device_pref="cpu")
+    rm.load_all()
+    assert rm.ready is False
 
 
-def test_health_visibility_across_v2_states(monkeypatch):
+def test_health_visibility_across_v2_states(synthetic_settings, monkeypatch):
     # 1. Disabled (default)
     monkeypatch.setattr(settings, "enable_v2_reliability_pipeline", False)
     with TestClient(app) as client:

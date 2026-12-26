@@ -1,6 +1,5 @@
 """Lifecycle-managed, fail-closed 5-stage reliability pipeline for FastAPI v2."""
 
-import hashlib
 import json
 import logging
 import os
@@ -16,15 +15,10 @@ from PIL import Image, ImageOps
 from torchvision import models, transforms
 from torchvision.transforms import InterpolationMode
 
+from app.services.quality import compute_224_quality_metrics_numpy
+from app.utils.artifacts import load_checkpoint, resolve_contained_path, resolve_device, sha256_file
+
 logger = logging.getLogger("ai_service.reliability")
-
-
-def _sha256_file(path: str) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
 
 
 def _build_eval_transform(prep: dict) -> transforms.Compose:
@@ -49,20 +43,6 @@ def _build_mobilenet_v3_small(num_classes: int) -> nn.Module:
     return model
 
 
-def compute_224_quality_metrics_numpy(rgb_image: Image.Image) -> Dict[str, float]:
-    """Pure-NumPy 224x224 Laplacian variance & mean luma matching SciPy reflect mode (max diff = 0.0)."""
-    resized = transforms.functional.resize(rgb_image.convert("RGB"), 256, interpolation=InterpolationMode.BILINEAR)
-    cropped = transforms.functional.center_crop(resized, [224, 224])
-    gray = np.asarray(cropped.convert("L"), dtype=np.float64)
-
-    p = np.pad(gray, 1, mode="symmetric")
-    lap = p[0:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, 0:-2] + p[1:-1, 2:] - 4.0 * p[1:-1, 1:-1]
-    return {
-        "laplacian_var": float(np.var(lap)),
-        "mean_luma": float(np.mean(gray)),
-    }
-
-
 def apply_gate_abstention(probs: np.ndarray, class_names: List[str], tau_conf: float, tau_margin: float) -> Dict[str, Any]:
     if probs.ndim != 1 or len(probs) != len(class_names):
         raise ValueError("Invalid gate probability vector shape.")
@@ -82,6 +62,9 @@ def apply_gate_abstention(probs: np.ndarray, class_names: List[str], tau_conf: f
     }
 
 
+REQUIRED_GATE_CLASSES = {"cotton_leaf", "groundnut_leaf", "non_plant"}
+
+
 class ReliabilityManager:
     """Loads, SHA-256 verifies, and thread-safely executes the 5-stage v2 pipeline."""
 
@@ -93,10 +76,7 @@ class ReliabilityManager:
     ) -> None:
         self.artifacts_dir = artifacts_dir
         self.gate_config_relpath = gate_config_relpath
-        if device_pref == "auto":
-            self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        else:
-            self.device = device_pref if (device_pref != "cuda" or torch.cuda.is_available()) else "cpu"
+        self.device = resolve_device(device_pref)
         self._torch_device = torch.device(self.device)
         self._lock = threading.Lock()
 
@@ -126,15 +106,7 @@ class ReliabilityManager:
         return versions
 
     def _resolve_contained_path(self, rel_path: str) -> str:
-        if not rel_path or not isinstance(rel_path, str):
-            raise ValueError("Invalid empty artifact path.")
-        if os.path.isabs(rel_path):
-            raise ValueError("Absolute artifact paths are not permitted.")
-        root_real = os.path.realpath(self.artifacts_dir)
-        target_real = os.path.realpath(os.path.join(root_real, rel_path))
-        if os.path.commonpath([root_real, target_real]) != root_real or target_real == root_real:
-            raise ValueError("Artifact path escapes configured reliability root.")
-        return target_real
+        return resolve_contained_path(self.artifacts_dir, rel_path)
 
     @staticmethod
     def _load_json(path: str) -> dict:
@@ -147,11 +119,13 @@ class ReliabilityManager:
         ckpt_path = self._resolve_contained_path(cfg["checkpoint_relpath"])
         if not os.path.exists(ckpt_path):
             raise FileNotFoundError("Required checkpoint missing.")
-        if _sha256_file(ckpt_path) != cfg["checkpoint_sha256"]:
+        if sha256_file(ckpt_path) != cfg["checkpoint_sha256"]:
             raise ValueError("Checkpoint SHA-256 verification failed.")
-        ckpt = torch.load(ckpt_path, map_location=self._torch_device, weights_only=False)
+        ckpt = load_checkpoint(ckpt_path, self._torch_device)
         if list(ckpt.get("class_names", [])) != list(cfg["class_names"]):
             raise ValueError("Checkpoint class_names mismatch.")
+        if len(set(cfg["class_names"])) != int(cfg["num_classes"]):
+            raise ValueError("Config num_classes does not match class_names.")
         model = (
             _build_mobilenet_v3_small(int(cfg["num_classes"]))
             if is_gate
@@ -173,11 +147,15 @@ class ReliabilityManager:
             self.tau_margin = float(self.gate_cfg["abstention_margin_threshold"])
 
             self.quality_cfg = self._load_json(self._resolve_contained_path(os.path.join("configs", "quality_gate_e5b1_config.json")))
+            if not REQUIRED_GATE_CLASSES.issubset(self.gate_cfg["class_names"]):
+                raise ValueError("Gate config is missing a required class.")
             self.gate_model = self._load_and_verify_model(self.gate_cfg, is_gate=True)
             self.gate_tf = _build_eval_transform(self.gate_cfg["preprocessing"])
 
             for crop, cfg_name in [("cotton", "cotton_e3a_config.json"), ("groundnut", "groundnut_e4_config.json")]:
                 cfg = self._load_json(self._resolve_contained_path(os.path.join("configs", cfg_name)))
+                if cfg.get("crop") != crop:
+                    raise ValueError("Disease config crop mismatch.")
                 self.disease_cfgs[crop] = cfg
                 self.disease_models[crop] = self._load_and_verify_model(cfg, is_gate=False)
                 self.disease_tfs[crop] = _build_eval_transform(cfg["preprocessing"])
@@ -186,13 +164,17 @@ class ReliabilityManager:
                 npz_path = self._resolve_contained_path(ood_cfg["params_npz"])
                 if not os.path.exists(npz_path):
                     raise FileNotFoundError("Required OOD artifact missing.")
-                if _sha256_file(npz_path) != ood_cfg["params_npz_sha256"]:
+                if sha256_file(npz_path) != ood_cfg["params_npz_sha256"]:
                     raise ValueError("OOD artifact SHA-256 verification failed.")
                 with np.load(npz_path) as npz:
                     self.ood_arrays[crop] = {
                         "means": np.asarray(npz["means"], dtype=np.float64),
                         "precision": np.asarray(npz["precision_diag_0_01"], dtype=np.float64),
                     }
+                if ood_cfg.get("crop") != crop or self.ood_arrays[crop]["means"].shape[0] != int(cfg["num_classes"]):
+                    raise ValueError("OOD parameters do not match the disease model.")
+                if float(ood_cfg["temperature"]) != float(cfg["temperature"]):
+                    raise ValueError("OOD and disease temperatures differ.")
                 self.ood_cfgs[crop] = ood_cfg
 
             self.ready = True
@@ -209,6 +191,20 @@ class ReliabilityManager:
         self.gate_model = None
         self.disease_models.clear()
         self.ood_arrays.clear()
+
+    def _shared_resize(self, rgb: Image.Image) -> Image.Image:
+        """Resize once for all stages instead of once per stage.
+
+        Every stage starts with the same 256 px bilinear resize, which is a no-op on an image
+        that already has that size, so model inputs are bit-identical and large photos run faster.
+        """
+        configs = [self.gate_cfg, *self.disease_cfgs.values()]
+        if all(
+            c["preprocessing"]["resize_short_side"] == 256 and c["preprocessing"].get("interpolation", "BILINEAR") == "BILINEAR"
+            for c in configs
+        ):
+            return transforms.functional.resize(rgb, 256, interpolation=InterpolationMode.BILINEAR)
+        return rgb
 
     def _gate_probs(self, rgb: Image.Image) -> np.ndarray:
         assert self.gate_model is not None and self.gate_tf is not None
@@ -249,7 +245,7 @@ class ReliabilityManager:
                 "inference_time_ms": round((time.perf_counter() - t0) * 1000.0, 2),
             }
 
-        rgb = ImageOps.exif_transpose(rgb_image).convert("RGB")
+        rgb = self._shared_resize(ImageOps.exif_transpose(rgb_image).convert("RGB"))
         qm = compute_224_quality_metrics_numpy(rgb)
         blur_min = float(self.quality_cfg["blur_min_by_crop"][target_crop])
         luma_min = float(self.quality_cfg["luma_min"])
@@ -275,6 +271,7 @@ class ReliabilityManager:
             gate_probs = self._gate_probs(rgb)
             gate_res = apply_gate_abstention(gate_probs, self.gate_cfg["class_names"], self.tau_conf, self.tau_margin)
         except Exception:
+            logger.exception("v2_stage_failed stage=crop_gate crop=%s", target_crop)
             return {
                 "success": False,
                 "crop": target_crop,
@@ -368,6 +365,7 @@ class ReliabilityManager:
             tau_ood = float(ocfg["threshold_val95"])
             ood_rejected = combined > tau_ood
         except Exception:
+            logger.exception("v2_stage_failed stage=disease_ood crop=%s", target_crop)
             return {
                 "success": False,
                 "crop": target_crop,
@@ -427,6 +425,7 @@ class ReliabilityManager:
                 "predicted_class": top_3[0]["class"],
                 "confidence": best_conf,
                 "low_confidence": bool(low_conf),
+                "raw_confidence": round(float(F.softmax(logits, dim=0)[int(top_idxs[0])]), 4),
                 "top_3": top_3,
             },
             "ood_metrics": ood_info,

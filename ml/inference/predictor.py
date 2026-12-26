@@ -50,7 +50,7 @@ class CropDiseasePredictor:
         else:
             self.device = torch.device(device)
 
-        ckpt = torch.load(self.checkpoint_path, map_location=self.device, weights_only=False)
+        ckpt = torch.load(self.checkpoint_path, map_location=self.device, weights_only=True)
         if ckpt.get("class_names") != self.class_names:
             raise ValueError("Checkpoint class_names do not match config class_names.")
 
@@ -97,6 +97,7 @@ class CropDiseasePredictor:
             logits = self.model(tensor)
             temp = self.temperature if use_temperature else 1.0
             probs = torch.softmax(logits / max(1e-6, temp), dim=1).squeeze(0)
+            raw_probs = torch.softmax(logits, dim=1).squeeze(0)
 
         k = min(top_k, len(self.class_names))
         top_probs, top_idxs = torch.topk(probs, k=k)
@@ -113,6 +114,7 @@ class CropDiseasePredictor:
             "crop": self.crop,
             "predicted_class": best["class"],
             "confidence": best["confidence"],
+            "raw_confidence": round(float(raw_probs[top_idxs[0]]), 4),
             "low_confidence": best["confidence"] < self.low_confidence_threshold,
             "temperature": round(temp, 4),
             "top_3": top_predictions,

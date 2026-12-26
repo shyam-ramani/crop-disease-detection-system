@@ -48,6 +48,9 @@ class _MockManager:
     def get_predictor(self, crop: str):
         return self.predictors.get(crop)
 
+    def model_version(self, crop: str):
+        return "1.0.0"
+
     def available_crops(self):
         return sorted(self.predictors.keys())
 
