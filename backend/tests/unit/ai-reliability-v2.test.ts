@@ -78,7 +78,8 @@ function makeRejectedV2(
     disease_prediction: null,
     ood_metrics: null,
     model_versions: { quality_gate: "e5b1_v1", crop_gate: "e5b2_weighted_calibrated_v2" },
-    requires_expert_review: gateStatus === "REJECTED_OOD" || gateStatus === "REJECTED_LOW_GATE_MARGIN",
+    requires_expert_review:
+      gateStatus === "REJECTED_OOD" || gateStatus === "REJECTED_LOW_GATE_MARGIN",
     inference_time_ms: 11.2,
   };
 }
@@ -121,7 +122,9 @@ describe("Backend AI Reliability V2 Integration (E5-B7.2)", () => {
     (env as { ENABLE_AI_RELIABILITY_V2: boolean }).ENABLE_AI_RELIABILITY_V2 = true;
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
-      .mockResolvedValue(new Response(JSON.stringify(makeAcceptedV2("cotton", "bacterial_blight")), { status: 200 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify(makeAcceptedV2("cotton", "bacterial_blight")), { status: 200 }),
+      );
 
     const client = new FastApiAiClient({ baseUrl: "http://127.0.0.1:8000", timeoutMs: 5000 });
     const res = await runDiseaseInference(BASE_INPUT, client);
@@ -138,7 +141,9 @@ describe("Backend AI Reliability V2 Integration (E5-B7.2)", () => {
   it("3. handles ACCEPTED Groundnut prediction via /v2/predict/groundnut", async () => {
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
-      .mockResolvedValue(new Response(JSON.stringify(makeAcceptedV2("groundnut", "healthy")), { status: 200 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify(makeAcceptedV2("groundnut", "healthy")), { status: 200 }),
+      );
 
     const client = new FastApiAiClient({ baseUrl: "http://127.0.0.1:8000", timeoutMs: 5000 });
     const res = await client.predictDiseaseV2({ ...BASE_INPUT, cropName: "groundnut" });
@@ -163,7 +168,9 @@ describe("Backend AI Reliability V2 Integration (E5-B7.2)", () => {
     for (const st of statuses) {
       const fetchSpy = vi
         .spyOn(globalThis, "fetch")
-        .mockResolvedValue(new Response(JSON.stringify(makeRejectedV2(st, `Reason: ${st}`)), { status: 200 }));
+        .mockResolvedValue(
+          new Response(JSON.stringify(makeRejectedV2(st, `Reason: ${st}`)), { status: 200 }),
+        );
 
       const client = new FastApiAiClient({ baseUrl: "http://127.0.0.1:8000", timeoutMs: 5000 });
       await expect(client.predictDiseaseV2(BASE_INPUT)).rejects.toMatchObject({
@@ -179,7 +186,12 @@ describe("Backend AI Reliability V2 Integration (E5-B7.2)", () => {
     const badAccepted = { ...makeAcceptedV2("cotton", "healthy"), disease_prediction: null };
     const badRejected = {
       ...makeRejectedV2("REJECTED_NON_PLANT"),
-      disease_prediction: { predicted_class: "healthy", confidence: 0.99, low_confidence: false, top_3: [] },
+      disease_prediction: {
+        predicted_class: "healthy",
+        confidence: 0.99,
+        low_confidence: false,
+        top_3: [],
+      },
     };
 
     expect(fastApiV2ResponseSchema.safeParse(badAccepted).success).toBe(false);
@@ -199,12 +211,16 @@ describe("Backend AI Reliability V2 Integration (E5-B7.2)", () => {
 
     const spy1 = vi
       .spyOn(globalThis, "fetch")
-      .mockResolvedValue(new Response(JSON.stringify(makeRejectedV2("INTERNAL_ERROR")), { status: 200 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify(makeRejectedV2("INTERNAL_ERROR")), { status: 200 }),
+      );
     await expect(client.predictDiseaseV2(BASE_INPUT)).rejects.toMatchObject({ statusCode: 502 });
     expect(spy1).toHaveBeenCalledTimes(1);
 
     vi.restoreAllMocks();
-    const spy2 = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("not-json", { status: 200 }));
+    const spy2 = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response("not-json", { status: 200 }));
     await expect(client.predictDiseaseV2(BASE_INPUT)).rejects.toMatchObject({ statusCode: 502 });
     expect(spy2).toHaveBeenCalledTimes(1);
   });
@@ -218,8 +234,12 @@ describe("Backend AI Reliability V2 Integration (E5-B7.2)", () => {
       [415, 415],
       [503, 503],
     ]) {
-      const spy = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("{}", { status: httpCode }));
-      await expect(client.predictDiseaseV2(BASE_INPUT)).rejects.toMatchObject({ statusCode: expectedAppCode });
+      const spy = vi
+        .spyOn(globalThis, "fetch")
+        .mockResolvedValue(new Response("{}", { status: httpCode }));
+      await expect(client.predictDiseaseV2(BASE_INPUT)).rejects.toMatchObject({
+        statusCode: expectedAppCode,
+      });
       expect(spy).toHaveBeenCalledTimes(1);
       vi.restoreAllMocks();
     }

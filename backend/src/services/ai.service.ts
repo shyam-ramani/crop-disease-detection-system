@@ -14,7 +14,9 @@ export interface AiServiceStatus {
   health: AiHealthStatus;
 }
 
-export function extractLowConfidenceFlag(rawResponse: Record<string, unknown> | undefined): boolean {
+export function extractLowConfidenceFlag(
+  rawResponse: Record<string, unknown> | undefined,
+): boolean {
   if (!rawResponse || typeof rawResponse !== "object") {
     return false;
   }

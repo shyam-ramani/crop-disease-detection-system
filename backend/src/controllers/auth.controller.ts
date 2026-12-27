@@ -32,6 +32,7 @@ function getRequestMetadata(req: Request) {
   return {
     userAgent: req.header("user-agent"),
     ipAddress: req.ip,
+    requestId: req.requestId,
   };
 }
 
