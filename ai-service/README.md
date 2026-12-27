@@ -75,12 +75,27 @@ Settings are listed in [.env.example](.env.example). Swagger UI: `http://localho
 | `GET /ready` | `200` only when every required model is loaded, otherwise `503` with a reason per crop |
 | `GET /models` | Version, classes, temperature and checkpoint hash of each V1 model |
 | `GET /v2/health` | Whether V2 is enabled and loaded |
+| `GET /metrics` | Counters and timings of this process, in the Prometheus text format |
+| `GET /v1/knowledge` | Knowledge base version and review status. More endpoints: [contract](../docs/agricultural-intelligence/07_KNOWLEDGE_BASE_API_CONTRACT.md) |
+| `POST /v1/recommendations` | Safe advice, or the reason why none is given. Send the values of a prediction. [Contract](../docs/agricultural-intelligence/phase-5-recommendation-engine/05_API_CONTRACT.md) |
+| `POST /v1/environmental-assessments` | Checks sensor readings and describes air and soil. Never a disease risk. [Contract](../docs/agricultural-intelligence/phase-6-environmental-intelligence/05_API_CONTRACT.md) |
+| `POST /v1/disease-risk-assessments` | Compares sensor readings with documented conditions of a disease. No risk level, no diagnosis. [Contract](../docs/agricultural-intelligence/phase-7-disease-risk-scoring/05_API_CONTRACT.md) |
 
 ```powershell
 curl.exe -X POST "http://localhost:8000/predict/cotton" -F "file=@tests/fixtures/cotton_leaf.jpg"
 ```
 
-Log lines carry a `request_id`, which is also returned as `X-Request-ID`. Image contents are never logged.
+Log lines carry a `request_id`, which is also returned as `X-Request-ID`. Each prediction also has its own
+`prediction_id` in the response and in the log. Image contents and file names are never logged.
+
+**Before showing a disease name, check `prediction_status`.** Only `ACCEPTED` means that it may be shown, and
+`displayable_class` is empty for every other status. V1 cannot tell whether the photo shows a leaf at all; only V2
+can. Details: [reliability report](../docs/ai-reliability/09_FINAL_AI_RELIABILITY_REPORT.md).
+
+Every prediction also carries `do_not_rely_on_prediction`, which is `true` unless the status is `ACCEPTED`, and
+`crop_identity_checked`, which is always `false`: nobody has verified that the photo shows the selected crop. For a
+blurred, dark or overexposed photo, `advisory_message` says what is wrong. Details:
+[contract](../docs/ai-reliability/v1-risk-containment-implementation/03_CROP_IDENTITY_TRANSPARENCY_CONTRACT.md).
 
 ## 4. Testing
 
@@ -99,6 +114,9 @@ There are two tiers, and neither needs a dataset:
 $env:AI_REQUIRE_TRAINED_WEIGHTS = "1"; .\venv\Scripts\python.exe -m pytest -ra
 ```
 
+`tests/test_backend_contract.py` runs the backend's own AI client against this service. It needs Node.js on `PATH`
+and `npm install` in `backend/`; otherwise it is skipped as `BLOCKED`. It needs no database.
+
 Two platform skips are expected on a typical Windows PC: the symlink test needs Developer Mode or elevation,
 and the CPU/GPU agreement test needs a CUDA build of PyTorch.
 
@@ -107,7 +125,8 @@ and the CPU/GPU agreement test needs a CUDA build of PyTorch.
 ```powershell
 .\venv\Scripts\python.exe benchmarks\benchmark_inference.py --device cpu
 ..\ml\.venv\Scripts\python.exe benchmarks\benchmark_inference.py --device cuda
-.\venv\Scripts\python.exe ..\ml\evaluation\compare_v1_v2.py   # needs the local datasets
+.\venv\Scripts\python.exe ..\ml\evaluation\compare_v1_v2.py            # needs the local datasets
+.\venv\Scripts\python.exe ..\ml\evaluation\analyse_decision_gates.py   # the same; about 8 minutes
 ```
 
 ## 6. Troubleshooting

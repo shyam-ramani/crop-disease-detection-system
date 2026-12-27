@@ -1,0 +1,92 @@
+{
+  "environment": {
+    "cpu": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "logical_cpus": 12,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.15.2",
+    "torch": "2.15.0+cpu",
+    "device": "cpu",
+    "pipeline": "V1 only",
+    "photos": {
+      "small": "25108 bytes",
+      "phone": "582651 bytes"
+    }
+  },
+  "start_to_ready_ms": [
+    5006,
+    4364
+  ],
+  "after_start": {
+    "rss_mb": 389.9,
+    "peak_rss_mb": 389.9,
+    "cpu_s": 4.90625
+  },
+  "first_prediction_ms": 166.8,
+  "one_at_a_time": {
+    "prediction_small_photo": {
+      "iterations": 60,
+      "mean_ms": 25.5,
+      "median_ms": 25.32,
+      "p95_ms": 27.91,
+      "cpu_ms_per_call": 153.0
+    },
+    "prediction_phone_photo": {
+      "iterations": 20,
+      "mean_ms": 201.66,
+      "median_ms": 200.02,
+      "p95_ms": 218.96,
+      "cpu_ms_per_call": 1197.7
+    },
+    "recommendation": {
+      "iterations": 100,
+      "mean_ms": 1.6,
+      "median_ms": 1.55,
+      "p95_ms": 1.87,
+      "cpu_ms_per_call": 10.0
+    },
+    "environmental_assessment": {
+      "iterations": 100,
+      "mean_ms": 2.24,
+      "median_ms": 2.19,
+      "p95_ms": 2.58,
+      "cpu_ms_per_call": 2.4
+    },
+    "disease_risk_assessment": {
+      "iterations": 100,
+      "mean_ms": 3.22,
+      "median_ms": 3.21,
+      "p95_ms": 3.6,
+      "cpu_ms_per_call": 2.6
+    }
+  },
+  "at_the_same_time": {
+    "2_users": {
+      "iterations": 10,
+      "mean_ms": 50.64,
+      "median_ms": 52.73,
+      "slowest_ms": 56.4,
+      "photos_per_second": 37.5
+    },
+    "4_users": {
+      "iterations": 20,
+      "mean_ms": 120.76,
+      "median_ms": 130.06,
+      "p95_ms": 133.35,
+      "slowest_ms": 134.5,
+      "photos_per_second": 30.7
+    },
+    "8_users": {
+      "iterations": 40,
+      "mean_ms": 251.66,
+      "median_ms": 268.01,
+      "p95_ms": 280.69,
+      "slowest_ms": 301.4,
+      "photos_per_second": 29.1
+    }
+  },
+  "at_the_end": {
+    "rss_mb": 582.7,
+    "peak_rss_mb": 582.7,
+    "cpu_s": 66.5625
+  }
+}

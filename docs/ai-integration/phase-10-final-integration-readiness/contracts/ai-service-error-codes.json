@@ -1,0 +1,115 @@
+{
+  "body": {
+    "success": false,
+    "error": "Text for people. It can change.",
+    "error_code": "Fixed code for programs."
+  },
+  "note": "422 also has 'detail', a list of the fields. An answer without JSON comes from a proxy, not from this service.",
+  "codes": [
+    {
+      "status": 400,
+      "error_code": "EMPTY_FILE",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 400,
+      "error_code": "IMAGE_TOO_LARGE",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 400,
+      "error_code": "IMAGE_TOO_SMALL",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 400,
+      "error_code": "INVALID_DIMENSIONS",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 400,
+      "error_code": "INVALID_IMAGE",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 400,
+      "error_code": "NO_IMAGE",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 404,
+      "error_code": "NOT_FOUND",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 404,
+      "error_code": "UNSUPPORTED_CROP",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 404,
+      "error_code": "V2_DISABLED",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 405,
+      "error_code": "METHOD_NOT_ALLOWED",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 409,
+      "error_code": "ENVIRONMENTAL_ASSESSMENT_MISMATCH",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 413,
+      "error_code": "FILE_TOO_LARGE",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 415,
+      "error_code": "UNSUPPORTED_FORMAT",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 422,
+      "error_code": "INVALID_REQUEST",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 500,
+      "error_code": "INFERENCE_FAILED",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 500,
+      "error_code": "INTERNAL_ERROR",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 500,
+      "error_code": "INVALID_MODEL_OUTPUT",
+      "retry_later_can_help": false
+    },
+    {
+      "status": 503,
+      "error_code": "INSUFFICIENT_MEMORY",
+      "retry_later_can_help": true
+    },
+    {
+      "status": 503,
+      "error_code": "KNOWLEDGE_UNAVAILABLE",
+      "retry_later_can_help": true
+    },
+    {
+      "status": 503,
+      "error_code": "MODEL_UNAVAILABLE",
+      "retry_later_can_help": true
+    },
+    {
+      "status": 504,
+      "error_code": "INFERENCE_TIMEOUT",
+      "retry_later_can_help": true
+    }
+  ]
+}
