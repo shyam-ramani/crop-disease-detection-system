@@ -21,10 +21,12 @@ import {
   verifyRefreshToken,
 } from "../utils/token.js";
 import type { LoginInput, RegisterInput } from "../validators/auth.validator.js";
+import { recordAuditEvent } from "./audit-log.service.js";
 
 export interface AuthMetadata {
   userAgent?: string;
   ipAddress?: string;
+  requestId?: string;
 }
 
 export interface AuthSessionResult {
@@ -86,7 +88,18 @@ export async function registerUser(
     preferredLanguage: input.preferredLanguage,
   });
 
-  return issueSessionTokens(user, metadata);
+  const session = await issueSessionTokens(user, metadata);
+  await recordAuditEvent({
+    actorId: user.id,
+    actorRole: user.role,
+    action: "AUTH_REGISTER",
+    resourceType: "USER",
+    resourceId: user.id,
+    ipAddress: metadata.ipAddress,
+    userAgent: metadata.userAgent,
+    requestId: metadata.requestId,
+  });
+  return session;
 }
 
 export async function loginUser(
@@ -95,15 +108,48 @@ export async function loginUser(
 ): Promise<AuthSessionResult> {
   const userRecord = await findUserAuthByEmail(input.email);
   if (!userRecord) {
+    await recordAuditEvent({
+      action: "AUTH_LOGIN_FAILED",
+      resourceType: "AUTH",
+      status: "FAILURE",
+      ipAddress: metadata.ipAddress,
+      userAgent: metadata.userAgent,
+      requestId: metadata.requestId,
+      metadata: { reason: "unknown_email" },
+    });
     throw AppError.unauthorized("Invalid email or password");
   }
 
   const isPasswordValid = await bcrypt.compare(input.password, userRecord.passwordHash);
   if (!isPasswordValid) {
+    await recordAuditEvent({
+      actorId: userRecord.id,
+      actorRole: userRecord.role,
+      action: "AUTH_LOGIN_FAILED",
+      resourceType: "AUTH",
+      resourceId: userRecord.id,
+      status: "FAILURE",
+      ipAddress: metadata.ipAddress,
+      userAgent: metadata.userAgent,
+      requestId: metadata.requestId,
+      metadata: { reason: "invalid_password" },
+    });
     throw AppError.unauthorized("Invalid email or password");
   }
 
   if (!userRecord.isActive) {
+    await recordAuditEvent({
+      actorId: userRecord.id,
+      actorRole: userRecord.role,
+      action: "AUTH_LOGIN_FAILED",
+      resourceType: "AUTH",
+      resourceId: userRecord.id,
+      status: "FAILURE",
+      ipAddress: metadata.ipAddress,
+      userAgent: metadata.userAgent,
+      requestId: metadata.requestId,
+      metadata: { reason: "inactive_account" },
+    });
     throw AppError.forbidden("Account is deactivated");
   }
 
@@ -121,7 +167,18 @@ export async function loginUser(
     profile: userRecord.profile,
   };
 
-  return issueSessionTokens(safeUser, metadata);
+  const session = await issueSessionTokens(safeUser, metadata);
+  await recordAuditEvent({
+    actorId: safeUser.id,
+    actorRole: safeUser.role,
+    action: "AUTH_LOGIN_SUCCESS",
+    resourceType: "AUTH",
+    resourceId: safeUser.id,
+    ipAddress: metadata.ipAddress,
+    userAgent: metadata.userAgent,
+    requestId: metadata.requestId,
+  });
+  return session;
 }
 
 export async function refreshUserSession(
@@ -143,6 +200,16 @@ export async function refreshUserSession(
   if (storedToken.revokedAt !== null) {
     // Reuse detection: revoke all active sessions if a previously rotated token is replayed.
     await revokeAllUserRefreshTokens(storedToken.userId);
+    await recordAuditEvent({
+      actorId: storedToken.userId,
+      action: "AUTH_REFRESH_REUSE_DETECTED",
+      resourceType: "AUTH",
+      resourceId: storedToken.userId,
+      status: "FAILURE",
+      ipAddress: metadata.ipAddress,
+      userAgent: metadata.userAgent,
+      requestId: metadata.requestId,
+    });
     throw AppError.unauthorized("Refresh token has been revoked");
   }
 

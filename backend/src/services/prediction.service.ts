@@ -22,6 +22,7 @@ import type {
 } from "../validators/prediction.validator.js";
 import { assessDiagnosisIntelligence } from "./agricultural-intelligence.service.js";
 import { type AiServiceStatus, getAiServiceStatus, runDiseaseInference } from "./ai.service.js";
+import { recordAuditEvent } from "./audit-log.service.js";
 import { toPrismaRecommendationCreateInput } from "./recommendation-engine.service.js";
 
 function assertPredictionAccess(
@@ -139,7 +140,7 @@ export async function createDiseasePrediction(
     rawResponse: inference.rawResponse,
   });
 
-  return createPredictionRecord({
+  const createdPrediction = await createPredictionRecord({
     farmerId: requester.id,
     farmId: context.farmId,
     cropId: context.cropId,
@@ -159,6 +160,22 @@ export async function createDiseasePrediction(
     predictedAt: new Date(),
     recommendations: intelligence.recommendations.map(toPrismaRecommendationCreateInput),
   });
+
+  await recordAuditEvent({
+    actorId: requester.id,
+    actorRole: requester.role,
+    action: "PREDICTION_CREATED",
+    resourceType: "PREDICTION",
+    resourceId: createdPrediction.id,
+    metadata: {
+      farmId: context.farmId,
+      cropId: context.cropId,
+      inferenceSource: inference.inferenceSource,
+      modelVersion: inference.modelVersion,
+    },
+  });
+
+  return createdPrediction;
 }
 
 export async function listPredictionHistory(
@@ -218,6 +235,13 @@ export async function deletePredictionForUser(
   }
   assertPredictionAccess(prediction.farmerId, requester, false);
   await deletePredictionRecord(predictionId);
+  await recordAuditEvent({
+    actorId: requester.id,
+    actorRole: requester.role,
+    action: "PREDICTION_DELETED",
+    resourceType: "PREDICTION",
+    resourceId: predictionId,
+  });
 }
 
 export async function getInferenceStatus(): Promise<AiServiceStatus> {

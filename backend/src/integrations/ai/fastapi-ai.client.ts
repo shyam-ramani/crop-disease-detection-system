@@ -201,13 +201,9 @@ export class FastApiAiClient implements AiInferenceClient {
             "AI reliability service is currently unavailable. Please try again later.",
           );
         case 504:
-          throw AppError.gatewayTimeout(
-            "AI inference service timed out. Please try again later.",
-          );
+          throw AppError.gatewayTimeout("AI inference service timed out. Please try again later.");
         default:
-          throw AppError.externalService(
-            "AI reliability service failed to process the image.",
-          );
+          throw AppError.externalService("AI reliability service failed to process the image.");
       }
     }
 
@@ -258,8 +254,7 @@ export class FastApiAiClient implements AiInferenceClient {
       modelName: data.model_versions.disease ?? `${data.crop}_efficientnet_b0`,
       modelVersion: "2.0.0",
       inferenceSource: this.source,
-      processingTimeMs:
-        data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
+      processingTimeMs: data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
       recommendations: buildCropServiceRecommendations(
         cropLabel,
         classLabel,
@@ -356,9 +351,7 @@ export class FastApiAiClient implements AiInferenceClient {
             "AI inference model is currently unavailable. Please try again later.",
           );
         case 504:
-          throw AppError.gatewayTimeout(
-            "AI inference service timed out. Please try again later.",
-          );
+          throw AppError.gatewayTimeout("AI inference service timed out. Please try again later.");
         default:
           throw AppError.externalService(
             "AI inference service failed to process the image. Please try again.",
@@ -406,8 +399,7 @@ export class FastApiAiClient implements AiInferenceClient {
       modelName: data.model_name,
       modelVersion: "1.0.0",
       inferenceSource: this.source,
-      processingTimeMs:
-        data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
+      processingTimeMs: data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
       recommendations: buildCropServiceRecommendations(
         cropLabel,
         classLabel,

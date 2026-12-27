@@ -12,6 +12,7 @@ import {
 } from "../repositories/user.repository.js";
 import type { AuthenticatedUser } from "../types/express.d.js";
 import type { ChangePasswordInput, UpdateProfileInput } from "../validators/user.validator.js";
+import { recordAuditEvent } from "./audit-log.service.js";
 
 function toUpsertProfilePayload(input: UpdateProfileInput): UpsertFarmerProfileInput {
   const payload: UpsertFarmerProfileInput = {};
@@ -77,6 +78,14 @@ export async function updateMyProfile(
     throw AppError.notFound("User account not found");
   }
 
+  await recordAuditEvent({
+    actorId: updatedUser.id,
+    actorRole: updatedUser.role,
+    action: "USER_PROFILE_UPDATED",
+    resourceType: "USER_PROFILE",
+    resourceId: updatedUser.id,
+  });
+
   return updatedUser;
 }
 
@@ -98,6 +107,13 @@ export async function changeMyPassword(userId: string, input: ChangePasswordInpu
   await updateUserPassword(userId, newPasswordHash);
   // Invalidate existing refresh sessions after password change.
   await revokeAllUserRefreshTokens(userId);
+  await recordAuditEvent({
+    actorId: userId,
+    actorRole: user.role,
+    action: "USER_PASSWORD_CHANGED",
+    resourceType: "USER",
+    resourceId: userId,
+  });
 }
 
 export async function getUserProfileById(

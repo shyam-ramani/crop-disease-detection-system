@@ -146,6 +146,15 @@ export async function deleteCropImage(
   return db.cropImage.delete({ where: { id } });
 }
 
+export async function listAllCropImageStorageKeys(
+  db: DbClient = getPrismaClient(),
+): Promise<string[]> {
+  const rows = await db.cropImage.findMany({
+    select: { storageKey: true },
+  });
+  return rows.map((row) => row.storageKey);
+}
+
 export async function createPrediction(
   data: CreatePredictionData,
   db: DbClient = getPrismaClient(),

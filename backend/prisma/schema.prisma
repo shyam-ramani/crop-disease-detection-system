@@ -95,6 +95,11 @@ enum AlertSeverity {
   CRITICAL
 }
 
+enum AuditStatus {
+  SUCCESS
+  FAILURE
+}
+
 model User {
   id              String   @id @default(uuid()) @db.Uuid
   email           String   @unique
@@ -112,6 +117,7 @@ model User {
   uploadedImages CropImage[]
   predictions   Prediction[]
   alerts        Alert[]
+  auditLogs     AuditLog[]
 
   @@index([role])
   @@index([isActive])
@@ -149,6 +155,7 @@ model RefreshToken {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+  @@index([userId, revokedAt])
   @@index([expiresAt])
   @@map("refresh_tokens")
 }
@@ -176,6 +183,7 @@ model Farm {
 
   @@index([ownerId])
   @@index([ownerId, name])
+  @@index([ownerId, createdAt])
   @@map("farms")
 }
 
@@ -244,6 +252,8 @@ model CropImage {
   prediction Prediction? @relation(fields: [predictionId], references: [id], onDelete: SetNull)
 
   @@index([uploadedById])
+  @@index([uploadedById, createdAt])
+  @@index([checksum])
   @@index([farmId])
   @@index([cropId])
   @@index([predictionId])
@@ -280,7 +290,9 @@ model Prediction {
 
   @@index([farmerId, createdAt])
   @@index([farmId])
+  @@index([farmId, createdAt])
   @@index([cropId])
+  @@index([cropId, createdAt])
   @@index([status])
   @@map("predictions")
 }
@@ -485,4 +497,30 @@ model Alert {
   @@index([userId, isAcknowledged])
   @@index([farmId])
   @@map("alerts")
+}
+
+// ============================================================================
+// Security Audit Logging (Phase 2 Hardening)
+// ============================================================================
+
+model AuditLog {
+  id           String      @id @default(uuid()) @db.Uuid
+  actorId      String?     @map("actor_id") @db.Uuid
+  actorRole    UserRole?   @map("actor_role")
+  action       String
+  resourceType String      @map("resource_type")
+  resourceId   String?     @map("resource_id")
+  status       AuditStatus @default(SUCCESS)
+  ipAddress    String?     @map("ip_address")
+  userAgent    String?     @map("user_agent")
+  requestId    String?     @map("request_id")
+  metadata     Json?
+  createdAt    DateTime    @default(now()) @map("created_at")
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
+  @@index([action, createdAt])
+  @@index([resourceType, resourceId])
+  @@map("audit_logs")
 }
