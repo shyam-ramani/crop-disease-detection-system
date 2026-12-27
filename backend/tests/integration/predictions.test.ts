@@ -55,6 +55,7 @@ const SAMPLE_PREDICTION: predictionRepository.PredictionWithRelations = {
   farmerId: OWNER_ID,
   farmId: FARM_ID,
   cropId: CROP_ID,
+  idempotencyKey: null,
   status: "COMPLETED",
   predictedDisease: "Tomato Early Blight (Alternaria solani)",
   isHealthy: false,

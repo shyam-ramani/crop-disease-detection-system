@@ -13,6 +13,9 @@ import {
 
 export const SUPPORTED_AI_CROPS = new Set(["cotton", "groundnut"]);
 
+const RETRYABLE_UPSTREAM_STATUSES = new Set([502, 503, 504]);
+const REQUEST_ID_SAFE_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+
 export function normalizeSupportedCrop(cropName?: string | null): string | null {
   const normalized = cropName?.trim().toLowerCase() ?? "";
   if (!normalized) {
@@ -90,10 +93,24 @@ function buildCropServiceRecommendations(
   ];
 }
 
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function sanitizeCorrelationId(requestId?: string | null): string | undefined {
+  if (!requestId) {
+    return undefined;
+  }
+  const trimmed = requestId.trim();
+  return REQUEST_ID_SAFE_PATTERN.test(trimmed) ? trimmed : undefined;
+}
+
 export interface FastApiAiClientConfig {
   baseUrl: string;
   apiKey?: string;
   timeoutMs: number;
+  maxRetries?: number;
+  retryBaseDelayMs?: number;
   circuitBreakerThreshold?: number;
   circuitResetMs?: number;
 }
@@ -103,6 +120,8 @@ export class FastApiAiClient implements AiInferenceClient {
   private readonly baseUrl: string;
   private readonly apiKey?: string;
   private readonly timeoutMs: number;
+  private readonly maxRetries: number;
+  private readonly retryBaseDelayMs: number;
   private readonly circuitBreakerThreshold: number;
   private readonly circuitResetMs: number;
   private consecutiveFailures = 0;
@@ -112,8 +131,18 @@ export class FastApiAiClient implements AiInferenceClient {
     this.baseUrl = config.baseUrl.replace(/\/+$/, "");
     this.apiKey = config.apiKey;
     this.timeoutMs = config.timeoutMs;
+    this.maxRetries = Math.max(0, config.maxRetries ?? 0);
+    this.retryBaseDelayMs = Math.max(10, config.retryBaseDelayMs ?? 200);
     this.circuitBreakerThreshold = config.circuitBreakerThreshold ?? 5;
     this.circuitResetMs = config.circuitResetMs ?? 30_000;
+  }
+
+  private assertCircuitClosed(): void {
+    if (Date.now() < this.circuitOpenUntilMs) {
+      throw AppError.aiServiceUnavailable(
+        "AI service circuit breaker is temporarily open. Please try again shortly.",
+      );
+    }
   }
 
   private recordFailure(): void {
@@ -128,83 +157,173 @@ export class FastApiAiClient implements AiInferenceClient {
     this.circuitOpenUntilMs = 0;
   }
 
-  public async predictDiseaseV2(input: AiInferenceInput): Promise<AiInferenceResult> {
-    if (Date.now() < this.circuitOpenUntilMs) {
-      throw AppError.aiServiceUnavailable(
-        "AI reliability service circuit breaker is open. Please try again shortly.",
-      );
+  private buildHeaders(requestId?: string | null): Record<string, string> {
+    const headers: Record<string, string> = {};
+    if (this.apiKey) {
+      headers["X-API-Key"] = this.apiKey;
     }
+    const safeRequestId = sanitizeCorrelationId(requestId);
+    if (safeRequestId) {
+      headers["X-Request-ID"] = safeRequestId;
+    }
+    return headers;
+  }
 
+  private buildFormData(input: AiInferenceInput): FormData {
+    const formData = new FormData();
+    const blob = new Blob([new Uint8Array(input.imageBuffer)], { type: input.mimeType });
+    formData.append("file", blob, input.filename);
+    return formData;
+  }
+
+  private validateInferenceInput(input: AiInferenceInput): string {
     const normalizedCrop = normalizeSupportedCrop(input.cropName);
     if (!normalizedCrop) {
       throw AppError.badRequest(
         "Unsupported crop type. Supported crops for AI prediction are: cotton, groundnut.",
       );
     }
-
     if (!input.imageBuffer || input.imageBuffer.length === 0) {
       throw AppError.badRequest("Invalid image provided for AI inference.");
     }
+    return normalizedCrop;
+  }
 
-    const start = Date.now();
-    const formData = new FormData();
-    const blob = new Blob([new Uint8Array(input.imageBuffer)], { type: input.mimeType });
-    formData.append("file", blob, input.filename);
+  /**
+   * Executes a multipart POST against FastAPI within a shared timeout budget
+   * using bounded exponential backoff + jitter for transient upstream errors.
+   */
+  private async postImageWithRetry(
+    endpoint: string,
+    normalizedCrop: string,
+    input: AiInferenceInput,
+  ): Promise<Response> {
+    const deadlineMs = Date.now() + this.timeoutMs;
+    const headers = this.buildHeaders(input.requestId);
 
-    const endpoint = `${this.baseUrl}/v2/predict/${normalizedCrop}`;
-    const headers: Record<string, string> = {};
-    if (this.apiKey) {
-      headers["X-API-Key"] = this.apiKey;
-    }
+    for (let attempt = 0; attempt <= this.maxRetries; attempt += 1) {
+      const remainingMs = deadlineMs - Date.now();
+      if (remainingMs <= 0) {
+        this.recordFailure();
+        throw AppError.gatewayTimeout("AI inference service timed out. Please try again later.");
+      }
 
-    let response: Response;
-    try {
-      response = await fetch(endpoint, {
-        method: "POST",
-        headers,
-        body: formData,
-        signal: AbortSignal.timeout(this.timeoutMs),
-      });
-    } catch (error) {
-      this.recordFailure();
-      const isTimeout =
-        error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
-      if (isTimeout) {
-        throw AppError.gatewayTimeout(
-          "AI inference service timed out. Please try again later.",
+      let response: Response;
+      try {
+        response = await fetch(endpoint, {
+          method: "POST",
+          headers,
+          body: this.buildFormData(input),
+          signal: AbortSignal.timeout(remainingMs),
+        });
+      } catch (error) {
+        const isTimeout =
+          error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
+        if (!isTimeout && attempt < this.maxRetries) {
+          const jitterFactor = 0.75 + Math.random() * 0.5;
+          const backoffMs = Math.min(
+            Math.round(this.retryBaseDelayMs * 2 ** attempt * jitterFactor),
+            Math.max(10, deadlineMs - Date.now() - 50),
+          );
+          if (backoffMs > 0 && deadlineMs - Date.now() > backoffMs + 50) {
+            await sleep(backoffMs);
+            continue;
+          }
+        }
+
+        this.recordFailure();
+        logger.error(
+          {
+            crop: normalizedCrop,
+            endpoint,
+            attempt,
+            requestId: sanitizeCorrelationId(input.requestId) ?? null,
+            timeoutMs: this.timeoutMs,
+            errorName: error instanceof Error ? error.name : "UnknownError",
+          },
+          isTimeout ? "FastAPI AI inference timed out" : "FastAPI AI inference service unavailable",
+        );
+
+        if (isTimeout) {
+          throw AppError.gatewayTimeout(
+            "AI inference service timed out. Please try again later.",
+            error,
+          );
+        }
+        throw AppError.aiServiceUnavailable(
+          "AI inference service is currently unavailable. Please try again later.",
           error,
         );
       }
-      throw AppError.aiServiceUnavailable(
-        "AI inference service is currently unavailable. Please try again later.",
-        error,
-      );
+
+      if (
+        RETRYABLE_UPSTREAM_STATUSES.has(response.status) &&
+        response.status !== 504 &&
+        attempt < this.maxRetries
+      ) {
+        const jitterFactor = 0.75 + Math.random() * 0.5;
+        const backoffMs = Math.round(this.retryBaseDelayMs * 2 ** attempt * jitterFactor);
+        if (deadlineMs - Date.now() > backoffMs + 50) {
+          await sleep(backoffMs);
+          continue;
+        }
+      }
+
+      return response;
     }
 
+    this.recordFailure();
+    throw AppError.aiServiceUnavailable(
+      "AI inference service is currently unavailable. Please try again later.",
+    );
+  }
+
+  private mapErrorResponseStatus(status: number, endpoint: string, crop: string): never {
+    if (status === 502 || status === 503 || status === 504) {
+      this.recordFailure();
+    }
+
+    logger.warn(
+      { crop, endpoint, upstreamStatus: status },
+      "FastAPI AI inference returned non-OK status",
+    );
+
+    switch (status) {
+      case 400:
+        throw AppError.badRequest("Invalid image provided for AI inference.");
+      case 401:
+      case 403:
+        throw AppError.externalService(
+          "AI service authentication failed. Verify AI_SERVICE_API_KEY configuration.",
+        );
+      case 413:
+        throw AppError.payloadTooLarge(
+          "Image exceeds the maximum file size accepted by the AI service.",
+        );
+      case 415:
+        throw AppError.unsupportedMediaType(
+          "Unsupported image format. Please upload a JPEG, PNG, or WebP image.",
+        );
+      case 503:
+        throw AppError.aiServiceUnavailable(
+          "AI inference service is currently unavailable. Please try again later.",
+        );
+      case 504:
+        throw AppError.gatewayTimeout("AI inference service timed out. Please try again later.");
+      default:
+        throw AppError.externalService("AI inference service failed to process the image.");
+    }
+  }
+
+  public async predictDiseaseV2(input: AiInferenceInput): Promise<AiInferenceResult> {
+    this.assertCircuitClosed();
+    const normalizedCrop = this.validateInferenceInput(input);
+    const start = Date.now();
+    const endpoint = `${this.baseUrl}/v2/predict/${normalizedCrop}`;
+
+    const response = await this.postImageWithRetry(endpoint, normalizedCrop, input);
     if (!response.ok) {
-      if (response.status === 503 || response.status === 504) {
-        this.recordFailure();
-      }
-      switch (response.status) {
-        case 400:
-          throw AppError.badRequest("Invalid image provided for AI inference.");
-        case 413:
-          throw AppError.payloadTooLarge(
-            "Image exceeds the maximum file size accepted by the AI service.",
-          );
-        case 415:
-          throw AppError.unsupportedMediaType(
-            "Unsupported image format. Please upload a JPEG, PNG, or WebP image.",
-          );
-        case 503:
-          throw AppError.aiServiceUnavailable(
-            "AI reliability service is currently unavailable. Please try again later.",
-          );
-        case 504:
-          throw AppError.gatewayTimeout("AI inference service timed out. Please try again later.");
-        default:
-          throw AppError.externalService("AI reliability service failed to process the image.");
-      }
+      this.mapErrorResponseStatus(response.status, endpoint, normalizedCrop);
     }
 
     this.resetCircuit();
@@ -269,95 +388,17 @@ export class FastApiAiClient implements AiInferenceClient {
   }
 
   public async predictDisease(input: AiInferenceInput): Promise<AiInferenceResult> {
-    const normalizedCrop = normalizeSupportedCrop(input.cropName);
-    if (!normalizedCrop) {
-      throw AppError.badRequest(
-        "Unsupported crop type. Supported crops for AI prediction are: cotton, groundnut.",
-      );
-    }
-
-    if (!input.imageBuffer || input.imageBuffer.length === 0) {
-      throw AppError.badRequest("Invalid image provided for AI inference.");
-    }
-
+    this.assertCircuitClosed();
+    const normalizedCrop = this.validateInferenceInput(input);
     const start = Date.now();
-    const formData = new FormData();
-    const blob = new Blob([new Uint8Array(input.imageBuffer)], { type: input.mimeType });
-    formData.append("file", blob, input.filename);
-
     const endpoint = `${this.baseUrl}/predict/${normalizedCrop}`;
 
-    const headers: Record<string, string> = {};
-    if (this.apiKey) {
-      headers["X-API-Key"] = this.apiKey;
-    }
-
-    let response: Response;
-    try {
-      response = await fetch(endpoint, {
-        method: "POST",
-        headers,
-        body: formData,
-        signal: AbortSignal.timeout(this.timeoutMs),
-      });
-    } catch (error) {
-      const isTimeout =
-        error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
-      logger.error(
-        {
-          crop: normalizedCrop,
-          endpoint,
-          timeoutMs: this.timeoutMs,
-          errorName: error instanceof Error ? error.name : "UnknownError",
-        },
-        isTimeout ? "FastAPI AI inference timed out" : "FastAPI AI inference service unavailable",
-      );
-
-      if (isTimeout) {
-        throw AppError.gatewayTimeout(
-          "AI inference service timed out. Please try again later.",
-          error,
-        );
-      }
-      throw AppError.aiServiceUnavailable(
-        "AI inference service is currently unavailable. Please try again later.",
-        error,
-      );
-    }
-
+    const response = await this.postImageWithRetry(endpoint, normalizedCrop, input);
     if (!response.ok) {
-      logger.warn(
-        {
-          crop: normalizedCrop,
-          endpoint,
-          upstreamStatus: response.status,
-        },
-        "FastAPI AI inference returned non-OK status",
-      );
-
-      switch (response.status) {
-        case 400:
-          throw AppError.badRequest("Invalid image provided for AI inference.");
-        case 413:
-          throw AppError.payloadTooLarge(
-            "Image exceeds the maximum file size accepted by the AI service.",
-          );
-        case 415:
-          throw AppError.unsupportedMediaType(
-            "Unsupported image format. Please upload a JPEG, PNG, or WebP image.",
-          );
-        case 503:
-          throw AppError.aiServiceUnavailable(
-            "AI inference model is currently unavailable. Please try again later.",
-          );
-        case 504:
-          throw AppError.gatewayTimeout("AI inference service timed out. Please try again later.");
-        default:
-          throw AppError.externalService(
-            "AI inference service failed to process the image. Please try again.",
-          );
-      }
+      this.mapErrorResponseStatus(response.status, endpoint, normalizedCrop);
     }
+
+    this.resetCircuit();
 
     let jsonBody: unknown;
     try {
@@ -414,14 +455,45 @@ export class FastApiAiClient implements AiInferenceClient {
     try {
       const response = await fetch(`${this.baseUrl}/health`, {
         method: "GET",
+        headers: this.buildHeaders(),
         signal: AbortSignal.timeout(Math.min(this.timeoutMs, 3000)),
       });
+
+      if (!response.ok) {
+        return {
+          available: false,
+          provider: this.source,
+          details: `FastAPI health returned status ${response.status}`,
+        };
+      }
+
+      try {
+        const body = (await response.json()) as {
+          status?: string;
+          available_crops?: unknown[];
+        };
+        if (body.status === "unhealthy") {
+          return {
+            available: false,
+            provider: this.source,
+            details: "FastAPI reported unhealthy model state (no crop models loaded)",
+          };
+        }
+        if (body.status === "degraded") {
+          return {
+            available: true,
+            provider: this.source,
+            details: "FastAPI is reachable in degraded state (partial models loaded)",
+          };
+        }
+      } catch {
+        // Basic HTTP 200 without JSON body still confirms reachability.
+      }
+
       return {
-        available: response.ok,
+        available: true,
         provider: this.source,
-        details: response.ok
-          ? "FastAPI inference service is reachable"
-          : `FastAPI health returned status ${response.status}`,
+        details: "FastAPI inference service is reachable",
       };
     } catch {
       return {

@@ -20,12 +20,14 @@ export function createAiClient(): AiInferenceClient {
       );
     }
 
-    const cacheKey = `${env.AI_SERVICE_URL}|${env.AI_SERVICE_API_KEY ?? ""}|${env.AI_SERVICE_TIMEOUT_MS}|${env.AI_CIRCUIT_BREAKER_THRESHOLD}`;
+    const cacheKey = `${env.AI_SERVICE_URL}|${env.AI_SERVICE_API_KEY ?? ""}|${env.AI_SERVICE_TIMEOUT_MS}|${env.AI_SERVICE_MAX_RETRIES}|${env.AI_RETRY_BASE_DELAY_MS}|${env.AI_CIRCUIT_BREAKER_THRESHOLD}`;
     if (!cachedFastApiClient || cachedFastApiKey !== cacheKey) {
       cachedFastApiClient = new FastApiAiClient({
         baseUrl: env.AI_SERVICE_URL,
         apiKey: env.AI_SERVICE_API_KEY,
         timeoutMs: env.AI_SERVICE_TIMEOUT_MS,
+        maxRetries: env.AI_SERVICE_MAX_RETRIES,
+        retryBaseDelayMs: env.AI_RETRY_BASE_DELAY_MS,
         circuitBreakerThreshold: env.AI_CIRCUIT_BREAKER_THRESHOLD,
       });
       cachedFastApiKey = cacheKey;

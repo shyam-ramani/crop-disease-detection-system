@@ -148,6 +148,8 @@ export const envSchema = z
     ),
     AI_SERVICE_API_KEY: optionalNonEmptyString,
     AI_SERVICE_TIMEOUT_MS: z.coerce.number().int().min(500).max(60000).default(15000),
+    AI_SERVICE_MAX_RETRIES: z.coerce.number().int().min(0).max(5).optional(),
+    AI_RETRY_BASE_DELAY_MS: z.coerce.number().int().min(10).max(5000).default(250),
     AI_FALLBACK_TO_MOCK: booleanOrStringSchema.default(false),
     ENABLE_AI_RELIABILITY_V2: booleanOrStringSchema.default(false),
     AI_CIRCUIT_BREAKER_THRESHOLD: z.coerce.number().int().min(1).max(50).default(5),
@@ -232,11 +234,12 @@ export type RawEnvInput = Record<string, string | undefined>;
 
 export type EnvConfig = Omit<
   z.infer<typeof envSchema>,
-  "JWT_ACCESS_SECRET" | "JWT_REFRESH_SECRET" | "AUTH_COOKIE_SECURE"
+  "JWT_ACCESS_SECRET" | "JWT_REFRESH_SECRET" | "AUTH_COOKIE_SECURE" | "AI_SERVICE_MAX_RETRIES"
 > & {
   JWT_ACCESS_SECRET: string;
   JWT_REFRESH_SECRET: string;
   AUTH_COOKIE_SECURE: boolean;
+  AI_SERVICE_MAX_RETRIES: number;
   corsOrigins: string[];
   isDevelopment: boolean;
   isProduction: boolean;
@@ -270,6 +273,7 @@ export function parseEnv(rawEnv: RawEnvInput): EnvConfig {
     JWT_ACCESS_SECRET: data.JWT_ACCESS_SECRET ?? EPHEMERAL_DEV_ACCESS_SECRET,
     JWT_REFRESH_SECRET: data.JWT_REFRESH_SECRET ?? EPHEMERAL_DEV_REFRESH_SECRET,
     AUTH_COOKIE_SECURE: data.AUTH_COOKIE_SECURE ?? data.NODE_ENV === "production",
+    AI_SERVICE_MAX_RETRIES: data.AI_SERVICE_MAX_RETRIES ?? (data.NODE_ENV === "test" ? 0 : 2),
     corsOrigins,
     isDevelopment: data.NODE_ENV === "development",
     isProduction: data.NODE_ENV === "production",

@@ -131,6 +131,7 @@ export interface AiInferenceInput {
   mimeType: string;
   cropName?: string | null;
   checksum?: string | null;
+  requestId?: string | null;
 }
 
 export interface AiInferenceResult {

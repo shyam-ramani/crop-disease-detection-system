@@ -8,6 +8,7 @@ import {
   deletePrediction as deletePredictionRecord,
   findCropImageById,
   findPredictionById,
+  findPredictionByIdempotencyKey,
   getPredictionSummaryStats,
   listPredictionsByFarmer,
   type PredictionSummaryStats,
@@ -105,11 +106,34 @@ async function resolvePredictionContext(
   return { farmId, cropId, cropName, farmRegion };
 }
 
+export interface CreatePredictionRequestContext {
+  requestId?: string | null;
+  idempotencyKey?: string | null;
+}
+
 export async function createDiseasePrediction(
   requester: AuthenticatedUser,
   input: CreatePredictionInput,
   storage: StorageAdapter = getStorageAdapter(),
+  requestContext?: CreatePredictionRequestContext,
 ): Promise<PredictionWithRelations> {
+  const effectiveIdempotencyKey =
+    input.idempotencyKey ??
+    (requestContext?.idempotencyKey && requestContext.idempotencyKey.length > 0
+      ? requestContext.idempotencyKey
+      : null);
+
+  if (effectiveIdempotencyKey !== null) {
+    if (effectiveIdempotencyKey.length < 8 || effectiveIdempotencyKey.length > 128) {
+      throw AppError.badRequest("Idempotency-Key must be between 8 and 128 characters");
+    }
+
+    const existing = await findPredictionByIdempotencyKey(requester.id, effectiveIdempotencyKey);
+    if (existing) {
+      return existing;
+    }
+  }
+
   const images = await resolveOwnedImages(requester, input);
   const primaryImage = images[0];
   if (!primaryImage) {
@@ -125,6 +149,7 @@ export async function createDiseasePrediction(
     mimeType: primaryImage.mimeType,
     cropName: context.cropName,
     checksum: primaryImage.checksum,
+    requestId: requestContext?.requestId ?? null,
   });
 
   // Never trust confidence-derived severity or unverified adapter templates.
@@ -144,6 +169,7 @@ export async function createDiseasePrediction(
     farmerId: requester.id,
     farmId: context.farmId,
     cropId: context.cropId,
+    idempotencyKey: effectiveIdempotencyKey,
     imageIds: images.map((img) => img.id),
     status: "COMPLETED",
     predictedDisease: inference.predictedDisease,

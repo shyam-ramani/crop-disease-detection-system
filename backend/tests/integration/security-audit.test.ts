@@ -75,6 +75,7 @@ const PREDICTION_A: predictionRepository.PredictionWithRelations = {
   farmerId: FARMER_A_ID,
   farmId: FARM_A_ID,
   cropId: CROP_A_ID,
+  idempotencyKey: null,
   status: "COMPLETED",
   predictedDisease: "Cotton Bacterial Blight",
   isHealthy: false,
