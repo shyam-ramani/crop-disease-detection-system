@@ -261,6 +261,7 @@ describe("End-to-end farmer journey integration (mocked repositories, live local
         farmerId: data.farmerId,
         farmId: data.farmId ?? null,
         cropId: data.cropId ?? null,
+        idempotencyKey: data.idempotencyKey ?? null,
         status: data.status ?? "COMPLETED",
         predictedDisease: data.predictedDisease ?? null,
         isHealthy: data.isHealthy ?? null,

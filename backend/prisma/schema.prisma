@@ -78,14 +78,22 @@ enum IotDeviceStatus {
   ONLINE
   OFFLINE
   MAINTENANCE
+  DEACTIVATED
+}
+
+enum DeviceKind {
+  VIRTUAL
+  PHYSICAL
 }
 
 enum SensorType {
   TEMPERATURE
   HUMIDITY
   SOIL_MOISTURE
+  SOIL_TEMPERATURE
   SOIL_PH
   LIGHT_INTENSITY
+  LEAF_WETNESS
   RAINFALL
 }
 
@@ -116,8 +124,9 @@ model User {
   farms         Farm[]
   uploadedImages CropImage[]
   predictions   Prediction[]
-  alerts        Alert[]
-  auditLogs     AuditLog[]
+  alerts            Alert[]
+  auditLogs         AuditLog[]
+  registeredDevices IotDevice[] @relation("RegisteredDevices")
 
   @@index([role])
   @@index([isActive])
@@ -265,6 +274,7 @@ model Prediction {
   farmerId         String           @map("farmer_id") @db.Uuid
   farmId           String?          @map("farm_id") @db.Uuid
   cropId           String?          @map("crop_id") @db.Uuid
+  idempotencyKey   String?          @map("idempotency_key")
   status           PredictionStatus @default(PENDING)
   predictedDisease String?          @map("predicted_disease")
   isHealthy        Boolean?         @map("is_healthy")
@@ -288,6 +298,7 @@ model Prediction {
   images          CropImage[]
   recommendations Recommendation[]
 
+  @@unique([farmerId, idempotencyKey])
   @@index([farmerId, createdAt])
   @@index([farmId])
   @@index([farmId, createdAt])
@@ -428,33 +439,64 @@ model RegionalDiseaseGuidance {
 model IotDevice {
   id              String          @id @default(uuid()) @db.Uuid
   farmId          String          @map("farm_id") @db.Uuid
+  registeredById  String?         @map("registered_by_id") @db.Uuid
   deviceKey       String          @unique @map("device_key")
   name            String
+  deviceType      DeviceKind      @default(VIRTUAL) @map("device_type")
   firmwareVersion String?         @map("firmware_version")
+  hardwareModel   String?         @map("hardware_model")
+  serialNumber    String?         @map("serial_number")
+  metadata        Json?
   status          IotDeviceStatus @default(PROVISIONED)
+  isActive        Boolean         @default(true) @map("is_active")
+  deactivatedAt   DateTime?       @map("deactivated_at")
   lastSeenAt      DateTime?       @map("last_seen_at")
   createdAt       DateTime        @default(now()) @map("created_at")
   updatedAt       DateTime        @updatedAt @map("updated_at")
 
-  farm    Farm     @relation(fields: [farmId], references: [id], onDelete: Cascade)
-  sensors Sensor[]
-  alerts  Alert[]
+  farm         Farm               @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  registeredBy User?              @relation("RegisteredDevices", fields: [registeredById], references: [id], onDelete: SetNull)
+  credentials  DeviceCredential[]
+  sensors      Sensor[]
+  alerts       Alert[]
 
   @@index([farmId])
+  @@index([farmId, isActive])
   @@index([status])
   @@map("iot_devices")
 }
 
+model DeviceCredential {
+  id         String    @id @default(uuid()) @db.Uuid
+  deviceId   String    @map("device_id") @db.Uuid
+  keyPrefix  String    @map("key_prefix")
+  secretHash String    @map("secret_hash")
+  label      String?
+  isRevoked  Boolean   @default(false) @map("is_revoked")
+  revokedAt  DateTime? @map("revoked_at")
+  expiresAt  DateTime? @map("expires_at")
+  lastUsedAt DateTime? @map("last_used_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  device IotDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@unique([deviceId, keyPrefix])
+  @@index([deviceId, isRevoked])
+  @@map("device_credentials")
+}
+
 model Sensor {
-  id           String     @id @default(uuid()) @db.Uuid
-  deviceId     String     @map("device_id") @db.Uuid
-  sensorType   SensorType @map("sensor_type")
-  unit         String
-  minThreshold Float?     @map("min_threshold")
-  maxThreshold Float?     @map("max_threshold")
-  isActive     Boolean    @default(true) @map("is_active")
-  createdAt    DateTime   @default(now()) @map("created_at")
-  updatedAt    DateTime   @updatedAt @map("updated_at")
+  id                String     @id @default(uuid()) @db.Uuid
+  deviceId          String     @map("device_id") @db.Uuid
+  sensorType        SensorType @map("sensor_type")
+  unit              String
+  label             String?
+  calibrationOffset Float?     @map("calibration_offset")
+  minThreshold      Float?     @map("min_threshold")
+  maxThreshold      Float?     @map("max_threshold")
+  isActive          Boolean    @default(true) @map("is_active")
+  createdAt         DateTime   @default(now()) @map("created_at")
+  updatedAt         DateTime   @updatedAt @map("updated_at")
 
   device   IotDevice       @relation(fields: [deviceId], references: [id], onDelete: Cascade)
   readings SensorReading[]

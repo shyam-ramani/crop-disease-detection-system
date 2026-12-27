@@ -37,6 +37,7 @@ export async function runDiseaseInference(
       : await client.predictDisease(input);
   logger.info(
     {
+      requestId: input.requestId ?? null,
       inferenceSource: result.inferenceSource,
       modelName: result.modelName,
       modelVersion: result.modelVersion,

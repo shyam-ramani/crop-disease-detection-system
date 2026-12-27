@@ -48,6 +48,7 @@ export interface CreatePredictionData {
   farmerId: string;
   farmId?: string | null;
   cropId?: string | null;
+  idempotencyKey?: string | null;
   imageIds?: string[];
   status?: PredictionStatus;
   predictedDisease?: string | null;
@@ -189,6 +190,17 @@ export async function findPredictionById(
 ): Promise<PredictionWithRelations | null> {
   return db.prediction.findUnique({
     where: { id },
+    include: PREDICTION_WITH_RELATIONS,
+  });
+}
+
+export async function findPredictionByIdempotencyKey(
+  farmerId: string,
+  idempotencyKey: string,
+  db: DbClient = getPrismaClient(),
+): Promise<PredictionWithRelations | null> {
+  return db.prediction.findFirst({
+    where: { farmerId, idempotencyKey },
     include: PREDICTION_WITH_RELATIONS,
   });
 }
