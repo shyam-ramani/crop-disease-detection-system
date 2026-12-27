@@ -1,0 +1,286 @@
+{
+  "disease_id": "GROUNDNUT_STEM_NECROSIS",
+  "crop": "groundnut",
+  "display_name": "Peanut stem necrosis disease",
+  "other_names": [
+    "PSND"
+  ],
+  "scientific_name": "Tobacco streak virus",
+  "category": "viral",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "Tobacco streak virus, carried in pollen by thrips",
+    "verification_status": "partially_verified",
+    "sources": [
+      "SRC_IBE36",
+      "SRC_TSVG"
+    ]
+  },
+  "affected_parts": [
+    "leaf",
+    "petiole",
+    "stem",
+    "bud"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Dead spots and dead veins on young leaves",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Dead areas move to the leaf stalk and stem and kill the bud",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36"
+          ]
+        }
+      ]
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "not_available",
+      "points": []
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Dead spots on young leaves",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Plants infected in the first month mostly die",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Parthenium carries the virus without symptoms",
+        "basis": "source",
+        "sources": [
+          "SRC_TSVG"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Thrips with infected pollen",
+        "basis": "source",
+        "sources": [
+          "SRC_TSVG"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Parthenium in flower close to the field",
+        "basis": "source",
+        "sources": [
+          "SRC_TSVG"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "First month after sowing is most at risk",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Remove Parthenium before it flowers",
+        "basis": "source",
+        "sources": [
+          "SRC_TSVG"
+        ]
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Avoid growing groundnut after groundnut, control weeds and sow at closer spacing",
+          "basis": "source",
+          "sources": [
+            "SRC_DGR_DIS"
+          ]
+        },
+        {
+          "text": "Rotate with sorghum, pearl millet, maize, castor or sesame where the disease is common",
+          "basis": "source",
+          "sources": [
+            "SRC_DGR_DIS"
+          ],
+          "review_note": "Cereals can keep peanut clump alive in an affected patch. An expert should give one rotation for fields that have both.",
+          "review_reason": "conflicting_sources"
+        },
+        {
+          "text": "Remove infected plants",
+          "basis": "source",
+          "sources": [
+            "SRC_NCIPM"
+          ]
+        }
+      ]
+    },
+    "biological": {
+      "status": "not_available",
+      "points": []
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "not_available",
+      "options": []
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "unverified",
+    "verification_status": "pending_expert_review",
+    "points": [
+      {
+        "text": "Known in India, but no Gujarat record was found",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      },
+      {
+        "text": "ICAR-DGR places it in parts of Andhra Pradesh and Karnataka, not Gujarat",
+        "basis": "source",
+        "sources": [
+          "SRC_DGR_DIS"
+        ]
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "none_found",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_DGR_DIS",
+      "SRC_IBE36"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "GROUNDNUT_BUD_NECROSIS",
+      "how_to_tell": {
+        "text": "Bud necrosis has rings and many side shoots",
+        "basis": "source",
+        "sources": [
+          "SRC_PBND",
+          "SRC_IBE36"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "laboratory_required",
+    "extra_checks": [
+      {
+        "text": "Look for dead areas on the leaf stalk and stem",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "LABORATORY_CONFIRMATION_REQUIRED",
+      "GEOGRAPHIC_APPLICABILITY_UNCERTAIN"
+    ]
+  },
+  "image_classification": {
+    "status": "not_supported",
+    "model_class": null,
+    "note": "No current model predicts this disease."
+  },
+  "backend_disease_key": null,
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_DGR_DIS",
+    "SRC_IBE36",
+    "SRC_NCIPM",
+    "SRC_PBND",
+    "SRC_TSVG"
+  ],
+  "gaps": [
+    {
+      "topic": "gujarat_distribution",
+      "status": "SOURCE_NOT_FOUND",
+      "note": "No source that we read shows how common it is in Gujarat."
+    }
+  ],
+  "review_status": "EXPERT_REVIEW_REQUIRED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_DGR_DIS": "Section named after the disease",
+    "SRC_IBE36": "Page 62",
+    "SRC_NCIPM": "Sections 2.4, 2.5 and 3.2",
+    "SRC_PBND": "Symptoms; Distribution; Transmission; Management (chapter 26, pages 557-564)",
+    "SRC_TSVG": "Abstract, summary or search extract only"
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "disease_id": "GROUNDNUT_BUD_NECROSIS",
+  "crop": "groundnut",
+  "display_name": "Peanut bud necrosis disease",
+  "other_names": [
+    "PBND",
+    "Bud blight"
+  ],
+  "scientific_name": "Groundnut bud necrosis virus (GBNV; also called peanut bud necrosis virus)",
+  "category": "viral",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "Groundnut bud necrosis virus, carried by thrips (mainly Thrips palmi)",
+    "verification_status": "verified",
+    "sources": [
+      "SRC_PBND",
+      "SRC_IBE36",
+      "SRC_T_PBN"
+    ]
+  },
+  "affected_parts": [
+    "leaf",
+    "bud",
+    "whole_plant",
+    "pod"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Pale spots on young leaflets that become dead rings and streaks",
+          "basis": "source",
+          "sources": [
+            "SRC_PBND",
+            "SRC_IBE36",
+            "SRC_T_PBN"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Small pods with shrivelled, mottled seed",
+          "basis": "source",
+          "sources": [
+            "SRC_PBND",
+            "SRC_IBE36"
+          ]
+        }
+      ]
+    },
+    "whole_plant": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "The growing tip dies",
+          "basis": "source",
+          "sources": [
+            "SRC_PBND",
+            "SRC_IBE36",
+            "SRC_T_PBN"
+          ]
+        },
+        {
+          "text": "Plants are stunted with many side shoots",
+          "basis": "source",
+          "sources": [
+            "SRC_PBND",
+            "SRC_IBE36",
+            "SRC_T_PBN"
+          ]
+        }
+      ]
+    }
+  },
+  "early_symptoms": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Pale spots or mottling on young leaflets",
+        "basis": "source",
+        "sources": [
+          "SRC_PBND",
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Dead bud, stunting and side shoots",
+        "basis": "source",
+        "sources": [
+          "SRC_PBND",
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "The virus lives in many crops and weeds; it is not spread by seed",
+        "basis": "source",
+        "sources": [
+          "SRC_PBND"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Thrips",
+        "basis": "source",
+        "sources": [
+          "SRC_PBND",
+          "SRC_IBE36",
+          "SRC_T_PBN"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Warm, dry weather that helps thrips",
+        "basis": "source",
+        "sources": [
+          "SRC_PBND"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Infection in the first 60 days can cause total loss",
+        "basis": "source",
+        "sources": [
+          "SRC_PBND"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Sow early, in the first half of June, and keep a full plant stand",
+        "basis": "source",
+        "sources": [
+          "SRC_PBND"
+        ],
+        "review_note": "ICAR-DGR advises mid to late June for central India. An expert should give the date for Saurashtra.",
+        "review_reason": "conflicting_sources"
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Grow 4 to 8 border rows of pearl millet, maize or sorghum",
+          "basis": "source",
+          "sources": [
+            "SRC_PBND"
+          ],
+          "review_note": "Cereals can keep peanut clump alive in an affected patch. An expert should give one rotation for fields that have both.",
+          "review_reason": "conflicting_sources"
+        },
+        {
+          "text": "Intercrop with pearl millet, sorghum or pigeon pea",
+          "basis": "source",
+          "sources": [
+            "SRC_PBND"
+          ],
+          "review_note": "Cereals can keep peanut clump alive in an affected patch. An expert should give one rotation for fields that have both.",
+          "review_reason": "conflicting_sources"
+        },
+        {
+          "text": "Control weed hosts",
+          "basis": "source",
+          "sources": [
+            "SRC_PBND"
+          ]
+        }
+      ]
+    },
+    "biological": {
+      "status": "not_available",
+      "points": []
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "pending_expert_review",
+      "options": [
+        {
+          "product": "Insecticides against thrips",
+          "use": "vector control only; nothing cures an infected plant",
+          "registration_status": "not_checked",
+          "show_to_farmer": false,
+          "sources": [],
+          "note": "Insecticide labels were not checked for this version"
+        }
+      ]
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "high",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "Saurashtra is named as an Indian hot spot",
+        "basis": "source",
+        "sources": [
+          "SRC_PBND"
+        ],
+        "review_note": "An older ICAR-DGR leaflet lists hot spots without Saurashtra. A current survey should settle this.",
+        "review_reason": "conflicting_sources"
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "named_by_source",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_PBND"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "GROUNDNUT_STEM_NECROSIS",
+      "how_to_tell": {
+        "text": "Stem necrosis has large dead areas on leaves, stalks and stem; a laboratory test is needed",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    },
+    {
+      "disease_id": "GROUNDNUT_ROSETTE",
+      "how_to_tell": {
+        "text": "Bud necrosis is the more likely stunting virus in India",
+        "basis": "source",
+        "sources": [
+          "SRC_PBND"
+        ]
+      }
+    },
+    {
+      "disease_id": "GROUNDNUT_PEANUT_CLUMP",
+      "how_to_tell": {
+        "text": "Bud necrosis is scattered, with dead buds",
+        "basis": "source",
+        "sources": [
+          "SRC_PBND"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "laboratory_required",
+    "extra_checks": [
+      {
+        "text": "Look for a dead growing tip and many side shoots",
+        "basis": "source",
+        "sources": [
+          "SRC_PBND",
+          "SRC_IBE36",
+          "SRC_T_PBN"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "LABORATORY_CONFIRMATION_REQUIRED"
+    ]
+  },
+  "image_classification": {
+    "status": "not_supported",
+    "model_class": null,
+    "note": "No current model predicts this disease."
+  },
+  "backend_disease_key": null,
+  "evidence_level": "research_verified",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_IBE36",
+    "SRC_PBND",
+    "SRC_T_PBN"
+  ],
+  "gaps": [],
+  "review_status": "RESEARCH_VERIFIED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_IBE36": "Page 60",
+    "SRC_PBND": "Symptoms; Distribution; Transmission; Management (chapter 26, pages 557-564)",
+    "SRC_T_PBN": "Symptom; Survival and mode of spread; Favourable conditions; Management"
+  }
+}

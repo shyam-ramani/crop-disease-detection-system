@@ -217,9 +217,12 @@ def test_v2_full_pipeline_scenarios_and_lifecycle(trained_client, leaf_bytes):
 
 @pytest.mark.trained_weights
 def test_concurrent_requests_match_sequential_results(trained_client, leaf_bytes):
+    prediction_ids = []
+
     def _call(crop):
         body = _post(trained_client, crop, leaf_bytes[crop]).json()
         body.pop("inference_time_ms")
+        prediction_ids.append(body.pop("prediction_id"))
         return body
 
     expected = {crop: _call(crop) for crop in ("cotton", "groundnut")}
@@ -227,6 +230,7 @@ def test_concurrent_requests_match_sequential_results(trained_client, leaf_bytes
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(_call, crops))
     assert results == [expected[c] for c in crops]
+    assert len(set(prediction_ids)) == len(prediction_ids) == 10
 
 
 @pytest.mark.trained_weights

@@ -1,0 +1,234 @@
+diff --git a/ai-service/.env.example b/ai-service/.env.example
+index bd87a96..570206a 100644
+--- a/ai-service/.env.example
++++ b/ai-service/.env.example
+@@ -9,6 +9,11 @@ AI_DEVICE=auto
+ AI_MODEL_VERSION=1.0.0
+ MAX_UPLOAD_BYTES=10485760
+ CORS_ORIGINS=http://localhost:5000,http://127.0.0.1:5000
++# The key that the backend sends as X-API-Key (its AI_SERVICE_API_KEY). At least 32 random characters. Two keys, separated by a comma, only
++# while the key is being changed. Never commit a real key.
++# AI_SERVICE_API_KEYS=
++# true: the service does not start without a key. Set it in every shared installation.
++AI_REQUIRE_API_KEY=false
+ LOG_LEVEL=INFO
+ # text | json (one JSON object per line). Timestamps are UTC in both.
+ LOG_FORMAT=text
+diff --git a/ai-service/app/core/caller.py b/ai-service/app/core/caller.py
+new file mode 100644
+index 0000000..47d8d58
+--- /dev/null
++++ b/ai-service/app/core/caller.py
+@@ -0,0 +1,29 @@
++"""Only a caller with a known key may use the service. Health checks stay open."""
++
++import hmac
++import re
++from typing import List
++
++HEADER = "x-api-key"
++PUBLIC_PATHS = frozenset({"/health", "/ready"})
++_KEY = re.compile(r"[\x21-\x2b\x2d-\x7e]{32,256}")
++
++
++def parse_keys(raw: str, required: bool) -> List[bytes]:
++    """One key, or two while the key is being changed. A wrong setting stops the start, without showing the key."""
++    keys = [k.strip() for k in raw.split(",") if k.strip()]
++    if required and not keys:
++        raise ValueError("AI_REQUIRE_API_KEY is true, but AI_SERVICE_API_KEYS is empty.")
++    if len(keys) > 2 or not all(_KEY.fullmatch(k) for k in keys):
++        raise ValueError("AI_SERVICE_API_KEYS must hold one or two keys of 32 to 256 characters, separated by a comma.")
++    return [k.encode() for k in keys]
++
++
++def allowed(keys: List[bytes], path: str, sent: List[str]) -> bool:
++    if not keys or path in PUBLIC_PATHS:
++        return True
++    if len(sent) != 1:
++        return False
++    value = sent[0].encode("utf-8", "surrogateescape")
++    # Compare with every key, so that the time tells nothing about which one is right.
++    return any([hmac.compare_digest(value, key) for key in keys])
+diff --git a/ai-service/app/core/config.py b/ai-service/app/core/config.py
+index 78718e8..5d65d7a 100644
+--- a/ai-service/app/core/config.py
++++ b/ai-service/app/core/config.py
+@@ -3,6 +3,8 @@
+ import os
+ from typing import Dict, List
+ 
++from app.core.caller import parse_keys
++
+ _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+ 
+ 
+@@ -38,6 +40,9 @@ class Settings:
+         self.cors_origins: List[str] = _parse_origins(
+             os.getenv("CORS_ORIGINS", "http://localhost:5000,http://127.0.0.1:5000")
+         )
++        # Empty keeps the service open, for one developer's computer only. Every shared installation sets AI_REQUIRE_API_KEY=true.
++        self.api_keys: List[bytes] = parse_keys(
++            os.getenv("AI_SERVICE_API_KEYS", ""), os.getenv("AI_REQUIRE_API_KEY", "false").strip().lower() == "true")
+         self.log_level: str = os.getenv("LOG_LEVEL", "INFO")
+         self.log_format: str = os.getenv("LOG_FORMAT", "text").strip().lower()
+         # Shorter than the backend's own 15 s limit, so it receives a clear error instead of giving up first.
+diff --git a/ai-service/app/core/errors.py b/ai-service/app/core/errors.py
+index a74be5b..add509c 100644
+--- a/ai-service/app/core/errors.py
++++ b/ai-service/app/core/errors.py
+@@ -4,6 +4,7 @@ from fastapi import HTTPException
+ 
+ _DEFAULT_CODES = {
+     400: "INVALID_IMAGE",
++    401: "UNAUTHORIZED",
+     404: "NOT_FOUND",
+     405: "METHOD_NOT_ALLOWED",
+     413: "FILE_TOO_LARGE",
+diff --git a/ai-service/app/main.py b/ai-service/app/main.py
+index 5bb92c0..d7e54d0 100644
+--- a/ai-service/app/main.py
++++ b/ai-service/app/main.py
+@@ -19,6 +19,7 @@ from app.api.knowledge_routes import knowledge_router
+ from app.api.recommendation_routes import recommendation_router
+ from app.api.routes import router
+ from app.api.v2_routes import v2_router
++from app.core import caller
+ from app.core.config import settings
+ from app.core.errors import error_code_for
+ from app.core.logging import configure_logging, log_event, request_id_var
+@@ -35,6 +36,8 @@ logger = logging.getLogger("ai_service")
+ @asynccontextmanager
+ async def lifespan(app: FastAPI):
+     logger.info("service_starting device=%s v2_enabled=%s", settings.device, settings.enable_v2_reliability_pipeline)
++    if not settings.api_keys:
++        logger.warning("caller_check=off set AI_SERVICE_API_KEYS before anybody else can reach this service")
+     manager = ModelManager(settings.device, settings.models_dir, settings.model_registry_path)
+     manager.load_all()
+     app.state.model_manager = manager
+@@ -120,7 +123,11 @@ async def log_requests(request: Request, call_next):
+     t0 = time.perf_counter()
+     status_code = 500
+     try:
+-        if _declared_too_large(request):
++        # The raw path of the connection: request.url also contains the Host header, which the caller can forge.
++        if not caller.allowed(settings.api_keys, request.scope["path"], request.headers.getlist(caller.HEADER)):
++            log_event(logger, logging.WARNING, "request_rejected", status=401, error_code="UNAUTHORIZED")
++            response = _error_response(401, "UNAUTHORIZED", "Missing or wrong key.")
++        elif _declared_too_large(request):
+             # Refuse before the body is read: the form parser would first write all of it to disk.
+             log_event(logger, logging.INFO, "request_rejected", status=413, error_code="FILE_TOO_LARGE")
+             response = _error_response(413, "FILE_TOO_LARGE", "Request body is too large.")
+diff --git a/ai-service/tests/test_caller.py b/ai-service/tests/test_caller.py
+new file mode 100644
+index 0000000..e839381
+--- /dev/null
++++ b/ai-service/tests/test_caller.py
+@@ -0,0 +1,67 @@
++"""The key of the backend: who gets in, what the log shows, and how a key is changed. All keys are made up."""
++
++import pytest
++import synthetic
++
++from app.core.caller import parse_keys
++from app.core.config import Settings, settings
++
++OLD, NEW = "synthetic-old-" + "a" * 32, "synthetic-new-" + "b" * 32
++PROTECTED = [("POST", "/predict/cotton"), ("POST", "/v2/predict/cotton"), ("POST", "/v1/recommendations"), ("POST", "/v1/environmental-assessments"),
++             ("POST", "/v1/disease-risk-assessments"), ("GET", "/v1/knowledge"), ("GET", "/models"), ("GET", "/metrics"), ("GET", "/docs"), ("GET", "/openapi.json"),
++             ("GET", "/v2/health"), ("GET", "/no-such-path")]
++
++
++@pytest.fixture
++def client(v1_client, monkeypatch):
++    monkeypatch.setattr(settings, "api_keys", parse_keys(f"{OLD},{NEW}", True))
++    return v1_client
++
++
++def _photo(client, headers):
++    return client.post("/predict/cotton", files={"file": ("l.png", synthetic.png(synthetic.textured_image()), "image/png")}, headers=headers)
++
++
++@pytest.mark.parametrize("method, path", PROTECTED)
++def test_nothing_else_opens_without_a_key(client, method, path):
++    r = client.request(method, path)
++    assert (r.status_code, r.json()["error_code"]) == (401, "UNAUTHORIZED") and r.headers["X-Request-ID"]
++
++
++@pytest.mark.parametrize("headers", [{"X-API-Key": ""}, {"X-API-Key": "wrong"}, {"X-API-Key": OLD[:-1]}, {"X-API-Key": f"{OLD},{NEW}"}, {"X-API-Key": "é".encode()},
++                                     {"Authorization": f"Bearer {OLD}"}, {"Cookie": f"X-API-Key={OLD}"}, [("X-API-Key", OLD), ("X-API-Key", OLD)]])
++def test_a_wrong_or_misplaced_key(client, headers):
++    assert _photo(client, headers).status_code == 401
++
++
++def test_both_keys_work_during_a_change(client, monkeypatch):
++    assert [_photo(client, {"X-API-Key": k}).status_code for k in (OLD, NEW)] == [200, 200]
++    monkeypatch.setattr(settings, "api_keys", parse_keys(NEW, True))
++    assert [_photo(client, {"X-API-Key": k}).status_code for k in (OLD, NEW)] == [401, 200]
++
++
++def test_health_stays_open_and_a_forged_host_opens_nothing(client):
++    assert client.get("/health").status_code == 200 and client.get("/ready").status_code in (200, 503)
++    for path in ("/health/../models", "//health", "/health/"):
++        assert client.get(path, follow_redirects=False).status_code in (401, 404), path
++    assert client.get("/models", headers={"Host": "testserver/health?x="}).status_code == 401
++
++
++def test_the_log_and_the_answer_never_show_a_key(client, caplog):
++    text = _photo(client, {"X-API-Key": OLD + "x"}).text + _photo(client, {"X-API-Key": OLD}).text + caplog.text
++    assert OLD not in text and "UNAUTHORIZED" in caplog.text
++
++
++def test_wrong_settings_stop_the_start_without_showing_the_key(monkeypatch):
++    for raw, required in (("", True), ("short-secret", False), (f"{OLD},{NEW},{OLD}x", False), ("a b" * 20, False)):
++        with pytest.raises(ValueError) as error:
++            parse_keys(raw, required)
++        assert "short-secret" not in str(error.value)
++    monkeypatch.setenv("AI_REQUIRE_API_KEY", "true")
++    monkeypatch.delenv("AI_SERVICE_API_KEYS", raising=False)
++    with pytest.raises(ValueError):
++        Settings()
++
++
++def test_without_a_key_setting_the_service_is_open_as_before(v1_client):
++    assert settings.api_keys == [] and _photo(v1_client, {}).status_code == 200
+diff --git a/ai-service/tests/test_integration_readiness.py b/ai-service/tests/test_integration_readiness.py
+index d9d2f4e..3f63254 100644
+--- a/ai-service/tests/test_integration_readiness.py
++++ b/ai-service/tests/test_integration_readiness.py
+@@ -74,7 +74,7 @@ def test_the_written_contract_is_the_real_one(name):
+ def test_the_list_of_error_codes_finds_them_all():
+     codes = {c["error_code"] for c in export_contract.error_codes()}
+     assert {"NO_IMAGE", "V2_DISABLED", "INFERENCE_TIMEOUT", "ENVIRONMENTAL_ASSESSMENT_MISMATCH", "FILE_TOO_LARGE", "INTERNAL_ERROR"} <= codes
+-    assert len(codes) == 21
++    assert len(codes) == 22
+ 
+ 
+ @pytest.mark.parametrize("example", EXAMPLES, ids=lambda e: e["name"])
+@@ -152,11 +152,6 @@ def test_nobody_can_send_an_approval(client, extra):
+     assert client.post(RECOMMEND, json=body).status_code == 422
+ 
+ 
+-def test_known_gap_the_service_checks_no_key(client):
+-    """The backend can send X-API-Key, but nothing reads it. Fails when a check is added, so that the documents are updated."""
+-    assert _photo(client, headers={"X-API-Key": "wrong"}).status_code == 200
+-
+-
+ def test_v1_is_the_default_and_v2_is_off(client, monkeypatch):
+     monkeypatch.delenv("ENABLE_V2_RELIABILITY_PIPELINE", raising=False)
+     assert export_contract.Settings().enable_v2_reliability_pipeline is False
+diff --git a/docs/ai-integration/phase-10-final-integration-readiness/contracts/ai-service-error-codes.json b/docs/ai-integration/phase-10-final-integration-readiness/contracts/ai-service-error-codes.json
+index 8f74fee..78f5b43 100644
+--- a/docs/ai-integration/phase-10-final-integration-readiness/contracts/ai-service-error-codes.json
++++ b/docs/ai-integration/phase-10-final-integration-readiness/contracts/ai-service-error-codes.json
+@@ -36,6 +36,11 @@
+       "error_code": "NO_IMAGE",
+       "retry_later_can_help": false
+     },
++    {
++      "status": 401,
++      "error_code": "UNAUTHORIZED",
++      "retry_later_can_help": false
++    },
+     {
+       "status": 404,
+       "error_code": "NOT_FOUND",

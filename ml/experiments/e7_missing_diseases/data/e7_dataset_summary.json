@@ -1,0 +1,125 @@
+{
+  "seed": 42,
+  "folds": 4,
+  "holdout_fraction": 0.2,
+  "same_leaf_cosine": 0.92,
+  "minimums": {
+    "new_class_images": 100,
+    "new_class_groups": 60,
+    "support_class_images": 60,
+    "holdout_images": 15
+  },
+  "datasets": {
+    "groundnut_zenodo_17053222": {
+      "crop": "groundnut",
+      "license": "CC BY 4.0",
+      "source": "https://doi.org/10.5281/zenodo.17053222",
+      "geography": "Kenya",
+      "files_found": 630,
+      "status_counts": {
+        "excluded_exact_duplicate": 10,
+        "ok": 616,
+        "quarantined_near_duplicate_label_conflict": 4
+      },
+      "largest_group": 24,
+      "classes": {
+        "early_leaf_spot": {
+          "usable_images": 116,
+          "leaf_groups": 113,
+          "holdout_images": 24,
+          "is_new_class": false,
+          "decision": "TRAINABLE_EXPERIMENTAL"
+        },
+        "healthy": {
+          "usable_images": 165,
+          "leaf_groups": 97,
+          "holdout_images": 33,
+          "is_new_class": false,
+          "decision": "TRAINABLE_EXPERIMENTAL"
+        },
+        "late_leaf_spot": {
+          "usable_images": 88,
+          "leaf_groups": 74,
+          "holdout_images": 17,
+          "is_new_class": false,
+          "decision": "TRAINABLE_EXPERIMENTAL"
+        },
+        "rosette_virus": {
+          "usable_images": 41,
+          "leaf_groups": 31,
+          "holdout_images": 8,
+          "is_new_class": false,
+          "decision": "BLOCKED_INSUFFICIENT_DATA"
+        },
+        "rust": {
+          "usable_images": 90,
+          "leaf_groups": 76,
+          "holdout_images": 18,
+          "is_new_class": false,
+          "decision": "TRAINABLE_EXPERIMENTAL"
+        },
+        "web_blotch": {
+          "usable_images": 116,
+          "leaf_groups": 113,
+          "holdout_images": 23,
+          "is_new_class": true,
+          "decision": "TRAINABLE_EXPERIMENTAL"
+        }
+      },
+      "dataset_decision": "TRAINABLE_EXPERIMENTAL",
+      "manifest_sha256": "8de3cd3cdc115cdd789ab6ef1f05dd7f15a171229aa5c4a4b25c2bf75fa37beb"
+    },
+    "cotton_agml_6hm6pc3y43": {
+      "crop": "cotton",
+      "license": "CC BY 4.0",
+      "source": "https://doi.org/10.17632/6hm6pc3y43.2 (Hugging Face mirror Project-AgML/cotton_disease_classification)",
+      "geography": "Not documented; the only photo with usable GPS is in central India (about 20.7 N, 78.9 E)",
+      "files_found": 132,
+      "status_counts": {
+        "excluded_exact_duplicate": 7,
+        "ok": 123,
+        "quarantined_label_conflict": 2
+      },
+      "largest_group": 2,
+      "classes": {
+        "alternaria_leaf_spot": {
+          "usable_images": 18,
+          "leaf_groups": 18,
+          "holdout_images": 4,
+          "is_new_class": false,
+          "decision": "BLOCKED_INSUFFICIENT_DATA"
+        },
+        "bacterial_blight": {
+          "usable_images": 22,
+          "leaf_groups": 22,
+          "holdout_images": 4,
+          "is_new_class": false,
+          "decision": "BLOCKED_INSUFFICIENT_DATA"
+        },
+        "cercospora_leaf_spot": {
+          "usable_images": 40,
+          "leaf_groups": 40,
+          "holdout_images": 8,
+          "is_new_class": true,
+          "decision": "BLOCKED_INSUFFICIENT_DATA"
+        },
+        "grey_mildew": {
+          "usable_images": 25,
+          "leaf_groups": 23,
+          "holdout_images": 5,
+          "is_new_class": true,
+          "decision": "BLOCKED_INSUFFICIENT_DATA"
+        },
+        "healthy": {
+          "usable_images": 18,
+          "leaf_groups": 18,
+          "holdout_images": 4,
+          "is_new_class": false,
+          "decision": "BLOCKED_INSUFFICIENT_DATA"
+        }
+      },
+      "dataset_decision": "BLOCKED_INSUFFICIENT_DATA",
+      "manifest_sha256": "68defc3876aab247379da88a2577719cb7f351e13c4fa9d982ad6c82044e0525"
+    }
+  }
+}

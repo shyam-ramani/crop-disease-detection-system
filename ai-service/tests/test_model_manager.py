@@ -111,6 +111,21 @@ def test_unsafe_artifact_paths_are_refused(tmp_path, path):
         artifacts.resolve_contained_path(str(tmp_path), path)
 
 
+def test_experimental_artifacts_are_never_resolved(tmp_path):
+    for root, path in ((tmp_path, "experimental/x.pt"), (tmp_path, "Experimental\\x.pt"), (tmp_path / "experimental", "x.pt")):
+        with pytest.raises(ValueError):
+            artifacts.resolve_contained_path(str(root), path)
+
+
+@pytest.mark.parametrize("mark", [{"status": "experimental"}, {"production_selectable": False}])
+def test_registry_entry_marked_experimental_is_refused(v1_bundle, mark):
+    registry = synthetic.read_json(v1_bundle[1])
+    registry["models"]["groundnut"].update(mark)
+    synthetic.write_json(v1_bundle[1], registry)
+    manager = _load(v1_bundle)
+    assert manager.available_crops() == ["cotton"]
+
+
 def test_checkpoint_loading_blocks_pickled_code(tmp_path):
     class Payload:
         def __reduce__(self):

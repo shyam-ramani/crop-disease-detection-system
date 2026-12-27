@@ -1,0 +1,66 @@
+{
+  "dataset_id": "groundnut-research",
+  "version": "1",
+  "name": "Groundnut research photos used for V1 and V2",
+  "crop": "groundnut",
+  "submitted_by": "",
+  "note": "Research use only. Licences: docs/agricultural-intelligence/commercial-readiness/01_COMMERCIAL_DATASET_INVENTORY.md",
+  "sources": [
+    {
+      "source_id": "mendeley-1720",
+      "path": "../../../datasets/raw/groundnut/mendeley_1720/extracted/A novel groundnut leaf dataset for detection and classification of groundnut leaf diseases",
+      "origin": {
+        "title": "Groundnut leaf dataset",
+        "authors": "Sasmal, Das, Dhal, Saheb, Abu Khurma",
+        "url": "https://doi.org/10.17632/x6x5jkk873.1"
+      },
+      "licence_statements": [
+        {
+          "where": "dataset page",
+          "licence": "CC BY 4.0",
+          "url": "https://doi.org/10.17632/x6x5jkk873.1",
+          "read_on": "2026-12-26"
+        },
+        {
+          "where": "authors' article",
+          "licence": "CC BY-NC-ND 4.0",
+          "url": "https://doi.org/10.1016/j.dib.2024.110763",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "collection": {
+        "geography": "West Bengal, India (source says)"
+      },
+      "synthetic": false,
+      "image_references_permitted": false
+    },
+    {
+      "source_id": "mendeley-10361",
+      "path": "../../../datasets/raw/groundnut/mendeley_10361/extracted/Dataset of groundnut plant leaf images for classification and detection/Raw_Data",
+      "origin": {
+        "title": "Groundnut leaf images",
+        "authors": "Aishwarya M P (Manvikar), Padmanabha Reddy",
+        "url": "https://doi.org/10.17632/22p2vcbxfk.3"
+      },
+      "licence_statements": [
+        {
+          "where": "dataset page",
+          "licence": "CC BY 4.0",
+          "url": "https://doi.org/10.17632/22p2vcbxfk.3",
+          "read_on": "2026-12-26"
+        },
+        {
+          "where": "authors' article",
+          "licence": "CC BY 4.0",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10293989/",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "collection": {
+        "geography": "Karnataka, India (source says)"
+      },
+      "synthetic": false,
+      "image_references_permitted": false
+    }
+  ]
+}

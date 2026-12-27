@@ -1,0 +1,247 @@
+{
+  "about": "What kind of step each usable claim is. Sorted by hand from the text; not an expert decision. A claim that is missing here, or whose text has changed, is never served. null means it is a fact or could lead to spraying, so it is withheld.",
+  "kb_version": "1.3.0",
+  "claims": {
+    "COTTON_BACTERIAL_BLIGHT/prevention/1a1d8bbc": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Use healthy, acid-delinted seed"
+    },
+    "COTTON_BACTERIAL_BLIGHT/cultural/1be19acb": {
+      "category": "NUTRITION",
+      "text": "Avoid too much nitrogen; keep potash balanced"
+    },
+    "COTTON_ALTERNARIA_LEAF_SPOT/prevention/9a4f977b": {
+      "category": "FIELD_SANITATION",
+      "text": "Destroy infected crop remains and plough deep in summer"
+    },
+    "COTTON_ALTERNARIA_LEAF_SPOT/prevention/886ddacb": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Choose tolerant varieties for your zone"
+    },
+    "COTTON_ALTERNARIA_LEAF_SPOT/cultural/ad955bef": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Keep to recommended spacing and balanced fertiliser, with enough potash"
+    },
+    "COTTON_LEAF_CURL_DISEASE/prevention/5dedd068": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Grow tolerant varieties and sow on time for your area"
+    },
+    "COTTON_LEAF_CURL_DISEASE/prevention/bfeb3745": {
+      "category": "FIELD_SANITATION",
+      "text": "Remove weeds, self-sown and ratoon cotton"
+    },
+    "COTTON_LEAF_CURL_DISEASE/cultural/4a471187": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Avoid okra, cucurbits and tomato next to cotton"
+    },
+    "COTTON_LEAF_CURL_DISEASE/cultural/263c0419": {
+      "category": "MONITORING",
+      "text": "Use yellow sticky traps to watch whitefly"
+    },
+    "COTTON_FUSARIUM_WILT/prevention/211da8a1": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Rotate with maize, sorghum or paddy for 2 to 3 seasons"
+    },
+    "COTTON_FUSARIUM_WILT/prevention/b5dc3de1": {
+      "category": "FIELD_SANITATION",
+      "text": "Clean tools and machinery between fields"
+    },
+    "COTTON_FUSARIUM_WILT/cultural/c1959675": {
+      "category": "WATER_MANAGEMENT",
+      "text": "Improve drainage and avoid heavy nitrogen"
+    },
+    "COTTON_FUSARIUM_WILT/cultural/0752f113": {
+      "category": "FIELD_SANITATION",
+      "text": "Uproot and destroy badly wilted plants"
+    },
+    "COTTON_LEAFHOPPER_INJURY/prevention/6f6c476a": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Choose tolerant varieties and avoid too much nitrogen"
+    },
+    "COTTON_LEAFHOPPER_INJURY/cultural/7abe0a1c": {
+      "category": "FIELD_SANITATION",
+      "text": "Remove host weeds and use yellow sticky traps"
+    },
+    "COTTON_LEAFHOPPER_INJURY/cultural/0759f1c5": {
+      "category": "MONITORING",
+      "text": "Check under the leaves every week"
+    },
+    "COTTON_GREY_MILDEW/prevention/699cced7": {
+      "category": "FIELD_SANITATION",
+      "text": "Remove infected remains and self-sown cotton"
+    },
+    "COTTON_GREY_MILDEW/cultural/f3e400de": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Use correct spacing and avoid too much nitrogen"
+    },
+    "COTTON_MYROTHECIUM_LEAF_SPOT/prevention/6c9aadf2": {
+      "category": "FIELD_SANITATION",
+      "text": "Clear crop remains and keep to recommended spacing"
+    },
+    "COTTON_MYROTHECIUM_LEAF_SPOT/cultural/1b463424": {
+      "category": "NUTRITION",
+      "text": "Avoid too much nitrogen"
+    },
+    "COTTON_TARGET_SPOT/prevention/76c0a330": {
+      "category": "FIELD_SANITATION",
+      "text": "Remove crop remains, rotate crops and choose tolerant hybrids"
+    },
+    "COTTON_TARGET_SPOT/cultural/ecea3a87": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Keep the canopy open and avoid too much nitrogen and irrigation"
+    },
+    "COTTON_RUST/prevention/e945cfbe": {
+      "category": "FIELD_SANITATION",
+      "text": "Clear self-sown cotton and wild grasses from borders"
+    },
+    "COTTON_RUST/cultural/7cbe9665": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Use wide spacing and enough potash"
+    },
+    "COTTON_ROOT_ROT/prevention/affb289f": {
+      "category": "FIELD_SANITATION",
+      "text": "Plough deep in summer and destroy infected remains"
+    },
+    "COTTON_ROOT_ROT/cultural/029dbd32": {
+      "category": "WATER_MANAGEMENT",
+      "text": "Keep soil moisture even"
+    },
+    "COTTON_ROOT_ROT/cultural/1e6f0554": {
+      "category": "FIELD_SANITATION",
+      "text": "Remove infected plants at once"
+    },
+    "COTTON_BOLL_ROT_FUNGAL/prevention/16e70982": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Keep to recommended spacing and avoid extra nitrogen"
+    },
+    "COTTON_BOLL_ROT_FUNGAL/prevention/e027dbe2": {
+      "category": "WATER_MANAGEMENT",
+      "text": "Keep the field drained"
+    },
+    "COTTON_BOLL_ROT_FUNGAL/cultural/71016e99": {
+      "category": null,
+      "text": "Control sucking insects and pick open bolls quickly",
+      "withheld_because": "Does not say how to control insects, so it could lead to spraying"
+    },
+    "COTTON_BOLL_ROT_INTERNAL/prevention/9eef05a2": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Keep good spacing, drainage and balanced nitrogen"
+    },
+    "COTTON_BOLL_ROT_INTERNAL/cultural/0ee7898b": {
+      "category": null,
+      "text": "Watch and manage sucking insects at boll stage",
+      "withheld_because": "Does not say how to manage insects, so it could lead to spraying"
+    },
+    "COTTON_TOBACCO_STREAK_VIRUS/prevention/5a333548": {
+      "category": "FIELD_SANITATION",
+      "text": "Remove Parthenium before it flowers"
+    },
+    "COTTON_TOBACCO_STREAK_VIRUS/cultural/e8ef81c5": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Use border rows of pearl millet, maize or sorghum"
+    },
+    "COTTON_TOBACCO_STREAK_VIRUS/cultural/f04a14f9": {
+      "category": "MONITORING",
+      "text": "Use blue sticky traps to watch thrips"
+    },
+    "COTTON_ROOT_NEMATODES/prevention/68b16d00": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Rotate crops and plough deep in summer"
+    },
+    "COTTON_ROOT_NEMATODES/cultural/6d4716cd": {
+      "category": "MONITORING",
+      "text": "Get a soil test before treatment"
+    },
+    "GROUNDNUT_EARLY_LEAF_SPOT/prevention/4401e65b": {
+      "category": "FIELD_SANITATION",
+      "text": "Bury or destroy infected crop remains"
+    },
+    "GROUNDNUT_EARLY_LEAF_SPOT/prevention/c465b2fa": {
+      "category": "FIELD_SANITATION",
+      "text": "Remove self-sown groundnut"
+    },
+    "GROUNDNUT_LATE_LEAF_SPOT/prevention/c465b2fa": {
+      "category": "FIELD_SANITATION",
+      "text": "Remove self-sown groundnut"
+    },
+    "GROUNDNUT_LATE_LEAF_SPOT/prevention/2aa837cc": {
+      "category": "FIELD_SANITATION",
+      "text": "Bury crop remains deeply"
+    },
+    "GROUNDNUT_RUST/prevention/c465b2fa": {
+      "category": "FIELD_SANITATION",
+      "text": "Remove self-sown groundnut"
+    },
+    "GROUNDNUT_ALTERNARIA_LEAF_DISEASE/prevention/0064eeb8": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Rotate crops, clear remains and keep plants healthy"
+    },
+    "GROUNDNUT_ALTERNARIA_LEAF_DISEASE/prevention/c465b2fa": {
+      "category": "FIELD_SANITATION",
+      "text": "Remove self-sown groundnut"
+    },
+    "GROUNDNUT_ALTERNARIA_LEAF_DISEASE/cultural/6644f63c": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Avoid varieties known to be susceptible, such as TG 37A and TPG 41"
+    },
+    "GROUNDNUT_BUD_NECROSIS/cultural/4378d065": {
+      "category": null,
+      "text": "Control weed hosts",
+      "withheld_because": "Does not say how to control weeds, so it could lead to spraying"
+    },
+    "GROUNDNUT_STEM_NECROSIS/cultural/974b13a3": {
+      "category": null,
+      "text": "Avoid growing groundnut after groundnut, control weeds and sow at closer spacing",
+      "withheld_because": "Does not say how to control weeds, so it could lead to spraying"
+    },
+    "GROUNDNUT_STEM_NECROSIS/cultural/7945d8da": {
+      "category": "FIELD_SANITATION",
+      "text": "Remove infected plants"
+    },
+    "GROUNDNUT_PEANUT_CLUMP/cultural/7945d8da": {
+      "category": "FIELD_SANITATION",
+      "text": "Remove infected plants"
+    },
+    "GROUNDNUT_COLLAR_ROT/prevention/440f077a": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Use tolerant varieties and do not sow deep"
+    },
+    "GROUNDNUT_COLLAR_ROT/cultural/751eb063": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Rotate crops; ICAR-DGR names wheat and gram"
+    },
+    "GROUNDNUT_COLLAR_ROT/cultural/d5c9190b": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Do not sow deep"
+    },
+    "GROUNDNUT_STEM_ROT/cultural/1ca07316": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Plough deep in summer"
+    },
+    "GROUNDNUT_DRY_ROOT_ROT/prevention/79f758f0": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Avoid damage to pods and kernels"
+    },
+    "GROUNDNUT_AFLATOXIN_RISK/prevention/905b0459": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Sow healthy, disease-free seed and avoid damaging the seed coat"
+    },
+    "GROUNDNUT_AFLATOXIN_RISK/cultural/b3ea86fa": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Harvest at the right maturity, dry pods quickly and sort out diseased pods"
+    },
+    "GROUNDNUT_IRON_CHLOROSIS/prevention/948ba61b": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Choose iron-efficient varieties"
+    },
+    "GROUNDNUT_IRON_CHLOROSIS/cultural/0598202b": {
+      "category": null,
+      "text": "Iron sulphate in alkaline soil often fails, and sprays must be repeated",
+      "withheld_because": "Names a product and is not a step to take"
+    },
+    "GROUNDNUT_ROOT_KNOT_NEMATODE/prevention/1ca07316": {
+      "category": "CULTURAL_PRACTICE",
+      "text": "Plough deep in summer"
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "kb_name": "Smart Crop Health disease knowledge base",
+  "kb_version": "1.3.0",
+  "schema_version": "1.3.0",
+  "released": "2026-12-26",
+  "region": "Gujarat, India",
+  "expert_review_status": "pending",
+  "entries": {
+    "cotton": [
+      "COTTON_BACTERIAL_BLIGHT",
+      "COTTON_ALTERNARIA_LEAF_SPOT",
+      "COTTON_LEAF_CURL_DISEASE",
+      "COTTON_FUSARIUM_WILT",
+      "COTTON_VERTICILLIUM_WILT",
+      "COTTON_LEAF_REDDENING",
+      "COTTON_LEAFHOPPER_INJURY",
+      "COTTON_HERBICIDE_INJURY",
+      "COTTON_LEAF_VARIEGATION",
+      "COTTON_GREY_MILDEW",
+      "COTTON_CERCOSPORA_LEAF_SPOT",
+      "COTTON_MYROTHECIUM_LEAF_SPOT",
+      "COTTON_TARGET_SPOT",
+      "COTTON_RUST",
+      "COTTON_ANTHRACNOSE",
+      "COTTON_ROOT_ROT",
+      "COTTON_BOLL_ROT_FUNGAL",
+      "COTTON_BOLL_ROT_INTERNAL",
+      "COTTON_TOBACCO_STREAK_VIRUS",
+      "COTTON_PARAWILT",
+      "COTTON_ROOT_NEMATODES"
+    ],
+    "groundnut": [
+      "GROUNDNUT_EARLY_LEAF_SPOT",
+      "GROUNDNUT_LATE_LEAF_SPOT",
+      "GROUNDNUT_RUST",
+      "GROUNDNUT_ALTERNARIA_LEAF_DISEASE",
+      "GROUNDNUT_ROSETTE",
+      "GROUNDNUT_BUD_NECROSIS",
+      "GROUNDNUT_STEM_NECROSIS",
+      "GROUNDNUT_PEANUT_CLUMP",
+      "GROUNDNUT_PEANUT_MOTTLE",
+      "GROUNDNUT_COLLAR_ROT",
+      "GROUNDNUT_STEM_ROT",
+      "GROUNDNUT_DRY_ROOT_ROT",
+      "GROUNDNUT_AFLATOXIN_RISK",
+      "GROUNDNUT_IRON_CHLOROSIS",
+      "GROUNDNUT_WEB_BLOTCH",
+      "GROUNDNUT_LEAF_SCORCH",
+      "GROUNDNUT_ROOT_KNOT_NEMATODE"
+    ]
+  },
+  "model_class_map": {
+    "cotton": {
+      "bacterial_blight": {
+        "disease_ids": [
+          "COTTON_BACTERIAL_BLIGHT"
+        ],
+        "status": "mapped",
+        "note": ""
+      },
+      "alternaria_leaf_spot": {
+        "disease_ids": [
+          "COTTON_ALTERNARIA_LEAF_SPOT"
+        ],
+        "status": "mapped",
+        "note": ""
+      },
+      "curl_virus": {
+        "disease_ids": [
+          "COTTON_LEAF_CURL_DISEASE"
+        ],
+        "status": "mapped",
+        "note": ""
+      },
+      "fusarium_wilt": {
+        "disease_ids": [
+          "COTTON_FUSARIUM_WILT"
+        ],
+        "status": "mapped",
+        "note": ""
+      },
+      "verticillium_wilt": {
+        "disease_ids": [
+          "COTTON_VERTICILLIUM_WILT"
+        ],
+        "status": "mapped",
+        "note": ""
+      },
+      "leaf_reddening": {
+        "disease_ids": [
+          "COTTON_LEAF_REDDENING"
+        ],
+        "status": "mapped",
+        "note": ""
+      },
+      "leaf_hopper_jassids": {
+        "disease_ids": [
+          "COTTON_LEAFHOPPER_INJURY"
+        ],
+        "status": "mapped",
+        "note": ""
+      },
+      "herbicide_growth_damage": {
+        "disease_ids": [
+          "COTTON_HERBICIDE_INJURY"
+        ],
+        "status": "mapped",
+        "note": ""
+      },
+      "leaf_variegation": {
+        "disease_ids": [
+          "COTTON_LEAF_VARIEGATION"
+        ],
+        "status": "mapped",
+        "note": "Cause not established"
+      },
+      "healthy": {
+        "disease_ids": [],
+        "status": "healthy_class",
+        "note": "Healthy leaf; no disease entry"
+      }
+    },
+    "groundnut": {
+      "early_leaf_spot": {
+        "disease_ids": [
+          "GROUNDNUT_EARLY_LEAF_SPOT"
+        ],
+        "status": "mapped",
+        "note": ""
+      },
+      "late_leaf_spot": {
+        "disease_ids": [
+          "GROUNDNUT_LATE_LEAF_SPOT"
+        ],
+        "status": "mapped",
+        "note": ""
+      },
+      "rust": {
+        "disease_ids": [
+          "GROUNDNUT_RUST"
+        ],
+        "status": "mapped",
+        "note": ""
+      },
+      "alternaria_leaf_spot": {
+        "disease_ids": [
+          "GROUNDNUT_ALTERNARIA_LEAF_DISEASE"
+        ],
+        "status": "mapped",
+        "note": ""
+      },
+      "rosette_virus": {
+        "disease_ids": [
+          "GROUNDNUT_ROSETTE",
+          "GROUNDNUT_BUD_NECROSIS",
+          "GROUNDNUT_PEANUT_CLUMP"
+        ],
+        "status": "label_disputed",
+        "note": "Our sources do not confirm rosette in India; the photos may show another virus",
+        "diagnosis_status": "EXPERT_VERIFICATION_REQUIRED"
+      },
+      "nutrition_deficiency": {
+        "disease_ids": [
+          "GROUNDNUT_IRON_CHLOROSIS"
+        ],
+        "status": "broad_class",
+        "note": "The class does not say which nutrient is short"
+      },
+      "leaf_spot_combined": {
+        "disease_ids": [
+          "GROUNDNUT_EARLY_LEAF_SPOT",
+          "GROUNDNUT_LATE_LEAF_SPOT"
+        ],
+        "status": "combined_class",
+        "note": "The photo label does not separate early from late leaf spot"
+      },
+      "healthy": {
+        "disease_ids": [],
+        "status": "healthy_class",
+        "note": "Healthy leaf; no disease entry"
+      }
+    }
+  }
+}

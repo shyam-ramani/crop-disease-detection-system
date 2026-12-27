@@ -1,0 +1,14 @@
+{
+  "note": "The limits a model must meet. Nobody has agreed on any number yet. People fill in threshold, agreed_by and agreed_on before a run starts. An empty limit blocks approval.",
+  "gates": [
+    {"id": "macro_f1", "metric": "test.macro_f1", "rule": "at_least", "threshold": null, "agreed_by": null, "agreed_on": null, "why": "Average result over all classes"},
+    {"id": "weakest_class", "metric": "test.lowest_class_recall", "rule": "at_least", "threshold": null, "agreed_by": null, "agreed_on": null, "why": "No disease may be missed too often"},
+    {"id": "calibration", "metric": "calibration.ece", "rule": "at_most", "threshold": null, "agreed_by": null, "agreed_on": null, "why": "Confidence must fit the results"},
+    {"id": "confident_errors", "metric": "calibration.error_rate_among_accepted", "rule": "at_most", "threshold": null, "agreed_by": null, "agreed_on": null, "why": "Wrong answers that a farmer would see as certain"},
+    {"id": "not_worse_than_v1", "metric": "baselines.V1.macro_f1_difference", "rule": "at_least", "threshold": null, "agreed_by": null, "agreed_on": null, "why": "Only on photos that V1 never learned from"},
+    {"id": "not_worse_than_v2", "metric": "baselines.V2.macro_f1_difference", "rule": "at_least", "threshold": null, "agreed_by": null, "agreed_on": null, "why": "Only on photos that V2 never learned from"},
+    {"id": "other_plants", "metric": "extra.other_or_unknown_plants.accepted_share", "rule": "at_most", "threshold": null, "agreed_by": null, "agreed_on": null, "why": "The model should not be sure about other plants"},
+    {"id": "poor_photos", "metric": "extra.poor_photos.accepted_share", "rule": "at_most", "threshold": null, "agreed_by": null, "agreed_on": null, "why": "The model should not be sure about unusable photos"},
+    {"id": "answer_time", "metric": "cost.median_ms", "rule": "at_most", "threshold": null, "agreed_by": null, "agreed_on": null, "why": "Time for one photo on the processor of the test computer"}
+  ]
+}

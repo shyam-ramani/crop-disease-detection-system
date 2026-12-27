@@ -1,0 +1,1175 @@
+{
+  "note": "MADE-UP scores and SIMULATED sensor values, answered by the service's own code. No photo, no farm, no diagnosis.",
+  "examples": [
+    {
+      "name": "v1_accepted",
+      "method": "POST",
+      "path": "/predict/cotton",
+      "request": "multipart/form-data with the photo in the field 'file'",
+      "status": 200,
+      "response": {
+        "prediction_status": "ACCEPTED",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": "bacterial_blight",
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.91,
+        "low_confidence": false,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "v1_low_confidence",
+      "method": "POST",
+      "path": "/predict/cotton",
+      "request": "multipart/form-data with the photo in the field 'file'",
+      "status": 200,
+      "response": {
+        "prediction_status": "LOW_CONFIDENCE",
+        "decision_reasons": [
+          "LOW_CONFIDENCE"
+        ],
+        "confidence_margin": 0.21,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.41,
+        "low_confidence": true,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.41
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.2
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.15
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.41,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": true,
+        "diagnosis_status": null,
+        "advisory_message": "The photo does not give a clear result. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "v1_two_classes_close",
+      "method": "POST",
+      "path": "/predict/groundnut",
+      "request": "multipart/form-data with the photo in the field 'file'",
+      "status": 200,
+      "response": {
+        "prediction_status": "AMBIGUOUS",
+        "decision_reasons": [
+          "LOW_CONFIDENCE",
+          "TWO_CLASSES_CLOSE"
+        ],
+        "confidence_margin": 0.04,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "groundnut",
+        "predicted_class": "early_leaf_spot",
+        "confidence": 0.48,
+        "low_confidence": true,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "early_leaf_spot",
+            "confidence": 0.48
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.44
+          },
+          {
+            "class": "healthy",
+            "confidence": 0.03
+          }
+        ],
+        "model_name": "groundnut_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.48,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": true,
+        "diagnosis_status": null,
+        "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "v1_poor_photo",
+      "method": "POST",
+      "path": "/predict/groundnut",
+      "request": "multipart/form-data with the photo in the field 'file'",
+      "status": 200,
+      "response": {
+        "prediction_status": "REVIEW_REQUIRED",
+        "decision_reasons": [
+          "BLURRY"
+        ],
+        "confidence_margin": 0.86,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "groundnut",
+        "predicted_class": "rust",
+        "confidence": 0.91,
+        "low_confidence": true,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "rust",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "early_leaf_spot",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "groundnut_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [
+          "BLURRY"
+        ],
+        "requires_expert_review": true,
+        "diagnosis_status": null,
+        "advisory_message": "The photo is not sharp enough. This result is not reliable. Take another sharp photo of one leaf in daylight, or ask an agricultural expert. Do not spray based only on this result.",
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "v1_unverified_label",
+      "method": "POST",
+      "path": "/predict/groundnut",
+      "request": "multipart/form-data with the photo in the field 'file'",
+      "status": 200,
+      "response": {
+        "prediction_status": "REVIEW_REQUIRED",
+        "decision_reasons": [
+          "UNVERIFIED_LABEL"
+        ],
+        "confidence_margin": 0.86,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "groundnut",
+        "predicted_class": "rosette_virus",
+        "confidence": 0.91,
+        "low_confidence": true,
+        "confidence_note": "Possible viral symptoms detected. This result is not a confirmed diagnosis for your region. Do not spray based only on this result. Please consult a qualified agricultural expert.",
+        "top_3": [
+          {
+            "class": "rosette_virus",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "early_leaf_spot",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "groundnut_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": true,
+        "diagnosis_status": "EXPERT_VERIFICATION_REQUIRED",
+        "advisory_message": "Possible viral symptoms detected. This result is not a confirmed diagnosis for your region. Do not spray based only on this result. Please consult a qualified agricultural expert.",
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "v2_wrong_crop_only_if_v2_is_enabled",
+      "method": "POST",
+      "path": "/v2/predict/cotton",
+      "request": "multipart/form-data with the photo in the field 'file'",
+      "status": 200,
+      "response": {
+        "prediction_status": "UNKNOWN",
+        "decision_reasons": [
+          "REJECTED_UNSUPPORTED_CROP"
+        ],
+        "confidence_margin": null,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": false,
+        "crop": "cotton",
+        "gate_status": "REJECTED_UNSUPPORTED_CROP",
+        "low_confidence": null,
+        "detected_crop": "groundnut_leaf",
+        "gate_confidence": 0.97,
+        "gate_margin": 0.95,
+        "rejection_reason": "Made-up example.",
+        "quality_flags": null,
+        "disease_prediction": null,
+        "ood_metrics": null,
+        "model_versions": {
+          "disease": "cotton_e3a"
+        },
+        "requires_expert_review": true,
+        "inference_time_ms": 60.0,
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "unsupported_crop",
+      "method": "POST",
+      "path": "/predict/tomato",
+      "request": "multipart/form-data with the photo in the field 'file'",
+      "status": 404,
+      "response": {
+        "success": false,
+        "error": "Unsupported crop. Supported crops: cotton, groundnut.",
+        "error_code": "UNSUPPORTED_CROP"
+      }
+    },
+    {
+      "name": "recommendation_not_approved",
+      "method": "POST",
+      "path": "/v1/recommendations",
+      "request": {
+        "prediction_id": "00000000000000000000000000000001",
+        "crop": "cotton",
+        "prediction_status": "ACCEPTED",
+        "predicted_class": "bacterial_blight",
+        "low_confidence": false,
+        "state": "Gujarat"
+      },
+      "status": 200,
+      "response": {
+        "recommendation_id": "3ba4b8cc905c5b8ab4b1ff28b7f7c43a",
+        "prediction_id": "00000000000000000000000000000001",
+        "crop": "cotton",
+        "disease_or_class": "bacterial_blight",
+        "display_name": null,
+        "diagnosis_confirmed": false,
+        "recommendation_status": "NO_APPROVED_GUIDANCE",
+        "reasons": [
+          "NO_EXPERT_APPROVAL"
+        ],
+        "message": "We have no approved advice for this result yet. The photo result is only a possible match. Ask your local agriculture office before treating the crop.",
+        "recommendations": [],
+        "evidence": [],
+        "warnings": [
+          {
+            "code": "NOT_A_DIAGNOSIS",
+            "message": "A photo cannot confirm a disease."
+          },
+          {
+            "code": "CROP_NOT_CHECKED",
+            "message": "The tool has not checked that the photo shows the selected crop."
+          }
+        ],
+        "requires_expert_review": true,
+        "generated_at": "2026-12-27T06:00:00Z",
+        "knowledge_base_version": "1.3.0",
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "recommendation_uncertain_prediction",
+      "method": "POST",
+      "path": "/v1/recommendations",
+      "request": {
+        "prediction_id": "00000000000000000000000000000001",
+        "crop": "cotton",
+        "prediction_status": "LOW_CONFIDENCE",
+        "predicted_class": "bacterial_blight",
+        "low_confidence": true,
+        "state": "Gujarat"
+      },
+      "status": 200,
+      "response": {
+        "recommendation_id": "173ec9a9fe745a67a921413c57d26fbf",
+        "prediction_id": "00000000000000000000000000000001",
+        "crop": "cotton",
+        "disease_or_class": "bacterial_blight",
+        "display_name": null,
+        "diagnosis_confirmed": false,
+        "recommendation_status": "REVIEW_REQUIRED",
+        "reasons": [
+          "PREDICTION_LOW_CONFIDENCE"
+        ],
+        "message": "The photo result is not certain, so no advice is given. Take another sharp, well-lit photo of one leaf, or ask a local agriculture expert. Do not spray based only on this result.",
+        "recommendations": [],
+        "evidence": [],
+        "warnings": [
+          {
+            "code": "NOT_A_DIAGNOSIS",
+            "message": "A photo cannot confirm a disease."
+          },
+          {
+            "code": "CROP_NOT_CHECKED",
+            "message": "The tool has not checked that the photo shows the selected crop."
+          }
+        ],
+        "requires_expert_review": true,
+        "generated_at": "2026-12-27T06:00:00Z",
+        "knowledge_base_version": "1.3.0",
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "environment_simulated_one_stale_reading",
+      "method": "POST",
+      "path": "/v1/environmental-assessments",
+      "request": {
+        "schema_version": "1.0",
+        "device_id": "SYNTHETIC-NODE-1",
+        "farm_id": "SYNTHETIC-FARM",
+        "crop": "cotton",
+        "data_origin": "SIMULATED",
+        "timestamp": "2026-12-27T06:00:00Z",
+        "received_at": "2026-12-27T06:00:00Z",
+        "readings": [
+          {
+            "parameter": "air_temperature",
+            "value": 31.5,
+            "unit": "celsius",
+            "measurement_type": "AIR_TEMPERATURE",
+            "sensor_id": "SYNTHETIC-air_temperature",
+            "sensor_model": "SYNTHETIC-MODEL-A",
+            "calibration_status": "CALIBRATED",
+            "quality": {
+              "error_flag": false
+            },
+            "measured_at": "2026-12-27T05:59:00Z"
+          },
+          {
+            "parameter": "relative_humidity",
+            "value": 88.0,
+            "unit": "percent",
+            "measurement_type": "RELATIVE_HUMIDITY",
+            "sensor_id": "SYNTHETIC-relative_humidity",
+            "sensor_model": "SYNTHETIC-MODEL-A",
+            "calibration_status": "CALIBRATED",
+            "quality": {
+              "error_flag": false
+            },
+            "measured_at": "2026-12-27T05:59:00Z"
+          },
+          {
+            "parameter": "soil_moisture",
+            "value": 24.0,
+            "unit": "percent",
+            "measurement_type": "VOLUMETRIC_WATER_CONTENT",
+            "sensor_id": "SYNTHETIC-soil_moisture",
+            "sensor_model": "SYNTHETIC-MODEL-A",
+            "calibration_status": "CALIBRATED",
+            "quality": {
+              "error_flag": false
+            },
+            "measured_at": "2026-12-27T05:59:00Z"
+          },
+          {
+            "parameter": "soil_temperature",
+            "value": 36.0,
+            "unit": "celsius",
+            "measurement_type": "SOIL_TEMPERATURE",
+            "sensor_id": "SYNTHETIC-soil_temperature",
+            "sensor_model": "SYNTHETIC-MODEL-A",
+            "calibration_status": "CALIBRATED",
+            "quality": {
+              "error_flag": false
+            },
+            "measured_at": "2026-12-26T06:00:00Z"
+          },
+          {
+            "parameter": "light_intensity",
+            "value": 54000,
+            "unit": "lux",
+            "measurement_type": "ILLUMINANCE",
+            "sensor_id": "SYNTHETIC-light_intensity",
+            "sensor_model": "SYNTHETIC-MODEL-A",
+            "calibration_status": "CALIBRATED",
+            "quality": {
+              "error_flag": false
+            },
+            "measured_at": "2026-12-27T05:59:00Z"
+          },
+          {
+            "parameter": "leaf_wetness",
+            "value": 0.4,
+            "unit": "fraction",
+            "measurement_type": "NORMALISED_WETNESS",
+            "sensor_id": "SYNTHETIC-leaf_wetness",
+            "sensor_model": "SYNTHETIC-MODEL-A",
+            "calibration_status": "CALIBRATED",
+            "quality": {
+              "error_flag": false
+            },
+            "measured_at": "2026-12-27T05:59:00Z"
+          }
+        ],
+        "location": {
+          "state": "Gujarat"
+        }
+      },
+      "status": 200,
+      "response": {
+        "assessment_id": "712816698ca05a43a376e491b5a7c345",
+        "schema_version": "1.0",
+        "device_id": "SYNTHETIC-NODE-1",
+        "farm_id": "SYNTHETIC-FARM",
+        "field_id": null,
+        "crop": "cotton",
+        "crop_stage": null,
+        "data_origin": "SIMULATED",
+        "location": {
+          "state": "Gujarat",
+          "district": null
+        },
+        "message_timestamp": "2026-12-27T06:00:00Z",
+        "received_at": "2026-12-27T06:00:00Z",
+        "assessment_timestamp": "2026-12-27T06:00:00Z",
+        "data_quality_status": "PARTIAL",
+        "interpretation_possible": true,
+        "interpretation_blockers": [],
+        "sensor_readings": [
+          {
+            "reading_index": 0,
+            "parameter": "air_temperature",
+            "value": 31.5,
+            "unit": "celsius",
+            "measurement_type": "AIR_TEMPERATURE",
+            "sensor_id": "SYNTHETIC-air_temperature",
+            "sensor_model": "SYNTHETIC-MODEL-A",
+            "calibration_status": "CALIBRATED",
+            "measured_at": "2026-12-27T05:59:00Z"
+          },
+          {
+            "reading_index": 1,
+            "parameter": "relative_humidity",
+            "value": 88.0,
+            "unit": "percent",
+            "measurement_type": "RELATIVE_HUMIDITY",
+            "sensor_id": "SYNTHETIC-relative_humidity",
+            "sensor_model": "SYNTHETIC-MODEL-A",
+            "calibration_status": "CALIBRATED",
+            "measured_at": "2026-12-27T05:59:00Z"
+          },
+          {
+            "reading_index": 2,
+            "parameter": "soil_moisture",
+            "value": 24.0,
+            "unit": "percent",
+            "measurement_type": "VOLUMETRIC_WATER_CONTENT",
+            "sensor_id": "SYNTHETIC-soil_moisture",
+            "sensor_model": "SYNTHETIC-MODEL-A",
+            "calibration_status": "CALIBRATED",
+            "measured_at": "2026-12-27T05:59:00Z"
+          },
+          {
+            "reading_index": 3,
+            "parameter": "soil_temperature",
+            "value": 36.0,
+            "unit": "celsius",
+            "measurement_type": "SOIL_TEMPERATURE",
+            "sensor_id": "SYNTHETIC-soil_temperature",
+            "sensor_model": "SYNTHETIC-MODEL-A",
+            "calibration_status": "CALIBRATED",
+            "measured_at": "2026-12-26T06:00:00Z"
+          },
+          {
+            "reading_index": 4,
+            "parameter": "light_intensity",
+            "value": 54000.0,
+            "unit": "lux",
+            "measurement_type": "ILLUMINANCE",
+            "sensor_id": "SYNTHETIC-light_intensity",
+            "sensor_model": "SYNTHETIC-MODEL-A",
+            "calibration_status": "CALIBRATED",
+            "measured_at": "2026-12-27T05:59:00Z"
+          },
+          {
+            "reading_index": 5,
+            "parameter": "leaf_wetness",
+            "value": 0.4,
+            "unit": "fraction",
+            "measurement_type": "NORMALISED_WETNESS",
+            "sensor_id": "SYNTHETIC-leaf_wetness",
+            "sensor_model": "SYNTHETIC-MODEL-A",
+            "calibration_status": "CALIBRATED",
+            "measured_at": "2026-12-27T05:59:00Z"
+          }
+        ],
+        "sensor_quality": [
+          {
+            "reading_index": 0,
+            "parameter": "air_temperature",
+            "sensor_id": "SYNTHETIC-air_temperature",
+            "status": "VALID",
+            "issues": [],
+            "is_current": true,
+            "usable_for_interpretation": true,
+            "seconds_since_measurement": 60,
+            "seconds_since_ingestion": 0,
+            "reporting_delay_seconds": 60,
+            "maximum_age_seconds": 1800
+          },
+          {
+            "reading_index": 1,
+            "parameter": "relative_humidity",
+            "sensor_id": "SYNTHETIC-relative_humidity",
+            "status": "VALID",
+            "issues": [],
+            "is_current": true,
+            "usable_for_interpretation": true,
+            "seconds_since_measurement": 60,
+            "seconds_since_ingestion": 0,
+            "reporting_delay_seconds": 60,
+            "maximum_age_seconds": 1800
+          },
+          {
+            "reading_index": 2,
+            "parameter": "soil_moisture",
+            "sensor_id": "SYNTHETIC-soil_moisture",
+            "status": "VALID",
+            "issues": [],
+            "is_current": true,
+            "usable_for_interpretation": true,
+            "seconds_since_measurement": 60,
+            "seconds_since_ingestion": 0,
+            "reporting_delay_seconds": 60,
+            "maximum_age_seconds": 10800
+          },
+          {
+            "reading_index": 3,
+            "parameter": "soil_temperature",
+            "sensor_id": "SYNTHETIC-soil_temperature",
+            "status": "STALE",
+            "issues": [
+              {
+                "code": "TOO_OLD",
+                "message": "The measurement is too old to describe the present.",
+                "status": "STALE"
+              }
+            ],
+            "is_current": true,
+            "usable_for_interpretation": false,
+            "seconds_since_measurement": 86400,
+            "seconds_since_ingestion": 0,
+            "reporting_delay_seconds": 86400,
+            "maximum_age_seconds": 7200
+          },
+          {
+            "reading_index": 4,
+            "parameter": "light_intensity",
+            "sensor_id": "SYNTHETIC-light_intensity",
+            "status": "VALID",
+            "issues": [],
+            "is_current": true,
+            "usable_for_interpretation": true,
+            "seconds_since_measurement": 60,
+            "seconds_since_ingestion": 0,
+            "reporting_delay_seconds": 60,
+            "maximum_age_seconds": 900
+          },
+          {
+            "reading_index": 5,
+            "parameter": "leaf_wetness",
+            "sensor_id": "SYNTHETIC-leaf_wetness",
+            "status": "VALID",
+            "issues": [],
+            "is_current": true,
+            "usable_for_interpretation": true,
+            "seconds_since_measurement": 60,
+            "seconds_since_ingestion": 0,
+            "reporting_delay_seconds": 60,
+            "maximum_age_seconds": 1800
+          }
+        ],
+        "missing_parameters": [],
+        "stale_parameters": [
+          "soil_temperature"
+        ],
+        "suspicious_parameters": [],
+        "invalid_parameters": [],
+        "uncalibrated_parameters": [],
+        "unsupported_parameters": [],
+        "environmental_interpretation": [
+          {
+            "parameters": [
+              "air_temperature"
+            ],
+            "sensor_id": "SYNTHETIC-air_temperature",
+            "observed_value": 31.5,
+            "unit": "celsius",
+            "crop": "cotton",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "condition": null,
+            "interpretation": "Nothing is said about this value, because the evidence does not cover it.",
+            "reasons": [
+              "NO_RULE_FOR_THIS_MEASUREMENT"
+            ],
+            "rule_id": null,
+            "evidence_claim_ids": [],
+            "source_ids": [],
+            "geographic_scope": null,
+            "evidence_status": null,
+            "verification_status": null,
+            "limitations": []
+          },
+          {
+            "parameters": [
+              "relative_humidity"
+            ],
+            "sensor_id": "SYNTHETIC-relative_humidity",
+            "observed_value": 88.0,
+            "unit": "percent",
+            "crop": "cotton",
+            "status": "DESCRIBED",
+            "condition": "HIGH_HUMIDITY",
+            "interpretation": "The relative humidity is high. The sources for cotton speak of high humidity at about 85 percent or more.",
+            "reasons": [],
+            "rule_id": "ENV-COT-RH-HIGH",
+            "evidence_claim_ids": [
+              "COTTON_BACTERIAL_BLIGHT/favourable_conditions/1db9910b",
+              "COTTON_TARGET_SPOT/favourable_conditions/2cf0fad5"
+            ],
+            "source_ids": [
+              "SRC_CICR",
+              "SRC_T_BLB"
+            ],
+            "geographic_scope": "INDIA_INCLUDING_GUJARAT",
+            "evidence_status": "strong",
+            "verification_status": "NOT_EXPERT_APPROVED",
+            "limitations": [
+              "High is the word of the sources. It does not say whether the value is good or bad for the crop.",
+              "One reading describes one place at one moment, not the whole field or the whole day.",
+              "The evidence covers India including Gujarat, but the number was not measured for Gujarat.",
+              "Sources do not agree on where high humidity begins. Other passages use 65 to 90, above 75 or above 80 percent."
+            ]
+          },
+          {
+            "parameters": [
+              "soil_moisture"
+            ],
+            "sensor_id": "SYNTHETIC-soil_moisture",
+            "observed_value": 24.0,
+            "unit": "percent",
+            "crop": "cotton",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "condition": null,
+            "interpretation": "Nothing is said about this value, because the evidence does not cover it.",
+            "reasons": [
+              "NO_RULE_FOR_THIS_MEASUREMENT"
+            ],
+            "rule_id": null,
+            "evidence_claim_ids": [],
+            "source_ids": [],
+            "geographic_scope": null,
+            "evidence_status": null,
+            "verification_status": null,
+            "limitations": []
+          },
+          {
+            "parameters": [
+              "soil_temperature"
+            ],
+            "sensor_id": null,
+            "observed_value": null,
+            "unit": null,
+            "crop": "cotton",
+            "status": "NOT_ASSESSED",
+            "condition": null,
+            "interpretation": "There is no usable reading, so nothing is said about this parameter.",
+            "reasons": [
+              "STALE"
+            ],
+            "rule_id": null,
+            "evidence_claim_ids": [],
+            "source_ids": [],
+            "geographic_scope": null,
+            "evidence_status": null,
+            "verification_status": null,
+            "limitations": []
+          },
+          {
+            "parameters": [
+              "light_intensity"
+            ],
+            "sensor_id": "SYNTHETIC-light_intensity",
+            "observed_value": 54000.0,
+            "unit": "lux",
+            "crop": "cotton",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "condition": null,
+            "interpretation": "Nothing is said about this value, because the evidence does not cover it.",
+            "reasons": [
+              "NO_RULE_FOR_THIS_MEASUREMENT"
+            ],
+            "rule_id": null,
+            "evidence_claim_ids": [],
+            "source_ids": [],
+            "geographic_scope": null,
+            "evidence_status": null,
+            "verification_status": null,
+            "limitations": []
+          },
+          {
+            "parameters": [
+              "leaf_wetness"
+            ],
+            "sensor_id": "SYNTHETIC-leaf_wetness",
+            "observed_value": 0.4,
+            "unit": "fraction",
+            "crop": "cotton",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "condition": null,
+            "interpretation": "Nothing is said about this value, because the evidence does not cover it.",
+            "reasons": [
+              "NO_RULE_FOR_THIS_MEASUREMENT"
+            ],
+            "rule_id": null,
+            "evidence_claim_ids": [],
+            "source_ids": [],
+            "geographic_scope": null,
+            "evidence_status": null,
+            "verification_status": null,
+            "limitations": []
+          }
+        ],
+        "evidence": [
+          {
+            "claim_id": "COTTON_BACTERIAL_BLIGHT/favourable_conditions/1db9910b",
+            "knowledge_entry_id": "COTTON_BACTERIAL_BLIGHT",
+            "strength": "strong",
+            "geographic_applicability": "INDIA_INCLUDING_GUJARAT",
+            "sources": [
+              {
+                "source_id": "SRC_CICR",
+                "publisher": "ICAR-Central Institute for Cotton Research (CICR), Nagpur",
+                "url": "https://cicr.org.in/wp-content/uploads/2026/08/CICR_Illustrative-guide-for-integrated-management-for-Cotton-Pests-Diseases-and-Nematodes.pdf"
+              },
+              {
+                "source_id": "SRC_T_BLB",
+                "publisher": "Tamil Nadu Agricultural University (TNAU) Agritech Portal",
+                "url": "https://agritech.tnau.ac.in/crop_protection/cotton_diseases/cotton_d9.html"
+              }
+            ]
+          },
+          {
+            "claim_id": "COTTON_TARGET_SPOT/favourable_conditions/2cf0fad5",
+            "knowledge_entry_id": "COTTON_TARGET_SPOT",
+            "strength": "supporting",
+            "geographic_applicability": "INDIA_INCLUDING_GUJARAT",
+            "sources": [
+              {
+                "source_id": "SRC_CICR",
+                "publisher": "ICAR-Central Institute for Cotton Research (CICR), Nagpur",
+                "url": "https://cicr.org.in/wp-content/uploads/2026/08/CICR_Illustrative-guide-for-integrated-management-for-Cotton-Pests-Diseases-and-Nematodes.pdf"
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          {
+            "code": "SIMULATED_DATA",
+            "message": "The readings are simulated. They are not measurements from a real field."
+          },
+          {
+            "code": "EVIDENCE_IDS_ARE_NOT_FINDINGS",
+            "message": "An evidence ID can hold the name of a disease, because that is where the source text is filed. It does not mean that the disease is present or likely."
+          }
+        ],
+        "limitations": [
+          "This describes air and soil only. It does not say whether a disease is present or likely, and it gives no advice.",
+          "No expert has approved these rules, and no real field reading was used to test them.",
+          "The device, the farm and the sensors were not verified. The service that receives the data must do that.",
+          "Air temperature, soil moisture, light and leaf wetness have no usable evidence and are not described. Neither is the humidity for groundnut. The crop stage is recorded but not used."
+        ],
+        "approved_for_farmer_display": false,
+        "knowledge_base_version": "1.3.0",
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "name": "risk_not_enough_evidence",
+      "method": "POST",
+      "path": "/v1/disease-risk-assessments",
+      "request": {
+        "schema_version": "1.0",
+        "disease_ids": [
+          "COTTON_TARGET_SPOT"
+        ],
+        "environmental_message": {
+          "schema_version": "1.0",
+          "device_id": "SYNTHETIC-NODE-1",
+          "farm_id": "SYNTHETIC-FARM",
+          "crop": "cotton",
+          "data_origin": "SIMULATED",
+          "timestamp": "2026-12-27T06:00:00Z",
+          "received_at": "2026-12-27T06:00:00Z",
+          "readings": [
+            {
+              "parameter": "air_temperature",
+              "value": 31.5,
+              "unit": "celsius",
+              "measurement_type": "AIR_TEMPERATURE",
+              "sensor_id": "SYNTHETIC-air_temperature",
+              "sensor_model": "SYNTHETIC-MODEL-A",
+              "calibration_status": "CALIBRATED",
+              "quality": {
+                "error_flag": false
+              },
+              "measured_at": "2026-12-27T05:59:00Z"
+            },
+            {
+              "parameter": "relative_humidity",
+              "value": 88.0,
+              "unit": "percent",
+              "measurement_type": "RELATIVE_HUMIDITY",
+              "sensor_id": "SYNTHETIC-relative_humidity",
+              "sensor_model": "SYNTHETIC-MODEL-A",
+              "calibration_status": "CALIBRATED",
+              "quality": {
+                "error_flag": false
+              },
+              "measured_at": "2026-12-27T05:59:00Z"
+            },
+            {
+              "parameter": "soil_moisture",
+              "value": 24.0,
+              "unit": "percent",
+              "measurement_type": "VOLUMETRIC_WATER_CONTENT",
+              "sensor_id": "SYNTHETIC-soil_moisture",
+              "sensor_model": "SYNTHETIC-MODEL-A",
+              "calibration_status": "CALIBRATED",
+              "quality": {
+                "error_flag": false
+              },
+              "measured_at": "2026-12-27T05:59:00Z"
+            },
+            {
+              "parameter": "soil_temperature",
+              "value": 36.0,
+              "unit": "celsius",
+              "measurement_type": "SOIL_TEMPERATURE",
+              "sensor_id": "SYNTHETIC-soil_temperature",
+              "sensor_model": "SYNTHETIC-MODEL-A",
+              "calibration_status": "CALIBRATED",
+              "quality": {
+                "error_flag": false
+              },
+              "measured_at": "2026-12-26T06:00:00Z"
+            },
+            {
+              "parameter": "light_intensity",
+              "value": 54000,
+              "unit": "lux",
+              "measurement_type": "ILLUMINANCE",
+              "sensor_id": "SYNTHETIC-light_intensity",
+              "sensor_model": "SYNTHETIC-MODEL-A",
+              "calibration_status": "CALIBRATED",
+              "quality": {
+                "error_flag": false
+              },
+              "measured_at": "2026-12-27T05:59:00Z"
+            },
+            {
+              "parameter": "leaf_wetness",
+              "value": 0.4,
+              "unit": "fraction",
+              "measurement_type": "NORMALISED_WETNESS",
+              "sensor_id": "SYNTHETIC-leaf_wetness",
+              "sensor_model": "SYNTHETIC-MODEL-A",
+              "calibration_status": "CALIBRATED",
+              "quality": {
+                "error_flag": false
+              },
+              "measured_at": "2026-12-27T05:59:00Z"
+            }
+          ],
+          "location": {
+            "state": "Gujarat"
+          }
+        }
+      },
+      "status": 200,
+      "response": {
+        "assessment_id": "dcd7d9fd1e3b566a9f9166b04f3c2a52",
+        "schema_version": "1.0",
+        "environmental_assessment_id": "712816698ca05a43a376e491b5a7c345",
+        "device_id": "SYNTHETIC-NODE-1",
+        "farm_id": "SYNTHETIC-FARM",
+        "crop": "cotton",
+        "crop_stage": null,
+        "location": {
+          "state": "Gujarat",
+          "district": null
+        },
+        "data_origin": "SIMULATED",
+        "assessment_timestamp": "2026-12-27T06:00:00Z",
+        "assessment_status": "INSUFFICIENT_EVIDENCE",
+        "risk_category": "NOT_AVAILABLE",
+        "diagnosis_confirmed": false,
+        "statement": "This is not a disease diagnosis and not a risk level. It does not say that a disease is present, absent, likely or unlikely.",
+        "data_quality_status": "PARTIAL",
+        "missing_parameters": [],
+        "stale_parameters": [
+          "soil_temperature"
+        ],
+        "suspicious_parameters": [],
+        "invalid_parameters": [],
+        "uncalibrated_parameters": [],
+        "diseases": [
+          {
+            "disease_id": "COTTON_TARGET_SPOT",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "reasons": [
+              {
+                "code": "LEAF_WETNESS_HAS_NO_NUMBER",
+                "message": "The source asks for long leaf wetness, but gives no hours."
+              },
+              {
+                "code": "DURATION_NOT_STATED",
+                "message": "The sources do not say for how long the conditions must last. One reading shows only one moment."
+              }
+            ],
+            "explanation": "The evidence does not cover everything that is needed, so no conclusion is possible. This does not mean that the risk is low.",
+            "evidence_class": "USABLE_FOR_EXPERIMENTAL_RULE",
+            "environmental_match": null,
+            "rule_id": "RISK-COT-TARGET-SPOT",
+            "rule_version": "1.0.0",
+            "conditions": [
+              {
+                "parameter": "air_temperature",
+                "measurement_type": "AIR_TEMPERATURE",
+                "unit": "celsius",
+                "documented_lowest": 25.0,
+                "documented_highest": 30.0,
+                "lowest_included": true,
+                "result": "OUTSIDE_DOCUMENTED_RANGE",
+                "reading_indexes": [
+                  0
+                ],
+                "observed_values": [
+                  31.5
+                ],
+                "reasons": [],
+                "evidence_claim_id": "COTTON_TARGET_SPOT/favourable_conditions/2cf0fad5"
+              },
+              {
+                "parameter": "relative_humidity",
+                "measurement_type": "RELATIVE_HUMIDITY",
+                "unit": "percent",
+                "documented_lowest": 85.0,
+                "documented_highest": null,
+                "lowest_included": false,
+                "result": "INSIDE_DOCUMENTED_RANGE",
+                "reading_indexes": [
+                  1
+                ],
+                "observed_values": [
+                  88.0
+                ],
+                "reasons": [],
+                "evidence_claim_id": "COTTON_TARGET_SPOT/favourable_conditions/2cf0fad5"
+              }
+            ],
+            "open_conditions": [
+              {
+                "code": "LEAF_WETNESS_HAS_NO_NUMBER",
+                "message": "The source asks for long leaf wetness, but gives no hours."
+              },
+              {
+                "code": "DURATION_NOT_STATED",
+                "message": "The sources do not say for how long the conditions must last. One reading shows only one moment."
+              }
+            ],
+            "evidence_claim_ids": [
+              "COTTON_TARGET_SPOT/favourable_conditions/2cf0fad5"
+            ],
+            "source_ids": [
+              "SRC_CICR"
+            ],
+            "geographic_scope": "INDIA_INCLUDING_GUJARAT",
+            "evidence_status": "supporting",
+            "verification_status": "NOT_EXPERT_APPROVED",
+            "limitations": [
+              "The evidence covers India including Gujarat, but the numbers were not measured for Gujarat or for any district.",
+              "Readings do not show whether the disease agent is in the field or whether the variety can be infected.",
+              "One source only.",
+              "The source describes the weather of August to October, not a single moment."
+            ]
+          }
+        ],
+        "diseases_without_rule": [
+          {
+            "disease_id": "COTTON_ALTERNARIA_LEAF_SPOT",
+            "evidence_class": "INSUFFICIENT_EVIDENCE",
+            "reason": "The sources give three different temperature ranges, humidity has no number, and rain is not measured."
+          },
+          {
+            "disease_id": "COTTON_LEAF_CURL_DISEASE",
+            "evidence_class": "GEOGRAPHICALLY_LIMITED",
+            "reason": "No source places this disease in Gujarat."
+          },
+          {
+            "disease_id": "COTTON_FUSARIUM_WILT",
+            "evidence_class": "GEOGRAPHICALLY_LIMITED",
+            "reason": "The soil temperature comes only from Tamil Nadu."
+          },
+          {
+            "disease_id": "COTTON_VERTICILLIUM_WILT",
+            "evidence_class": "GEOGRAPHICALLY_LIMITED",
+            "reason": "The temperature comes only from Tamil Nadu."
+          },
+          {
+            "disease_id": "COTTON_LEAF_REDDENING",
+            "evidence_class": "NOT_DISEASE_SPECIFIC",
+            "reason": "This is a disorder of the plant, not an infection. Its source was not read in full."
+          },
+          {
+            "disease_id": "COTTON_LEAFHOPPER_INJURY",
+            "evidence_class": "NOT_DISEASE_SPECIFIC",
+            "reason": "This is insect damage. The statement has no number."
+          },
+          {
+            "disease_id": "COTTON_HERBICIDE_INJURY",
+            "evidence_class": "NOT_DISEASE_SPECIFIC",
+            "reason": "This is damage by a product, not a disease."
+          },
+          {
+            "disease_id": "COTTON_LEAF_VARIEGATION",
+            "evidence_class": "NOT_DISEASE_SPECIFIC",
+            "reason": "The cause is not established, so it does not count as a disease."
+          },
+          {
+            "disease_id": "COTTON_GREY_MILDEW",
+            "evidence_class": "GEOGRAPHICALLY_LIMITED",
+            "reason": "The sources place it only in the wider zone. Rain is not measured either."
+          },
+          {
+            "disease_id": "COTTON_CERCOSPORA_LEAF_SPOT",
+            "evidence_class": "CONFLICTING_EVIDENCE",
+            "reason": "One source names wet weather, others name drought."
+          },
+          {
+            "disease_id": "COTTON_MYROTHECIUM_LEAF_SPOT",
+            "evidence_class": "INSUFFICIENT_EVIDENCE",
+            "reason": "The statement has no number."
+          },
+          {
+            "disease_id": "COTTON_RUST",
+            "evidence_class": "INSUFFICIENT_EVIDENCE",
+            "reason": "The statement has no number."
+          },
+          {
+            "disease_id": "COTTON_ANTHRACNOSE",
+            "evidence_class": "GEOGRAPHICALLY_LIMITED",
+            "reason": "The conditions come only from a worldwide source."
+          },
+          {
+            "disease_id": "COTTON_BOLL_ROT_FUNGAL",
+            "evidence_class": "INSUFFICIENT_EVIDENCE",
+            "reason": "The statement names rain, crop density and nitrogen. None of them is measured."
+          },
+          {
+            "disease_id": "COTTON_BOLL_ROT_INTERNAL",
+            "evidence_class": "INSUFFICIENT_EVIDENCE",
+            "reason": "The statement has no number."
+          },
+          {
+            "disease_id": "COTTON_TOBACCO_STREAK_VIRUS",
+            "evidence_class": "CONFLICTING_EVIDENCE",
+            "reason": "One source names insects and weeds, the other cool and humid nights."
+          },
+          {
+            "disease_id": "COTTON_PARAWILT",
+            "evidence_class": "NOT_DISEASE_SPECIFIC",
+            "reason": "This is a disorder of the plant, not an infection. The statement has no number."
+          }
+        ],
+        "evidence": [
+          {
+            "claim_id": "COTTON_TARGET_SPOT/favourable_conditions/2cf0fad5",
+            "knowledge_entry_id": "COTTON_TARGET_SPOT",
+            "strength": "supporting",
+            "geographic_applicability": "INDIA_INCLUDING_GUJARAT",
+            "sources": [
+              {
+                "source_id": "SRC_CICR",
+                "publisher": "ICAR-Central Institute for Cotton Research (CICR), Nagpur",
+                "url": "https://cicr.org.in/wp-content/uploads/2026/08/CICR_Illustrative-guide-for-integrated-management-for-Cotton-Pests-Diseases-and-Nematodes.pdf"
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          {
+            "code": "SIMULATED_DATA",
+            "message": "The readings are simulated. They are not measurements from a real field."
+          }
+        ],
+        "limitations": [
+          "No risk level and no probability is given, because no source and no validated model supports one.",
+          "A value inside a documented range is not a warning, and a value outside it is not an all-clear.",
+          "Rain, soil type, variety, crop stage, earlier crops, insects and weeds are not taken into account.",
+          "No expert has approved a rule, and nothing was tested with real sensors or in a field in Gujarat."
+        ],
+        "approved_for_farmer_display": false,
+        "knowledge_base_version": "1.3.0",
+        "environmental_engine_version": "1.0.0",
+        "rule_registry_version": "1.0.0",
+        "engine_version": "1.0.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "disease_id": "COTTON_LEAF_VARIEGATION",
+  "crop": "cotton",
+  "display_name": "Leaf variegation",
+  "other_names": [
+    "Chimera"
+  ],
+  "scientific_name": null,
+  "category": "unknown",
+  "classification_decision": "advisory_only",
+  "causal_agent": {
+    "name": "Reported as a genetic or physiological condition with no disease organism; not confirmed for the photos in our data",
+    "verification_status": "partially_verified",
+    "sources": [
+      "SRC_PLANTIX_VAR"
+    ]
+  },
+  "affected_parts": [
+    "leaf",
+    "whole_plant"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "White to yellow parts beside normal green on the same leaf, in patches, lines or a mosaic",
+          "basis": "source",
+          "sources": [
+            "SRC_PLANTIX_VAR"
+          ]
+        },
+        {
+          "text": "Our photo dataset uses this label but does not define it",
+          "basis": "source",
+          "sources": [
+            "SRC_SARCLD"
+          ],
+          "review_note": "An expert should say whether these photos show harmless variegation, a virus, a nutrient shortage or weedkiller damage.",
+          "review_reason": "needs_confirmation"
+        }
+      ]
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "not_available",
+      "points": []
+    },
+    "whole_plant": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Growth can be stunted if much of the plant is pale",
+          "basis": "source",
+          "sources": [
+            "SRC_PLANTIX_VAR"
+          ]
+        }
+      ]
+    }
+  },
+  "early_symptoms": {
+    "status": "not_available",
+    "points": []
+  },
+  "advanced_symptoms": {
+    "status": "not_available",
+    "points": []
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Described as harmless and seen on few plants; it is not an infection",
+        "basis": "source",
+        "sources": [
+          "SRC_PLANTIX_VAR"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "not_available",
+    "points": []
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Described as not linked to weather or field conditions",
+        "basis": "source",
+        "sources": [
+          "SRC_PLANTIX_VAR"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "not_available",
+    "points": []
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Use certified seed of a known variety",
+        "basis": "source",
+        "sources": [
+          "SRC_PLANTIX_VAR"
+        ]
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "pending_expert_review",
+      "points": [
+        {
+          "text": "Ask an expert to look at the plant before any treatment",
+          "basis": "project_guidance",
+          "sources": []
+        }
+      ]
+    },
+    "biological": {
+      "status": "not_available",
+      "points": []
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "not_available",
+      "options": []
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "unverified",
+    "verification_status": "pending_expert_review",
+    "points": [
+      {
+        "text": "No source describes how common it is in Gujarat",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "not_in_sources",
+    "gujarat": "none_found",
+    "prevalence": "unknown",
+    "sources": []
+  },
+  "lookalikes": [
+    {
+      "disease_id": "COTTON_HERBICIDE_INJURY",
+      "how_to_tell": {
+        "text": "Weedkiller damage gives narrow, strap-like new leaves",
+        "basis": "source",
+        "sources": [
+          "SRC_HERB"
+        ]
+      }
+    },
+    {
+      "disease_id": "COTTON_LEAF_CURL_DISEASE",
+      "how_to_tell": {
+        "text": "Leaf curl has thick veins and curled leaves",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "expert",
+    "extra_checks": [
+      {
+        "text": "Ask an expert to look at the whole plant; this label does not name a cause",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED",
+      "GEOGRAPHIC_APPLICABILITY_UNCERTAIN",
+      "LABEL_IDENTITY_UNCONFIRMED"
+    ]
+  },
+  "image_classification": {
+    "status": "supported_by_existing_model",
+    "model_class": "leaf_variegation",
+    "note": "The current model predicts this label, but its cause is not established."
+  },
+  "backend_disease_key": "leaf_variegation",
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_CICR",
+    "SRC_HERB",
+    "SRC_PLANTIX_VAR",
+    "SRC_SARCLD"
+  ],
+  "gaps": [
+    {
+      "topic": "label_identity",
+      "status": "EXPERT_VERIFICATION_REQUIRED",
+      "note": "The dataset does not define the label, so we cannot say these photos show the condition Plantix describes."
+    },
+    {
+      "topic": "early_signs",
+      "status": "SOURCE_NOT_FOUND",
+      "note": "No source describes how it starts."
+    },
+    {
+      "topic": "crop_stage",
+      "status": "SOURCE_NOT_FOUND",
+      "note": "No source gives a crop stage."
+    },
+    {
+      "topic": "management",
+      "status": "NOT_VERIFIED",
+      "note": "Plantix says no treatment exists or is needed. Kept as project guidance: ask an expert."
+    },
+    {
+      "topic": "gujarat_distribution",
+      "status": "SOURCE_NOT_FOUND",
+      "note": "No source that we read shows how common it is in Gujarat."
+    }
+  ],
+  "review_status": "INCOMPLETE",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_CICR": "Pages named under the look-alike disease",
+    "SRC_HERB": "Abstract, summary or search extract only",
+    "SRC_PLANTIX_VAR": "Symptoms; What caused it?; Preventive measures",
+    "SRC_SARCLD": "Dataset description: list of labels"
+  }
+}

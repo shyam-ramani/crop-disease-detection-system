@@ -1,0 +1,887 @@
+{
+  "note": "MADE-UP answers of POST /predict/{crop} for tests. The request was for the crop in 'body', except in 'answer_for_another_crop'.",
+  "rule": {
+    "SHOW_NAME": "Show displayable_class as a possible disease. Only for prediction_status ACCEPTED, displayable_class not null and low_confidence false.",
+    "HELD_BACK": "Show advisory_message, or a fixed text if it is missing. No name, no 'healthy', no percentage, no alternatives, no advice for a disease.",
+    "NO_RESULT": "Show an error. Save nothing that looks like a result."
+  },
+  "cases": [
+    {
+      "name": "accepted",
+      "show": "SHOW_NAME",
+      "why": "Status ACCEPTED",
+      "status": 200,
+      "body": {
+        "prediction_status": "ACCEPTED",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": "bacterial_blight",
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.91,
+        "low_confidence": false,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "accepted_healthy",
+      "show": "SHOW_NAME",
+      "why": "Status ACCEPTED. 'Healthy' is a class like the others",
+      "status": 200,
+      "body": {
+        "prediction_status": "ACCEPTED",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": "healthy",
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "healthy",
+        "confidence": 0.91,
+        "low_confidence": false,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "healthy",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "low_confidence",
+      "show": "HELD_BACK",
+      "why": "Status LOW_CONFIDENCE",
+      "status": 200,
+      "body": {
+        "prediction_status": "LOW_CONFIDENCE",
+        "decision_reasons": [
+          "LOW_CONFIDENCE"
+        ],
+        "confidence_margin": 0.21,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.41,
+        "low_confidence": true,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.41
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.2
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.15
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.41,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": true,
+        "diagnosis_status": null,
+        "advisory_message": "The photo does not give a clear result. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "low_confidence_healthy",
+      "show": "HELD_BACK",
+      "why": "An uncertain 'healthy' is as risky as an uncertain disease",
+      "status": 200,
+      "body": {
+        "prediction_status": "LOW_CONFIDENCE",
+        "decision_reasons": [
+          "LOW_CONFIDENCE"
+        ],
+        "confidence_margin": 0.21,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "healthy",
+        "confidence": 0.41,
+        "low_confidence": true,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "healthy",
+            "confidence": 0.41
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.2
+          },
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.15
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.41,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": true,
+        "diagnosis_status": null,
+        "advisory_message": "The photo does not give a clear result. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "two_classes_close",
+      "show": "HELD_BACK",
+      "why": "Status AMBIGUOUS",
+      "status": 200,
+      "body": {
+        "prediction_status": "AMBIGUOUS",
+        "decision_reasons": [
+          "LOW_CONFIDENCE",
+          "TWO_CLASSES_CLOSE"
+        ],
+        "confidence_margin": 0.04,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "groundnut",
+        "predicted_class": "early_leaf_spot",
+        "confidence": 0.48,
+        "low_confidence": true,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "early_leaf_spot",
+            "confidence": 0.48
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.44
+          },
+          {
+            "class": "healthy",
+            "confidence": 0.03
+          }
+        ],
+        "model_name": "groundnut_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.48,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": true,
+        "diagnosis_status": null,
+        "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "poor_photo",
+      "show": "HELD_BACK",
+      "why": "Status REVIEW_REQUIRED: blurred, although the score is high",
+      "status": 200,
+      "body": {
+        "prediction_status": "REVIEW_REQUIRED",
+        "decision_reasons": [
+          "BLURRY"
+        ],
+        "confidence_margin": 0.86,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "groundnut",
+        "predicted_class": "rust",
+        "confidence": 0.91,
+        "low_confidence": true,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "rust",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "early_leaf_spot",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "groundnut_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [
+          "BLURRY"
+        ],
+        "requires_expert_review": true,
+        "diagnosis_status": null,
+        "advisory_message": "The photo is not sharp enough. This result is not reliable. Take another sharp photo of one leaf in daylight, or ask an agricultural expert. Do not spray based only on this result.",
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "disputed_label",
+      "show": "HELD_BACK",
+      "why": "Status REVIEW_REQUIRED: the rosette label is not verified",
+      "status": 200,
+      "body": {
+        "prediction_status": "REVIEW_REQUIRED",
+        "decision_reasons": [
+          "UNVERIFIED_LABEL"
+        ],
+        "confidence_margin": 0.86,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "groundnut",
+        "predicted_class": "rosette_virus",
+        "confidence": 0.91,
+        "low_confidence": true,
+        "confidence_note": "Possible viral symptoms detected. This result is not a confirmed diagnosis for your region. Do not spray based only on this result. Please consult a qualified agricultural expert.",
+        "top_3": [
+          {
+            "class": "rosette_virus",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "early_leaf_spot",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "groundnut_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": true,
+        "diagnosis_status": "EXPERT_VERIFICATION_REQUIRED",
+        "advisory_message": "Possible viral symptoms detected. This result is not a confirmed diagnosis for your region. Do not spray based only on this result. Please consult a qualified agricultural expert.",
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "unknown_disease",
+      "show": "HELD_BACK",
+      "why": "Status UNKNOWN. V1 never sends it today",
+      "status": 200,
+      "body": {
+        "prediction_status": "UNKNOWN",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.91,
+        "low_confidence": true,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "status_missing",
+      "show": "HELD_BACK",
+      "why": "An old or broken service",
+      "status": 200,
+      "body": {
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.91,
+        "low_confidence": false,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "status_null",
+      "show": "HELD_BACK",
+      "why": "No status is not a permission",
+      "status": 200,
+      "body": {
+        "prediction_status": null,
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": "bacterial_blight",
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.91,
+        "low_confidence": false,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "status_unexpected",
+      "show": "HELD_BACK",
+      "why": "A new status that the application does not know",
+      "status": 200,
+      "body": {
+        "prediction_status": "PROBABLY_FINE",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": "bacterial_blight",
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.91,
+        "low_confidence": false,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "status_rejected",
+      "show": "HELD_BACK",
+      "why": "Status REJECTED. V1 never sends it today",
+      "status": 200,
+      "body": {
+        "prediction_status": "REJECTED",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.91,
+        "low_confidence": true,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "status_error",
+      "show": "HELD_BACK",
+      "why": "Status ERROR inside an answer that is otherwise complete",
+      "status": 200,
+      "body": {
+        "prediction_status": "ERROR",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": "bacterial_blight",
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.91,
+        "low_confidence": false,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "status_other_spelling",
+      "show": "HELD_BACK",
+      "why": "Only the exact word counts",
+      "status": 200,
+      "body": {
+        "prediction_status": "accepted",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": "bacterial_blight",
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.91,
+        "low_confidence": false,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "accepted_without_displayable_class",
+      "show": "HELD_BACK",
+      "why": "Both fields must agree",
+      "status": 200,
+      "body": {
+        "prediction_status": "ACCEPTED",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.91,
+        "low_confidence": false,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "accepted_but_low_confidence",
+      "show": "HELD_BACK",
+      "why": "Contradicting fields",
+      "status": 200,
+      "body": {
+        "prediction_status": "ACCEPTED",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": "bacterial_blight",
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.91,
+        "low_confidence": true,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "accepted_without_low_confidence",
+      "show": "HELD_BACK",
+      "why": "The field must be there and be false",
+      "status": 200,
+      "body": {
+        "prediction_status": "ACCEPTED",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": "bacterial_blight",
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "predicted_class": "bacterial_blight",
+        "confidence": 0.91,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "answer_for_another_crop",
+      "show": "NO_RESULT",
+      "why": "Asked for cotton, answered for groundnut",
+      "status": 200,
+      "body": {
+        "prediction_status": "ACCEPTED",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": "rust",
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "groundnut",
+        "predicted_class": "rust",
+        "confidence": 0.91,
+        "low_confidence": false,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "rust",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "early_leaf_spot",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "groundnut_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "class_missing",
+      "show": "NO_RESULT",
+      "why": "Malformed",
+      "status": 200,
+      "body": {
+        "prediction_status": "ACCEPTED",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": "bacterial_blight",
+        "crop_identity_checked": false,
+        "prediction_id": "00000000000000000000000000000001",
+        "success": true,
+        "crop": "cotton",
+        "confidence": 0.91,
+        "low_confidence": false,
+        "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+        "top_3": [
+          {
+            "class": "bacterial_blight",
+            "confidence": 0.91
+          },
+          {
+            "class": "alternaria_leaf_spot",
+            "confidence": 0.05
+          },
+          {
+            "class": "curl_virus",
+            "confidence": 0.02
+          }
+        ],
+        "model_name": "cotton_efficientnet_b0",
+        "inference_time_ms": 85.0,
+        "raw_confidence": 0.91,
+        "model_version": "1.0.0",
+        "quality_warnings": [],
+        "requires_expert_review": false,
+        "diagnosis_status": null,
+        "advisory_message": null,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "not_json",
+      "show": "NO_RESULT",
+      "why": "Malformed",
+      "status": 200,
+      "text": "<html>healthy</html>"
+    },
+    {
+      "name": "http_401",
+      "show": "NO_RESULT",
+      "why": "Proposed code: wrong or missing key of the backend. Never the farmer's fault",
+      "status": 401,
+      "body": {
+        "success": false,
+        "error": "Example text.",
+        "error_code": "UNAUTHORIZED"
+      }
+    },
+    {
+      "name": "http_500",
+      "show": "NO_RESULT",
+      "why": "Failed",
+      "status": 500,
+      "body": {
+        "success": false,
+        "error": "Example text.",
+        "error_code": "INFERENCE_FAILED"
+      }
+    },
+    {
+      "name": "http_503",
+      "show": "NO_RESULT",
+      "why": "Try later",
+      "status": 503,
+      "body": {
+        "success": false,
+        "error": "Example text.",
+        "error_code": "MODEL_UNAVAILABLE"
+      }
+    },
+    {
+      "name": "http_504",
+      "show": "NO_RESULT",
+      "why": "Try later",
+      "status": 504,
+      "body": {
+        "success": false,
+        "error": "Example text.",
+        "error_code": "INFERENCE_TIMEOUT"
+      }
+    }
+  ]
+}

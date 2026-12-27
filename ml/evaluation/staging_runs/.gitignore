@@ -1,0 +1,3 @@
+# Per-photo results stay on this computer. Summaries are in ml/evaluation/staging_trial_results.json.
+*
+!.gitignore

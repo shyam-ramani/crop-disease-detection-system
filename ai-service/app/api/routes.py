@@ -3,17 +3,20 @@
 import logging
 import threading
 import time
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict
 
-import anyio
 from fastapi import APIRouter, File, Request, UploadFile, status
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 
+from app.api.predict_support import load_image, new_prediction_id, record, run_logged
 from app.core.config import settings
+from app.core.decision import decide, quality_problem
 from app.core.errors import ServiceError
+from app.core.label_safety import safety_fields
+from app.core.metrics import metrics
 from app.schemas.prediction import HealthResponse, ModelsListResponse, PredictionResponse
+from app.services.execution import InvalidModelOutput
 from app.services.quality import quality_warnings
-from app.utils.image_validation import validate_and_load_rgb
 
 router = APIRouter()
 logger = logging.getLogger("ai_service.v1")
@@ -72,20 +75,46 @@ def get_ready(request: Request):
     )
 
 
+@router.get("/metrics", response_class=PlainTextResponse)
+def get_metrics() -> PlainTextResponse:
+    """Counters and timings of this process in the Prometheus text format."""
+    return PlainTextResponse(metrics.render(), media_type="text/plain; version=0.0.4; charset=utf-8")
+
+
 @router.get("/models", response_model=ModelsListResponse)
 def get_models(request: Request) -> ModelsListResponse:
     manager = request.app.state.model_manager
     return ModelsListResponse(models=manager.list_models_metadata())
 
 
-def _run_inference(
-    predictor: Any, rgb_image: Any, crop: str, quality_cfg: Dict[str, Any] | None
-) -> Tuple[Dict[str, Any], List[str], float]:
-    with _inference_lock:
-        t0 = time.perf_counter()
-        result = predictor.predict(rgb_image, top_k=3, use_temperature=True)
-        elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-    return result, (quality_warnings(rgb_image, crop, quality_cfg) if quality_cfg else []), elapsed_ms
+def _build_response(
+    predictor: Any, version: str, prediction_id: str, image: Any, crop: str, quality_cfg: Dict[str, Any] | None
+) -> PredictionResponse:
+    t0 = time.perf_counter()
+    result = predictor.predict(image, top_k=3, use_temperature=True)
+    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+    if any(t["class"] not in predictor.class_names for t in result["top_3"]):
+        raise InvalidModelOutput("The predictor returned a class it was not trained on.")
+
+    warnings = quality_warnings(image, crop, quality_cfg) if quality_cfg else []
+    safety = safety_fields(crop, result["predicted_class"])
+    if safety and warnings:
+        safety["advisory_message"] += f" {quality_problem(warnings)}"
+    decision = decide(result["top_3"], result["low_confidence"], warnings, bool(safety))
+    return PredictionResponse(**{
+        "prediction_id": prediction_id,
+        "crop": crop,
+        "predicted_class": result["predicted_class"],
+        "confidence": result["confidence"],
+        "top_3": result["top_3"],
+        "model_name": f"{crop}_{predictor.config.get('arch', 'efficientnet_b0')}",
+        "inference_time_ms": elapsed_ms,
+        "raw_confidence": result.get("raw_confidence"),
+        "model_version": version,
+        "quality_warnings": warnings,
+        **decision,
+        **safety,
+    })
 
 
 async def _predict_for_crop(crop: str, request: Request, file: UploadFile) -> PredictionResponse:
@@ -99,46 +128,23 @@ async def _predict_for_crop(crop: str, request: Request, file: UploadFile) -> Pr
             f"Model for crop '{crop}' is currently unavailable.",
         )
 
-    rgb_image, _ = await validate_and_load_rgb(file, settings.max_upload_bytes)
+    image, image_facts = await load_image(file)
+    version, prediction_id = manager.model_version(crop), new_prediction_id()
+    trace = {
+        "prediction_id": prediction_id, "pipeline": "v1", "crop": crop, "model_version": version,
+        "device": manager.device, **image_facts,
+    }
     quality_cfg = getattr(request.app.state, "quality_config", None)
-    try:
-        # Off the event loop, so /health and /ready still answer during inference.
-        result, warnings, elapsed_ms = await anyio.to_thread.run_sync(
-            _run_inference, predictor, rgb_image, crop, quality_cfg
-        )
-    except Exception:
-        logger.exception("v1_inference_failed crop=%s", crop)
-        raise ServiceError(
-            status.HTTP_500_INTERNAL_SERVER_ERROR,
-            "INFERENCE_FAILED",
-            "Inference failed due to an internal processing error.",
-        )
-    finally:
-        rgb_image.close()
-
-    needs_review = bool(result["low_confidence"] or warnings)
-    logger.info(
-        "v1_predict crop=%s predicted=%s confidence=%.4f low_confidence=%s quality_warnings=%s "
-        "expert_review=%s time_ms=%.2f",
-        crop, result["predicted_class"], result["confidence"], result["low_confidence"],
-        ",".join(warnings) or "none", needs_review, elapsed_ms,
+    response = await run_logged(
+        logger, trace, _inference_lock, image,
+        lambda: _build_response(predictor, version, prediction_id, image, crop, quality_cfg),
     )
-
-    arch = predictor.config.get("arch", "efficientnet_b0")
-    return PredictionResponse(
-        success=True,
-        crop=crop,
-        predicted_class=result["predicted_class"],
-        confidence=result["confidence"],
-        low_confidence=result["low_confidence"],
-        top_3=result["top_3"],
-        model_name=f"{crop}_{arch}",
-        inference_time_ms=elapsed_ms,
-        raw_confidence=result.get("raw_confidence"),
-        model_version=manager.model_version(crop),
-        quality_warnings=warnings,
-        requires_expert_review=needs_review,
+    record(
+        logger, trace, response.prediction_status, response.inference_time_ms,
+        predicted=response.predicted_class, calibrated_confidence=response.confidence,
+        margin=response.confidence_margin, reasons=response.decision_reasons,
     )
+    return response
 
 
 @router.post("/predict/cotton", response_model=PredictionResponse)

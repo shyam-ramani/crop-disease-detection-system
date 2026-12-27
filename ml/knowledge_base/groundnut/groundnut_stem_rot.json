@@ -1,0 +1,352 @@
+{
+  "disease_id": "GROUNDNUT_STEM_ROT",
+  "crop": "groundnut",
+  "display_name": "Stem rot",
+  "other_names": [
+    "Southern blight",
+    "Sclerotium wilt"
+  ],
+  "scientific_name": "Sclerotium rolfsii",
+  "category": "fungal",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "Sclerotium rolfsii",
+    "verification_status": "verified",
+    "sources": [
+      "SRC_IBE36",
+      "SRC_SR_R",
+      "SRC_T_ORG"
+    ]
+  },
+  "affected_parts": [
+    "stem",
+    "peg",
+    "pod",
+    "root",
+    "leaf"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "not_available",
+      "points": []
+    },
+    "stem": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "White thread-like fungus around the stem at soil level",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_SR_R",
+            "SRC_T_ORG"
+          ]
+        },
+        {
+          "text": "Small round balls, white then brown, like mustard seed",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_SR_R",
+            "SRC_T_ORG"
+          ]
+        }
+      ]
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Pegs and pods rot; pods can be covered in white fungus",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36"
+          ]
+        }
+      ]
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Leaves on branches near the plant base yellow and wilt",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_SR_R",
+          "SRC_T_ORG"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Some branches or the whole plant die",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_T_ORG"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "The small balls survive in soil for years",
+        "basis": "source",
+        "sources": [
+          "SRC_SR_R",
+          "SRC_T_ORG"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Crop remains, irrigation water and rain splash",
+        "basis": "source",
+        "sources": [
+          "SRC_SR_R"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Moist soil and about 25 to 30 C",
+        "basis": "source",
+        "sources": [
+          "SRC_SR_R",
+          "SRC_DGR_DIS"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Can appear at any stage, most often when pegs and pods start to form in wet soil",
+        "basis": "source",
+        "sources": [
+          "SRC_SR_2013"
+        ],
+        "review_note": "Read only as a search extract. An expert should confirm the stage.",
+        "review_reason": "extract_only"
+      }
+    ]
+  },
+  "prevention": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Remove infected remains",
+        "basis": "source",
+        "sources": [
+          "SRC_SR_R",
+          "SRC_T_ORG"
+        ]
+      },
+      {
+        "text": "Rotate with cotton, wheat, maize, onion or garlic",
+        "basis": "source",
+        "sources": [
+          "SRC_SR_R",
+          "SRC_DGR_DIS"
+        ],
+        "review_note": "Peanut clump advice is to avoid cereals, and CICR lists the same stem rot fungus as a cause of cotton root rot. An expert should give one safe rotation.",
+        "review_reason": "conflicting_sources"
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Plough deep in summer",
+          "basis": "source",
+          "sources": [
+            "SRC_SR_R",
+            "SRC_DGR_DIS"
+          ]
+        },
+        {
+          "text": "Control leaf spots so fallen leaves do not feed the fungus",
+          "basis": "source",
+          "sources": [
+            "SRC_T_ORG"
+          ]
+        }
+      ]
+    },
+    "biological": {
+      "status": "pending_expert_review",
+      "points": [
+        {
+          "text": "Trichoderma with Pseudomonas fluorescens is under study; no Gujarat dose was checked",
+          "basis": "project_guidance",
+          "sources": []
+        }
+      ]
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "pending_expert_review",
+      "options": [
+        {
+          "product": "Tebuconazole 2% DS",
+          "use": "seed treatment",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Carboxin 37.5% + Thiram 37.5% WS",
+          "use": "seed treatment",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Carbendazim 25% + Flusilazole 12.5% SE",
+          "use": "spray",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        }
+      ]
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "high",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "2 to 40 percent of plants affected at 76 Saurashtra locations",
+        "basis": "source",
+        "sources": [
+          "SRC_SR_DGR"
+        ]
+      },
+      {
+        "text": "ICAR-DGR lists Gujarat among the badly affected states and Junagadh as a hot spot",
+        "basis": "source",
+        "sources": [
+          "SRC_DGR_DIS"
+        ]
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "field_record",
+    "prevalence": "some_local_figures",
+    "sources": [
+      "SRC_DGR_DIS",
+      "SRC_SR_DGR"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "GROUNDNUT_COLLAR_ROT",
+      "how_to_tell": {
+        "text": "Collar rot has black powder at soil level",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    },
+    {
+      "disease_id": "GROUNDNUT_DRY_ROOT_ROT",
+      "how_to_tell": {
+        "text": "Stem rot has white threads and round balls",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "expert",
+    "extra_checks": [
+      {
+        "text": "Look at soil level for white threads and small round balls",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_SR_R",
+          "SRC_T_ORG"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED"
+    ]
+  },
+  "image_classification": {
+    "status": "not_supported",
+    "model_class": null,
+    "note": "No current model predicts this disease."
+  },
+  "backend_disease_key": null,
+  "evidence_level": "research_verified",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_CIBRC",
+    "SRC_DGR_DIS",
+    "SRC_IBE36",
+    "SRC_SR_2013",
+    "SRC_SR_DGR",
+    "SRC_SR_R",
+    "SRC_T_ORG"
+  ],
+  "gaps": [],
+  "review_status": "RESEARCH_VERIFIED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_CIBRC": "Label tables: rows for this crop and disease",
+    "SRC_DGR_DIS": "Section named after the disease",
+    "SRC_IBE36": "Page 38",
+    "SRC_SR_2013": "Abstract, summary or search extract only",
+    "SRC_SR_DGR": "Abstract, summary or search extract only",
+    "SRC_SR_R": "Symptomatology; Disease cycle; Cultural practices",
+    "SRC_T_ORG": "Section named after the disease"
+  }
+}

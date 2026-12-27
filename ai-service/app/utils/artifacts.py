@@ -18,7 +18,7 @@ def sha256_file(path: str) -> str:
 
 
 def resolve_contained_path(root: str, rel_path: str) -> str:
-    """Resolve rel_path under root, refusing anything that would leave root.
+    """Resolve rel_path under root, refusing anything outside root or experimental.
 
     The exported configs store Windows separators ("checkpoints\\x.pt"), so both
     separators are accepted on every platform.
@@ -32,6 +32,10 @@ def resolve_contained_path(root: str, rel_path: str) -> str:
     target_real = os.path.realpath(os.path.join(root_real, *windows.parts))
     if os.path.commonpath([root_real, target_real]) != root_real or target_real == root_real:
         raise ValueError("Artifact path escapes configured artifact root.")
+    # Experimental models live beside the approved ones and must never be served.
+    parts = [os.path.basename(root_real), *os.path.relpath(target_real, root_real).split(os.sep)]
+    if any(p.lower() == "experimental" for p in parts):
+        raise ValueError("Experimental artifacts cannot be loaded by the service.")
     return target_real
 
 
@@ -39,6 +43,13 @@ def load_checkpoint(path: str, device) -> dict:
     """Load a checkpoint without allowing arbitrary pickle code to run."""
     with torch.serialization.safe_globals([TorchVersion]):
         return torch.load(path, map_location=device, weights_only=True)
+
+
+def is_out_of_memory(exc: BaseException) -> bool:
+    # PyTorch reports a failed CPU allocation as a plain RuntimeError.
+    return isinstance(exc, (MemoryError, torch.OutOfMemoryError)) or (
+        isinstance(exc, RuntimeError) and "not enough memory" in str(exc)
+    )
 
 
 def resolve_device(preference: str) -> str:

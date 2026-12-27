@@ -1,0 +1,390 @@
+{
+  "disease_id": "COTTON_ALTERNARIA_LEAF_SPOT",
+  "crop": "cotton",
+  "display_name": "Alternaria leaf spot",
+  "other_names": [
+    "Alternaria leaf blight"
+  ],
+  "scientific_name": "Alternaria macrospora, A. alternata, A. gossypina",
+  "category": "fungal",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "Alternaria macrospora, A. alternata and A. gossypina",
+    "verification_status": "partially_verified",
+    "sources": [
+      "SRC_CICR",
+      "SRC_T_ALT"
+    ]
+  },
+  "affected_parts": [
+    "leaf",
+    "bract",
+    "boll"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Small round brown spots, often with purple edges",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        },
+        {
+          "text": "Spots grow and show rings; the centre can crack",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR",
+            "SRC_T_ALT"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Spots can also appear on bracts and bolls",
+          "basis": "source",
+          "sources": [
+            "SRC_T_ALT",
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Brown spots 0.5 to 2.5 mm wide on older, lower leaves",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Spots join, leaves become brittle and fall early",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_ALT"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "The fungus survives on crop remains",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_ALT"
+        ]
+      },
+      {
+        "text": "It repeats many cycles in one season",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Airborne spores spread it within the crop",
+        "basis": "source",
+        "sources": [
+          "SRC_T_ALT"
+        ]
+      },
+      {
+        "text": "Infected crop remains or seed start it",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "High humidity, repeated rain and about 20 to 30 C",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_ALT"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Low up to 45 days, worst from boll development to maturity",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Destroy infected crop remains and plough deep in summer",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_ALT"
+        ]
+      },
+      {
+        "text": "Choose tolerant varieties for your zone",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Keep to recommended spacing and balanced fertiliser, with enough potash",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "biological": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Trichoderma viride or T. harzianum seed treatment is advised",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "pending_expert_review",
+      "options": [
+        {
+          "product": "Propiconazole 25% EC",
+          "use": "spray",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Propineb 70% WP",
+          "use": "spray",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Carbendazim 12% + Mancozeb 63% WP",
+          "use": "spray",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Fluxapyroxad 167 g/l + Pyraclostrobin 333 g/l SC",
+          "use": "spray",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Metiram 55% + Pyraclostrobin 5% WG",
+          "use": "spray",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        }
+      ]
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "high",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "Recorded in South Gujarat field studies",
+        "basis": "source",
+        "sources": [
+          "SRC_NAU19",
+          "SRC_NAU23"
+        ]
+      },
+      {
+        "text": "In 2017-18 the disease index reached 10 percent in farmers' fields in South Gujarat",
+        "basis": "source",
+        "sources": [
+          "SRC_NAU19"
+        ]
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "field_record",
+    "prevalence": "some_local_figures",
+    "sources": [
+      "SRC_NAU19",
+      "SRC_NAU23"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "COTTON_TARGET_SPOT",
+      "how_to_tell": {
+        "text": "Both have rings; target spot often needs a laboratory check",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    },
+    {
+      "disease_id": "COTTON_BACTERIAL_BLIGHT",
+      "how_to_tell": {
+        "text": "Blight spots are angular and water-soaked",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_BLB"
+        ]
+      }
+    },
+    {
+      "disease_id": "COTTON_CERCOSPORA_LEAF_SPOT",
+      "how_to_tell": {
+        "text": "Alternaria spots are brown with rings; Cercospora spots have a grey centre",
+        "basis": "source",
+        "sources": [
+          "SRC_T_ALT",
+          "SRC_T_CERC"
+        ]
+      }
+    },
+    {
+      "disease_id": "COTTON_TOBACCO_STREAK_VIRUS",
+      "how_to_tell": {
+        "text": "Alternaria spots start on old leaves; virus spots start on young leaves",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "expert",
+    "extra_checks": [
+      {
+        "text": "Look for rings inside round spots on older, lower leaves",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED"
+    ]
+  },
+  "image_classification": {
+    "status": "supported_by_existing_model",
+    "model_class": "alternaria_leaf_spot",
+    "note": "Predicted by the current model under the class shown."
+  },
+  "backend_disease_key": "alternaria_leaf_spot",
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_CIBRC",
+    "SRC_CICR",
+    "SRC_NAU19",
+    "SRC_NAU23",
+    "SRC_T_ALT",
+    "SRC_T_BLB",
+    "SRC_T_CERC"
+  ],
+  "gaps": [
+    {
+      "topic": "taxonomy",
+      "status": "NOT_VERIFIED",
+      "note": "Two sources agree on A. macrospora. Only CICR names all three species."
+    }
+  ],
+  "review_status": "EXPERT_REVIEW_REQUIRED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_CIBRC": "Label tables: rows for this crop and disease",
+    "SRC_CICR": "Pages 93-96",
+    "SRC_NAU19": "Introduction (disease list by state); results of the survey",
+    "SRC_NAU23": "Introduction; abstract and results",
+    "SRC_T_ALT": "Symptom; Survival and mode of spread; Favourable conditions; Management",
+    "SRC_T_BLB": "Symptom; Survival and mode of spread; Favourable conditions; Management",
+    "SRC_T_CERC": "Symptom; Survival and mode of spread; Favourable conditions; Management"
+  }
+}

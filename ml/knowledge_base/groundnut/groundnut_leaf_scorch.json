@@ -1,0 +1,255 @@
+{
+  "disease_id": "GROUNDNUT_LEAF_SCORCH",
+  "crop": "groundnut",
+  "display_name": "Pepper spot and leaf scorch",
+  "other_names": [],
+  "scientific_name": "Leptosphaerulina crassiasca",
+  "category": "fungal",
+  "classification_decision": "secondary_information",
+  "causal_agent": {
+    "name": "Leptosphaerulina crassiasca",
+    "verification_status": "verified",
+    "sources": [
+      "SRC_IBE36",
+      "SRC_OKS",
+      "SRC_ARK"
+    ]
+  },
+  "affected_parts": [
+    "leaf"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Wedge-shaped dead tips with a yellow edge",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_ARK"
+          ]
+        },
+        {
+          "text": "Many tiny dark spots on lower leaves",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "not_available",
+      "points": []
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Tiny dark spots",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Leaf edges break and look torn",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "The fungus survives on crop remains in the soil",
+        "basis": "source",
+        "sources": [
+          "SRC_OKS"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Spores are released into the air as dew dries and as rain begins",
+        "basis": "source",
+        "sources": [
+          "SRC_OKS"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Dew and rain help release spores; the exact conditions for infection are not well known",
+        "basis": "source",
+        "sources": [
+          "SRC_OKS"
+        ],
+        "review_note": "United States evidence. No Indian study of the conditions was found.",
+        "review_reason": "not_local_evidence"
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "not_available",
+    "points": []
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Crop rotation and residue management should help (United States advice)",
+        "basis": "source",
+        "sources": [
+          "SRC_OKS"
+        ]
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Usually minor and rarely needs treatment (United States advice)",
+          "basis": "source",
+          "sources": [
+            "SRC_ARK",
+            "SRC_OKS"
+          ],
+          "review_note": "An expert should confirm this for Gujarat.",
+          "review_reason": "not_local_evidence"
+        }
+      ]
+    },
+    "biological": {
+      "status": "not_available",
+      "points": []
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "not_available",
+      "options": []
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "unverified",
+    "verification_status": "pending_expert_review",
+    "points": [
+      {
+        "text": "Known in India; no Gujarat record was found",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "none_found",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_IBE36"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "GROUNDNUT_ALTERNARIA_LEAF_DISEASE",
+      "how_to_tell": {
+        "text": "Hard to tell apart in the field; use a microscope",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "expert",
+    "extra_checks": [
+      {
+        "text": "Ask an expert to examine the leaf; it is hard to tell from Alternaria in the field",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED",
+      "GEOGRAPHIC_APPLICABILITY_UNCERTAIN"
+    ]
+  },
+  "image_classification": {
+    "status": "not_supported",
+    "model_class": null,
+    "note": "No current model predicts this disease."
+  },
+  "backend_disease_key": null,
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_ARK",
+    "SRC_IBE36",
+    "SRC_OKS"
+  ],
+  "gaps": [
+    {
+      "topic": "crop_stage",
+      "status": "NOT_VERIFIED",
+      "note": "A search extract from Florida says it is often seen late in the season; the page could not be read."
+    },
+    {
+      "topic": "gujarat_distribution",
+      "status": "SOURCE_NOT_FOUND",
+      "note": "No source that we read shows how common it is in Gujarat."
+    }
+  ],
+  "review_status": "INCOMPLETE",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_ARK": "Section named after the disease",
+    "SRC_IBE36": "Page 22",
+    "SRC_OKS": "Section: Pepper spot"
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "disease_id": "GROUNDNUT_AFLATOXIN_RISK",
+  "crop": "groundnut",
+  "display_name": "Aflatoxin risk (yellow mould)",
+  "other_names": [
+    "Aflaroot"
+  ],
+  "scientific_name": "Aspergillus flavus; A. parasiticus",
+  "category": "fungal",
+  "classification_decision": "advisory_only",
+  "causal_agent": {
+    "name": "Aspergillus flavus and A. parasiticus",
+    "verification_status": "partially_verified",
+    "sources": [
+      "SRC_IBE36",
+      "SRC_AFLA_D"
+    ]
+  },
+  "affected_parts": [
+    "seed",
+    "pod",
+    "seedling"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "not_available",
+      "points": []
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Infected seedlings can have poor roots, called aflaroot",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36"
+          ]
+        }
+      ]
+    },
+    "boll_or_pod": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Yellow-green mould on seed",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36"
+          ]
+        },
+        {
+          "text": "Contaminated kernels can look normal, so only a laboratory test is reliable",
+          "basis": "source",
+          "sources": [
+            "SRC_AFLA"
+          ]
+        }
+      ]
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Seed that rots with yellow-green mould",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "not_available",
+    "points": []
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Can start before harvest, during drying or in storage",
+        "basis": "source",
+        "sources": [
+          "SRC_AFLA_D"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "not_available",
+    "points": []
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Drought before harvest raises the risk",
+        "basis": "source",
+        "sources": [
+          "SRC_AFLA_D"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "End of season, drying and storage",
+        "basis": "source",
+        "sources": [
+          "SRC_AFLA_D"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Sow healthy, disease-free seed and avoid damaging the seed coat",
+        "basis": "source",
+        "sources": [
+          "SRC_DGR_DIS"
+        ]
+      },
+      {
+        "text": "Do not eat, sell or feed mouldy kernels",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Harvest at the right maturity, dry pods quickly and sort out diseased pods",
+          "basis": "source",
+          "sources": [
+            "SRC_AFLA"
+          ]
+        },
+        {
+          "text": "Keep stored pods dry",
+          "basis": "project_guidance",
+          "sources": []
+        }
+      ]
+    },
+    "biological": {
+      "status": "not_available",
+      "points": []
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "not_applicable",
+      "options": []
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "high",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "Aflatoxin was mapped in Junagadh, Jamnagar and Amreli in 2002-03",
+        "basis": "source",
+        "sources": [
+          "SRC_AFLA"
+        ]
+      },
+      {
+        "text": "A 2022 to 2024 survey found the fungus in 35 percent of Junagadh kernels, the second highest of 37 districts",
+        "basis": "source",
+        "sources": [
+          "SRC_AFLA25"
+        ]
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "field_record",
+    "prevalence": "some_local_figures",
+    "sources": [
+      "SRC_AFLA",
+      "SRC_AFLA25"
+    ]
+  },
+  "lookalikes": [],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "laboratory_required",
+    "extra_checks": [
+      {
+        "text": "Send kernels to a laboratory; contaminated kernels can look normal",
+        "basis": "source",
+        "sources": [
+          "SRC_AFLA"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "LABORATORY_CONFIRMATION_REQUIRED"
+    ]
+  },
+  "image_classification": {
+    "status": "not_supported",
+    "model_class": null,
+    "note": "No current model predicts this disease."
+  },
+  "backend_disease_key": null,
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_AFLA",
+    "SRC_AFLA25",
+    "SRC_AFLA_D",
+    "SRC_DGR_DIS",
+    "SRC_IBE36"
+  ],
+  "gaps": [
+    {
+      "topic": "differential_diagnosis",
+      "status": "SOURCE_NOT_FOUND",
+      "note": "No source that we read compares it with other pod and seed problems."
+    }
+  ],
+  "review_status": "EXPERT_REVIEW_REQUIRED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_AFLA": "Survey results; management package",
+    "SRC_AFLA25": "Conference abstract, page 57",
+    "SRC_AFLA_D": "Abstract, summary or search extract only",
+    "SRC_DGR_DIS": "Section named after the disease",
+    "SRC_IBE36": "Page 34"
+  }
+}

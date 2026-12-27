@@ -1,0 +1,318 @@
+{
+  "disease_id": "COTTON_TOBACCO_STREAK_VIRUS",
+  "crop": "cotton",
+  "display_name": "Tobacco streak virus disease",
+  "other_names": [
+    "Cotton necrosis disease"
+  ],
+  "scientific_name": "Tobacco streak virus (genus Ilarvirus)",
+  "category": "viral",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "Tobacco streak virus, carried by thrips",
+    "verification_status": "verified",
+    "sources": [
+      "SRC_CICR",
+      "SRC_T_TSV"
+    ]
+  },
+  "affected_parts": [
+    "leaf",
+    "petiole",
+    "square",
+    "whole_plant"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Yellow spots that turn into purple-brown dead spots or rings, some with yellow halos",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR",
+            "SRC_T_TSV"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Dark streaks on leaf stalks",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR",
+            "SRC_T_TSV"
+          ]
+        }
+      ]
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "not_available",
+      "points": []
+    },
+    "whole_plant": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Squares dry up",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR",
+            "SRC_T_TSV"
+          ]
+        },
+        {
+          "text": "Badly affected plants are stunted",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Yellow spots on young leaves at 30 to 45 days",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Dead veins, dry squares and stunting",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Survives in weeds, mainly Parthenium",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Thrips move infected pollen onto the crop",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Many thrips and Parthenium near the field",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      },
+      {
+        "text": "Cool nights with high humidity and wet leaves",
+        "basis": "source",
+        "sources": [
+          "SRC_T_TSV"
+        ],
+        "review_note": "CICR stresses thrips and Parthenium; TNAU stresses humidity. An expert should decide.",
+        "review_reason": "conflicting_sources"
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Starts at 30 to 45 days, peaks mid to late September",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Remove Parthenium before it flowers",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Use border rows of pearl millet, maize or sorghum",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        },
+        {
+          "text": "Use blue sticky traps to watch thrips",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "biological": {
+      "status": "not_available",
+      "points": []
+    },
+    "organic": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "CICR describes neem sprays against thrips",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "chemical": {
+      "status": "pending_expert_review",
+      "options": [
+        {
+          "product": "Insecticides against thrips",
+          "use": "vector control only; nothing cures an infected plant",
+          "registration_status": "not_checked",
+          "show_to_farmer": false,
+          "sources": [],
+          "note": "Insecticide labels were not checked for this version"
+        }
+      ]
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "medium",
+    "verification_status": "pending_expert_review",
+    "points": [
+      {
+        "text": "Reported from South India, Marathwada and Vidarbha",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      },
+      {
+        "text": "CICR rates it moderate in the Central zone, which includes Gujarat, but names no Gujarat district",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      },
+      {
+        "text": "No Gujarat record was found",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "wider_area_only",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_CICR"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "COTTON_ALTERNARIA_LEAF_SPOT",
+      "how_to_tell": {
+        "text": "Alternaria spots start on old leaves; virus spots start on young leaves",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "laboratory_required",
+    "extra_checks": [
+      {
+        "text": "Look for dead spots on young leaves, dry squares and Parthenium near the field",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "LABORATORY_CONFIRMATION_REQUIRED",
+      "GEOGRAPHIC_APPLICABILITY_UNCERTAIN"
+    ]
+  },
+  "image_classification": {
+    "status": "not_supported",
+    "model_class": null,
+    "note": "No current model predicts this disease."
+  },
+  "backend_disease_key": null,
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_CICR",
+    "SRC_T_TSV"
+  ],
+  "gaps": [
+    {
+      "topic": "gujarat_distribution",
+      "status": "NOT_VERIFIED",
+      "note": "CICR rates it for the whole Central zone and names no Gujarat district."
+    }
+  ],
+  "review_status": "EXPERT_REVIEW_REQUIRED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_CICR": "Pages 111-114; Page 74 (zone table)",
+    "SRC_T_TSV": "Symptom; Survival and mode of spread; Favourable conditions; Management"
+  }
+}

@@ -1,0 +1,3499 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Smart Crop Health AI Inference Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Get Health",
+        "operationId": "get_health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "summary": "Get Ready",
+        "operationId": "get_ready_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "summary": "Get Metrics",
+        "description": "Counters and timings of this process in the Prometheus text format.",
+        "operationId": "get_metrics_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/models": {
+      "get": {
+        "summary": "Get Models",
+        "operationId": "get_models_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelsListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict/cotton": {
+      "post": {
+        "summary": "Predict Cotton",
+        "operationId": "predict_cotton_predict_cotton_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_predict_cotton_predict_cotton_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict/groundnut": {
+      "post": {
+        "summary": "Predict Groundnut",
+        "operationId": "predict_groundnut_predict_groundnut_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_predict_groundnut_predict_groundnut_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/health": {
+      "get": {
+        "tags": [
+          "v2-reliability"
+        ],
+        "summary": "Get V2 Health",
+        "operationId": "get_v2_health_v2_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V2HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/predict/{crop}": {
+      "post": {
+        "tags": [
+          "v2-reliability"
+        ],
+        "summary": "Predict V2",
+        "operationId": "predict_v2_v2_predict__crop__post",
+        "parameters": [
+          {
+            "name": "crop",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Crop"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_predict_v2_v2_predict__crop__post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReliabilityV2Response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/knowledge": {
+      "get": {
+        "tags": [
+          "knowledge"
+        ],
+        "summary": "Overview",
+        "operationId": "overview_v1_knowledge_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Overview V1 Knowledge Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/knowledge/crops/{crop}/diseases": {
+      "get": {
+        "tags": [
+          "knowledge"
+        ],
+        "summary": "List Diseases",
+        "operationId": "list_diseases_v1_knowledge_crops__crop__diseases_get",
+        "parameters": [
+          {
+            "name": "crop",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Crop"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Diseases V1 Knowledge Crops  Crop  Diseases Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/knowledge/crops/{crop}/classes/{class_name}": {
+      "get": {
+        "tags": [
+          "knowledge"
+        ],
+        "summary": "Model Class",
+        "operationId": "model_class_v1_knowledge_crops__crop__classes__class_name__get",
+        "parameters": [
+          {
+            "name": "crop",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Crop"
+            }
+          },
+          {
+            "name": "class_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Class Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Model Class V1 Knowledge Crops  Crop  Classes  Class Name  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/knowledge/diseases/{disease_id}": {
+      "get": {
+        "tags": [
+          "knowledge"
+        ],
+        "summary": "Disease",
+        "operationId": "disease_v1_knowledge_diseases__disease_id__get",
+        "parameters": [
+          {
+            "name": "disease_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Disease Id"
+            }
+          },
+          {
+            "name": "confidence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Confidence of the photo result. Without it, no chemical is returned.",
+              "title": "Confidence"
+            },
+            "description": "Confidence of the photo result. Without it, no chemical is returned."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Disease V1 Knowledge Diseases  Disease Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/knowledge/diseases/{disease_id}/{section}": {
+      "get": {
+        "tags": [
+          "knowledge"
+        ],
+        "summary": "Disease Section",
+        "operationId": "disease_section_v1_knowledge_diseases__disease_id___section__get",
+        "parameters": [
+          {
+            "name": "disease_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Disease Id"
+            }
+          },
+          {
+            "name": "section",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "symptoms",
+                "prevention",
+                "treatment",
+                "sources",
+                "farmer"
+              ],
+              "type": "string",
+              "title": "Section"
+            }
+          },
+          {
+            "name": "confidence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Confidence of the photo result. Without it, no chemical is returned.",
+              "title": "Confidence"
+            },
+            "description": "Confidence of the photo result. Without it, no chemical is returned."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Disease Section V1 Knowledge Diseases  Disease Id   Section  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/recommendations": {
+      "post": {
+        "tags": [
+          "recommendations"
+        ],
+        "summary": "Create Recommendation",
+        "operationId": "create_recommendation_v1_recommendations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/environmental-assessments": {
+      "post": {
+        "tags": [
+          "environment"
+        ],
+        "summary": "Create Environmental Assessment",
+        "operationId": "create_environmental_assessment_v1_environmental_assessments_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnvironmentalAssessmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvironmentalAssessmentResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/disease-risk-assessments": {
+      "post": {
+        "tags": [
+          "disease risk"
+        ],
+        "summary": "Create Disease Risk Assessment",
+        "operationId": "create_disease_risk_assessment_v1_disease_risk_assessments_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiseaseRiskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiseaseRiskResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdviceWarning": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "AdviceWarning"
+      },
+      "Body_predict_cotton_predict_cotton_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_predict_cotton_predict_cotton_post"
+      },
+      "Body_predict_groundnut_predict_groundnut_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_predict_groundnut_predict_groundnut_post"
+      },
+      "Body_predict_v2_v2_predict__crop__post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_predict_v2_v2_predict__crop__post"
+      },
+      "ClaimEvidence": {
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "title": "Claim Id"
+          },
+          "knowledge_entry_id": {
+            "type": "string",
+            "title": "Knowledge Entry Id"
+          },
+          "strength": {
+            "type": "string",
+            "enum": [
+              "strong",
+              "supporting",
+              "indirect",
+              "conflicting",
+              "insufficient",
+              "unverified"
+            ],
+            "title": "Strength"
+          },
+          "geographic_applicability": {
+            "type": "string",
+            "enum": [
+              "GUJARAT",
+              "INDIA_INCLUDING_GUJARAT",
+              "INDIA_GUJARAT_UNCLEAR",
+              "INTERNATIONAL_ONLY",
+              "NOT_ESTABLISHED"
+            ],
+            "title": "Geographic Applicability"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceReference"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "claim_id",
+          "knowledge_entry_id",
+          "strength",
+          "geographic_applicability",
+          "sources"
+        ],
+        "title": "ClaimEvidence"
+      },
+      "CoarseLocation": {
+        "properties": {
+          "state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^\\p{L}[\\p{L}\\p{M} .'()&-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "district": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^\\p{L}[\\p{L}\\p{M} .'()&-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CoarseLocation",
+        "description": "State and district only. Exact coordinates are refused, because nothing here needs them."
+      },
+      "ConditionResult": {
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "enum": [
+              "air_temperature",
+              "relative_humidity",
+              "soil_moisture",
+              "soil_temperature",
+              "light_intensity",
+              "leaf_wetness"
+            ],
+            "title": "Parameter"
+          },
+          "measurement_type": {
+            "type": "string",
+            "title": "Measurement Type"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "documented_lowest": {
+            "type": "number",
+            "title": "Documented Lowest"
+          },
+          "documented_highest": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Documented Highest"
+          },
+          "lowest_included": {
+            "type": "boolean",
+            "title": "Lowest Included"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "INSIDE_DOCUMENTED_RANGE",
+              "OUTSIDE_DOCUMENTED_RANGE",
+              "NOT_COMPARED"
+            ],
+            "title": "Result"
+          },
+          "reading_indexes": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Reading Indexes",
+            "description": "The readings that were compared, as numbered in the message."
+          },
+          "observed_values": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Observed Values"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons",
+            "description": "Why nothing was compared."
+          },
+          "evidence_claim_id": {
+            "type": "string",
+            "title": "Evidence Claim Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "parameter",
+          "measurement_type",
+          "unit",
+          "documented_lowest",
+          "lowest_included",
+          "result",
+          "reading_indexes",
+          "observed_values",
+          "reasons",
+          "evidence_claim_id"
+        ],
+        "title": "ConditionResult"
+      },
+      "DiseaseAssessment": {
+        "properties": {
+          "disease_id": {
+            "type": "string",
+            "title": "Disease Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ASSESSMENT_AVAILABLE",
+              "REVIEW_REQUIRED",
+              "CONFLICTING_EVIDENCE",
+              "INSUFFICIENT_EVIDENCE",
+              "INSUFFICIENT_DATA",
+              "STALE_ENVIRONMENTAL_DATA",
+              "INVALID_ENVIRONMENTAL_DATA",
+              "GEOGRAPHIC_SCOPE_MISMATCH",
+              "UNSUPPORTED_DISEASE"
+            ],
+            "title": "Status"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Notice"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "evidence_class": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "USABLE_FOR_EXPERIMENTAL_RULE",
+                  "INSUFFICIENT_EVIDENCE",
+                  "CONFLICTING_EVIDENCE",
+                  "GEOGRAPHICALLY_LIMITED",
+                  "NOT_DISEASE_SPECIFIC",
+                  "UNVERIFIED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Class"
+          },
+          "environmental_match": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ALL_DOCUMENTED_CONDITIONS_PRESENT",
+                  "NOT_ALL_DOCUMENTED_CONDITIONS_PRESENT"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environmental Match",
+            "description": "Set only if the status is ASSESSMENT_AVAILABLE. Neither value is a risk level."
+          },
+          "rule_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Id"
+          },
+          "rule_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Version"
+          },
+          "conditions": {
+            "items": {
+              "$ref": "#/components/schemas/ConditionResult"
+            },
+            "type": "array",
+            "title": "Conditions",
+            "default": []
+          },
+          "open_conditions": {
+            "items": {
+              "$ref": "#/components/schemas/Notice"
+            },
+            "type": "array",
+            "title": "Open Conditions",
+            "description": "What the sources name but nobody can check with the readings.",
+            "default": []
+          },
+          "evidence_claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Claim Ids",
+            "default": []
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Ids",
+            "default": []
+          },
+          "geographic_scope": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "GUJARAT",
+                  "INDIA_INCLUDING_GUJARAT",
+                  "INDIA_GUJARAT_UNCLEAR",
+                  "INTERNATIONAL_ONLY",
+                  "NOT_ESTABLISHED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Geographic Scope"
+          },
+          "evidence_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "strong",
+                  "supporting",
+                  "indirect",
+                  "conflicting",
+                  "insufficient",
+                  "unverified"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Status"
+          },
+          "verification_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "NOT_EXPERT_APPROVED",
+                  "EXPERT_APPROVED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Status"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "disease_id",
+          "status",
+          "reasons",
+          "explanation"
+        ],
+        "title": "DiseaseAssessment"
+      },
+      "DiseasePredictionV2": {
+        "properties": {
+          "predicted_class": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Predicted Class"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "low_confidence": {
+            "type": "boolean",
+            "title": "Low Confidence"
+          },
+          "raw_confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Confidence"
+          },
+          "top_3": {
+            "items": {
+              "$ref": "#/components/schemas/TopPrediction"
+            },
+            "type": "array",
+            "title": "Top 3"
+          },
+          "confidence_note": {
+            "type": "string",
+            "title": "Confidence Note",
+            "default": "Calibrated model confidence (temperature-scaled); not disease severity or guaranteed correctness."
+          },
+          "diagnosis_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diagnosis Status",
+            "description": "EXPERT_VERIFICATION_REQUIRED when the predicted label must not be shown as a diagnosis."
+          },
+          "advisory_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Advisory Message",
+            "description": "Safe text to show in place of the disease name."
+          }
+        },
+        "type": "object",
+        "required": [
+          "predicted_class",
+          "confidence",
+          "low_confidence",
+          "top_3"
+        ],
+        "title": "DiseasePredictionV2"
+      },
+      "DiseaseRiskRequest": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Schema Version"
+          },
+          "environmental_message": {
+            "$ref": "#/components/schemas/EnvironmentalAssessmentRequest",
+            "description": "The same message as for POST /v1/environmental-assessments. It holds the crop, the state and the readings."
+          },
+          "environmental_assessment_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environmental Assessment Id",
+            "description": "If given, it must be the id that the message has right now. Otherwise 409."
+          },
+          "disease_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+                },
+                "type": "array",
+                "maxItems": 40,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disease Ids",
+            "description": "Knowledge base ids. Without it, every disease of the crop that has a rule. Naming a disease never means that it is present."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "schema_version",
+          "environmental_message"
+        ],
+        "title": "DiseaseRiskRequest",
+        "description": "Send the sensor message itself, not a finished environmental assessment: the service checks the readings again.\n\nSo nobody can hand in a reading that is marked as valid but is not, and an old result cannot pass as a current one."
+      },
+      "DiseaseRiskResponse": {
+        "properties": {
+          "assessment_id": {
+            "type": "string",
+            "title": "Assessment Id",
+            "description": "The same input, result and versions always give the same id."
+          },
+          "schema_version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Schema Version",
+            "default": "1.0"
+          },
+          "environmental_assessment_id": {
+            "type": "string",
+            "title": "Environmental Assessment Id"
+          },
+          "device_id": {
+            "type": "string",
+            "title": "Device Id"
+          },
+          "farm_id": {
+            "type": "string",
+            "title": "Farm Id"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "cotton",
+              "groundnut"
+            ],
+            "title": "Crop"
+          },
+          "crop_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crop Stage"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CoarseLocation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "data_origin": {
+            "type": "string",
+            "enum": [
+              "SENSOR",
+              "SIMULATED",
+              "MANUAL"
+            ],
+            "title": "Data Origin"
+          },
+          "assessment_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Assessment Timestamp"
+          },
+          "assessment_status": {
+            "type": "string",
+            "enum": [
+              "ASSESSMENT_AVAILABLE",
+              "REVIEW_REQUIRED",
+              "CONFLICTING_EVIDENCE",
+              "INSUFFICIENT_EVIDENCE",
+              "INSUFFICIENT_DATA",
+              "STALE_ENVIRONMENTAL_DATA",
+              "INVALID_ENVIRONMENTAL_DATA",
+              "GEOGRAPHIC_SCOPE_MISMATCH",
+              "UNSUPPORTED_DISEASE"
+            ],
+            "title": "Assessment Status",
+            "description": "The status of the disease for which the assessment got furthest."
+          },
+          "risk_category": {
+            "type": "string",
+            "const": "NOT_AVAILABLE",
+            "title": "Risk Category",
+            "default": "NOT_AVAILABLE"
+          },
+          "diagnosis_confirmed": {
+            "type": "boolean",
+            "const": false,
+            "title": "Diagnosis Confirmed",
+            "default": false
+          },
+          "statement": {
+            "type": "string",
+            "title": "Statement"
+          },
+          "data_quality_status": {
+            "type": "string",
+            "enum": [
+              "COMPLETE",
+              "PARTIAL",
+              "NOT_USABLE"
+            ],
+            "title": "Data Quality Status"
+          },
+          "missing_parameters": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "air_temperature",
+                "relative_humidity",
+                "soil_moisture",
+                "soil_temperature",
+                "light_intensity",
+                "leaf_wetness"
+              ]
+            },
+            "type": "array",
+            "title": "Missing Parameters"
+          },
+          "stale_parameters": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "air_temperature",
+                "relative_humidity",
+                "soil_moisture",
+                "soil_temperature",
+                "light_intensity",
+                "leaf_wetness"
+              ]
+            },
+            "type": "array",
+            "title": "Stale Parameters"
+          },
+          "suspicious_parameters": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "air_temperature",
+                "relative_humidity",
+                "soil_moisture",
+                "soil_temperature",
+                "light_intensity",
+                "leaf_wetness"
+              ]
+            },
+            "type": "array",
+            "title": "Suspicious Parameters"
+          },
+          "invalid_parameters": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "air_temperature",
+                "relative_humidity",
+                "soil_moisture",
+                "soil_temperature",
+                "light_intensity",
+                "leaf_wetness"
+              ]
+            },
+            "type": "array",
+            "title": "Invalid Parameters"
+          },
+          "uncalibrated_parameters": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "air_temperature",
+                "relative_humidity",
+                "soil_moisture",
+                "soil_temperature",
+                "light_intensity",
+                "leaf_wetness"
+              ]
+            },
+            "type": "array",
+            "title": "Uncalibrated Parameters"
+          },
+          "diseases": {
+            "items": {
+              "$ref": "#/components/schemas/DiseaseAssessment"
+            },
+            "type": "array",
+            "title": "Diseases"
+          },
+          "diseases_without_rule": {
+            "items": {
+              "$ref": "#/components/schemas/DiseaseWithoutRule"
+            },
+            "type": "array",
+            "title": "Diseases Without Rule"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/ClaimEvidence"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/Notice"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "approved_for_farmer_display": {
+            "type": "boolean",
+            "const": false,
+            "title": "Approved For Farmer Display",
+            "default": false
+          },
+          "knowledge_base_version": {
+            "type": "string",
+            "title": "Knowledge Base Version"
+          },
+          "environmental_engine_version": {
+            "type": "string",
+            "title": "Environmental Engine Version"
+          },
+          "rule_registry_version": {
+            "type": "string",
+            "title": "Rule Registry Version"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "assessment_id",
+          "environmental_assessment_id",
+          "device_id",
+          "farm_id",
+          "crop",
+          "data_origin",
+          "assessment_timestamp",
+          "assessment_status",
+          "statement",
+          "data_quality_status",
+          "missing_parameters",
+          "stale_parameters",
+          "suspicious_parameters",
+          "invalid_parameters",
+          "uncalibrated_parameters",
+          "diseases",
+          "diseases_without_rule",
+          "evidence",
+          "warnings",
+          "limitations",
+          "knowledge_base_version",
+          "environmental_engine_version",
+          "rule_registry_version",
+          "engine_version"
+        ],
+        "title": "DiseaseRiskResponse"
+      },
+      "DiseaseWithoutRule": {
+        "properties": {
+          "disease_id": {
+            "type": "string",
+            "title": "Disease Id"
+          },
+          "evidence_class": {
+            "type": "string",
+            "enum": [
+              "USABLE_FOR_EXPERIMENTAL_RULE",
+              "INSUFFICIENT_EVIDENCE",
+              "CONFLICTING_EVIDENCE",
+              "GEOGRAPHICALLY_LIMITED",
+              "NOT_DISEASE_SPECIFIC",
+              "UNVERIFIED"
+            ],
+            "title": "Evidence Class"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "disease_id",
+          "evidence_class",
+          "reason"
+        ],
+        "title": "DiseaseWithoutRule"
+      },
+      "EnvironmentalAssessmentRequest": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Schema Version"
+          },
+          "device_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$",
+            "title": "Device Id"
+          },
+          "farm_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$",
+            "title": "Farm Id"
+          },
+          "field_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field Id"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "cotton",
+              "groundnut"
+            ],
+            "title": "Crop"
+          },
+          "crop_stage": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,39}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crop Stage",
+            "description": "Recorded only. No rule uses it yet."
+          },
+          "data_origin": {
+            "type": "string",
+            "enum": [
+              "SENSOR",
+              "SIMULATED",
+              "MANUAL"
+            ],
+            "title": "Data Origin",
+            "description": "Required, so that simulated values can never pass as real ones."
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp",
+            "description": "When the device made this message."
+          },
+          "received_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received At",
+            "description": "When the platform received it."
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CoarseLocation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "readings": {
+            "items": {
+              "$ref": "#/components/schemas/SensorReading"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Readings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "schema_version",
+          "device_id",
+          "farm_id",
+          "crop",
+          "data_origin",
+          "timestamp",
+          "readings"
+        ],
+        "title": "EnvironmentalAssessmentRequest"
+      },
+      "EnvironmentalAssessmentResponse": {
+        "properties": {
+          "assessment_id": {
+            "type": "string",
+            "title": "Assessment Id",
+            "description": "The same input, result and versions always give the same id."
+          },
+          "schema_version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Schema Version",
+            "default": "1.0"
+          },
+          "device_id": {
+            "type": "string",
+            "title": "Device Id"
+          },
+          "farm_id": {
+            "type": "string",
+            "title": "Farm Id"
+          },
+          "field_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field Id"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "cotton",
+              "groundnut"
+            ],
+            "title": "Crop"
+          },
+          "crop_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crop Stage"
+          },
+          "data_origin": {
+            "type": "string",
+            "enum": [
+              "SENSOR",
+              "SIMULATED",
+              "MANUAL"
+            ],
+            "title": "Data Origin"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CoarseLocation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "message_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Message Timestamp"
+          },
+          "received_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received At"
+          },
+          "assessment_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Assessment Timestamp"
+          },
+          "data_quality_status": {
+            "type": "string",
+            "enum": [
+              "COMPLETE",
+              "PARTIAL",
+              "NOT_USABLE"
+            ],
+            "title": "Data Quality Status",
+            "description": "COMPLETE: every current reading of all six parameters is valid. NOT_USABLE: no valid reading at all."
+          },
+          "interpretation_possible": {
+            "type": "boolean",
+            "title": "Interpretation Possible",
+            "description": "True if at least one value could be described."
+          },
+          "interpretation_blockers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation Blockers"
+          },
+          "sensor_readings": {
+            "items": {
+              "$ref": "#/components/schemas/ReadingRecord"
+            },
+            "type": "array",
+            "title": "Sensor Readings"
+          },
+          "sensor_quality": {
+            "items": {
+              "$ref": "#/components/schemas/ReadingQuality"
+            },
+            "type": "array",
+            "title": "Sensor Quality"
+          },
+          "missing_parameters": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "air_temperature",
+                "relative_humidity",
+                "soil_moisture",
+                "soil_temperature",
+                "light_intensity",
+                "leaf_wetness"
+              ]
+            },
+            "type": "array",
+            "title": "Missing Parameters"
+          },
+          "stale_parameters": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "air_temperature",
+                "relative_humidity",
+                "soil_moisture",
+                "soil_temperature",
+                "light_intensity",
+                "leaf_wetness"
+              ]
+            },
+            "type": "array",
+            "title": "Stale Parameters"
+          },
+          "suspicious_parameters": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "air_temperature",
+                "relative_humidity",
+                "soil_moisture",
+                "soil_temperature",
+                "light_intensity",
+                "leaf_wetness"
+              ]
+            },
+            "type": "array",
+            "title": "Suspicious Parameters"
+          },
+          "invalid_parameters": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "air_temperature",
+                "relative_humidity",
+                "soil_moisture",
+                "soil_temperature",
+                "light_intensity",
+                "leaf_wetness"
+              ]
+            },
+            "type": "array",
+            "title": "Invalid Parameters"
+          },
+          "uncalibrated_parameters": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "air_temperature",
+                "relative_humidity",
+                "soil_moisture",
+                "soil_temperature",
+                "light_intensity",
+                "leaf_wetness"
+              ]
+            },
+            "type": "array",
+            "title": "Uncalibrated Parameters"
+          },
+          "unsupported_parameters": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unsupported Parameters"
+          },
+          "environmental_interpretation": {
+            "items": {
+              "$ref": "#/components/schemas/Interpretation"
+            },
+            "type": "array",
+            "title": "Environmental Interpretation"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/ClaimEvidence"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/Notice"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "approved_for_farmer_display": {
+            "type": "boolean",
+            "const": false,
+            "title": "Approved For Farmer Display",
+            "default": false
+          },
+          "knowledge_base_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Knowledge Base Version"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "assessment_id",
+          "device_id",
+          "farm_id",
+          "crop",
+          "data_origin",
+          "message_timestamp",
+          "assessment_timestamp",
+          "data_quality_status",
+          "interpretation_possible",
+          "interpretation_blockers",
+          "sensor_readings",
+          "sensor_quality",
+          "missing_parameters",
+          "stale_parameters",
+          "suspicious_parameters",
+          "invalid_parameters",
+          "uncalibrated_parameters",
+          "unsupported_parameters",
+          "environmental_interpretation",
+          "evidence",
+          "warnings",
+          "limitations",
+          "engine_version"
+        ],
+        "title": "EnvironmentalAssessmentResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "models_loaded": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Models Loaded"
+          },
+          "available_crops": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Available Crops"
+          },
+          "device": {
+            "type": "string",
+            "title": "Device"
+          },
+          "v2_pipeline_ready": {
+            "type": "boolean",
+            "title": "V2 Pipeline Ready",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "models_loaded",
+          "available_crops",
+          "device"
+        ],
+        "title": "HealthResponse"
+      },
+      "Interpretation": {
+        "properties": {
+          "parameters": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "air_temperature",
+                "relative_humidity",
+                "soil_moisture",
+                "soil_temperature",
+                "light_intensity",
+                "leaf_wetness"
+              ]
+            },
+            "type": "array",
+            "title": "Parameters"
+          },
+          "sensor_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sensor Id"
+          },
+          "observed_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Value"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "cotton",
+              "groundnut"
+            ],
+            "title": "Crop"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "DESCRIBED",
+              "INSUFFICIENT_EVIDENCE",
+              "NOT_ASSESSED"
+            ],
+            "title": "Status"
+          },
+          "condition": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition",
+            "description": "Set only if the status is DESCRIBED."
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons",
+            "description": "Why nothing was described. Empty if the status is DESCRIBED."
+          },
+          "rule_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Id"
+          },
+          "evidence_claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Claim Ids",
+            "default": []
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Ids",
+            "default": []
+          },
+          "geographic_scope": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "GUJARAT",
+                  "INDIA_INCLUDING_GUJARAT",
+                  "INDIA_GUJARAT_UNCLEAR",
+                  "INTERNATIONAL_ONLY",
+                  "NOT_ESTABLISHED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Geographic Scope"
+          },
+          "evidence_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "strong",
+                  "supporting",
+                  "indirect",
+                  "conflicting",
+                  "insufficient",
+                  "unverified"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Status"
+          },
+          "verification_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "NOT_EXPERT_APPROVED"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Status"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "parameters",
+          "crop",
+          "status",
+          "interpretation",
+          "reasons"
+        ],
+        "title": "Interpretation"
+      },
+      "ModelInfo": {
+        "properties": {
+          "crop": {
+            "type": "string",
+            "title": "Crop"
+          },
+          "architecture": {
+            "type": "string",
+            "title": "Architecture"
+          },
+          "num_classes": {
+            "type": "integer",
+            "title": "Num Classes"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "model_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Name"
+          },
+          "class_names": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Names"
+          },
+          "temperature": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature"
+          },
+          "low_confidence_threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low Confidence Threshold"
+          },
+          "checkpoint_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Sha256"
+          }
+        },
+        "type": "object",
+        "required": [
+          "crop",
+          "architecture",
+          "num_classes",
+          "model_version",
+          "ready"
+        ],
+        "title": "ModelInfo"
+      },
+      "ModelsListResponse": {
+        "properties": {
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelInfo"
+            },
+            "type": "array",
+            "title": "Models"
+          }
+        },
+        "type": "object",
+        "required": [
+          "models"
+        ],
+        "title": "ModelsListResponse"
+      },
+      "Notice": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "Notice"
+      },
+      "OodMetricsV2": {
+        "properties": {
+          "energy_t": {
+            "type": "number",
+            "title": "Energy T"
+          },
+          "mahalanobis": {
+            "type": "number",
+            "title": "Mahalanobis"
+          },
+          "combined_score": {
+            "type": "number",
+            "title": "Combined Score"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          },
+          "rejected": {
+            "type": "boolean",
+            "title": "Rejected"
+          }
+        },
+        "type": "object",
+        "required": [
+          "energy_t",
+          "mahalanobis",
+          "combined_score",
+          "threshold",
+          "rejected"
+        ],
+        "title": "OodMetricsV2"
+      },
+      "PredictionResponse": {
+        "properties": {
+          "prediction_status": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "LOW_CONFIDENCE",
+              "AMBIGUOUS",
+              "REVIEW_REQUIRED",
+              "UNKNOWN"
+            ],
+            "title": "Prediction Status"
+          },
+          "decision_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Decision Reasons"
+          },
+          "confidence_margin": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence Margin",
+            "description": "Best minus second-best calibrated confidence."
+          },
+          "displayable_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Displayable Class",
+            "description": "The class when prediction_status is ACCEPTED, otherwise null."
+          },
+          "crop_identity_checked": {
+            "type": "boolean",
+            "const": false,
+            "title": "Crop Identity Checked",
+            "description": "Always false: the service has not verified that the photo shows the selected crop.",
+            "default": false
+          },
+          "prediction_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Prediction Id"
+          },
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "title": "Success",
+            "default": true
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "cotton",
+              "groundnut"
+            ],
+            "title": "Crop"
+          },
+          "predicted_class": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Predicted Class"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "low_confidence": {
+            "type": "boolean",
+            "title": "Low Confidence",
+            "description": "True when the confidence is below the limit, the photo has a quality warning or the label is unverified. Clients use it to withhold advice."
+          },
+          "confidence_note": {
+            "type": "string",
+            "title": "Confidence Note",
+            "default": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness."
+          },
+          "top_3": {
+            "items": {
+              "$ref": "#/components/schemas/TopPrediction"
+            },
+            "type": "array",
+            "title": "Top 3"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "inference_time_ms": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Inference Time Ms"
+          },
+          "raw_confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Confidence",
+            "description": "Top-1 softmax before temperature scaling."
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "quality_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Quality Warnings",
+            "description": "BLURRY, TOO_DARK or OVEREXPOSED. Any of them holds the label back. Only the centre of the photo is checked, so an empty list does not mean that the photo is good."
+          },
+          "requires_expert_review": {
+            "type": "boolean",
+            "title": "Requires Expert Review",
+            "description": "True when confidence is low, the photo has a quality warning or the label is unverified.",
+            "default": false
+          },
+          "diagnosis_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diagnosis Status",
+            "description": "EXPERT_VERIFICATION_REQUIRED when the predicted label must not be shown as a diagnosis."
+          },
+          "advisory_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Advisory Message",
+            "description": "Safe text to show in place of the disease name."
+          },
+          "do_not_rely_on_prediction": {
+            "type": "boolean",
+            "title": "Do Not Rely On Prediction",
+            "description": "True unless prediction_status is ACCEPTED. False does not mean that the result is correct or that the photo shows the selected crop.",
+            "readOnly": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "prediction_status",
+          "prediction_id",
+          "crop",
+          "predicted_class",
+          "confidence",
+          "low_confidence",
+          "top_3",
+          "model_name",
+          "inference_time_ms",
+          "do_not_rely_on_prediction"
+        ],
+        "title": "PredictionResponse"
+      },
+      "QualityFlagsV2": {
+        "properties": {
+          "laplacian_var": {
+            "type": "number",
+            "title": "Laplacian Var"
+          },
+          "mean_luma": {
+            "type": "number",
+            "title": "Mean Luma"
+          },
+          "blur_min": {
+            "type": "number",
+            "title": "Blur Min"
+          },
+          "luma_min": {
+            "type": "number",
+            "title": "Luma Min"
+          },
+          "luma_max": {
+            "type": "number",
+            "title": "Luma Max"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "laplacian_var",
+          "mean_luma",
+          "blur_min",
+          "luma_min",
+          "luma_max",
+          "passed"
+        ],
+        "title": "QualityFlagsV2"
+      },
+      "QualityMetadata": {
+        "properties": {
+          "error_flag": {
+            "type": "boolean",
+            "title": "Error Flag",
+            "description": "True if the sensor or the device reports a fault.",
+            "default": false
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]{1,32}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "QualityMetadata"
+      },
+      "ReadingIssue": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "VALID",
+                  "SUSPICIOUS",
+                  "INVALID",
+                  "MISSING",
+                  "STALE",
+                  "UNCALIBRATED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status",
+            "description": "The status this issue leads to. Null for a note that changes nothing."
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ReadingIssue"
+      },
+      "ReadingQuality": {
+        "properties": {
+          "reading_index": {
+            "type": "integer",
+            "title": "Reading Index"
+          },
+          "parameter": {
+            "type": "string",
+            "title": "Parameter"
+          },
+          "sensor_id": {
+            "type": "string",
+            "title": "Sensor Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "VALID",
+              "SUSPICIOUS",
+              "INVALID",
+              "MISSING",
+              "STALE",
+              "UNCALIBRATED"
+            ],
+            "title": "Status",
+            "description": "The most serious issue decides."
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/ReadingIssue"
+            },
+            "type": "array",
+            "title": "Issues"
+          },
+          "is_current": {
+            "type": "boolean",
+            "title": "Is Current",
+            "description": "True for the newest reading of this sensor and parameter."
+          },
+          "usable_for_interpretation": {
+            "type": "boolean",
+            "title": "Usable For Interpretation"
+          },
+          "seconds_since_measurement": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seconds Since Measurement"
+          },
+          "seconds_since_ingestion": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seconds Since Ingestion"
+          },
+          "reporting_delay_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reporting Delay Seconds"
+          },
+          "maximum_age_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maximum Age Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reading_index",
+          "parameter",
+          "sensor_id",
+          "status",
+          "issues",
+          "is_current",
+          "usable_for_interpretation"
+        ],
+        "title": "ReadingQuality"
+      },
+      "ReadingRecord": {
+        "properties": {
+          "reading_index": {
+            "type": "integer",
+            "title": "Reading Index",
+            "description": "Position in the request, from 0."
+          },
+          "parameter": {
+            "type": "string",
+            "title": "Parameter"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value",
+            "description": "Null if what was sent is not a finite number."
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "measurement_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measurement Type"
+          },
+          "sensor_id": {
+            "type": "string",
+            "title": "Sensor Id"
+          },
+          "sensor_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sensor Model"
+          },
+          "calibration_status": {
+            "type": "string",
+            "enum": [
+              "CALIBRATED",
+              "FACTORY_CALIBRATED",
+              "UNCALIBRATED",
+              "EXPIRED",
+              "UNKNOWN"
+            ],
+            "title": "Calibration Status"
+          },
+          "measured_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reading_index",
+          "parameter",
+          "sensor_id",
+          "calibration_status"
+        ],
+        "title": "ReadingRecord"
+      },
+      "RecommendationItem": {
+        "properties": {
+          "recommendation_type": {
+            "type": "string",
+            "enum": [
+              "MONITORING",
+              "CULTURAL_PRACTICE",
+              "FIELD_SANITATION",
+              "WATER_MANAGEMENT",
+              "BIOLOGICAL",
+              "NUTRITION",
+              "CHEMICAL"
+            ],
+            "title": "Recommendation Type"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action",
+            "description": "The exact text of the knowledge base claim."
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "evidence_claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Evidence Claim Ids"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Source Ids"
+          },
+          "geographic_applicability": {
+            "type": "string",
+            "enum": [
+              "GUJARAT",
+              "INDIA_INCLUDING_GUJARAT",
+              "INDIA_GUJARAT_UNCLEAR",
+              "INTERNATIONAL_ONLY",
+              "NOT_ESTABLISHED"
+            ],
+            "title": "Geographic Applicability"
+          },
+          "verification_status": {
+            "type": "string",
+            "const": "EXPERT_APPROVED",
+            "title": "Verification Status",
+            "default": "EXPERT_APPROVED"
+          },
+          "safety_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Safety Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recommendation_type",
+          "title",
+          "description",
+          "action",
+          "reason",
+          "evidence_claim_ids",
+          "source_ids",
+          "geographic_applicability",
+          "safety_notes"
+        ],
+        "title": "RecommendationItem"
+      },
+      "RecommendationRequest": {
+        "properties": {
+          "prediction_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Prediction Id"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "cotton",
+              "groundnut"
+            ],
+            "title": "Crop"
+          },
+          "prediction_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ACCEPTED",
+                  "LOW_CONFIDENCE",
+                  "AMBIGUOUS",
+                  "REVIEW_REQUIRED",
+                  "UNKNOWN"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prediction Status",
+            "description": "Required. Null, as V2 sends after an internal error, gives no recommendation."
+          },
+          "predicted_class": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9_]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Predicted Class",
+            "description": "The model class, such as bacterial_blight. Null for a rejected photo."
+          },
+          "gate_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ACCEPTED",
+                  "REJECTED_QUALITY",
+                  "REJECTED_LOW_GATE_MARGIN",
+                  "REJECTED_NON_PLANT",
+                  "REJECTED_UNSUPPORTED_CROP",
+                  "REJECTED_OOD",
+                  "INTERNAL_ERROR"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gate Status",
+            "description": "V2 only."
+          },
+          "low_confidence": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low Confidence",
+            "description": "If true, the result is treated as uncertain, whatever the status says."
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State",
+            "description": "Indian state of the farm. Only Gujarat is covered."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "prediction_id",
+          "crop",
+          "prediction_status"
+        ],
+        "title": "RecommendationRequest",
+        "description": "Copy the values from the prediction response. This service stores no predictions, so it cannot look one up."
+      },
+      "RecommendationResponse": {
+        "properties": {
+          "recommendation_id": {
+            "type": "string",
+            "title": "Recommendation Id",
+            "description": "The same input and versions always give the same id."
+          },
+          "prediction_id": {
+            "type": "string",
+            "title": "Prediction Id"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "cotton",
+              "groundnut"
+            ],
+            "title": "Crop"
+          },
+          "disease_or_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disease Or Class",
+            "description": "The model class that was sent. An identifier, not a diagnosis."
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name",
+            "description": "Set only when recommendations are available."
+          },
+          "diagnosis_confirmed": {
+            "type": "boolean",
+            "const": false,
+            "title": "Diagnosis Confirmed",
+            "default": false
+          },
+          "recommendation_status": {
+            "type": "string",
+            "enum": [
+              "AVAILABLE",
+              "NO_APPROVED_GUIDANCE",
+              "REVIEW_REQUIRED",
+              "NOT_ELIGIBLE"
+            ],
+            "title": "Recommendation Status"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons",
+            "description": "Codes for every check that held the advice back. Empty when available."
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "Safe text to show to a farmer as it is."
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/RecommendationItem"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/ClaimEvidence"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/AdviceWarning"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "requires_expert_review": {
+            "type": "boolean",
+            "title": "Requires Expert Review"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "knowledge_base_version": {
+            "type": "string",
+            "title": "Knowledge Base Version"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recommendation_id",
+          "prediction_id",
+          "crop",
+          "recommendation_status",
+          "reasons",
+          "message",
+          "recommendations",
+          "evidence",
+          "warnings",
+          "requires_expert_review",
+          "generated_at",
+          "knowledge_base_version",
+          "engine_version"
+        ],
+        "title": "RecommendationResponse"
+      },
+      "ReliabilityV2Response": {
+        "properties": {
+          "prediction_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ACCEPTED",
+                  "LOW_CONFIDENCE",
+                  "AMBIGUOUS",
+                  "REVIEW_REQUIRED",
+                  "UNKNOWN"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prediction Status",
+            "description": "Null only when gate_status is INTERNAL_ERROR."
+          },
+          "decision_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Decision Reasons"
+          },
+          "confidence_margin": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence Margin",
+            "description": "Best minus second-best calibrated confidence."
+          },
+          "displayable_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Displayable Class",
+            "description": "The class when prediction_status is ACCEPTED, otherwise null."
+          },
+          "crop_identity_checked": {
+            "type": "boolean",
+            "const": false,
+            "title": "Crop Identity Checked",
+            "description": "Always false: the service has not verified that the photo shows the selected crop.",
+            "default": false
+          },
+          "prediction_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Prediction Id"
+          },
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "cotton",
+              "groundnut"
+            ],
+            "title": "Crop"
+          },
+          "gate_status": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "REJECTED_QUALITY",
+              "REJECTED_LOW_GATE_MARGIN",
+              "REJECTED_NON_PLANT",
+              "REJECTED_UNSUPPORTED_CROP",
+              "REJECTED_OOD",
+              "INTERNAL_ERROR"
+            ],
+            "title": "Gate Status"
+          },
+          "low_confidence": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low Confidence",
+            "description": "Same value as disease_prediction.low_confidence, where V1 clients look for it."
+          },
+          "detected_crop": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detected Crop"
+          },
+          "gate_confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gate Confidence"
+          },
+          "gate_margin": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gate Margin"
+          },
+          "rejection_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejection Reason"
+          },
+          "quality_flags": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QualityFlagsV2"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "disease_prediction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiseasePredictionV2"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ood_metrics": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OodMetricsV2"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Model Versions"
+          },
+          "requires_expert_review": {
+            "type": "boolean",
+            "title": "Requires Expert Review"
+          },
+          "inference_time_ms": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Inference Time Ms"
+          },
+          "do_not_rely_on_prediction": {
+            "type": "boolean",
+            "title": "Do Not Rely On Prediction",
+            "description": "True unless prediction_status is ACCEPTED. False does not mean that the result is correct or that the photo shows the selected crop.",
+            "readOnly": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "prediction_id",
+          "success",
+          "crop",
+          "gate_status",
+          "model_versions",
+          "requires_expert_review",
+          "inference_time_ms",
+          "do_not_rely_on_prediction"
+        ],
+        "title": "ReliabilityV2Response"
+      },
+      "SensorReading": {
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,39}$",
+            "title": "Parameter",
+            "description": "One of the six names, such as soil_temperature."
+          },
+          "value": {
+            "title": "Value",
+            "description": "A number. Null means that the sensor gave no value."
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9%/_.°µ^-]{1,24}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "measurement_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]{0,39}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measurement Type"
+          },
+          "sensor_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$",
+            "title": "Sensor Id"
+          },
+          "sensor_model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._/+-]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sensor Model"
+          },
+          "calibration_status": {
+            "type": "string",
+            "enum": [
+              "CALIBRATED",
+              "FACTORY_CALIBRATED",
+              "UNCALIBRATED",
+              "EXPIRED",
+              "UNKNOWN"
+            ],
+            "title": "Calibration Status",
+            "default": "UNKNOWN"
+          },
+          "quality": {
+            "$ref": "#/components/schemas/QualityMetadata"
+          },
+          "measured_at": {
+            "title": "Measured At",
+            "description": "ISO 8601 with a time zone. Without it the time of the message is used, with a note."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "parameter",
+          "sensor_id"
+        ],
+        "title": "SensorReading"
+      },
+      "SourceReference": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          },
+          "publisher": {
+            "type": "string",
+            "title": "Publisher"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source_id",
+          "publisher",
+          "url"
+        ],
+        "title": "SourceReference"
+      },
+      "TopPrediction": {
+        "properties": {
+          "class": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Class"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "class",
+          "confidence"
+        ],
+        "title": "TopPrediction"
+      },
+      "V2HealthResponse": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "device": {
+            "type": "string",
+            "title": "Device"
+          },
+          "model_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Model Versions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "enabled",
+          "ready",
+          "device",
+          "model_versions"
+        ],
+        "title": "V2HealthResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

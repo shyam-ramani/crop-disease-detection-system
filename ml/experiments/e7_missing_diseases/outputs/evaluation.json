@@ -1,0 +1,227 @@
+{
+  "model_id": "groundnut-webblotch-e7-exp-0.1.0",
+  "classes": [
+    "early_leaf_spot",
+    "healthy",
+    "late_leaf_spot",
+    "rust",
+    "web_blotch"
+  ],
+  "holdout": {
+    "images": 115,
+    "macro_f1": 0.8278,
+    "balanced_accuracy": 0.8314,
+    "accuracy": 0.8435,
+    "per_class": {
+      "early_leaf_spot": {
+        "precision": 0.6522,
+        "recall": 0.625,
+        "f1": 0.6383,
+        "images": 24
+      },
+      "healthy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "images": 33
+      },
+      "late_leaf_spot": {
+        "precision": 0.75,
+        "recall": 0.7059,
+        "f1": 0.7273,
+        "images": 17
+      },
+      "rust": {
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1": 0.9474,
+        "images": 18
+      },
+      "web_blotch": {
+        "precision": 0.8261,
+        "recall": 0.8261,
+        "f1": 0.8261,
+        "images": 23
+      }
+    },
+    "confusion_matrix": [
+      [
+        15,
+        0,
+        4,
+        2,
+        3
+      ],
+      [
+        0,
+        33,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        12,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        18,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        19
+      ]
+    ],
+    "macro_f1_95ci": [
+      0.7451,
+      0.8871
+    ],
+    "after_abstention": {
+      "answered": 95,
+      "answered_fraction": 0.8261,
+      "accuracy_when_answered": 0.9053
+    },
+    "ece_10_bins": 0.0692
+  },
+  "baseline_linear_probe_holdout": {
+    "images": 115,
+    "macro_f1": 0.8447,
+    "balanced_accuracy": 0.8416,
+    "accuracy": 0.8609,
+    "per_class": {
+      "early_leaf_spot": {
+        "precision": 0.6667,
+        "recall": 0.75,
+        "f1": 0.7059,
+        "images": 24
+      },
+      "healthy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "images": 33
+      },
+      "late_leaf_spot": {
+        "precision": 0.7692,
+        "recall": 0.5882,
+        "f1": 0.6667,
+        "images": 17
+      },
+      "rust": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "images": 18
+      },
+      "web_blotch": {
+        "precision": 0.8333,
+        "recall": 0.8696,
+        "f1": 0.8511,
+        "images": 23
+      }
+    },
+    "confusion_matrix": [
+      [
+        18,
+        0,
+        3,
+        0,
+        3
+      ],
+      [
+        0,
+        33,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        10,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        18,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        20
+      ]
+    ],
+    "macro_f1_95ci": [
+      0.7669,
+      0.9075
+    ]
+  },
+  "indian_external_test": {
+    "images": 518,
+    "macro_f1_shared_classes": 0.4327,
+    "recall": {
+      "early_leaf_spot": 0.2652,
+      "healthy": 0.7435,
+      "late_leaf_spot": 0.3077,
+      "rust": 0.2692
+    },
+    "called_web_blotch": 72,
+    "called_web_blotch_after_abstention": 0,
+    "answered_fraction": 0.0
+  },
+  "unseen_inputs_without_crop_gate": {
+    "rosette_kenya_not_trained": {
+      "images": 41,
+      "wrongly_given_a_name": 14,
+      "statuses": {
+        "HEALTHY": 5,
+        "LOW_CONFIDENCE": 9,
+        "UNKNOWN_CONDITION": 18,
+        "RECOGNISED_DISEASE": 9
+      }
+    },
+    "indian_groundnut_other_classes": {
+      "images": 100,
+      "wrongly_given_a_name": 0,
+      "statuses": {
+        "UNKNOWN_CONDITION": 100
+      }
+    },
+    "other_crops": {
+      "images": 100,
+      "wrongly_given_a_name": 0,
+      "statuses": {
+        "UNKNOWN_CONDITION": 100
+      }
+    }
+  },
+  "latency_forward_pass_only": {
+    "cpu": {
+      "median_ms": 52.1,
+      "p95_ms": 73.3
+    },
+    "cpu_threads": 6,
+    "gpu": {
+      "median_ms": 18.2,
+      "p95_ms": 25.0,
+      "name": "NVIDIA GeForce GTX 1650"
+    }
+  },
+  "checkpoint_bytes": 16360110,
+  "novelty_max_distance": 0.2212
+}

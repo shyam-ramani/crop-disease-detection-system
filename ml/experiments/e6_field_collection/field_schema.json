@@ -1,0 +1,694 @@
+{
+ "schema_version": "1.2.0",
+ "special_labels": [
+  "healthy",
+  "mixed",
+  "other",
+  "unknown_unresolved",
+  "unusable_photo"
+ ],
+ "collector_only_labels": [
+  "unknown"
+ ],
+ "lab_required": [
+  "COTTON_LEAF_CURL_DISEASE",
+  "COTTON_TOBACCO_STREAK_VIRUS",
+  "COTTON_BOLL_ROT_FUNGAL",
+  "GROUNDNUT_ROSETTE",
+  "GROUNDNUT_BUD_NECROSIS",
+  "GROUNDNUT_STEM_NECROSIS",
+  "GROUNDNUT_PEANUT_CLUMP",
+  "GROUNDNUT_PEANUT_MOTTLE",
+  "GROUNDNUT_AFLATOXIN_RISK",
+  "GROUNDNUT_WEB_BLOTCH"
+ ],
+ "tables": {
+  "farm_registry": {
+   "farm_id": {
+    "required": true,
+    "pattern": "FARM_GJ_\\d{3,}",
+    "about": "Farm code"
+   },
+   "anonymized_farm_code": {},
+   "district": {
+    "required": true,
+    "about": "District"
+   },
+   "taluka": {
+    "required": true,
+    "about": "Taluka"
+   },
+   "village_code": {
+    "required": true,
+    "pattern": "VIL_\\d{3,}",
+    "about": "Code, never the village name"
+   },
+   "crop_types": {
+    "required": true,
+    "about": "Crops on the farm, separated by ;"
+   },
+   "collection_consent_status": {
+    "required": true,
+    "values": [
+     "verified",
+     "pending",
+     "declined",
+     "withdrawn"
+    ],
+    "about": "Consent for the farm"
+   },
+   "collection_start_date": {
+    "required": true,
+    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+    "about": "First visit"
+   },
+   "collection_end_date": {
+    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+    "about": "Last visit"
+   },
+   "collector_id": {
+    "required": true,
+    "pattern": "COL_\\d{2,}",
+    "about": "Who recorded consent"
+   },
+   "farm_group_id": {
+    "required": true,
+    "pattern": "FGRP_GJ_\\d{3,}",
+    "about": "Same code for farms with one owner, or that share seed or a boundary"
+   },
+   "notes": {
+    "about": "No personal details"
+   },
+   "consent_record_id": {
+    "required": true,
+    "pattern": "CONSENT_GJ_\\d{3,}",
+    "about": "Number written on the signed paper form"
+   },
+   "consent_form_version": {
+    "required": true,
+    "about": "Version printed on the form"
+   },
+   "consent_date": {
+    "required": true,
+    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+    "about": "Day the form was signed"
+   },
+   "image_permission": {
+    "required": true,
+    "values": [
+     "testing_only",
+     "training",
+     "training_and_sharing"
+    ],
+    "about": "The most the farmer allowed for research, training and sharing. It does not cover commercial use"
+   },
+   "withdrawal_date": {
+    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+    "about": "Day consent was withdrawn, if ever"
+   },
+   "commercial_use": {
+    "required": true,
+    "values": [
+     "none",
+     "product_development",
+     "commercial_deployment"
+    ],
+    "about": "The furthest commercial step the farmer ticked. It is a permission, not a decision to sell"
+   }
+  },
+  "collector_registry": {
+   "collector_id": {
+    "required": true,
+    "pattern": "COL_\\d{2,}",
+    "about": "Collector code"
+   },
+   "agreement_status": {
+    "required": true,
+    "values": [
+     "signed",
+     "pending"
+    ],
+    "about": "Photographer's agreement"
+   },
+   "agreement_date": {
+    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+    "about": "Day it was signed"
+   },
+   "trained_on": {
+    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+    "about": "Day the collector finished the practice session"
+   },
+   "notes": {
+    "about": "No personal details"
+   }
+  },
+  "expert_registry": {
+   "expert_id": {
+    "required": true,
+    "pattern": "EXP_REV_\\d{2,}",
+    "about": "Expert code. The name stays in the offline file"
+   },
+   "qualification": {
+    "required": true,
+    "about": "Highest relevant degree"
+   },
+   "field": {
+    "required": true,
+    "values": [
+     "plant_pathology",
+     "virology",
+     "nematology",
+     "entomology",
+     "agronomy",
+     "soil_science",
+     "extension"
+    ],
+    "about": "Main field"
+   },
+   "institution_type": {
+    "required": true,
+    "values": [
+     "agricultural_university",
+     "icar_institute",
+     "kvk",
+     "state_department",
+     "diagnostic_laboratory",
+     "other"
+    ],
+    "about": "Type of employer"
+   },
+   "crops": {
+    "required": true,
+    "about": "cotton, groundnut, or both separated by ;"
+   },
+   "credentials_status": {
+    "required": true,
+    "values": [
+     "pending",
+     "verified",
+     "declined"
+    ],
+    "about": "Whether the project lead checked the credentials"
+   },
+   "credentials_checked_on": {
+    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+    "about": "Day of that check"
+   },
+   "conflict_of_interest": {
+    "required": true,
+    "about": "none, or a short description such as pesticide company work"
+   },
+   "notes": {
+    "about": "No personal details"
+   }
+  },
+  "image_metadata": {
+   "image_id": {
+    "required": true,
+    "pattern": "IMG_GJ_\\d{4,}",
+    "about": "Unique photo code"
+   },
+   "farm_id": {
+    "required": true,
+    "pattern": "FARM_GJ_\\d{3,}",
+    "about": "Farm code from the farm table"
+   },
+   "anonymized_farm_code": {
+    "about": "Optional second farm code from the first kit"
+   },
+   "image_relative_path": {
+    "required": true,
+    "pattern": "raw/FARM_GJ_\\d{3,}/[A-Za-z0-9_.-]+",
+    "about": "File location under the dataset folder"
+   },
+   "crop_type": {
+    "required": true,
+    "values": [
+     "cotton",
+     "groundnut",
+     "wheat",
+     "chilli",
+     "other",
+     "unknown"
+    ],
+    "about": "Crop in the photo"
+   },
+   "plant_part": {
+    "required": true,
+    "values": [
+     "leaf",
+     "whole_plant",
+     "soil_background",
+     "non_plant_object",
+     "stem_boll_pod",
+     "other"
+    ],
+    "about": "What the photo shows"
+   },
+   "suspected_condition": {
+    "required": true,
+    "label": true,
+    "about": "The collector's guess. Never used for training"
+   },
+   "expert_confirmed_label": {
+    "label": true,
+    "about": "Final expert label"
+   },
+   "expert_review_status": {
+    "required": true,
+    "values": [
+     "pending",
+     "confirmed",
+     "rejected",
+     "disagreement"
+    ],
+    "about": "Label review state"
+   },
+   "disease_known_status": {
+    "required": true,
+    "values": [
+     "known",
+     "suspected_unknown",
+     "confirmed_unknown",
+     "healthy",
+     "unverified"
+    ],
+    "about": "Whether the problem is recognised"
+   },
+   "collection_date": {
+    "required": true,
+    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+    "about": "Day the photo was taken"
+   },
+   "growth_stage": {
+    "required": true,
+    "by_crop": {
+     "cotton": [
+      "seedling",
+      "squaring",
+      "flowering",
+      "boll_development",
+      "boll_opening",
+      "unknown"
+     ],
+     "groundnut": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "pegging",
+      "pod_development",
+      "maturity",
+      "unknown"
+     ]
+    },
+    "about": "Crop stage"
+   },
+   "lighting_condition": {
+    "values": [
+     "bright_sunlight",
+     "cloudy",
+     "shade",
+     "backlit",
+     "uneven_lighting",
+     "low_light",
+     "overexposed",
+     "indoor"
+    ]
+   },
+   "background_type": {
+    "values": [
+     "dark_soil",
+     "light_soil",
+     "red_soil",
+     "sandy_soil",
+     "wet_soil",
+     "dry_soil",
+     "green_vegetation",
+     "mixed_vegetation",
+     "farm_equipment",
+     "human_hands",
+     "agricultural_structure",
+     "sky",
+     "other"
+    ]
+   },
+   "camera_type": {
+    "required": true,
+    "about": "Phone or camera model"
+   },
+   "capture_distance": {
+    "values": [
+     "close_up",
+     "medium",
+     "wide"
+    ]
+   },
+   "capture_angle": {
+    "values": [
+     "top_down",
+     "angled",
+     "side"
+    ]
+   },
+   "image_quality_status": {
+    "about": "Person's decision after looking at a flagged photo",
+    "values": [
+     "not_reviewed",
+     "usable",
+     "rejected"
+    ]
+   },
+   "blur_status": {
+    "about": "Optional note from the quality check"
+   },
+   "exposure_status": {
+    "about": "Optional note from the quality check"
+   },
+   "consent_status": {
+    "required": true,
+    "values": [
+     "verified",
+     "pending",
+     "missing",
+     "withdrawn"
+    ],
+    "about": "Consent for this photo"
+   },
+   "collector_id": {
+    "required": true,
+    "pattern": "COL_\\d{2,}",
+    "about": "Collector code from the collector table"
+   },
+   "original_sha256": {
+    "required": true,
+    "pattern": "[0-9a-f]{64}",
+    "about": "Fingerprint of the original file, taken on the day of transfer"
+   },
+   "duplicate_group_id": {
+    "about": "Optional group code for copies"
+   },
+   "dataset_partition": {
+    "required": true,
+    "values": [
+     "unassigned",
+     "train",
+     "validation",
+     "test",
+     "field_holdout"
+    ],
+    "about": "Group for training or testing, decided by farm"
+   },
+   "notes": {
+    "about": "No personal details"
+   },
+   "plant_id": {
+    "required": true,
+    "pattern": "FARM_GJ_\\d{3,}_P\\d{3,}",
+    "about": "One code per plant, on every visit"
+   },
+   "visit_id": {
+    "required": true,
+    "pattern": "FARM_GJ_\\d{3,}_V\\d+",
+    "about": "Farm visit"
+   },
+   "photo_view": {
+    "required": true,
+    "values": [
+     "leaf_upper",
+     "leaf_lower",
+     "symptom_close_up",
+     "whole_plant",
+     "other_part"
+    ],
+    "about": "View of the plant"
+   },
+   "variety": {
+    "required": true,
+    "about": "As the farmer names it, or unknown"
+   },
+   "days_after_sowing": {
+    "required": true,
+    "pattern": "\\d{1,3}|unknown",
+    "about": "Number, or unknown"
+   },
+   "severity": {
+    "required": true,
+    "values": [
+     "none",
+     "mild",
+     "moderate",
+     "severe",
+     "unknown"
+    ],
+    "about": "See the severity table in the guide"
+   },
+   "recent_sprays": {
+    "required": true,
+    "about": "Product and date, none or unknown"
+   },
+   "image_permission": {
+    "required": true,
+    "values": [
+     "testing_only",
+     "training",
+     "training_and_sharing"
+    ],
+    "about": "What the farmer allowed. Never more than the farm table says. It does not cover commercial use"
+   },
+   "expert_id": {
+    "pattern": "EXP_REV_\\d{2,}",
+    "about": "Code of the expert who gave the final label"
+   },
+   "expert_label_date": {
+    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+    "about": "Day of the final label"
+   },
+   "expert_confidence": {
+    "values": [
+     "high",
+     "medium",
+     "low"
+    ]
+   },
+   "second_expert_id": {
+    "pattern": "EXP_REV_\\d{2,}",
+    "about": "Code of the second expert"
+   },
+   "second_expert_label": {
+    "label": true,
+    "about": "The second expert's own label"
+   },
+   "lab_test": {
+    "about": "Method used"
+   },
+   "lab_result": {
+    "label": true,
+    "about": "Disease the laboratory named, or unknown_unresolved"
+   },
+   "commercial_use": {
+    "required": true,
+    "values": [
+     "none",
+     "product_development",
+     "commercial_deployment"
+    ],
+    "about": "What this photo and its labels may be used for commercially. Never more than the farm table says"
+   }
+  },
+  "lab_samples": {
+   "lab_sample_id": {
+    "required": true,
+    "pattern": "LAB_GJ_\\d{3,}",
+    "about": "Sample code, also written on the packet"
+   },
+   "plant_id": {
+    "required": true,
+    "pattern": "FARM_GJ_\\d{3,}_P\\d{3,}",
+    "about": "The plant the sample came from"
+   },
+   "visit_id": {
+    "required": true,
+    "pattern": "FARM_GJ_\\d{3,}_V\\d+",
+    "about": "Farm visit"
+   },
+   "crop_type": {
+    "required": true,
+    "values": [
+     "cotton",
+     "groundnut"
+    ],
+    "about": "Crop"
+   },
+   "suspected_label": {
+    "required": true,
+    "label": true,
+    "about": "What was suspected from the symptoms. Not a diagnosis"
+   },
+   "sample_part": {
+    "required": true,
+    "about": "What was collected, as the laboratory asked"
+   },
+   "collected_on": {
+    "required": true,
+    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+    "about": "Day the sample was taken"
+   },
+   "collector_id": {
+    "required": true,
+    "pattern": "COL_\\d{2,}",
+    "about": "Who took it"
+   },
+   "storage": {
+    "required": true,
+    "about": "How it was kept until handover"
+   },
+   "handed_over_on": {
+    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+    "about": "Day it left the team"
+   },
+   "handed_over_by": {
+    "pattern": "COL_\\d{2,}",
+    "about": "Who handed it over"
+   },
+   "laboratory_code": {
+    "pattern": "LAB_\\d{2,}",
+    "about": "Code for the laboratory. Its name stays in the offline file"
+   },
+   "received_on": {
+    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+    "about": "Day the laboratory received it"
+   },
+   "condition_received": {
+    "values": [
+     "acceptable",
+     "damaged",
+     "rejected"
+    ],
+    "about": "The laboratory's judgement"
+   },
+   "test_method": {
+    "about": "As written in the report"
+   },
+   "controls_passed": {
+    "values": [
+     "yes",
+     "no",
+     "not_stated"
+    ],
+    "about": "Whether the report says the test's own controls worked"
+   },
+   "result_label": {
+    "label": true,
+    "about": "Disease the laboratory named, or unknown_unresolved"
+   },
+   "reported_on": {
+    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+    "about": "Day of the signed report"
+   },
+   "report_id": {
+    "about": "Number on the signed report"
+   },
+   "notes": {
+    "about": "No personal details"
+   }
+  },
+  "unknown_cases": {
+   "unknown_case_id": {
+    "required": true,
+    "pattern": "UNK_GJ_\\d{4,}",
+    "about": "Case code"
+   },
+   "image_id": {
+    "required": true,
+    "pattern": "IMG_GJ_\\d{4,}",
+    "about": "Photo code"
+   },
+   "farm_id": {},
+   "crop_type": {},
+   "unknown_category": {},
+   "suspected_condition": {},
+   "expert_confirmed_label": {},
+   "expert_review_status": {},
+   "disease_known_status": {},
+   "symptom_description": {
+    "required": true,
+    "about": "What you see, in plain words"
+   },
+   "severity_notes": {},
+   "requires_lab_confirmation": {},
+   "notes": {}
+  },
+  "duplicate_decisions": {
+   "image_id_a": {
+    "required": true
+   },
+   "image_id_b": {
+    "required": true
+   },
+   "decision": {
+    "required": true,
+    "values": [
+     "same_subject",
+     "different_subject"
+    ],
+    "about": "Result of looking at both photos"
+   },
+   "decided_by": {
+    "required": true,
+    "about": "Collector or expert code"
+   },
+   "decided_on": {
+    "required": true,
+    "pattern": "\\d{4}-\\d{2}-\\d{2}"
+   }
+  },
+  "expert_disagreements": {
+   "plant_id": {
+    "required": true
+   },
+   "visit_id": {
+    "required": true
+   },
+   "expert_a": {
+    "required": true
+   },
+   "label_a": {
+    "required": true,
+    "label": true
+   },
+   "expert_b": {
+    "required": true
+   },
+   "label_b": {
+    "required": true,
+    "label": true
+   },
+   "status": {
+    "required": true,
+    "values": [
+     "open",
+     "resolved",
+     "unresolved"
+    ]
+   },
+   "final_label": {
+    "label": true
+   },
+   "adjudicator_id": {
+    "pattern": "EXP_REV_\\d{2,}"
+   },
+   "decided_on": {
+    "pattern": "\\d{4}-\\d{2}-\\d{2}"
+   },
+   "reason": {
+    "about": "Why this label was chosen"
+   },
+   "reasoning_a": {
+    "about": "The first expert's reason"
+   },
+   "reasoning_b": {
+    "about": "The second expert's reason"
+   }
+  }
+ }
+}

@@ -40,6 +40,8 @@ class ModelManager:
         self.registry: Dict[str, Dict[str, Any]] = {}
         self.predictors: Dict[str, Any] = {}
         self.errors: Dict[str, str] = {}
+        # Registry entry each loaded model was verified against. The registry file may change later.
+        self.loaded: Dict[str, Dict[str, Any]] = {}
         self._load_lock = threading.Lock()
 
     def _load_registry(self) -> None:
@@ -48,6 +50,8 @@ class ModelManager:
 
     def _load_one(self, crop: str) -> Any:
         entry = self.registry[crop]
+        if entry.get("status") == "experimental" or entry.get("production_selectable") is False:
+            raise ValueError("Experimental models cannot be served.")
         checkpoint = resolve_contained_path(self.models_dir, entry["checkpoint"])
         config_path = resolve_contained_path(self.models_dir, entry["config"])
         for path in (checkpoint, config_path):
@@ -81,9 +85,10 @@ class ModelManager:
                 t0 = time.perf_counter()
                 try:
                     self.predictors[crop] = self._load_one(crop)
+                    self.loaded[crop] = self.registry[crop]
                     logger.info(
-                        "model_loaded crop=%s version=%s device=%s load_ms=%.0f",
-                        crop, self.registry[crop]["model_version"], self.device, (time.perf_counter() - t0) * 1000.0,
+                        "model_loaded crop=%s version=%s sha256=%s device=%s load_ms=%.0f",
+                        crop, self.registry[crop]["model_version"], self.registry[crop]["checkpoint_sha256"][:12], self.device, (time.perf_counter() - t0) * 1000.0,
                     )
                 except FileNotFoundError:
                     self.errors[crop] = "Model artifact is missing."
@@ -99,12 +104,12 @@ class ModelManager:
         return sorted(self.predictors.keys())
 
     def model_version(self, crop: str) -> Optional[str]:
-        return self.registry.get(crop, {}).get("model_version")
+        return self.loaded.get(crop, self.registry.get(crop, {})).get("model_version")
 
     def list_models_metadata(self) -> List[Dict[str, Any]]:
         items = []
         for crop in SUPPORTED_CROPS:
-            entry = self.registry.get(crop, {})
+            entry = self.loaded.get(crop, self.registry.get(crop, {}))
             pred = self.predictors.get(crop)
             item = {
                 "crop": crop,
