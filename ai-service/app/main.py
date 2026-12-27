@@ -13,12 +13,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api.knowledge_routes import knowledge_router
+from app.api.recommendation_routes import recommendation_router
 from app.api.routes import router
 from app.api.v2_routes import v2_router
 from app.core.config import settings
 from app.core.errors import error_code_for
 from app.core.logging import configure_logging, log_event, request_id_var
 from app.core.metrics import metrics
+from app.services.knowledge import KnowledgeBase
 from app.services.model_manager import ModelManager
 from app.services.quality import load_quality_config
 from app.services.reliability_manager import ReliabilityManager
@@ -40,6 +43,13 @@ async def lifespan(app: FastAPI):
     except (OSError, ValueError):
         app.state.quality_config = None
         logger.warning("quality_config_unavailable v1_quality_warnings=disabled")
+
+    # Information only, so predictions keep working without it.
+    try:
+        app.state.knowledge_base = KnowledgeBase(settings.knowledge_base_dir)
+    except (OSError, ValueError, KeyError, TypeError):
+        app.state.knowledge_base = None
+        logger.warning("knowledge_base_unavailable knowledge_endpoints=disabled")
 
     rel_manager = None
     if settings.enable_v2_reliability_pipeline:
@@ -144,6 +154,10 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     detail = [{"type": e["type"], "loc": list(e["loc"]), "msg": e["msg"]} for e in exc.errors()]
     log_event(logger, logging.INFO, "request_rejected", status=422, error_code="INVALID_REQUEST")
     message = "Invalid request. Send the image as multipart/form-data in the 'file' field."
+    if request.url.path.startswith(knowledge_router.prefix):  # these requests carry no image
+        message = "Invalid request. Check the section name and the confidence value."
+    elif request.url.path.startswith(recommendation_router.prefix):
+        message = "Invalid request. Send the values of the prediction as JSON. See 'detail' for the field."
     return _error_response(422, "INVALID_REQUEST", message, detail=detail)
 
 
@@ -158,3 +172,5 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 
 app.include_router(router)
 app.include_router(v2_router)
+app.include_router(knowledge_router)
+app.include_router(recommendation_router)
