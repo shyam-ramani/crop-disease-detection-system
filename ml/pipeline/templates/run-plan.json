@@ -1,0 +1,12 @@
+{
+  "run_id": "cotton-example-1",
+  "started_by": "",
+  "purpose": "Say why this run is needed",
+  "dataset": {"dataset_id": "cotton-research", "version": "1"},
+  "model": {"model_id": "cotton-candidate", "version": "0.1.0"},
+  "split": {"split_version": "split-1", "seed": 42, "visual_similarity": 0.92},
+  "preprocessing": {"method": "center_crop", "resize_short_side": 256, "crop_size": 224},
+  "training": {"architecture": "efficientnet_b0", "init_weights": "imagenet", "seed": 42},
+  "evaluation": {"confidence_threshold": 0.7, "extra_sets": []},
+  "baselines": ["V1", "V2"]
+}

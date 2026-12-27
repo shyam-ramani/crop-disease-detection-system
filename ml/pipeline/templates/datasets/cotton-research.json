@@ -1,0 +1,66 @@
+{
+  "dataset_id": "cotton-research",
+  "version": "1",
+  "name": "Cotton research photos used for V1 and V2",
+  "crop": "cotton",
+  "submitted_by": "",
+  "note": "Research use only. Licences: docs/agricultural-intelligence/commercial-readiness/01_COMMERCIAL_DATASET_INVENTORY.md",
+  "sources": [
+    {
+      "source_id": "mendeley-sar-cld-2024",
+      "path": "../../../datasets/raw/cotton/mendeley_sar_cld_2024/extracted/Original_Dataset/Original Dataset",
+      "origin": {
+        "title": "SAR-CLD-2024",
+        "authors": "Bishshash, Nirob, Shikder, Sarower",
+        "url": "https://doi.org/10.17632/b3jy2p6k8w.2"
+      },
+      "licence_statements": [
+        {
+          "where": "dataset page",
+          "licence": "CC BY 4.0",
+          "url": "https://doi.org/10.17632/b3jy2p6k8w.2",
+          "read_on": "2026-12-26"
+        },
+        {
+          "where": "authors' article",
+          "licence": "CC BY 4.0",
+          "url": "https://doi.org/10.1016/j.dib.2024.110913",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "collection": {
+        "geography": "Bangladesh (source says)"
+      },
+      "synthetic": false,
+      "image_references_permitted": false
+    },
+    {
+      "source_id": "mendeley-cotton-ripon",
+      "path": "../../../datasets/raw/cotton/mendeley_cotton_ripon/extracted/Cotton_Original_Dataset/Cotton_Original_Dataset",
+      "origin": {
+        "title": "Cotton leaf images",
+        "authors": "Ripon and six others",
+        "url": "https://doi.org/10.17632/t9hgvk2h9p.1"
+      },
+      "licence_statements": [
+        {
+          "where": "dataset page",
+          "licence": "CC BY 4.0",
+          "url": "https://doi.org/10.17632/t9hgvk2h9p.1",
+          "read_on": "2026-12-26"
+        },
+        {
+          "where": "authors' article",
+          "licence": "CC BY-NC 4.0",
+          "url": "https://doi.org/10.1016/j.dib.2025.112142",
+          "read_on": "2026-12-26"
+        }
+      ],
+      "collection": {
+        "geography": "Bangladesh (source says)"
+      },
+      "synthetic": false,
+      "image_references_permitted": false
+    }
+  ]
+}
