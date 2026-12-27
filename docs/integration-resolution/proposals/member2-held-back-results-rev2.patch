@@ -1,0 +1,1121 @@
+diff --git a/backend/.env.example b/backend/.env.example
+index ce7e17e..e5c6126 100644
+--- a/backend/.env.example
++++ b/backend/.env.example
+@@ -42,6 +42,8 @@ AI_SERVICE_URL=http://127.0.0.1:8000
+ AI_SERVICE_TIMEOUT_MS=15000
+ AI_FALLBACK_TO_MOCK=false
+ ENABLE_AI_RELIABILITY_V2=false
++# Keep false until the project lead has decided and an expert has approved the texts.
++ENABLE_BACKEND_DISEASE_ADVICE=false
+ 
+ # Phase 1.7 — Image Storage Configuration (Local / S3 / Object Storage)
+ STORAGE_PROVIDER=local
+diff --git a/backend/src/config/env.ts b/backend/src/config/env.ts
+index f119a32..342b0ab 100644
+--- a/backend/src/config/env.ts
++++ b/backend/src/config/env.ts
+@@ -137,6 +137,8 @@ export const envSchema = z
+     AI_SERVICE_TIMEOUT_MS: z.coerce.number().int().min(500).max(60000).default(15000),
+     AI_FALLBACK_TO_MOCK: booleanOrStringSchema.default(false),
+     ENABLE_AI_RELIABILITY_V2: booleanOrStringSchema.default(false),
++    // Advice from the backend's own disease table. No agriculture expert has approved these texts.
++    ENABLE_BACKEND_DISEASE_ADVICE: booleanOrStringSchema.default(false),
+     AI_CIRCUIT_BREAKER_THRESHOLD: z.coerce.number().int().min(1).max(50).default(5),
+   })
+   .superRefine((data, ctx) => {
+diff --git a/backend/src/controllers/prediction.controller.ts b/backend/src/controllers/prediction.controller.ts
+index 51819f9..ae0698c 100644
+--- a/backend/src/controllers/prediction.controller.ts
++++ b/backend/src/controllers/prediction.controller.ts
+@@ -1,6 +1,8 @@
+ import type { Request, Response } from "express";
++import { env } from "../config/env.js";
+ import { HTTP_STATUS } from "../constants/index.js";
+ import { AppError } from "../errors/AppError.js";
++import { toPublicPrediction } from "../integrations/ai/prediction-decision.js";
+ import { getValidated } from "../middlewares/validate.middleware.js";
+ import {
+   createDiseasePrediction,
+@@ -43,7 +45,7 @@ export async function createPrediction(req: Request, res: Response): Promise<voi
+ 
+   const prediction = await createDiseasePrediction(req.user, body);
+   sendSuccess(res, HTTP_STATUS.CREATED, "Disease prediction completed successfully", {
+-    prediction,
++    prediction: toPublicPrediction(prediction, env.ENABLE_BACKEND_DISEASE_ADVICE),
+   });
+ }
+ 
+@@ -58,7 +60,7 @@ export async function listPredictions(req: Request, res: Response): Promise<void
+     res,
+     HTTP_STATUS.OK,
+     "Prediction history fetched successfully",
+-    result.items,
++    result.items.map((item) => toPublicPrediction(item, env.ENABLE_BACKEND_DISEASE_ADVICE)),
+     result.meta,
+   );
+ }
+@@ -74,7 +76,9 @@ export async function getPredictionById(req: Request, res: Response): Promise<vo
+   }
+ 
+   const prediction = await getPredictionByIdForUser(params.id, req.user);
+-  sendSuccess(res, HTTP_STATUS.OK, "Prediction fetched successfully", { prediction });
++  sendSuccess(res, HTTP_STATUS.OK, "Prediction fetched successfully", {
++    prediction: toPublicPrediction(prediction, env.ENABLE_BACKEND_DISEASE_ADVICE),
++  });
+ }
+ 
+ export async function deletePrediction(req: Request, res: Response): Promise<void> {
+diff --git a/backend/src/integrations/ai/ai.types.ts b/backend/src/integrations/ai/ai.types.ts
+index cffcc47..7460dfd 100644
+--- a/backend/src/integrations/ai/ai.types.ts
++++ b/backend/src/integrations/ai/ai.types.ts
+@@ -113,6 +113,7 @@ export const fastApiCropResponseSchema = z.object({
+     )
+     .optional(),
+   model_name: z.string().trim().min(1).max(120),
++  model_version: z.string().trim().min(1).max(60).nullish(),
+   inference_time_ms: z.number().nonnegative().default(0),
+ });
+ 
+@@ -134,8 +135,9 @@ export interface AiInferenceInput {
+ }
+ 
+ export interface AiInferenceResult {
+-  predictedDisease: string;
+-  isHealthy: boolean;
++  /** Null when the AI service holds the label back. */
++  predictedDisease: string | null;
++  isHealthy: boolean | null;
+   confidence: number;
+   severity: DiseaseSeverity | null;
+   modelName: string;
+diff --git a/backend/src/integrations/ai/fastapi-ai.client.ts b/backend/src/integrations/ai/fastapi-ai.client.ts
+index bf989e1..0686f70 100644
+--- a/backend/src/integrations/ai/fastapi-ai.client.ts
++++ b/backend/src/integrations/ai/fastapi-ai.client.ts
+@@ -10,6 +10,7 @@ import {
+   fastApiCropResponseSchema,
+   fastApiV2ResponseSchema,
+ } from "./ai.types.js";
++import { isAcceptedResult } from "./prediction-decision.js";
+ 
+ export const SUPPORTED_AI_CROPS = new Set(["cotton", "groundnut"]);
+ 
+@@ -201,13 +202,9 @@ export class FastApiAiClient implements AiInferenceClient {
+             "AI reliability service is currently unavailable. Please try again later.",
+           );
+         case 504:
+-          throw AppError.gatewayTimeout(
+-            "AI inference service timed out. Please try again later.",
+-          );
++          throw AppError.gatewayTimeout("AI inference service timed out. Please try again later.");
+         default:
+-          throw AppError.externalService(
+-            "AI reliability service failed to process the image.",
+-          );
++          throw AppError.externalService("AI reliability service failed to process the image.");
+       }
+     }
+ 
+@@ -226,6 +223,9 @@ export class FastApiAiClient implements AiInferenceClient {
+     }
+ 
+     const data = parsed.data;
++    if (data.crop !== normalizedCrop) {
++      throw AppError.externalService("AI inference service answered for another crop.");
++    }
+     if (data.gate_status === "INTERNAL_ERROR") {
+       throw AppError.externalService(
+         data.rejection_reason ?? "AI reliability pipeline encountered an internal error.",
+@@ -249,17 +249,17 @@ export class FastApiAiClient implements AiInferenceClient {
+     const classLabel = formatLabel(pred.predicted_class);
+     const isHealthy = pred.predicted_class.toLowerCase().includes("healthy");
+     const predictedDisease = `${cropLabel} - ${classLabel}`;
++    const accepted = isAcceptedResult(jsonBody);
+ 
+     return {
+-      predictedDisease,
+-      isHealthy,
++      predictedDisease: accepted ? predictedDisease : null,
++      isHealthy: accepted ? isHealthy : null,
+       confidence: pred.confidence,
+       severity: null,
+       modelName: data.model_versions.disease ?? `${data.crop}_efficientnet_b0`,
+       modelVersion: "2.0.0",
+       inferenceSource: this.source,
+-      processingTimeMs:
+-        data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
++      processingTimeMs: data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
+       recommendations: buildCropServiceRecommendations(
+         cropLabel,
+         classLabel,
+@@ -356,9 +356,7 @@ export class FastApiAiClient implements AiInferenceClient {
+             "AI inference model is currently unavailable. Please try again later.",
+           );
+         case 504:
+-          throw AppError.gatewayTimeout(
+-            "AI inference service timed out. Please try again later.",
+-          );
++          throw AppError.gatewayTimeout("AI inference service timed out. Please try again later.");
+         default:
+           throw AppError.externalService(
+             "AI inference service failed to process the image. Please try again.",
+@@ -391,23 +389,30 @@ export class FastApiAiClient implements AiInferenceClient {
+     }
+ 
+     const data = cropServiceParsed.data;
++    if (data.crop !== normalizedCrop) {
++      logger.error(
++        { crop: normalizedCrop, endpoint },
++        "FastAPI AI service answered for another crop",
++      );
++      throw AppError.externalService("AI inference service answered for another crop.");
++    }
+     const elapsedMs = Date.now() - start;
+     const cropLabel = formatLabel(data.crop);
+     const classLabel = formatLabel(data.predicted_class);
+     const isHealthy = data.predicted_class.toLowerCase().includes("healthy");
+     const predictedDisease = `${cropLabel} - ${classLabel}`;
+     const rawResponse = jsonBody as Record<string, unknown>;
++    const accepted = isAcceptedResult(rawResponse);
+ 
+     return {
+-      predictedDisease,
+-      isHealthy,
++      predictedDisease: accepted ? predictedDisease : null,
++      isHealthy: accepted ? isHealthy : null,
+       confidence: data.confidence,
+-      severity: inferSeverity(isHealthy, data.confidence),
++      severity: accepted ? inferSeverity(isHealthy, data.confidence) : null,
+       modelName: data.model_name,
+-      modelVersion: "1.0.0",
++      modelVersion: data.model_version ?? "unknown",
+       inferenceSource: this.source,
+-      processingTimeMs:
+-        data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
++      processingTimeMs: data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
+       recommendations: buildCropServiceRecommendations(
+         cropLabel,
+         classLabel,
+diff --git a/backend/src/integrations/ai/prediction-decision.ts b/backend/src/integrations/ai/prediction-decision.ts
+new file mode 100644
+index 0000000..59a4ae3
+--- /dev/null
++++ b/backend/src/integrations/ai/prediction-decision.ts
+@@ -0,0 +1,88 @@
++import type { PredictionWithRelations } from "../../repositories/prediction.repository.js";
++
++export const HELD_BACK_MESSAGE =
++  "The photo does not give a reliable result. Take another sharp, well-lit photo of one leaf, or ask a local agriculture expert.";
++
++/** The only fields of a held-back AI answer that leave the backend. A new field stays inside until it is added here. */
++const SAFE_FIELDS = [
++  "success",
++  "prediction_id",
++  "crop",
++  "model_name",
++  "model_version",
++  "inference_time_ms",
++  "low_confidence",
++  "decision_reasons",
++  "quality_warnings",
++  "crop_identity_checked",
++  "requires_expert_review",
++  "gate_status",
++];
++
++function asRecord(value: unknown): Record<string, unknown> {
++  return value && typeof value === "object" && !Array.isArray(value)
++    ? (value as Record<string, unknown>)
++    : {};
++}
++
++/**
++ * The AI service decides whether a label may be shown. Only a clear "ACCEPTED" counts:
++ * a missing, unknown or contradicting status holds the result back.
++ */
++export function isAcceptedResult(rawResponse: unknown): boolean {
++  const raw = asRecord(rawResponse);
++  // The optional V2 answer holds both values one level deeper.
++  const nested = asRecord(raw.disease_prediction);
++  const label = raw.predicted_class ?? nested.predicted_class;
++  return (
++    raw.prediction_status === "ACCEPTED" &&
++    typeof label === "string" &&
++    raw.displayable_class === label &&
++    (raw.low_confidence ?? nested.low_confidence) === false
++  );
++}
++
++/**
++ * What the app may see. It also covers rows that were stored before this rule existed.
++ * The database keeps the complete AI answer.
++ */
++export function toPublicPrediction(
++  prediction: PredictionWithRelations,
++  diseaseAdviceEnabled: boolean,
++): PredictionWithRelations {
++  if (prediction.inferenceSource === "FASTAPI" && !isAcceptedResult(prediction.rawResponse)) {
++    const raw = asRecord(prediction.rawResponse);
++    return {
++      ...prediction,
++      predictedDisease: null,
++      isHealthy: null,
++      confidence: null,
++      severity: null,
++      severityAssessment: null,
++      farmerExplanation: null,
++      recommendations: [],
++      rawResponse: {
++        ...Object.fromEntries(Object.entries(raw).filter(([key]) => SAFE_FIELDS.includes(key))),
++        prediction_status:
++          typeof raw.prediction_status === "string" && raw.prediction_status !== "ACCEPTED"
++            ? raw.prediction_status
++            : "UNKNOWN",
++        do_not_rely_on_prediction: true,
++        advisory_message:
++          typeof raw.advisory_message === "string" ? raw.advisory_message : HELD_BACK_MESSAGE,
++      } as PredictionWithRelations["rawResponse"],
++    };
++  }
++
++  if (diseaseAdviceEnabled) {
++    return prediction;
++  }
++  // Texts from the disease table carry a source. No agriculture expert has approved them.
++  const explanation = asRecord(prediction.farmerExplanation);
++  return {
++    ...prediction,
++    recommendations: prediction.recommendations.filter((rec) => !rec.isVerified && !rec.source),
++    farmerExplanation:
++      explanation.verificationStatus === "UNAVAILABLE" ? prediction.farmerExplanation : null,
++  };
++}
+diff --git a/backend/src/repositories/prediction.repository.ts b/backend/src/repositories/prediction.repository.ts
+index f9b04ea..5b9dae0 100644
+--- a/backend/src/repositories/prediction.repository.ts
++++ b/backend/src/repositories/prediction.repository.ts
+@@ -184,6 +184,19 @@ export async function findPredictionById(
+   });
+ }
+ 
++/** Rows whose name and verdict may be shown. Rows stored before the rule existed still hold a name. */
++const SHOWABLE: Prisma.PredictionWhereInput = {
++  OR: [
++    { inferenceSource: { not: "FASTAPI" } },
++    {
++      AND: [
++        { rawResponse: { path: ["prediction_status"], equals: "ACCEPTED" } },
++        { rawResponse: { path: ["low_confidence"], equals: false } },
++      ],
++    },
++  ],
++};
++
+ export async function listPredictionsByFarmer(
+   farmerId: string,
+   options: ListPredictionsOptions = {},
+@@ -198,6 +211,8 @@ export async function listPredictionsByFarmer(
+     ...(options.search
+       ? { predictedDisease: { contains: options.search, mode: "insensitive" } }
+       : {}),
++    // Otherwise a search would tell what the page holds back.
++    ...(options.search || options.isHealthy !== undefined ? { AND: [SHOWABLE] } : {}),
+   };
+ 
+   const [items, total] = await Promise.all([
+@@ -220,12 +235,13 @@ export async function getPredictionSummaryStats(
+ ): Promise<PredictionSummaryStats> {
+   const [totalPredictions, healthyCount, diseasedCount, highSeverityCount] = await Promise.all([
+     db.prediction.count({ where: { farmerId } }),
+-    db.prediction.count({ where: { farmerId, isHealthy: true } }),
+-    db.prediction.count({ where: { farmerId, isHealthy: false } }),
++    db.prediction.count({ where: { farmerId, isHealthy: true, ...SHOWABLE } }),
++    db.prediction.count({ where: { farmerId, isHealthy: false, ...SHOWABLE } }),
+     db.prediction.count({
+       where: {
+         farmerId,
+         severity: { in: ["HIGH", "CRITICAL"] },
++        ...SHOWABLE,
+       },
+     }),
+   ]);
+diff --git a/backend/src/services/agricultural-intelligence.service.ts b/backend/src/services/agricultural-intelligence.service.ts
+index c51240b..72f5c96 100644
+--- a/backend/src/services/agricultural-intelligence.service.ts
++++ b/backend/src/services/agricultural-intelligence.service.ts
+@@ -1,4 +1,5 @@
+ import type { CausalAgentType } from "@prisma/client";
++import { env } from "../config/env.js";
+ import { AppError } from "../errors/AppError.js";
+ import {
+   type DiseaseKnowledgeWithRelations,
+@@ -132,9 +133,9 @@ function toKnowledgeSummary(
+     preventionMethods: knowledge.preventionMethods,
+     inspectionGuidance: knowledge.inspectionGuidance,
+     treatmentLimitations: knowledge.treatmentLimitations,
+-    isVerified: knowledge.isVerified,
+-    verifiedBy: knowledge.verifiedBy,
+-    lastVerifiedAt: knowledge.lastVerifiedAt,
++    isVerified: env.ENABLE_BACKEND_DISEASE_ADVICE && knowledge.isVerified,
++    verifiedBy: env.ENABLE_BACKEND_DISEASE_ADVICE ? knowledge.verifiedBy : null,
++    lastVerifiedAt: env.ENABLE_BACKEND_DISEASE_ADVICE ? knowledge.lastVerifiedAt : null,
+     sources: knowledge.sources,
+     regionalGuidance: knowledge.regionalGuidance,
+   };
+@@ -158,7 +159,7 @@ export async function assessDiagnosisIntelligence(
+   const lookup = deps.findByCropAndKey ?? findDiseaseKnowledgeByCropAndKey;
+   let knowledge: DiseaseKnowledgeWithRelations | null = null;
+ 
+-  if (crop !== "unknown" && diseaseKey !== "unknown") {
++  if (env.ENABLE_BACKEND_DISEASE_ADVICE && crop !== "unknown" && diseaseKey !== "unknown") {
+     try {
+       knowledge = await lookup(crop, diseaseKey);
+     } catch (error) {
+@@ -256,7 +257,7 @@ export async function getDiseaseKnowledgeDetail(
+     confidence: 1,
+     lowConfidence: false,
+     region,
+-    knowledge,
++    knowledge: env.ENABLE_BACKEND_DISEASE_ADVICE ? knowledge : null,
+   });
+ 
+   const summary = toKnowledgeSummary(knowledge);
+diff --git a/backend/src/services/prediction.service.ts b/backend/src/services/prediction.service.ts
+index b47edea..f508d6d 100644
+--- a/backend/src/services/prediction.service.ts
++++ b/backend/src/services/prediction.service.ts
+@@ -126,18 +126,23 @@ export async function createDiseasePrediction(
+     checksum: primaryImage.checksum,
+   });
+ 
++  // A held-back label gets no lookup, no severity, no explanation and no advice.
++  const { predictedDisease, isHealthy } = inference;
+   // Never trust confidence-derived severity or unverified adapter templates.
+   // Run grounded knowledge lookup, disease evidence severity, and explanation synthesis.
+-  const intelligence = await assessDiagnosisIntelligence({
+-    crop: context.cropName,
+-    predictedDisease: inference.predictedDisease,
+-    isHealthy: inference.isHealthy,
+-    confidence: inference.confidence,
+-    lowConfidence: inference.rawResponse?.low_confidence === true,
+-    region: input.region ?? context.farmRegion,
+-    fieldEvidence: input.fieldEvidence ?? null,
+-    rawResponse: inference.rawResponse,
+-  });
++  const intelligence =
++    predictedDisease === null || isHealthy === null
++      ? null
++      : await assessDiagnosisIntelligence({
++          crop: context.cropName,
++          predictedDisease,
++          isHealthy,
++          confidence: inference.confidence,
++          lowConfidence: inference.rawResponse?.low_confidence === true,
++          region: input.region ?? context.farmRegion,
++          fieldEvidence: input.fieldEvidence ?? null,
++          rawResponse: inference.rawResponse,
++        });
+ 
+   return createPredictionRecord({
+     farmerId: requester.id,
+@@ -145,19 +150,21 @@ export async function createDiseasePrediction(
+     cropId: context.cropId,
+     imageIds: images.map((img) => img.id),
+     status: "COMPLETED",
+-    predictedDisease: inference.predictedDisease,
+-    isHealthy: inference.isHealthy,
++    predictedDisease,
++    isHealthy,
+     confidence: inference.confidence,
+-    severity: intelligence.severityAssessment.severity,
+-    severityAssessment: intelligence.severityAssessment as unknown as Prisma.InputJsonValue,
+-    farmerExplanation: intelligence.farmerExplanation as unknown as Prisma.InputJsonValue,
++    severity: intelligence?.severityAssessment.severity ?? null,
++    severityAssessment: intelligence?.severityAssessment as unknown as
++      Prisma.InputJsonValue | undefined,
++    farmerExplanation: intelligence?.farmerExplanation as unknown as
++      Prisma.InputJsonValue | undefined,
+     modelName: inference.modelName,
+     modelVersion: inference.modelVersion,
+     inferenceSource: inference.inferenceSource,
+     rawResponse: inference.rawResponse as Prisma.InputJsonValue,
+     processingTimeMs: inference.processingTimeMs,
+     predictedAt: new Date(),
+-    recommendations: intelligence.recommendations.map(toPrismaRecommendationCreateInput),
++    recommendations: intelligence?.recommendations.map(toPrismaRecommendationCreateInput),
+   });
+ }
+ 
+diff --git a/backend/tests/setup.ts b/backend/tests/setup.ts
+index 55130d0..7ef430b 100644
+--- a/backend/tests/setup.ts
++++ b/backend/tests/setup.ts
+@@ -2,3 +2,5 @@ process.env.NODE_ENV = "test";
+ process.env.LOG_LEVEL = "silent";
+ process.env.CLIENT_URL = "http://localhost:5173";
+ process.env.API_PREFIX = "/api/v1";
++// The older tests check the engine itself. Its default "off" has its own tests.
++process.env.ENABLE_BACKEND_DISEASE_ADVICE = "true";
+diff --git a/backend/tests/unit/ai-integration.test.ts b/backend/tests/unit/ai-integration.test.ts
+index 7634663..9d01caa 100644
+--- a/backend/tests/unit/ai-integration.test.ts
++++ b/backend/tests/unit/ai-integration.test.ts
+@@ -15,6 +15,9 @@ function makeCottonResponse(overrides: Record<string, unknown> = {}) {
+     success: true,
+     crop: "cotton",
+     predicted_class: "bacterial_blight",
++    prediction_status: "ACCEPTED",
++    displayable_class: "bacterial_blight",
++    model_version: "1.0.0",
+     confidence: 0.9521,
+     low_confidence: false,
+     confidence_note:
+@@ -35,6 +38,9 @@ function makeGroundnutResponse(overrides: Record<string, unknown> = {}) {
+     success: true,
+     crop: "groundnut",
+     predicted_class: "early_leaf_spot",
++    prediction_status: "ACCEPTED",
++    displayable_class: "early_leaf_spot",
++    model_version: "1.0.0",
+     confidence: 0.8842,
+     low_confidence: false,
+     confidence_note:
+diff --git a/backend/tests/unit/ai-reliability-v2-fixes.test.ts b/backend/tests/unit/ai-reliability-v2-fixes.test.ts
+index 6e904e5..f46e51d 100644
+--- a/backend/tests/unit/ai-reliability-v2-fixes.test.ts
++++ b/backend/tests/unit/ai-reliability-v2-fixes.test.ts
+@@ -148,6 +148,8 @@ describe("E5-B7.4 Targeted Backend V2 Fixes", () => {
+           success: true,
+           crop: "cotton",
+           predicted_class: "bacterial_blight",
++          prediction_status: "ACCEPTED",
++          displayable_class: "bacterial_blight",
+           confidence: 0.95,
+           low_confidence: false,
+           model_name: "cotton_efficientnet_b0",
+diff --git a/backend/tests/unit/ai-reliability-v2.test.ts b/backend/tests/unit/ai-reliability-v2.test.ts
+index d3ff250..0f59493 100644
+--- a/backend/tests/unit/ai-reliability-v2.test.ts
++++ b/backend/tests/unit/ai-reliability-v2.test.ts
+@@ -20,6 +20,8 @@ function makeAcceptedV2(crop: "cotton" | "groundnut", cls: string, conf = 0.94)
+     success: true,
+     crop,
+     gate_status: "ACCEPTED",
++    prediction_status: conf < 0.7 ? "LOW_CONFIDENCE" : "ACCEPTED",
++    displayable_class: conf < 0.7 ? null : cls,
+     detected_crop: `${crop}_leaf`,
+     gate_confidence: 0.99,
+     gate_margin: 0.98,
+diff --git a/backend/tests/unit/prediction-decision.test.ts b/backend/tests/unit/prediction-decision.test.ts
+new file mode 100644
+index 0000000..89706d6
+--- /dev/null
++++ b/backend/tests/unit/prediction-decision.test.ts
+@@ -0,0 +1,145 @@
++import { readFileSync } from "node:fs";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { env } from "../../src/config/env.js";
++import { FastApiAiClient } from "../../src/integrations/ai/index.js";
++import {
++  HELD_BACK_MESSAGE,
++  isAcceptedResult,
++  toPublicPrediction,
++} from "../../src/integrations/ai/prediction-decision.js";
++import type { PredictionWithRelations } from "../../src/repositories/prediction.repository.js";
++import {
++  assessDiagnosisIntelligence,
++  getDiseaseKnowledgeDetail,
++} from "../../src/services/agricultural-intelligence.service.js";
++import * as knowledgeRepository from "../../src/repositories/disease-knowledge.repository.js";
++
++interface DisplayCase {
++  name: string;
++  show: "SHOW_NAME" | "HELD_BACK" | "NO_RESULT";
++  status: number;
++  body?: Record<string, unknown>;
++  text?: string;
++}
++
++// Written by Member 1 from the AI service itself. The scores are made up.
++const { cases } = JSON.parse(
++  readFileSync(
++    new URL(
++      "../../../docs/integration-resolution/contracts/display-rule-cases.json",
++      import.meta.url,
++    ),
++    "utf8",
++  ),
++) as { cases: DisplayCase[] };
++
++function storedRow(rawResponse: unknown): PredictionWithRelations {
++  return {
++    id: "p1",
++    predictedDisease: "Cotton - Bacterial Blight",
++    isHealthy: false,
++    confidence: 0.91,
++    severity: "HIGH",
++    severityAssessment: { message: "Bacterial Blight" },
++    farmerExplanation: { title: "Bacterial Blight", verificationStatus: "VERIFIED" },
++    inferenceSource: "FASTAPI",
++    images: [],
++    recommendations: [{ title: "Steps", isVerified: true, source: "Website" }],
++    rawResponse,
++  } as unknown as PredictionWithRelations;
++}
++
++describe("held-back results", () => {
++  afterEach(() => {
++    vi.restoreAllMocks();
++  });
++
++  for (const c of cases) {
++    it(`${c.name}: ${c.show}`, async () => {
++      vi.spyOn(globalThis, "fetch").mockResolvedValue(
++        new Response(c.text ?? JSON.stringify(c.body), { status: c.status }),
++      );
++      const client = new FastApiAiClient({ baseUrl: "http://ai.local", timeoutMs: 1000 });
++      const crop = c.name === "answer_for_another_crop" ? "cotton" : (c.body?.crop as string);
++      const call = client.predictDisease({
++        imageBuffer: Buffer.from([1]),
++        filename: "leaf.jpg",
++        mimeType: "image/jpeg",
++        cropName: crop ?? "cotton",
++      });
++
++      if (c.show === "NO_RESULT") {
++        await expect(call).rejects.toThrow();
++        return;
++      }
++      const result = await call;
++      expect(result.predictedDisease !== null).toBe(c.show === "SHOW_NAME");
++      expect(result.isHealthy !== null).toBe(c.show === "SHOW_NAME");
++
++      // A row that was stored with a name before the rule existed.
++      const view = toPublicPrediction(storedRow(c.body), true);
++      if (c.show === "HELD_BACK") {
++        expect(JSON.stringify(view)).not.toMatch(/blight|rust|leaf.spot|top_3|0\.[1-9]/i);
++        expect(view.recommendations).toEqual([]);
++        const raw = view.rawResponse as Record<string, unknown>;
++        expect(raw.prediction_status).not.toBe("ACCEPTED");
++        expect(raw.advisory_message).toBeTruthy();
++      } else {
++        expect(view.predictedDisease).toBe("Cotton - Bacterial Blight");
++      }
++    });
++  }
++
++  it("holds back what is not an object", () => {
++    for (const raw of [null, undefined, "ACCEPTED", [], {}]) {
++      expect(isAcceptedResult(raw)).toBe(false);
++    }
++    const unknownField = { prediction_status: "UNKNOWN", new_field: "Bacterial Blight" };
++    expect(JSON.stringify(toPublicPrediction(storedRow(unknownField), true))).not.toMatch(
++      /blight/i,
++    );
++    const raw = toPublicPrediction(storedRow(null), true).rawResponse as Record<string, unknown>;
++    expect(raw.advisory_message).toBe(HELD_BACK_MESSAGE);
++  });
++});
++
++describe("advice that no expert has approved", () => {
++  const original = env.ENABLE_BACKEND_DISEASE_ADVICE;
++
++  afterEach(() => {
++    (env as { ENABLE_BACKEND_DISEASE_ADVICE: boolean }).ENABLE_BACKEND_DISEASE_ADVICE = original;
++    vi.restoreAllMocks();
++  });
++
++  it("is off: no lookup, nothing verified, also not in rows stored earlier", async () => {
++    (env as { ENABLE_BACKEND_DISEASE_ADVICE: boolean }).ENABLE_BACKEND_DISEASE_ADVICE = false;
++    const findByCropAndKey = vi.fn();
++    const result = await assessDiagnosisIntelligence(
++      { crop: "cotton", predictedDisease: "Bacterial Blight", isHealthy: false, confidence: 0.99 },
++      { findByCropAndKey },
++    );
++    expect(findByCropAndKey).not.toHaveBeenCalled();
++    expect(result.verificationStatus).toBe("UNAVAILABLE");
++    expect(result.recommendations.every((rec) => !rec.isVerified)).toBe(true);
++
++    vi.spyOn(knowledgeRepository, "findDiseaseKnowledgeByCropAndKey").mockResolvedValue({
++      crop: "cotton",
++      diseaseName: "Bacterial Blight",
++      isVerified: true,
++      verifiedBy: "Website",
++      sources: [{ title: "Website" }],
++      recommendations: [],
++      regionalGuidance: [],
++    } as never);
++    const detail = await getDiseaseKnowledgeDetail("cotton", "bacterial_blight");
++    expect(detail.verificationStatus).toBe("UNAVAILABLE");
++    expect(detail.knowledge.isVerified).toBe(false);
++    expect(detail.knowledge.verifiedBy).toBeNull();
++
++    const accepted = cases.find((c) => c.name === "accepted")?.body;
++    const view = toPublicPrediction(storedRow(accepted), false);
++    expect(view.predictedDisease).toBe("Cotton - Bacterial Blight");
++    expect(view.recommendations).toEqual([]);
++    expect(view.farmerExplanation).toBeNull();
++  });
++});
+diff --git a/frontend/src/pages/DashboardPage.jsx b/frontend/src/pages/DashboardPage.jsx
+index e5d0c00..e22e720 100644
+--- a/frontend/src/pages/DashboardPage.jsx
++++ b/frontend/src/pages/DashboardPage.jsx
+@@ -5,6 +5,7 @@ import { StatusBadge } from "../components/StatusBadge.jsx";
+ import { useAuth } from "../context/auth-context.js";
+ import { cropService } from "../services/crop.service.js";
+ import { farmService } from "../services/farm.service.js";
++import { describePrediction } from "../services/predictionDisplay.js";
+ import { predictionService } from "../services/prediction.service.js";
+ 
+ function severityBadgeVariant(severity) {
+@@ -178,23 +179,19 @@ export function DashboardPage() {
+                 </tr>
+               </thead>
+               <tbody>
+-                {recentPredictions.map((pred) => (
++                {recentPredictions.map((pred) => ({ pred, view: describePrediction(pred) })).map(({ pred, view }) => (
+                   <tr key={pred.id}>
+-                    <td style={{ fontWeight: 600 }}>{pred.predictedDisease || "Pending"}</td>
++                    <td style={{ fontWeight: 600 }}>{view.title}</td>
+                     <td>
+-                      <StatusBadge variant={pred.isHealthy ? "success" : "warning"}>
+-                        {pred.isHealthy ? "Healthy" : "Attention Needed"}
+-                      </StatusBadge>
++                      <StatusBadge variant={view.variant}>{view.badge}</StatusBadge>
+                     </td>
+                     <td>
+-                      <StatusBadge variant={severityBadgeVariant(pred.severity)}>
+-                        {pred.severity || "NONE"}
++                      <StatusBadge variant={pred.severity ? severityBadgeVariant(pred.severity) : "neutral"}>
++                        {view.severity}
+                       </StatusBadge>
+                     </td>
+                     <td>
+-                      {typeof pred.confidence === "number"
+-                        ? `${Math.round(pred.confidence * 100)}%`
+-                        : "—"}
++                      {view.held ? "—" : `${view.confidencePercent}%`}
+                     </td>
+                     <td>{new Date(pred.createdAt).toLocaleDateString()}</td>
+                   </tr>
+diff --git a/frontend/src/pages/DiagnosePage.jsx b/frontend/src/pages/DiagnosePage.jsx
+index b4a5fb8..cccd538 100644
+--- a/frontend/src/pages/DiagnosePage.jsx
++++ b/frontend/src/pages/DiagnosePage.jsx
+@@ -7,6 +7,7 @@ import { ApiError } from "../services/api.js";
+ import { cropService } from "../services/crop.service.js";
+ import { farmService } from "../services/farm.service.js";
+ import { buildFieldEvidencePayload } from "../services/intelligence.service.js";
++import { describePrediction } from "../services/predictionDisplay.js";
+ import { predictionService } from "../services/prediction.service.js";
+ import { uploadService } from "../services/upload.service.js";
+ 
+@@ -260,12 +261,8 @@ export function DiagnosePage() {
+     setSystemicSymptomsObserved(false);
+   };
+ 
+-  const confidencePercent = prediction
+-    ? Math.round((prediction.confidence ?? 0) * 100)
+-    : 0;
+-  const rawResponse = prediction?.rawResponse || {};
+-  const isLowConfidence = Boolean(rawResponse.low_confidence);
+-  const topPredictions = Array.isArray(rawResponse.top_3) ? rawResponse.top_3 : [];
++  const view = describePrediction(prediction);
++  const topPredictions = view.alternatives;
+ 
+   return (
+     <section>
+@@ -533,51 +530,49 @@ export function DiagnosePage() {
+                 <div>
+                   <span className="kpi-label">Diagnosis Result</span>
+                   <h3 style={{ margin: "4px 0 6px" }}>
+-                    {prediction.predictedDisease}
++                    {view.title}
+                   </h3>
+                 </div>
+                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+-                  <StatusBadge
+-                    variant={prediction.isHealthy ? "success" : "danger"}
+-                  >
+-                    {prediction.isHealthy ? "Healthy" : "Disease Detected"}
+-                  </StatusBadge>
+-                  <StatusBadge variant={getSeverityVariant(prediction.severity)}>
+-                    Severity: {prediction.severity ?? "Unavailable"}
+-                  </StatusBadge>
++                  <StatusBadge variant={view.variant}>{view.badge}</StatusBadge>
++                  {view.held ? null : (
++                    <StatusBadge variant={getSeverityVariant(prediction.severity)}>
++                      Severity: {view.severity}
++                    </StatusBadge>
++                  )}
+                 </div>
+               </div>
+ 
+-              <div style={{ marginTop: 14 }}>
+-                <div
+-                  style={{
+-                    display: "flex",
+-                    justifyContent: "space-between",
+-                    fontSize: "0.88rem",
+-                    fontWeight: 600,
+-                  }}
+-                >
+-                  <span>Calibrated Model Confidence</span>
+-                  <span>{confidencePercent}%</span>
++              {view.held ? (
++                <div className="alert alert-error" role="alert" style={{ marginTop: 14 }}>
++                  {view.message}
+                 </div>
+-                <div className="progress-track">
++              ) : (
++                <div style={{ marginTop: 14 }}>
+                   <div
+-                    className="progress-fill"
+-                    style={{ width: `${confidencePercent}%` }}
+-                  />
++                    style={{
++                      display: "flex",
++                      justifyContent: "space-between",
++                      fontSize: "0.88rem",
++                      fontWeight: 600,
++                    }}
++                  >
++                    <span>Calibrated Model Confidence</span>
++                    <span>{view.confidencePercent}%</span>
++                  </div>
++                  <div className="progress-track">
++                    <div
++                      className="progress-fill"
++                      style={{ width: `${view.confidencePercent}%` }}
++                    />
++                  </div>
+                 </div>
+-              </div>
++              )}
+ 
+-              {isLowConfidence ? (
+-                <div
+-                  className="alert alert-error"
+-                  role="alert"
+-                  style={{ marginTop: 14 }}
+-                >
+-                  <strong>Low Confidence Warning:</strong> The model is not
+-                  strongly confident about this prediction. Please retake a
+-                  clear, well-lit close-up leaf photo and consult an agronomist.
+-                </div>
++              {view.cropNote ? (
++                <p className="page-subtitle" style={{ margin: "10px 0 0" }}>
++                  {view.cropNote}
++                </p>
+               ) : null}
+ 
+               {topPredictions.length > 0 ? (
+@@ -634,7 +629,7 @@ export function DiagnosePage() {
+                 {AI_DISCLAIMER}
+               </p>
+ 
+-              <PredictionIntelligencePanel prediction={prediction} />
++              {view.held ? null : <PredictionIntelligencePanel prediction={prediction} />}
+             </div>
+           ) : (
+             <EmptyState
+diff --git a/frontend/src/pages/HistoryPage.jsx b/frontend/src/pages/HistoryPage.jsx
+index 1584b3d..f2dbfcc 100644
+--- a/frontend/src/pages/HistoryPage.jsx
++++ b/frontend/src/pages/HistoryPage.jsx
+@@ -6,6 +6,7 @@ import { PredictionIntelligencePanel } from "../components/PredictionIntelligenc
+ import { StatusBadge } from "../components/StatusBadge.jsx";
+ import { ApiError } from "../services/api.js";
+ import { farmService } from "../services/farm.service.js";
++import { describePrediction } from "../services/predictionDisplay.js";
+ import { predictionService } from "../services/prediction.service.js";
+ 
+ const AI_DISCLAIMER =
+@@ -159,9 +160,7 @@ export function HistoryPage() {
+     }
+   };
+ 
+-  const confidencePercent = selectedPrediction
+-    ? Math.round((selectedPrediction.confidence ?? 0) * 100)
+-    : 0;
++  const selectedView = describePrediction(selectedPrediction);
+ 
+   return (
+     <section>
+@@ -273,6 +272,7 @@ export function HistoryPage() {
+                 <tbody>
+                   {predictions.map((item) => {
+                     const isSelected = item.id === selectedId;
++                    const itemView = describePrediction(item);
+                     return (
+                       <tr
+                         key={item.id}
+@@ -283,7 +283,7 @@ export function HistoryPage() {
+                         onClick={() => setSelectedId(item.id)}
+                       >
+                         <td>
+-                          <strong>{item.predictedDisease}</strong>
++                          <strong>{itemView.title}</strong>
+                           {item.farmId && farmNameById.has(item.farmId) ? (
+                             <div
+                               style={{
+@@ -298,17 +298,19 @@ export function HistoryPage() {
+                         <td>
+                           <StatusBadge
+                             variant={
+-                              item.isHealthy
+-                                ? "success"
+-                                : item.severity
+-                                  ? getSeverityVariant(item.severity)
+-                                  : "neutral"
++                              itemView.held
++                                ? itemView.variant
++                                : item.isHealthy
++                                  ? "success"
++                                  : getSeverityVariant(item.severity)
+                             }
+                           >
+-                            {item.isHealthy ? "Healthy" : (item.severity ?? "Unavailable")}
++                            {itemView.held || item.isHealthy
++                              ? itemView.badge
++                              : itemView.severity}
+                           </StatusBadge>
+                         </td>
+-                        <td>{Math.round((item.confidence ?? 0) * 100)}%</td>
++                        <td>{itemView.held ? "—" : `${itemView.confidencePercent}%`}</td>
+                         <td>
+                           {new Date(
+                             item.predictedAt || item.createdAt,
+@@ -373,22 +375,22 @@ export function HistoryPage() {
+                 <div>
+                   <span className="kpi-label">Selected Prediction</span>
+                   <h3 style={{ margin: "4px 0" }}>
+-                    {selectedPrediction.predictedDisease}
++                    {selectedView.title}
+                   </h3>
+                 </div>
+                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                   <StatusBadge
+-                    variant={
+-                      selectedPrediction.isHealthy ? "success" : "danger"
+-                    }
++                    variant={selectedView.variant}
+                   >
+-                    {selectedPrediction.isHealthy ? "Healthy" : "Diseased"}
+-                  </StatusBadge>
+-                  <StatusBadge
+-                    variant={getSeverityVariant(selectedPrediction.severity)}
+-                  >
+-                    {selectedPrediction.severity ?? "Unavailable"}
++                    {selectedView.badge}
+                   </StatusBadge>
++                  {selectedView.held ? null : (
++                    <StatusBadge
++                      variant={getSeverityVariant(selectedPrediction.severity)}
++                    >
++                      {selectedView.severity}
++                    </StatusBadge>
++                  )}
+                 </div>
+               </div>
+ 
+@@ -396,49 +398,49 @@ export function HistoryPage() {
+                 <div style={{ marginTop: 12 }}>
+                   <AuthImage
+                     imageId={selectedPrediction.images[0].id}
+-                    alt={selectedPrediction.predictedDisease}
++                    alt={selectedView.title}
+                     className="preview-img"
+                   />
+                 </div>
+               ) : null}
+ 
+-              <div style={{ marginTop: 14 }}>
+-                <div
+-                  style={{
+-                    display: "flex",
+-                    justifyContent: "space-between",
+-                    fontSize: "0.88rem",
+-                    fontWeight: 600,
+-                  }}
+-                >
+-                  <span>Calibrated Confidence</span>
+-                  <span>{confidencePercent}%</span>
++              {selectedView.held ? (
++                <div className="alert alert-error" role="alert" style={{ marginTop: 12 }}>
++                  {selectedView.message}
+                 </div>
+-                <div className="progress-track">
++              ) : (
++                <div style={{ marginTop: 14 }}>
+                   <div
+-                    className="progress-fill"
+-                    style={{ width: `${confidencePercent}%` }}
+-                  />
++                    style={{
++                      display: "flex",
++                      justifyContent: "space-between",
++                      fontSize: "0.88rem",
++                      fontWeight: 600,
++                    }}
++                  >
++                    <span>Calibrated Confidence</span>
++                    <span>{selectedView.confidencePercent}%</span>
++                  </div>
++                  <div className="progress-track">
++                    <div
++                      className="progress-fill"
++                      style={{ width: `${selectedView.confidencePercent}%` }}
++                    />
++                  </div>
+                 </div>
+-              </div>
++              )}
+ 
+-              {selectedPrediction.rawResponse?.low_confidence ? (
+-                <div
+-                  className="alert alert-error"
+-                  role="alert"
+-                  style={{ marginTop: 12 }}
+-                >
+-                  <strong>Low Confidence Warning:</strong> Verify this result
+-                  with field observations or an agronomist.
+-                </div>
++              {selectedView.cropNote ? (
++                <p className="page-subtitle" style={{ margin: "10px 0 0" }}>
++                  {selectedView.cropNote}
++                </p>
+               ) : null}
+ 
+-              {Array.isArray(selectedPrediction.rawResponse?.top_3) &&
+-              selectedPrediction.rawResponse.top_3.length > 0 ? (
++              {selectedView.alternatives.length > 0 ? (
+                 <div style={{ marginTop: 14 }}>
+                   <h4 style={{ margin: "0 0 8px" }}>Top-3 Predictions</h4>
+                   <div className="card-list">
+-                    {selectedPrediction.rawResponse.top_3.map((entry, idx) => {
++                    {selectedView.alternatives.map((entry, idx) => {
+                       const pct = Math.round((entry.confidence ?? 0) * 1000) / 10;
+                       return (
+                         <div key={`${entry.class}-${idx}`} className="rec-item">
+@@ -493,7 +495,9 @@ export function HistoryPage() {
+                 {AI_DISCLAIMER}
+               </p>
+ 
+-              <PredictionIntelligencePanel prediction={selectedPrediction} />
++              {selectedView.held ? null : (
++                <PredictionIntelligencePanel prediction={selectedPrediction} />
++              )}
+             </div>
+           ) : null}
+         </div>
+diff --git a/frontend/src/services/predictionDisplay.js b/frontend/src/services/predictionDisplay.js
+new file mode 100644
+index 0000000..ca222af
+--- /dev/null
++++ b/frontend/src/services/predictionDisplay.js
+@@ -0,0 +1,42 @@
++const HELD_BACK_MESSAGE =
++  "The photo does not give a reliable result. Take another sharp, well-lit photo of one leaf, or ask a local agriculture expert.";
++const CROP_NOTE = "We did not check that the photo shows the selected crop.";
++
++/**
++ * The only place that decides whether a disease name may be shown. Everything except
++ * a clear "ACCEPTED" of the AI service is held back, also a missing or unknown status.
++ */
++export function describePrediction(prediction) {
++  const raw = prediction?.rawResponse ?? {};
++  const name = prediction?.predictedDisease;
++  const isMock = prediction?.inferenceSource === "MOCK";
++  const accepted =
++    Boolean(name) &&
++    (isMock || (raw.prediction_status === "ACCEPTED" && raw.low_confidence === false));
++
++  if (!accepted) {
++    return {
++      held: true,
++      title: "No reliable result",
++      badge: "Result held back",
++      variant: "neutral",
++      message: raw.advisory_message || HELD_BACK_MESSAGE,
++      confidencePercent: null,
++      alternatives: [],
++      cropNote: null,
++      severity: "Unavailable",
++    };
++  }
++
++  return {
++    held: false,
++    title: `${isMock ? "TEST DATA" : "Possible"}: ${name}`,
++    badge: prediction.isHealthy ? "Healthy" : "Possible Disease",
++    variant: prediction.isHealthy ? "success" : "danger",
++    message: null,
++    confidencePercent: Math.round((prediction.confidence ?? 0) * 100),
++    alternatives: Array.isArray(raw.top_3) ? raw.top_3 : [],
++    cropNote: raw.crop_identity_checked === true ? null : CROP_NOTE,
++    severity: prediction.severity ?? "Unavailable",
++  };
++}
+diff --git a/frontend/tests/prediction-display.test.js b/frontend/tests/prediction-display.test.js
+new file mode 100644
+index 0000000..157ae4a
+--- /dev/null
++++ b/frontend/tests/prediction-display.test.js
+@@ -0,0 +1,53 @@
++import assert from "node:assert/strict";
++import { describe, it } from "node:test";
++import { describePrediction } from "../src/services/predictionDisplay.js";
++
++const stored = (raw = {}, fields = {}) => ({
++  predictedDisease: "Cotton - Bacterial Blight",
++  isHealthy: false,
++  confidence: 0.91,
++  inferenceSource: "FASTAPI",
++  rawResponse: {
++    prediction_status: "ACCEPTED",
++    low_confidence: false,
++    crop_identity_checked: false,
++    top_3: [{ class: "bacterial_blight", confidence: 0.91 }],
++    ...raw,
++  },
++  ...fields,
++});
++
++describe("describePrediction", () => {
++  it("shows an accepted result as possible, with the note about the crop", () => {
++    const view = describePrediction(stored());
++    assert.equal(view.held, false);
++    assert.equal(view.title, "Possible: Cotton - Bacterial Blight");
++    assert.equal(view.confidencePercent, 91);
++    assert.match(view.cropNote, /did not check/);
++  });
++
++  for (const status of ["LOW_CONFIDENCE", "AMBIGUOUS", "REVIEW_REQUIRED", "UNKNOWN", "REJECTED", "ERROR", "accepted", "NEW", null, undefined]) {
++    it(`holds back for status ${status}, even if a name is present`, () => {
++      const text = JSON.stringify(describePrediction(stored({ prediction_status: status })));
++      assert.match(text, /"held":true/);
++      assert.doesNotMatch(text, /blight|healthy|disease|91/i);
++    });
++  }
++
++  it("holds back an uncertain 'healthy', a contradiction and an empty result", () => {
++    assert.ok(describePrediction(stored({ prediction_status: "LOW_CONFIDENCE" }, { isHealthy: true })).held);
++    assert.ok(describePrediction(stored({ low_confidence: true })).held);
++    assert.ok(describePrediction(stored({ low_confidence: undefined })).held);
++    assert.ok(describePrediction(stored({}, { predictedDisease: null })).held);
++    assert.ok(describePrediction(null).held);
++  });
++
++  it("uses the text of the AI service if there is one", () => {
++    const view = describePrediction(stored({ prediction_status: "REVIEW_REQUIRED", advisory_message: "The photo is too dark." }));
++    assert.equal(view.message, "The photo is too dark.");
++  });
++
++  it("marks made-up results", () => {
++    assert.match(describePrediction(stored({ prediction_status: undefined }, { inferenceSource: "MOCK" })).title, /^TEST DATA/);
++  });
++});
