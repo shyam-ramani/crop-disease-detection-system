@@ -1,0 +1,292 @@
+{
+  "disease_id": "GROUNDNUT_DRY_ROOT_ROT",
+  "crop": "groundnut",
+  "display_name": "Dry root rot",
+  "other_names": [
+    "Charcoal rot",
+    "Root rot"
+  ],
+  "scientific_name": "Macrophomina phaseolina",
+  "category": "fungal",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "Macrophomina phaseolina",
+    "verification_status": "verified",
+    "sources": [
+      "SRC_IBE36",
+      "SRC_DRR",
+      "SRC_JAU"
+    ]
+  },
+  "affected_parts": [
+    "root",
+    "stem",
+    "pod",
+    "seed"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "not_available",
+      "points": []
+    },
+    "stem": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Dull brown marks at the stem base",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36"
+          ]
+        }
+      ]
+    },
+    "root": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "The main root turns black and its bark shreds",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_DRR"
+          ]
+        },
+        {
+          "text": "Side roots are lost and plants pull out easily",
+          "basis": "source",
+          "sources": [
+            "SRC_DRR"
+          ]
+        }
+      ]
+    },
+    "boll_or_pod": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Pods can turn grey inside",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36"
+          ]
+        }
+      ]
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Water-soaked marks near soil level on young plants",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Plants wither and die",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_DRR"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Tiny black resting bodies form in rotted tissue",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_DRR"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "not_available",
+    "points": []
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Above 30 C with dry soil at flowering and pod growth",
+        "basis": "source",
+        "sources": [
+          "SRC_DRR"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Flowering to pod development",
+        "basis": "source",
+        "sources": [
+          "SRC_DRR"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Avoid damage to pods and kernels",
+        "basis": "source",
+        "sources": [
+          "SRC_DGR_DIS"
+        ]
+      },
+      {
+        "text": "Avoid dry stress at flowering where irrigation is possible",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "not_available",
+      "points": []
+    },
+    "biological": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "JAU recommends Trichoderma, or Trichoderma with Pseudomonas fluorescens, mixed in farmyard manure in the furrow at sowing",
+          "basis": "source",
+          "sources": [
+            "SRC_JAU"
+          ]
+        }
+      ]
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "pending_expert_review",
+      "options": [
+        {
+          "product": "Carbendazim 25% + Mancozeb 50% WS",
+          "use": "seed treatment",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        }
+      ]
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "high",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "JAU gives a root rot recommendation for South Saurashtra",
+        "basis": "source",
+        "sources": [
+          "SRC_JAU"
+        ]
+      },
+      {
+        "text": "ICAR-DGR's list of affected states does not name Gujarat",
+        "basis": "source",
+        "sources": [
+          "SRC_DGR_DIS"
+        ],
+        "review_note": "JAU treats it as a local problem, but the national leaflet does not list Gujarat. A survey should settle it.",
+        "review_reason": "conflicting_sources"
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "named_by_source",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_DGR_DIS",
+      "SRC_JAU"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "GROUNDNUT_STEM_ROT",
+      "how_to_tell": {
+        "text": "Stem rot has white threads and round balls",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "laboratory_advised",
+    "extra_checks": [
+      {
+        "text": "Pull up the plant and look for a black, shredded main root",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_DRR"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED"
+    ]
+  },
+  "image_classification": {
+    "status": "not_supported",
+    "model_class": null,
+    "note": "No current model predicts this disease."
+  },
+  "backend_disease_key": null,
+  "evidence_level": "research_verified",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_CIBRC",
+    "SRC_DGR_DIS",
+    "SRC_DRR",
+    "SRC_IBE36",
+    "SRC_JAU"
+  ],
+  "gaps": [],
+  "review_status": "RESEARCH_VERIFIED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_CIBRC": "Label tables: rows for this crop and disease",
+    "SRC_DGR_DIS": "Section named after the disease",
+    "SRC_DRR": "Introduction; Symptoms of groundnut dry root rot",
+    "SRC_IBE36": "Page 48",
+    "SRC_JAU": "Year 2020-21, 17th meeting: recommendations for groundnut"
+  }
+}

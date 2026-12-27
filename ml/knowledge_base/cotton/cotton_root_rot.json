@@ -1,0 +1,380 @@
+{
+  "disease_id": "COTTON_ROOT_ROT",
+  "crop": "cotton",
+  "display_name": "Root rot",
+  "other_names": [
+    "Dry root rot"
+  ],
+  "scientific_name": "Rhizoctonia solani; Macrophomina phaseolina (also called Rhizoctonia bataticola); Sclerotium rolfsii",
+  "category": "fungal",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "Rhizoctonia solani, Macrophomina phaseolina and Sclerotium rolfsii",
+    "verification_status": "verified",
+    "sources": [
+      "SRC_CICR",
+      "SRC_T_ROOT"
+    ]
+  },
+  "affected_parts": [
+    "root",
+    "stem",
+    "whole_plant"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "not_available",
+      "points": []
+    },
+    "stem": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "The base of the stem darkens and its bark shreds",
+          "basis": "source",
+          "sources": [
+            "SRC_T_ROOT"
+          ]
+        }
+      ]
+    },
+    "root": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Roots rot, side roots are lost and plants pull out easily",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR",
+            "SRC_T_ROOT"
+          ]
+        },
+        {
+          "text": "Bark shreds and turns black and dry (Macrophomina), or roots are brown and wet (Rhizoctonia solani)",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "boll_or_pod": {
+      "status": "not_available",
+      "points": []
+    },
+    "whole_plant": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "The whole plant wilts suddenly, within 24 to 48 hours in peak heat",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Gaps in the seedling stand",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      },
+      {
+        "text": "Black marks on seedling stems",
+        "basis": "source",
+        "sources": [
+          "SRC_T_ROOT"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Dead plants with dry leaves still attached",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Hard resting bodies survive in soil for several years",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_ROOT"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Soil, irrigation water and tools",
+        "basis": "source",
+        "sources": [
+          "SRC_T_ROOT"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Hot soil of about 35 to 39 C",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_ROOT"
+        ]
+      },
+      {
+        "text": "A dry spell followed by sudden wet soil",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ],
+        "review_note": "CICR and TNAU give opposite orders of wet and dry weather. An expert should say which matters in Gujarat.",
+        "review_reason": "conflicting_sources"
+      },
+      {
+        "text": "Dry weather after heavy rain, with dry soil",
+        "basis": "source",
+        "sources": [
+          "SRC_T_ROOT"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Seedling stage; peaks at flowering and boll formation",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Plough deep in summer and destroy infected remains",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_ROOT"
+        ]
+      },
+      {
+        "text": "Rotate with crops that are not hosts",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ],
+        "review_note": "Two of these fungi also cause groundnut stem rot and dry root rot, so groundnut may be a poor break crop. An expert should confirm.",
+        "review_reason": "conflicting_sources"
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Keep soil moisture even",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        },
+        {
+          "text": "Intercrop with sorghum or moth bean to cool the soil",
+          "basis": "source",
+          "sources": [
+            "SRC_T_ROOT"
+          ]
+        },
+        {
+          "text": "Remove infected plants at once",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "biological": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Trichoderma in farmyard manure before sowing, and as seed treatment",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR",
+            "SRC_T_ROOT"
+          ]
+        }
+      ]
+    },
+    "organic": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Farmyard manure or neem cake",
+          "basis": "source",
+          "sources": [
+            "SRC_T_ROOT"
+          ]
+        }
+      ]
+    },
+    "chemical": {
+      "status": "pending_expert_review",
+      "options": [
+        {
+          "product": "Carboxin 37.5% + Thiram 37.5% WS",
+          "use": "seed treatment",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Tetraconazole 11.6% SL",
+          "use": "seed treatment (Rhizoctonia solani)",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Carbendazim 50% WP",
+          "use": "spot drench",
+          "registration_status": "not_found_on_checked_label_list",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        }
+      ]
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "medium",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "CICR lists Gujarat among states where root rot is widespread",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      },
+      {
+        "text": "CICR's zone table rates it minor in the Central zone, which includes Gujarat",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ],
+        "review_note": "The same guide says it is widespread in Gujarat. An expert should say how much it matters here.",
+        "review_reason": "conflicting_sources"
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "named_by_source",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_CICR"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "COTTON_FUSARIUM_WILT",
+      "how_to_tell": {
+        "text": "Wilt plants do not pull out easily and are brown inside the stem",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_FUS"
+        ]
+      }
+    },
+    {
+      "disease_id": "COTTON_PARAWILT",
+      "how_to_tell": {
+        "text": "Parawilt roots are not rotted",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "expert",
+    "extra_checks": [
+      {
+        "text": "Pull up the plant and look for shredded bark and lost side roots",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_ROOT"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED"
+    ]
+  },
+  "image_classification": {
+    "status": "not_supported",
+    "model_class": null,
+    "note": "No current model predicts this disease."
+  },
+  "backend_disease_key": null,
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_CIBRC",
+    "SRC_CICR",
+    "SRC_T_FUS",
+    "SRC_T_ROOT"
+  ],
+  "gaps": [],
+  "review_status": "EXPERT_REVIEW_REQUIRED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_CIBRC": "Label tables: rows for this crop and disease",
+    "SRC_CICR": "Pages 79-82; Page 74 (zone table)",
+    "SRC_T_FUS": "Symptom; Survival and mode of spread; Favourable conditions; Management",
+    "SRC_T_ROOT": "Symptom; Survival and mode of spread; Favourable conditions; Management"
+  }
+}

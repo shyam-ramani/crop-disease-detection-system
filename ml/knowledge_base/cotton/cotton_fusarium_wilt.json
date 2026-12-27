@@ -1,0 +1,375 @@
+{
+  "disease_id": "COTTON_FUSARIUM_WILT",
+  "crop": "cotton",
+  "display_name": "Fusarium wilt",
+  "other_names": [],
+  "scientific_name": "Fusarium oxysporum f. sp. vasinfectum",
+  "category": "fungal",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "Fusarium oxysporum f. sp. vasinfectum",
+    "verification_status": "verified",
+    "sources": [
+      "SRC_CICR",
+      "SRC_T_FUS"
+    ]
+  },
+  "affected_parts": [
+    "root",
+    "stem",
+    "leaf",
+    "cotyledon"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Leaves yellow, droop and wilt",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR",
+            "SRC_T_FUS"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Cut stems show brown to dark tissue inside",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR",
+            "SRC_T_FUS"
+          ]
+        }
+      ]
+    },
+    "root": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Cut roots show brown tissue inside",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "boll_or_pod": {
+      "status": "not_available",
+      "points": []
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Yellowing and browning of seed leaves",
+        "basis": "source",
+        "sources": [
+          "SRC_T_FUS"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Plants are stunted, then dry partly or fully",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_FUS"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "The fungus lives in soil for years as resting spores and enters through roots",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_FUS"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Infected seed",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_FUS"
+        ]
+      },
+      {
+        "text": "Soil on tractors, tools and boots",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      },
+      {
+        "text": "Irrigation water",
+        "basis": "source",
+        "sources": [
+          "SRC_T_FUS"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Heavy black alkaline soil and soil at 20 to 30 C",
+        "basis": "source",
+        "sources": [
+          "SRC_T_FUS"
+        ]
+      },
+      {
+        "text": "Root damage from nematodes makes it worse",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_FUS"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Any stage; peaks at flowering and boll development",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Rotate with maize, sorghum or paddy for 2 to 3 seasons",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      },
+      {
+        "text": "Clean tools and machinery between fields",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Improve drainage and avoid heavy nitrogen",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        },
+        {
+          "text": "Uproot and destroy badly wilted plants",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "biological": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Trichoderma as seed treatment, or in farmyard manure at sowing",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR",
+            "SRC_T_FUS"
+          ]
+        }
+      ]
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "pending_expert_review",
+      "options": [
+        {
+          "product": "Carbendazim 50% WP",
+          "use": "spot drench",
+          "registration_status": "not_found_on_checked_label_list",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Carboxin 37.5% + Thiram 37.5% WS",
+          "use": "seed treatment",
+          "registration_status": "not_found_on_checked_label_list",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        }
+      ]
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "high",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "CICR names parts of Gujarat among recurring wilt areas",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      },
+      {
+        "text": "Mostly affects desi (Asiatic) cotton, but is now seen on upland cotton",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      },
+      {
+        "text": "CICR rates it major in the Central zone, which includes Gujarat",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "named_by_source",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_CICR"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "COTTON_VERTICILLIUM_WILT",
+      "how_to_tell": {
+        "text": "Verticillium gives striped, scorched leaves in cool conditions",
+        "basis": "source",
+        "sources": [
+          "SRC_T_VERT"
+        ]
+      }
+    },
+    {
+      "disease_id": "COTTON_PARAWILT",
+      "how_to_tell": {
+        "text": "Parawilt is sudden and scattered, with no disease organism",
+        "basis": "source",
+        "sources": [
+          "SRC_PLANTIX"
+        ]
+      }
+    },
+    {
+      "disease_id": "COTTON_ROOT_ROT",
+      "how_to_tell": {
+        "text": "Root rot plants pull out easily; wilt plants are brown inside the stem",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    },
+    {
+      "disease_id": "COTTON_ROOT_NEMATODES",
+      "how_to_tell": {
+        "text": "Nematodes often occur together with Fusarium wilt",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_FUS"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "laboratory_advised",
+    "extra_checks": [
+      {
+        "text": "Cut the stem and look for brown tissue inside",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_FUS"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED"
+    ]
+  },
+  "image_classification": {
+    "status": "supported_by_existing_model",
+    "model_class": "fusarium_wilt",
+    "note": "Predicted by the current model under the class shown."
+  },
+  "backend_disease_key": "fusarium_wilt",
+  "evidence_level": "research_verified",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_CIBRC",
+    "SRC_CICR",
+    "SRC_PLANTIX",
+    "SRC_T_FUS",
+    "SRC_T_VERT"
+  ],
+  "gaps": [],
+  "review_status": "RESEARCH_VERIFIED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_CIBRC": "Label tables: rows for this crop and disease",
+    "SRC_CICR": "Pages 82-85; Page 74 (zone table)",
+    "SRC_PLANTIX": "Symptoms; What caused it?; Preventive measures",
+    "SRC_T_FUS": "Symptom; Survival and mode of spread; Favourable conditions; Management",
+    "SRC_T_VERT": "Symptom; Survival and mode of spread; Favourable conditions; Management"
+  }
+}

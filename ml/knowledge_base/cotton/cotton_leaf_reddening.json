@@ -1,0 +1,255 @@
+{
+  "disease_id": "COTTON_LEAF_REDDENING",
+  "crop": "cotton",
+  "display_name": "Leaf reddening",
+  "other_names": [
+    "Red leaf disease",
+    "Lal patti"
+  ],
+  "scientific_name": null,
+  "category": "physiological",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "No disease organism. Linked to low magnesium or nitrogen, cool nights and water stress",
+    "verification_status": "partially_verified",
+    "sources": [
+      "SRC_RED_R"
+    ]
+  },
+  "affected_parts": [
+    "leaf"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Leaves turn red in patches or all over",
+          "basis": "source",
+          "sources": [
+            "SRC_RED_T"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "not_available",
+      "points": []
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Only a few leaves show some reddening",
+        "basis": "source",
+        "sources": [
+          "SRC_RED_T"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "All leaves show red patches, then the whole plant turns red",
+        "basis": "source",
+        "sources": [
+          "SRC_RED_T"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Red pigment (anthocyanin) builds up while green chlorophyll breaks down",
+        "basis": "source",
+        "sources": [
+          "SRC_RED_T"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "not_applicable",
+    "points": []
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Low magnesium or nitrogen, a sudden fall in night temperature, dry soil or waterlogging",
+        "basis": "source",
+        "sources": [
+          "SRC_RED_R"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Flowering to boll development",
+        "basis": "source",
+        "sources": [
+          "SRC_RED_T"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "pending_expert_review",
+    "points": [
+      {
+        "text": "Give balanced nutrition based on a soil test",
+        "basis": "project_guidance",
+        "sources": [],
+        "review_note": "This follows from the reported causes; no source we could read again states it.",
+        "review_reason": "needs_confirmation"
+      },
+      {
+        "text": "Avoid both dry stress and standing water",
+        "basis": "project_guidance",
+        "sources": [],
+        "review_note": "This follows from the reported causes; no source we could read again states it.",
+        "review_reason": "needs_confirmation"
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Leaf feeding that included magnesium sulphate lowered reddening in a Maharashtra trial",
+          "basis": "source",
+          "sources": [
+            "SRC_RED_T"
+          ]
+        }
+      ]
+    },
+    "biological": {
+      "status": "not_applicable",
+      "points": []
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "not_applicable",
+      "options": []
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "medium",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "Indian reports describe it in almost all cotton areas",
+        "basis": "source",
+        "sources": [
+          "SRC_NAU19"
+        ]
+      },
+      {
+        "text": "No Gujarat trial of the nutrient sprays was found",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "wider_area_only",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_NAU19"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "COTTON_LEAFHOPPER_INJURY",
+      "how_to_tell": {
+        "text": "Leafhopper damage also reddens leaf edges, but edges curl down and insects are under the leaf",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "expert",
+    "extra_checks": [
+      {
+        "text": "Check under the leaf for insects, and ask for a soil or leaf test",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED",
+      "GEOGRAPHIC_APPLICABILITY_UNCERTAIN"
+    ]
+  },
+  "image_classification": {
+    "status": "supported_by_existing_model",
+    "model_class": "leaf_reddening",
+    "note": "Predicted by the current model under the class shown."
+  },
+  "backend_disease_key": "leaf_reddening",
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_CICR",
+    "SRC_NAU19",
+    "SRC_RED_R",
+    "SRC_RED_T"
+  ],
+  "gaps": [
+    {
+      "topic": "prevention",
+      "status": "NOT_VERIFIED",
+      "note": "Follows from the reported causes only. No source we could read again states it."
+    },
+    {
+      "topic": "gujarat_distribution",
+      "status": "NOT_VERIFIED",
+      "note": "The source speaks of almost all cotton areas in India and names no Gujarat district."
+    }
+  ],
+  "review_status": "EXPERT_REVIEW_REQUIRED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_CICR": "Pages named under the look-alike disease",
+    "SRC_NAU19": "Introduction (disease list by state); results of the survey",
+    "SRC_RED_R": "Abstract, summary or search extract only",
+    "SRC_RED_T": "Introduction; method (grades 0 to 4); results"
+  }
+}

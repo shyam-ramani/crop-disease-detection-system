@@ -1,0 +1,288 @@
+{
+  "disease_id": "COTTON_LEAFHOPPER_INJURY",
+  "crop": "cotton",
+  "display_name": "Leafhopper (jassid) injury",
+  "other_names": [
+    "Hopperburn"
+  ],
+  "scientific_name": "Amrasca biguttula biguttula",
+  "category": "pest",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "Cotton leafhopper, Amrasca biguttula biguttula",
+    "verification_status": "partially_verified",
+    "sources": [
+      "SRC_CICR"
+    ]
+  },
+  "affected_parts": [
+    "leaf"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Leaf edges yellow and curl downward",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        },
+        {
+          "text": "Edges later turn brick red or brown, called hopperburn",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "not_available",
+      "points": []
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Yellow leaf edges with small green insects under the leaf",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Hopperburn and stunted plants",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Eggs are laid in leaf tissue; the full cycle takes about 15 to 37 days",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Adults move between plants and from weeds",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Hot, humid, cloudy weather with some rain",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "July to August in Central India",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Choose tolerant varieties and avoid too much nitrogen",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Remove host weeds and use yellow sticky traps",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        },
+        {
+          "text": "Check under the leaves every week",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "biological": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Protect ladybirds, lacewings and spiders",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "organic": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "CICR describes neem-based sprays",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "chemical": {
+      "status": "pending_expert_review",
+      "options": [
+        {
+          "product": "Insecticides against leafhopper",
+          "use": "spray above the threshold",
+          "registration_status": "not_checked",
+          "show_to_farmer": false,
+          "sources": [],
+          "note": "Insecticide labels were not checked for this version"
+        }
+      ]
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "high",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "Rated a major pest in the Central zone, which includes Gujarat",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "wider_area_only",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_CICR"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "COTTON_LEAF_REDDENING",
+      "how_to_tell": {
+        "text": "Reddening has no insects under the leaf",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    },
+    {
+      "disease_id": "COTTON_LEAF_CURL_DISEASE",
+      "how_to_tell": {
+        "text": "Leaf curl has thick veins",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "expert",
+    "extra_checks": [
+      {
+        "text": "Look under the leaf for small green insects",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED",
+      "GEOGRAPHIC_APPLICABILITY_UNCERTAIN"
+    ]
+  },
+  "image_classification": {
+    "status": "supported_by_existing_model",
+    "model_class": "leaf_hopper_jassids",
+    "note": "Predicted by the current model under the class shown."
+  },
+  "backend_disease_key": "leaf_hopper_jassids",
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_CICR"
+  ],
+  "gaps": [
+    {
+      "topic": "gujarat_distribution",
+      "status": "NOT_VERIFIED",
+      "note": "CICR rates it for the whole Central zone and names no Gujarat district."
+    }
+  ],
+  "review_status": "EXPERT_REVIEW_REQUIRED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_CICR": "Pages 27-31"
+  }
+}

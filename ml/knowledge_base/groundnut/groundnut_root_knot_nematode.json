@@ -1,0 +1,331 @@
+{
+  "disease_id": "GROUNDNUT_ROOT_KNOT_NEMATODE",
+  "crop": "groundnut",
+  "display_name": "Root-knot nematode",
+  "other_names": [],
+  "scientific_name": "Meloidogyne arenaria and other Meloidogyne species",
+  "category": "nematode",
+  "classification_decision": "secondary_information",
+  "causal_agent": {
+    "name": "Meloidogyne arenaria and Meloidogyne javanica in Gujarat",
+    "verification_status": "partially_verified",
+    "sources": [
+      "SRC_IBE36",
+      "SRC_NEM_G",
+      "SRC_T_NEM"
+    ]
+  },
+  "affected_parts": [
+    "root",
+    "peg",
+    "pod",
+    "whole_plant"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "not_available",
+      "points": []
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Swellings (galls) on roots and pegs",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_T_NEM"
+          ]
+        }
+      ]
+    },
+    "boll_or_pod": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Small warts or knots on pods",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_T_NEM"
+          ]
+        }
+      ]
+    },
+    "whole_plant": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Stunted plants with yellow leaves",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_T_NEM",
+            "SRC_UFNEM"
+          ]
+        },
+        {
+          "text": "Plants wilt in the heat of the day",
+          "basis": "source",
+          "sources": [
+            "SRC_T_NEM",
+            "SRC_UFNEM"
+          ]
+        }
+      ]
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Often unnoticed until roots are checked",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      },
+      {
+        "text": "Oval or uneven patches of weak plants (United States)",
+        "basis": "source",
+        "sources": [
+          "SRC_UFNEM"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Severe stunting and yellowing",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_UFNEM"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Plants can die when soil fungi attack as well",
+        "basis": "source",
+        "sources": [
+          "SRC_T_NEM"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Soil, roots and pods moved on machines or planting material; not through the seed itself (United States)",
+        "basis": "source",
+        "sources": [
+          "SRC_UFNEM"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Many soils, but most damage in sandier soils (United States)",
+        "basis": "source",
+        "sources": [
+          "SRC_UFNEM"
+        ],
+        "review_note": "No Gujarat study of soil type or temperature was read.",
+        "review_reason": "not_local_evidence"
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Wilting is clearest in hot, dry weather late in the season (United States)",
+        "basis": "source",
+        "sources": [
+          "SRC_UFNEM"
+        ],
+        "review_note": "No Indian source gave the crop stage most at risk.",
+        "review_reason": "not_local_evidence"
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Rotate with sorghum or cotton",
+        "basis": "source",
+        "sources": [
+          "SRC_T_NEM",
+          "SRC_UFNEM"
+        ],
+        "review_note": "Cereals can keep peanut clump alive in an affected patch. An expert should give one rotation for fields that have both.",
+        "review_reason": "conflicting_sources"
+      },
+      {
+        "text": "TNAU also names maize",
+        "basis": "source",
+        "sources": [
+          "SRC_T_NEM"
+        ],
+        "review_note": "A Florida guide says most maize varieties probably host this nematode. An expert should give the rotation for Gujarat.",
+        "review_reason": "conflicting_sources"
+      },
+      {
+        "text": "Plough deep in summer",
+        "basis": "source",
+        "sources": [
+          "SRC_NCIPM"
+        ]
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "pending_expert_review",
+      "points": [
+        {
+          "text": "Dig up plants and check the roots before any treatment",
+          "basis": "project_guidance",
+          "sources": []
+        }
+      ]
+    },
+    "biological": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "TNAU recommends the fungus Purpureocillium lilacinum with farmyard manure",
+          "basis": "source",
+          "sources": [
+            "SRC_T_NEM"
+          ]
+        }
+      ]
+    },
+    "organic": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Neem or castor cake in the soil",
+          "basis": "source",
+          "sources": [
+            "SRC_NCIPM"
+          ]
+        }
+      ]
+    },
+    "chemical": {
+      "status": "not_available",
+      "options": []
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "medium",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "Two species are described as major groundnut problems in Gujarat",
+        "basis": "source",
+        "sources": [
+          "SRC_NEM_G"
+        ]
+      },
+      {
+        "text": "The national pest management package lists it as regionally important in Gujarat",
+        "basis": "source",
+        "sources": [
+          "SRC_NCIPM"
+        ]
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "named_by_source",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_NCIPM",
+      "SRC_NEM_G"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "GROUNDNUT_IRON_CHLOROSIS",
+      "how_to_tell": {
+        "text": "Iron shortage has no root galls",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "expert",
+    "extra_checks": [
+      {
+        "text": "Dig up plants and look for swellings on roots, pegs and pods",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_T_NEM"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED"
+    ]
+  },
+  "image_classification": {
+    "status": "not_supported",
+    "model_class": null,
+    "note": "No current model predicts this disease."
+  },
+  "backend_disease_key": null,
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_IBE36",
+    "SRC_NCIPM",
+    "SRC_NEM_G",
+    "SRC_T_NEM",
+    "SRC_UFNEM"
+  ],
+  "gaps": [
+    {
+      "topic": "taxonomy",
+      "status": "EXPERT_VERIFICATION_REQUIRED",
+      "note": "Gujarat papers name M. arenaria and M. javanica. ICRISAT lists M. arenaria and M. hapla for India."
+    }
+  ],
+  "review_status": "EXPERT_REVIEW_REQUIRED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_IBE36": "Page 72",
+    "SRC_NCIPM": "Sections 2.4, 2.5 and 3.2",
+    "SRC_NEM_G": "Abstract, summary or search extract only",
+    "SRC_T_NEM": "Symptoms; Management",
+    "SRC_UFNEM": "Root-knot nematode; Foliar symptoms; Exclusion; Crop rotation"
+  }
+}

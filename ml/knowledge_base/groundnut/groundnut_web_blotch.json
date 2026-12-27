@@ -1,0 +1,282 @@
+{
+  "disease_id": "GROUNDNUT_WEB_BLOTCH",
+  "crop": "groundnut",
+  "display_name": "Web blotch",
+  "other_names": [
+    "Phoma leaf blight"
+  ],
+  "scientific_name": "Phoma arachidicola (sexual stage Didymella arachidicola)",
+  "category": "fungal",
+  "classification_decision": "secondary_information",
+  "causal_agent": {
+    "name": "Phoma arachidicola",
+    "verification_status": "verified",
+    "sources": [
+      "SRC_IBE36",
+      "SRC_OKS"
+    ]
+  },
+  "affected_parts": [
+    "leaf",
+    "petiole",
+    "stem"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Tan specks or streaks that form a web pattern",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_OKS"
+          ]
+        },
+        {
+          "text": "Large dark brown patches with blurred edges",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_OKS"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "not_available",
+      "points": []
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Tan webbed marks on the upper surface",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Leaves dry, break and drop",
+        "basis": "source",
+        "sources": [
+          "SRC_OKS"
+        ]
+      },
+      {
+        "text": "Patches join and turn nearly black",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Fruiting bodies form on fallen leaves in wet weather",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Survives between crops on infected remains in the soil",
+        "basis": "source",
+        "sources": [
+          "SRC_OKS"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Cool, wet weather, about 16 to 21 C, with leaves wet for a long time (United States)",
+        "basis": "source",
+        "sources": [
+          "SRC_OKS"
+        ]
+      },
+      {
+        "text": "Very humid air gives blotches; drier air gives the web pattern",
+        "basis": "source",
+        "sources": [
+          "SRC_PETTIT"
+        ],
+        "review_note": "A 1986 study from Texas; only the abstract was read.",
+        "review_reason": "not_local_evidence"
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Late in the season, when rain delays harvest (United States)",
+        "basis": "source",
+        "sources": [
+          "SRC_OKS"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Crop rotation should help (United States advice)",
+        "basis": "source",
+        "sources": [
+          "SRC_OKS"
+        ]
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Manage crop remains as for leaf spots (United States advice)",
+          "basis": "source",
+          "sources": [
+            "SRC_OKS"
+          ],
+          "review_note": "The disease is not listed for India. Send a suspected case to an expert.",
+          "review_reason": "not_local_evidence"
+        }
+      ]
+    },
+    "biological": {
+      "status": "not_available",
+      "points": []
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "not_available",
+      "options": []
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "not_reported",
+    "verification_status": "pending_expert_review",
+    "points": [
+      {
+        "text": "India is not in ICRISAT's list of countries with this disease",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      },
+      {
+        "text": "Kept because labelled Kenyan photos exist for an experimental model",
+        "basis": "source",
+        "sources": [
+          "SRC_KENYA"
+        ]
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "not_in_sources",
+    "gujarat": "none_found",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_IBE36"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "GROUNDNUT_LATE_LEAF_SPOT",
+      "how_to_tell": {
+        "text": "Late leaf spots are small, round and clear-edged",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "laboratory_required",
+    "extra_checks": [
+      {
+        "text": "Do not decide from a photo; our sources do not list this disease for India",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "LABORATORY_CONFIRMATION_REQUIRED",
+      "GEOGRAPHIC_APPLICABILITY_UNCERTAIN"
+    ]
+  },
+  "image_classification": {
+    "status": "experimental_only",
+    "model_class": null,
+    "note": "Only the unapproved E7 experiment, trained on Kenyan photos, predicts this."
+  },
+  "backend_disease_key": null,
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_IBE36",
+    "SRC_KENYA",
+    "SRC_OKS",
+    "SRC_PETTIT"
+  ],
+  "gaps": [
+    {
+      "topic": "gujarat_distribution",
+      "status": "NOT_VERIFIED",
+      "note": "Our sources do not list it for India. We found no recent survey."
+    }
+  ],
+  "review_status": "EXPERT_REVIEW_REQUIRED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_IBE36": "Page 10",
+    "SRC_KENYA": "Dataset description: list of labels",
+    "SRC_OKS": "Section: Web blotch",
+    "SRC_PETTIT": "Abstract, summary or search extract only"
+  }
+}

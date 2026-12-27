@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Smart Crop Health source register",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kb_version", "sources"],
+  "properties": {
+    "kb_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "sources": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_id", "title", "organisation", "url", "published", "accessed", "crop", "diseases",
+        "geography", "evidence_quality", "read_level", "claims_supported", "limitations", "used",
+        "evidence_region", "licence", "commercial_reuse", "link_check", "review_status"],
+      "properties": {
+        "source_id": {"type": "string", "pattern": "^SRC_[A-Z0-9_]+$"},
+        "title": {"type": "string", "minLength": 3},
+        "organisation": {"type": "string", "minLength": 3},
+        "url": {"type": "string", "pattern": "^https://[^\\s/]+/\\S+$"},
+        "published": {"type": "string", "minLength": 4},
+        "accessed": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "crop": {"enum": ["cotton", "groundnut", "both"]},
+        "diseases": {"type": "array", "items": {"type": "string"}},
+        "geography": {"type": "string", "minLength": 3},
+        "evidence_quality": {"type": "string", "minLength": 3},
+        "read_level": {"enum": ["full_text", "excerpt"]},
+        "claims_supported": {"type": "string", "minLength": 3},
+        "limitations": {"type": "string", "minLength": 3},
+        "used": {"type": "boolean"},
+        "evidence_region": {"enum": ["gujarat", "india_including_gujarat", "india_not_gujarat_specific", "worldwide", "other_country"]},
+        "licence": {"type": "string", "minLength": 3},
+        "commercial_reuse": {"enum": ["allowed_with_credit", "not_allowed", "permission_needed"]},
+        "link_check": {"enum": ["opens", "opens_behind_paywall", "refused_automated_access", "no_response"]},
+        "review_status": {"enum": ["verified", "partially_reviewed", "rejected", "licensing_clarification_required"]},
+        "shares_content_with": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^SRC_[A-Z0-9_]+$"}}
+      }
+    }}
+  }
+}

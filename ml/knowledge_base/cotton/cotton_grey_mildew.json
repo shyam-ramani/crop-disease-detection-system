@@ -1,0 +1,326 @@
+{
+  "disease_id": "COTTON_GREY_MILDEW",
+  "crop": "cotton",
+  "display_name": "Grey mildew",
+  "other_names": [
+    "Areolate mildew",
+    "Dahiya"
+  ],
+  "scientific_name": "Ramularia areola (sexual stage Mycosphaerella areola)",
+  "category": "fungal",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "Ramularia areola",
+    "verification_status": "verified",
+    "sources": [
+      "SRC_CICR",
+      "SRC_T_GREY"
+    ]
+  },
+  "affected_parts": [
+    "leaf",
+    "bract",
+    "boll"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Pale, angular, see-through spots between small veins",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR",
+            "SRC_T_GREY"
+          ]
+        },
+        {
+          "text": "White-grey powdery growth, first under the leaf",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR",
+            "SRC_T_GREY"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Bracts and bolls can be affected in severe attacks",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Pale green angular spots of 3 to 4 mm under older, lower leaves",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Leaves curl inward, yellow and drop early",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_GREY"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Survives on infected remains and self-sown cotton",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_GREY"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Wind and rain splash carry the spores",
+        "basis": "source",
+        "sources": [
+          "SRC_T_GREY"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Humid weather with repeated rain, about 20 to 30 C",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_GREY"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Flowering and boll development",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Remove infected remains and self-sown cotton",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_GREY"
+        ]
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Use correct spacing and avoid too much nitrogen",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR",
+            "SRC_T_GREY"
+          ]
+        }
+      ]
+    },
+    "biological": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Pseudomonas fluorescens or Bacillus subtilis spray at low disease levels",
+          "basis": "source",
+          "sources": [
+            "SRC_CICR"
+          ]
+        }
+      ]
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "pending_expert_review",
+      "options": [
+        {
+          "product": "Kresoxim-methyl 44.3% SC",
+          "use": "spray",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Azoxystrobin 18.2% + Difenoconazole 11.4% SC",
+          "use": "spray",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Carbendazim 12% + Mancozeb 63% WP",
+          "use": "spray",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        }
+      ]
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "high",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "Listed as a main disease of the Central zone, which includes Gujarat",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_NAU19"
+        ]
+      },
+      {
+        "text": "No Gujarat district survey was found",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "wider_area_only",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_CICR",
+      "SRC_NAU19"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "COTTON_BACTERIAL_BLIGHT",
+      "how_to_tell": {
+        "text": "Both are angular; only grey mildew has powdery growth",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_GREY",
+          "SRC_T_BLB"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "expert",
+    "extra_checks": [
+      {
+        "text": "Look under the leaf for white-grey powdery growth",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR",
+          "SRC_T_GREY"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED",
+      "GEOGRAPHIC_APPLICABILITY_UNCERTAIN"
+    ]
+  },
+  "image_classification": {
+    "status": "not_supported",
+    "model_class": null,
+    "note": "No current model predicts this disease."
+  },
+  "backend_disease_key": null,
+  "evidence_level": "research_verified",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_CIBRC",
+    "SRC_CICR",
+    "SRC_NAU19",
+    "SRC_T_BLB",
+    "SRC_T_GREY"
+  ],
+  "gaps": [
+    {
+      "topic": "taxonomy",
+      "status": "EXPERT_VERIFICATION_REQUIRED",
+      "note": "The same CICR guide uses Ramularia areola in one place, and Ramulariopsis gossypii and R. pseudoglycines in another."
+    },
+    {
+      "topic": "gujarat_distribution",
+      "status": "NOT_VERIFIED",
+      "note": "CICR rates it for the whole Central zone and names no Gujarat district."
+    }
+  ],
+  "review_status": "RESEARCH_VERIFIED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_CIBRC": "Label tables: rows for this crop and disease",
+    "SRC_CICR": "Pages 101-104; Page 74 (zone table)",
+    "SRC_NAU19": "Introduction (disease list by state); results of the survey",
+    "SRC_T_BLB": "Symptom; Survival and mode of spread; Favourable conditions; Management",
+    "SRC_T_GREY": "Symptom; Survival and mode of spread; Favourable conditions; Management"
+  }
+}

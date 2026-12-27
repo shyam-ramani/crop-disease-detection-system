@@ -1,0 +1,260 @@
+{
+  "disease_id": "GROUNDNUT_IRON_CHLOROSIS",
+  "crop": "groundnut",
+  "display_name": "Iron deficiency (lime-induced chlorosis)",
+  "other_names": [
+    "Iron chlorosis"
+  ],
+  "scientific_name": null,
+  "category": "nutrient",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "Plants cannot take up iron in lime-rich, alkaline soil",
+    "verification_status": "verified",
+    "sources": [
+      "SRC_FE",
+      "SRC_T_ORG"
+    ]
+  },
+  "affected_parts": [
+    "leaf"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Young leaves yellow between the veins",
+          "basis": "source",
+          "sources": [
+            "SRC_FE2"
+          ]
+        },
+        {
+          "text": "In bad cases leaves turn papery white and die",
+          "basis": "source",
+          "sources": [
+            "SRC_FE2"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "not_available",
+      "points": []
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Yellow top leaves with green veins",
+        "basis": "source",
+        "sources": [
+          "SRC_FE2"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "White, dying leaves and lower yield",
+        "basis": "source",
+        "sources": [
+          "SRC_FE2"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Lime and extra moisture in the soil keep iron in a form that roots cannot take up",
+        "basis": "source",
+        "sources": [
+          "SRC_FE"
+        ]
+      },
+      {
+        "text": "Without iron the plant cannot make chlorophyll, so the youngest leaves turn yellow first",
+        "basis": "source",
+        "sources": [
+          "SRC_FE2"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "not_applicable",
+    "points": []
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Lime-rich alkaline soil, especially when wet",
+        "basis": "source",
+        "sources": [
+          "SRC_FE"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Seen from about 10 days after the crop comes up",
+        "basis": "source",
+        "sources": [
+          "SRC_FE"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Choose iron-efficient varieties",
+        "basis": "source",
+        "sources": [
+          "SRC_FE"
+        ]
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Ask for a soil or leaf test; other shortages can look alike",
+          "basis": "project_guidance",
+          "sources": []
+        },
+        {
+          "text": "Iron sulphate in alkaline soil often fails, and sprays must be repeated",
+          "basis": "source",
+          "sources": [
+            "SRC_FE"
+          ]
+        }
+      ]
+    },
+    "biological": {
+      "status": "not_applicable",
+      "points": []
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "not_applicable",
+      "options": []
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "high",
+    "verification_status": "verified",
+    "points": [
+      {
+        "text": "Reported in Gujarat by two sources",
+        "basis": "source",
+        "sources": [
+          "SRC_FE",
+          "SRC_T_ORG"
+        ]
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "named_by_source",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_FE",
+      "SRC_T_ORG"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "GROUNDNUT_PEANUT_MOTTLE",
+      "how_to_tell": {
+        "text": "Virus mottle has dark green islands, not green veins",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    },
+    {
+      "disease_id": "GROUNDNUT_ROOT_KNOT_NEMATODE",
+      "how_to_tell": {
+        "text": "Iron shortage has no root galls",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "expert",
+    "extra_checks": [
+      {
+        "text": "Check for green veins on yellow young leaves, and ask for a soil or leaf test",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED"
+    ]
+  },
+  "image_classification": {
+    "status": "supported_by_existing_model",
+    "model_class": "nutrition_deficiency",
+    "note": "The current model predicts only a general nutrient-shortage class, not iron shortage."
+  },
+  "backend_disease_key": "nutrition_deficiency",
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_FE",
+    "SRC_FE2",
+    "SRC_IBE36",
+    "SRC_T_ORG"
+  ],
+  "gaps": [],
+  "review_status": "EXPERT_REVIEW_REQUIRED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_FE": "Introduction; Abstract",
+    "SRC_FE2": "Introduction; field screening results",
+    "SRC_IBE36": "Page of the look-alike disease",
+    "SRC_T_ORG": "Section named after the disease"
+  }
+}

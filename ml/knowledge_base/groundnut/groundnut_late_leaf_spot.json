@@ -1,0 +1,403 @@
+{
+  "disease_id": "GROUNDNUT_LATE_LEAF_SPOT",
+  "crop": "groundnut",
+  "display_name": "Late leaf spot",
+  "other_names": [
+    "Tikka"
+  ],
+  "scientific_name": "Phaeoisariopsis personata (also called Cercosporidium personatum, Nothopassalora personata)",
+  "category": "fungal",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "Phaeoisariopsis personata",
+    "verification_status": "verified",
+    "sources": [
+      "SRC_IBE36",
+      "SRC_T_LLS",
+      "SRC_OKS"
+    ]
+  },
+  "affected_parts": [
+    "leaf",
+    "petiole",
+    "stem",
+    "peg"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Nearly round, very dark spots; black and slightly rough underneath",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_OKS"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Oval spots on stalks, stems and pegs",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_OKS"
+          ]
+        }
+      ]
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "not_available",
+      "points": []
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Tiny brown or black dots on the upper leaf surface",
+        "basis": "source",
+        "sources": [
+          "SRC_OKS"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Spots join and leaves drop early",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_OKS",
+          "SRC_T_LLS"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Starts from infected crop remains",
+        "basis": "source",
+        "sources": [
+          "SRC_T_LLS",
+          "SRC_OKS"
+        ]
+      },
+      {
+        "text": "Infected seed can also start it",
+        "basis": "source",
+        "sources": [
+          "SRC_T_LLS"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Wind and rain splash",
+        "basis": "source",
+        "sources": [
+          "SRC_T_LLS",
+          "SRC_OKS"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Long leaf wetness and high humidity",
+        "basis": "source",
+        "sources": [
+          "SRC_DGR_DIS",
+          "SRC_OKS",
+          "SRC_T_LLS"
+        ]
+      },
+      {
+        "text": "ICAR-DGR gives 25 to 30 C",
+        "basis": "source",
+        "sources": [
+          "SRC_DGR_DIS"
+        ],
+        "review_note": "TNAU gives about 20 C with dew; ICAR-DGR gives 25 to 30 C. An expert should give the range for Gujarat.",
+        "review_reason": "conflicting_sources"
+      },
+      {
+        "text": "TNAU gives about 20 C with dew",
+        "basis": "source",
+        "sources": [
+          "SRC_T_LLS"
+        ]
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "From about 55 to 60 days after sowing in kharif",
+        "basis": "source",
+        "sources": [
+          "SRC_T_LLS",
+          "SRC_DGR_DIS"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Remove self-sown groundnut",
+        "basis": "source",
+        "sources": [
+          "SRC_T_LLS",
+          "SRC_DGR_DIS"
+        ]
+      },
+      {
+        "text": "Rotate with cereals",
+        "basis": "source",
+        "sources": [
+          "SRC_T_LLS"
+        ],
+        "review_note": "Cereals can keep peanut clump alive in an affected patch. An expert should give one rotation for fields that have both.",
+        "review_reason": "conflicting_sources"
+      },
+      {
+        "text": "Bury crop remains deeply",
+        "basis": "source",
+        "sources": [
+          "SRC_DGR_DIS"
+        ]
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Intercrop with pearl millet or sorghum",
+          "basis": "source",
+          "sources": [
+            "SRC_T_LLS",
+            "SRC_DGR_DIS"
+          ],
+          "review_note": "Cereals can keep peanut clump alive in an affected patch. An expert should give one rotation for fields that have both.",
+          "review_reason": "conflicting_sources"
+        },
+        {
+          "text": "Avoid heavy nitrogen and phosphorus",
+          "basis": "source",
+          "sources": [
+            "SRC_T_LLS"
+          ]
+        }
+      ]
+    },
+    "biological": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Pseudomonas fluorescens seed treatment is a registered use",
+          "basis": "source",
+          "sources": [
+            "SRC_CIBBIO"
+          ]
+        },
+        {
+          "text": "JAU's recommendation uses Pseudomonas fluorescens only together with a fungicide, so ask an expert",
+          "basis": "source",
+          "sources": [
+            "SRC_JAU"
+          ]
+        }
+      ]
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "pending_expert_review",
+      "options": [
+        {
+          "product": "Tebuconazole 25.9% EC",
+          "use": "spray",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Chlorothalonil 75% WP",
+          "use": "spray",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Mancozeb 75% WP",
+          "use": "spray",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Pyraclostrobin 133 g/l + Epoxiconazole 50 g/l SE",
+          "use": "spray; also recommended by JAU",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        },
+        {
+          "product": "Carbendazim 25% + Flusilazole 12.5% SE",
+          "use": "spray",
+          "registration_status": "registered_crop_and_disease",
+          "show_to_farmer": false,
+          "sources": [
+            "SRC_CIBRC"
+          ]
+        }
+      ]
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "high",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "JAU gives a leaf spot and rust recommendation for South Saurashtra",
+        "basis": "source",
+        "sources": [
+          "SRC_JAU"
+        ]
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "named_by_source",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_JAU"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "GROUNDNUT_EARLY_LEAF_SPOT",
+      "how_to_tell": {
+        "text": "Early leaf spot is lighter brown underneath with a yellow ring",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_T_ORG"
+        ]
+      }
+    },
+    {
+      "disease_id": "GROUNDNUT_WEB_BLOTCH",
+      "how_to_tell": {
+        "text": "Web blotch makes large patches with blurred edges on the upper surface",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    },
+    {
+      "disease_id": "GROUNDNUT_RUST",
+      "how_to_tell": {
+        "text": "Leaf spots are flat; rust spots are raised and powdery",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "expert",
+    "extra_checks": [
+      {
+        "text": "Turn the leaf over: the spots are black and slightly rough underneath",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_OKS"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED"
+    ]
+  },
+  "image_classification": {
+    "status": "supported_by_existing_model",
+    "model_class": "late_leaf_spot",
+    "note": "Predicted by the current model under the class shown."
+  },
+  "backend_disease_key": "late_leaf_spot",
+  "evidence_level": "research_verified",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_CIBBIO",
+    "SRC_CIBRC",
+    "SRC_DGR_DIS",
+    "SRC_IBE36",
+    "SRC_JAU",
+    "SRC_OKS",
+    "SRC_T_LLS",
+    "SRC_T_ORG"
+  ],
+  "gaps": [],
+  "review_status": "RESEARCH_VERIFIED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_CIBBIO": "Label tables: rows for this crop and disease",
+    "SRC_CIBRC": "Label tables: rows for this crop and disease",
+    "SRC_DGR_DIS": "Section named after the disease",
+    "SRC_IBE36": "Page 6",
+    "SRC_JAU": "Year 2020-21, 17th meeting: recommendations for groundnut",
+    "SRC_OKS": "Section: Early and late leaf spot",
+    "SRC_T_LLS": "Symptom; Survival and mode of spread; Favourable conditions; Management",
+    "SRC_T_ORG": "Section named after the disease"
+  }
+}

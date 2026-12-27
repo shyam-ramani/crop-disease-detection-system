@@ -1,0 +1,320 @@
+{
+  "disease_id": "GROUNDNUT_ROSETTE",
+  "crop": "groundnut",
+  "display_name": "Groundnut rosette",
+  "other_names": [],
+  "scientific_name": "Groundnut rosette virus, groundnut rosette assistor virus and a satellite RNA",
+  "category": "viral",
+  "classification_decision": "advisory_only",
+  "causal_agent": {
+    "name": "Groundnut rosette virus complex",
+    "verification_status": "verified",
+    "sources": [
+      "SRC_IBE36",
+      "SRC_DPV_GRV"
+    ]
+  },
+  "affected_parts": [
+    "leaf",
+    "whole_plant"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Small, twisted, yellow or mosaic leaflets",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_DPV_GRV"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "not_available",
+      "points": []
+    },
+    "whole_plant": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Plants infected early are stunted",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_DPV_GRV"
+          ]
+        },
+        {
+          "text": "In the green form they look like small dark green bushes",
+          "basis": "source",
+          "sources": [
+            "SRC_DPV_GRV"
+          ]
+        }
+      ]
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Mosaic or yellowing on young leaflets",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Severe stunting and yield loss when infected early",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_DPV_GRV"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "not_available",
+    "points": []
+  },
+  "spread_mechanisms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "In Africa, spread by aphids (Aphis craccivora)",
+        "basis": "source",
+        "sources": [
+          "SRC_DPV_GRV"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "not_available",
+    "points": []
+  },
+  "growth_stage_relevance": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "In Africa, plants infected early lose most yield",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_DPV_GRV"
+        ]
+      }
+    ]
+  },
+  "prevention": {
+    "status": "not_available",
+    "points": []
+  },
+  "management": {
+    "cultural": {
+      "status": "pending_expert_review",
+      "points": [
+        {
+          "text": "In India, treat this result as a possible virus disease and ask for a laboratory test",
+          "basis": "project_guidance",
+          "sources": []
+        }
+      ]
+    },
+    "biological": {
+      "status": "not_available",
+      "points": []
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "not_available",
+      "options": []
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "not_reported",
+    "verification_status": "pending_expert_review",
+    "points": [
+      {
+        "text": "Every source we read places it only in Africa and Madagascar",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_ROS",
+          "SRC_ROS98",
+          "SRC_DPV_GRV",
+          "SRC_DPV_GRAV"
+        ],
+        "review_note": "The newest of these is from 2012. We found no recent survey, so this is not proof that it is absent from India today.",
+        "review_reason": "needs_confirmation"
+      },
+      {
+        "text": "Rosette was reported from India in the 1960s, but a 1998 virus reference says such reports are discounted",
+        "basis": "source",
+        "sources": [
+          "SRC_JIRCAS",
+          "SRC_DPV_GRV"
+        ]
+      },
+      {
+        "text": "National surveys in 1977 to 1979 did not find it",
+        "basis": "source",
+        "sources": [
+          "SRC_JIRCAS"
+        ]
+      },
+      {
+        "text": "Early Indian reports of rosette were later identified as other viruses, such as peanut clump",
+        "basis": "source",
+        "sources": [
+          "SRC_ROS07"
+        ],
+        "review_note": "Read only as a search extract. A virologist should confirm.",
+        "review_reason": "extract_only"
+      },
+      {
+        "text": "Our West Bengal training photos with this label may show another virus, such as bud necrosis",
+        "basis": "project_guidance",
+        "sources": [],
+        "review_note": "Needs a laboratory test or a plant virologist.",
+        "review_reason": "needs_confirmation"
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "not_confirmed",
+    "gujarat": "none_found",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_DPV_GRAV",
+      "SRC_DPV_GRV",
+      "SRC_IBE36",
+      "SRC_JIRCAS",
+      "SRC_ROS",
+      "SRC_ROS07",
+      "SRC_ROS98"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "GROUNDNUT_BUD_NECROSIS",
+      "how_to_tell": {
+        "text": "Bud necrosis is the more likely stunting virus in India",
+        "basis": "source",
+        "sources": [
+          "SRC_PBND"
+        ]
+      }
+    },
+    {
+      "disease_id": "GROUNDNUT_PEANUT_CLUMP",
+      "how_to_tell": {
+        "text": "Green rosette looks like clump; clump comes back in the same patch each year",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "laboratory_required",
+    "extra_checks": [
+      {
+        "text": "Do not decide from a photo; ask for a laboratory test",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "LABORATORY_CONFIRMATION_REQUIRED",
+      "GEOGRAPHIC_APPLICABILITY_UNCERTAIN",
+      "LABEL_IDENTITY_UNCONFIRMED"
+    ]
+  },
+  "image_classification": {
+    "status": "existing_label_disputed",
+    "model_class": "rosette_virus",
+    "note": "EXPERT_VERIFICATION_REQUIRED. The current model has this class, but the training label is probably wrong for India."
+  },
+  "backend_disease_key": "rosette_virus",
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_DPV_GRAV",
+    "SRC_DPV_GRV",
+    "SRC_IBE36",
+    "SRC_JIRCAS",
+    "SRC_PBND",
+    "SRC_ROS",
+    "SRC_ROS07",
+    "SRC_ROS98"
+  ],
+  "gaps": [
+    {
+      "topic": "label_identity",
+      "status": "EXPERT_VERIFICATION_REQUIRED",
+      "note": "The training photos come from India, where our sources do not confirm rosette. A virologist or a laboratory test must decide what they show."
+    },
+    {
+      "topic": "conditions",
+      "status": "EXPERT_VERIFICATION_REQUIRED",
+      "note": "Left empty on purpose. African conditions could mislead for a disease not confirmed here."
+    },
+    {
+      "topic": "prevention",
+      "status": "EXPERT_VERIFICATION_REQUIRED",
+      "note": "Left empty on purpose. African advice, including aphid control, is not approved advice for India."
+    },
+    {
+      "topic": "management",
+      "status": "EXPERT_VERIFICATION_REQUIRED",
+      "note": "Only a safe first step is given. No source-based control is offered."
+    },
+    {
+      "topic": "gujarat_distribution",
+      "status": "NOT_VERIFIED",
+      "note": "Our sources do not list it for India. We found no recent survey."
+    }
+  ],
+  "review_status": "EXPERT_REVIEW_REQUIRED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_DPV_GRAV": "Introduction; Geographical distribution",
+    "SRC_DPV_GRV": "Introduction; Main diseases; Geographical distribution",
+    "SRC_IBE36": "Page 64",
+    "SRC_JIRCAS": "Abstract; introduction; peanut mottle virus section; discussion (pages 164-183)",
+    "SRC_PBND": "Symptoms; Distribution; Transmission; Management (chapter 26, pages 557-564)",
+    "SRC_ROS": "Abstract, summary or search extract only",
+    "SRC_ROS07": "Abstract, summary or search extract only",
+    "SRC_ROS98": "Abstract, summary or search extract only"
+  }
+}

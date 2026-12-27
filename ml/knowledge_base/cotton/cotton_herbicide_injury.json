@@ -1,0 +1,254 @@
+{
+  "disease_id": "COTTON_HERBICIDE_INJURY",
+  "crop": "cotton",
+  "display_name": "Herbicide injury",
+  "other_names": [
+    "Weedicide damage"
+  ],
+  "scientific_name": null,
+  "category": "abiotic",
+  "classification_decision": "separate_disease",
+  "causal_agent": {
+    "name": "Contact with a weedkiller that harms cotton, such as 2,4-D drift",
+    "verification_status": "partially_verified",
+    "sources": [
+      "SRC_HERB",
+      "SRC_NAU23"
+    ]
+  },
+  "affected_parts": [
+    "leaf",
+    "stem",
+    "boll"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "New leaves are long and narrow with side-by-side veins, called strapping",
+          "basis": "source",
+          "sources": [
+            "SRC_HERB"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "not_available",
+      "points": []
+    },
+    "whole_plant": {
+      "status": "not_available",
+      "points": []
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Injury shows about 7 to 10 days after contact",
+        "basis": "source",
+        "sources": [
+          "SRC_HERB"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Heavy exposure can affect new growth all season",
+        "basis": "source",
+        "sources": [
+          "SRC_HERB"
+        ]
+      }
+    ]
+  },
+  "disease_development": {
+    "status": "not_applicable",
+    "points": []
+  },
+  "spread_mechanisms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Spray drift, or a sprayer not cleaned after weedkiller",
+        "basis": "source",
+        "sources": [
+          "SRC_HERB"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Spraying weedkiller when the wind blows toward cotton",
+        "basis": "source",
+        "sources": [
+          "SRC_HERB"
+        ],
+        "review_note": "Evidence from the United States. No Indian guidance on this was read.",
+        "review_reason": "not_local_evidence"
+      }
+    ]
+  },
+  "growth_stage_relevance": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "New growth shows it most; young plants can outgrow light damage",
+        "basis": "source",
+        "sources": [
+          "SRC_HERB"
+        ],
+        "review_note": "Evidence from the United States. No Indian guidance on this was read.",
+        "review_reason": "not_local_evidence"
+      }
+    ]
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Do not spray 2,4-D when the wind blows toward cotton",
+        "basis": "source",
+        "sources": [
+          "SRC_HERB"
+        ],
+        "review_note": "Evidence from the United States. No Indian guidance on this was read.",
+        "review_reason": "not_local_evidence"
+      },
+      {
+        "text": "Clean sprayers well after weedkiller use",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Lightly affected plants can outgrow the damage",
+          "basis": "source",
+          "sources": [
+            "SRC_HERB"
+          ],
+          "review_note": "Evidence from the United States. No Indian guidance on this was read.",
+          "review_reason": "not_local_evidence"
+        }
+      ]
+    },
+    "biological": {
+      "status": "not_applicable",
+      "points": []
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "not_applicable",
+      "options": []
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "medium",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "NAU, Surat reports leaf elongation from improper weedicide use in cotton",
+        "basis": "source",
+        "sources": [
+          "SRC_NAU23"
+        ]
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "named_by_source",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_NAU23"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "COTTON_LEAF_CURL_DISEASE",
+      "how_to_tell": {
+        "text": "Leaf curl has thick veins and whitefly",
+        "basis": "source",
+        "sources": [
+          "SRC_CICR"
+        ]
+      }
+    },
+    {
+      "disease_id": "COTTON_LEAF_VARIEGATION",
+      "how_to_tell": {
+        "text": "Weedkiller damage gives narrow, strap-like new leaves",
+        "basis": "source",
+        "sources": [
+          "SRC_HERB"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "expert",
+    "extra_checks": [
+      {
+        "text": "Ask which weedkillers were used in or near the field, and when",
+        "basis": "project_guidance",
+        "sources": []
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "EXPERT_CONFIRMATION_RECOMMENDED"
+    ]
+  },
+  "image_classification": {
+    "status": "supported_by_existing_model",
+    "model_class": "herbicide_growth_damage",
+    "note": "Predicted by the current model under the class shown."
+  },
+  "backend_disease_key": "herbicide_growth_damage",
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_CICR",
+    "SRC_HERB",
+    "SRC_NAU23"
+  ],
+  "gaps": [],
+  "review_status": "EXPERT_REVIEW_REQUIRED",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_CICR": "Pages named under the look-alike disease",
+    "SRC_HERB": "Abstract, summary or search extract only",
+    "SRC_NAU23": "Introduction; abstract and results"
+  }
+}

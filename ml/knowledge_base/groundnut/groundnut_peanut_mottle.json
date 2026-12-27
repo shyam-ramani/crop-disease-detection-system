@@ -1,0 +1,301 @@
+{
+  "disease_id": "GROUNDNUT_PEANUT_MOTTLE",
+  "crop": "groundnut",
+  "display_name": "Peanut mottle",
+  "other_names": [],
+  "scientific_name": "Peanut mottle virus",
+  "category": "viral",
+  "classification_decision": "secondary_information",
+  "causal_agent": {
+    "name": "Peanut mottle virus",
+    "verification_status": "verified",
+    "sources": [
+      "SRC_IBE36",
+      "SRC_JIRCAS",
+      "SRC_DPV_PMV"
+    ]
+  },
+  "affected_parts": [
+    "leaf",
+    "pod"
+  ],
+  "symptoms": {
+    "leaf": {
+      "status": "verified",
+      "points": [
+        {
+          "text": "Dark green islands, then a mild mottle",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_JIRCAS"
+          ]
+        },
+        {
+          "text": "Leaf edges may roll up and the areas between veins may sink",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36",
+            "SRC_JIRCAS"
+          ]
+        }
+      ]
+    },
+    "stem": {
+      "status": "not_available",
+      "points": []
+    },
+    "root": {
+      "status": "not_available",
+      "points": []
+    },
+    "boll_or_pod": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Few, small pods",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36"
+          ]
+        }
+      ]
+    },
+    "whole_plant": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "Plants are not badly stunted",
+          "basis": "source",
+          "sources": [
+            "SRC_IBE36"
+          ]
+        }
+      ]
+    }
+  },
+  "early_symptoms": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Dark green islands on young leaves",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ]
+  },
+  "advanced_symptoms": {
+    "status": "not_available",
+    "points": []
+  },
+  "disease_development": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Clear veins appear 10 to 15 days after infection, then mild mottling that fades as the leaf ages",
+        "basis": "source",
+        "sources": [
+          "SRC_JIRCAS"
+        ]
+      },
+      {
+        "text": "Symptoms fade as plants mature, mainly in hot, dry weather (United States)",
+        "basis": "source",
+        "sources": [
+          "SRC_OKPMV"
+        ]
+      }
+    ]
+  },
+  "spread_mechanisms": {
+    "status": "verified",
+    "points": [
+      {
+        "text": "Aphids",
+        "basis": "source",
+        "sources": [
+          "SRC_JIRCAS",
+          "SRC_DPV_PMV"
+        ]
+      },
+      {
+        "text": "Infected seed, at a low rate",
+        "basis": "source",
+        "sources": [
+          "SRC_JIRCAS",
+          "SRC_DPV_PMV"
+        ]
+      }
+    ]
+  },
+  "favourable_conditions": {
+    "status": "not_available",
+    "points": []
+  },
+  "growth_stage_relevance": {
+    "status": "not_available",
+    "points": []
+  },
+  "prevention": {
+    "status": "partially_verified",
+    "points": [
+      {
+        "text": "Start with virus-free seed (United States advice)",
+        "basis": "source",
+        "sources": [
+          "SRC_OKPMV"
+        ],
+        "review_note": "Read only as a search extract. An expert should say whether tested seed is available in Gujarat.",
+        "review_reason": "extract_only"
+      }
+    ]
+  },
+  "management": {
+    "cultural": {
+      "status": "partially_verified",
+      "points": [
+        {
+          "text": "No special control is usually advised, because losses are small (United States advice)",
+          "basis": "source",
+          "sources": [
+            "SRC_OKPMV"
+          ],
+          "review_note": "Other authors report real yield loss. An expert should decide whether action is needed in Gujarat.",
+          "review_reason": "conflicting_sources"
+        }
+      ]
+    },
+    "biological": {
+      "status": "not_available",
+      "points": []
+    },
+    "organic": {
+      "status": "not_available",
+      "points": []
+    },
+    "chemical": {
+      "status": "not_available",
+      "options": []
+    }
+  },
+  "regional_guidance": {
+    "state": "Gujarat",
+    "relevance": "unverified",
+    "verification_status": "partially_verified",
+    "points": [
+      {
+        "text": "Seen in Gujarat, Punjab and Maharashtra in surveys from 1977 to 1979",
+        "basis": "source",
+        "sources": [
+          "SRC_JIRCAS"
+        ],
+        "review_note": "No recent Gujarat survey was found.",
+        "review_reason": "needs_confirmation"
+      },
+      {
+        "text": "The same study did not find it economically important in India at that time",
+        "basis": "source",
+        "sources": [
+          "SRC_JIRCAS"
+        ]
+      }
+    ]
+  },
+  "geographic_evidence": {
+    "india": "documented",
+    "gujarat": "old_record",
+    "prevalence": "unknown",
+    "sources": [
+      "SRC_JIRCAS"
+    ]
+  },
+  "lookalikes": [
+    {
+      "disease_id": "GROUNDNUT_PEANUT_CLUMP",
+      "how_to_tell": {
+        "text": "Clump plants are badly stunted and grow in patches; mottle plants are not",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    },
+    {
+      "disease_id": "GROUNDNUT_IRON_CHLOROSIS",
+      "how_to_tell": {
+        "text": "Iron shortage keeps the veins green; mottle has dark green islands",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36",
+          "SRC_FE2"
+        ]
+      }
+    }
+  ],
+  "diagnosis": {
+    "photo_alone_is_enough": false,
+    "confirmation": "laboratory_required",
+    "extra_checks": [
+      {
+        "text": "Look for dark green islands on young leaves of plants that are not badly stunted",
+        "basis": "source",
+        "sources": [
+          "SRC_IBE36"
+        ]
+      }
+    ],
+    "labels": [
+      "POSSIBLE_SYMPTOM_MATCH",
+      "DIFFERENTIAL_DIAGNOSIS_REQUIRED",
+      "LABORATORY_CONFIRMATION_REQUIRED",
+      "GEOGRAPHIC_APPLICABILITY_UNCERTAIN"
+    ]
+  },
+  "image_classification": {
+    "status": "not_supported",
+    "model_class": null,
+    "note": "No current model predicts this disease."
+  },
+  "backend_disease_key": null,
+  "evidence_level": "source_supported",
+  "expert_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "references": [
+    "SRC_DPV_PMV",
+    "SRC_FE2",
+    "SRC_IBE36",
+    "SRC_JIRCAS",
+    "SRC_OKPMV"
+  ],
+  "gaps": [
+    {
+      "topic": "conditions",
+      "status": "SOURCE_NOT_FOUND",
+      "note": "No source we read links weather or soil to the disease."
+    },
+    {
+      "topic": "crop_stage",
+      "status": "SOURCE_NOT_FOUND",
+      "note": "Sources describe young leaves, not a stage of the crop."
+    },
+    {
+      "topic": "gujarat_distribution",
+      "status": "NOT_VERIFIED",
+      "note": "Seen in Gujarat in 1977 to 1979. No recent survey was found."
+    }
+  ],
+  "review_status": "INCOMPLETE",
+  "last_reviewed": "2026-12-26",
+  "evidence_locations": {
+    "SRC_DPV_PMV": "Introduction; Transmission by vectors; Transmission through seed",
+    "SRC_FE2": "Introduction; field screening results",
+    "SRC_IBE36": "Page 56",
+    "SRC_JIRCAS": "Abstract; introduction; peanut mottle virus section; discussion (pages 164-183)",
+    "SRC_OKPMV": "Abstract, summary or search extract only"
+  }
+}
