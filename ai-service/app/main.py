@@ -13,6 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api.environment_routes import environment_router
 from app.api.knowledge_routes import knowledge_router
 from app.api.recommendation_routes import recommendation_router
 from app.api.routes import router
@@ -158,6 +159,8 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
         message = "Invalid request. Check the section name and the confidence value."
     elif request.url.path.startswith(recommendation_router.prefix):
         message = "Invalid request. Send the values of the prediction as JSON. See 'detail' for the field."
+    elif request.url.path.startswith(environment_router.prefix):
+        message = "Invalid request. Send the sensor message as JSON. See 'detail' for the field."
     return _error_response(422, "INVALID_REQUEST", message, detail=detail)
 
 
@@ -174,3 +177,4 @@ app.include_router(router)
 app.include_router(v2_router)
 app.include_router(knowledge_router)
 app.include_router(recommendation_router)
+app.include_router(environment_router)
