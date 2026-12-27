@@ -1,0 +1,56 @@
+{
+  "status": "POLICY_NOT_APPROVED",
+  "policy_version": "draft-1",
+  "approved_by": null,
+  "approved_on": null,
+  "approval_reference": null,
+  "note": "Every 'proposal' is a suggestion for the project lead and the experts. It has no effect. Only 'agreed' counts, and only after the lead has signed the policy through the login system.",
+  "rules": {
+    "minimum_independent_reviewers": {
+      "agreed": null,
+      "proposal": 2,
+      "why": "The labelling workflow of the project already suggests two experts who work apart. This is not an agricultural standard."
+    },
+    "categories_needed": {
+      "agreed": null,
+      "proposal": {
+        "observation": ["disease_identity"],
+        "kb_entry": ["disease_identity", "symptom_correctness", "agricultural_claim", "geographic_applicability", "environmental_relationship", "management_guidance"],
+        "risk_rule": ["environmental_relationship"],
+        "environment_description": ["environmental_relationship"]
+      },
+      "why": "One signature for a whole entry would hide which part was read."
+    },
+    "roles_allowed": {
+      "agreed": null,
+      "proposal": {
+        "disease_identity": ["plant_pathologist"],
+        "crop_identity": ["plant_pathologist", "agricultural_scientist", "crop_specialist", "extension_expert"],
+        "symptom_correctness": ["plant_pathologist"],
+        "class_ambiguity": ["plant_pathologist"],
+        "healthy_or_diseased": ["plant_pathologist", "crop_specialist"],
+        "image_quality": ["plant_pathologist", "agricultural_scientist", "crop_specialist", "extension_expert"],
+        "geographic_applicability": ["plant_pathologist", "agricultural_scientist", "extension_expert"],
+        "agricultural_claim": ["plant_pathologist", "agricultural_scientist", "crop_specialist"],
+        "environmental_relationship": ["plant_pathologist", "agricultural_scientist", "sensor_specialist"],
+        "management_guidance": ["plant_pathologist", "agricultural_scientist", "extension_expert"]
+      },
+      "why": "The person should know the question from own work. The experts may redirect a question."
+    },
+    "conflict_of_interest": {
+      "agreed": null,
+      "proposal": "exclude",
+      "why": "'exclude': an approval by a person with a declared conflict does not count. 'disclose': it counts and the conflict is shown."
+    },
+    "approval_valid_days": {
+      "agreed": null,
+      "proposal": null,
+      "why": "We found no basis for a number. The lead and the experts must choose one."
+    },
+    "adjudicator_roles": {
+      "agreed": null,
+      "proposal": ["plant_pathologist"],
+      "why": "A disagreement goes to a person who has not reviewed the same subject. If this person cannot decide either, it stays open."
+    }
+  }
+}
