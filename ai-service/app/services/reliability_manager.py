@@ -16,7 +16,7 @@ from torchvision import models, transforms
 from torchvision.transforms import InterpolationMode
 
 from app.services.quality import compute_224_quality_metrics_numpy
-from app.utils.artifacts import load_checkpoint, resolve_contained_path, resolve_device, sha256_file
+from app.utils.artifacts import is_out_of_memory, load_checkpoint, resolve_contained_path, resolve_device, sha256_file
 
 logger = logging.getLogger("ai_service.reliability")
 
@@ -179,7 +179,10 @@ class ReliabilityManager:
 
             self.ready = True
             self.error = None
-            logger.info("Loaded V2 reliability pipeline on device=%s", self.device)
+            logger.info(
+                "v2_pipeline_loaded device=%s cotton_sha256=%s groundnut_sha256=%s gate_sha256=%s", self.device,
+                *(c["checkpoint_sha256"][:12] for c in (*self.disease_cfgs.values(), self.gate_cfg)),
+            )
         except Exception as exc:
             self.unload()
             self.ready = False
@@ -270,8 +273,10 @@ class ReliabilityManager:
         try:
             gate_probs = self._gate_probs(rgb)
             gate_res = apply_gate_abstention(gate_probs, self.gate_cfg["class_names"], self.tau_conf, self.tau_margin)
-        except Exception:
+        except Exception as exc:
             logger.exception("v2_stage_failed stage=crop_gate crop=%s", target_crop)
+            if is_out_of_memory(exc):
+                raise
             return {
                 "success": False,
                 "crop": target_crop,
@@ -291,6 +296,9 @@ class ReliabilityManager:
         g_marg = round(float(gate_res["margin"]), 4)
 
         if gate_res["abstained"]:
+            too_close = gate_res["margin"] < self.tau_margin
+            detail = (f"margin {g_marg:.4f} < {self.tau_margin:.2f}" if too_close
+                      else f"confidence {g_conf:.4f} < {self.tau_conf:.2f}")
             return {
                 "success": False,
                 "crop": target_crop,
@@ -298,7 +306,7 @@ class ReliabilityManager:
                 "detected_crop": "uncertain",
                 "gate_confidence": g_conf,
                 "gate_margin": g_marg,
-                "rejection_reason": f"Ambiguous crop/leaf gate prediction (margin {g_marg:.4f} < {self.tau_margin:.2f}).",
+                "rejection_reason": f"Ambiguous crop/leaf gate prediction ({detail}).",
                 "quality_flags": q_flags,
                 "disease_prediction": None,
                 "ood_metrics": None,
@@ -364,8 +372,10 @@ class ReliabilityManager:
                 raise ValueError("Non-finite OOD score.")
             tau_ood = float(ocfg["threshold_val95"])
             ood_rejected = combined > tau_ood
-        except Exception:
+        except Exception as exc:
             logger.exception("v2_stage_failed stage=disease_ood crop=%s", target_crop)
+            if is_out_of_memory(exc):
+                raise
             return {
                 "success": False,
                 "crop": target_crop,

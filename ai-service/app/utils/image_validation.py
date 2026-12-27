@@ -10,7 +10,9 @@ from PIL import Image, ImageOps
 
 from app.core.errors import ServiceError
 
-ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP"}
+# MPO is a JPEG photo with more pictures (usually previews) behind it. Many cameras save it as ".jpg".
+# Like every JPEG viewer, we decode only the first picture and never touch the others.
+ALLOWED_FORMATS = {"JPEG", "MPO", "PNG", "WEBP"}
 # Guard against decompression bombs (~50 MP max)
 Image.MAX_IMAGE_PIXELS = 50_000_000
 # Below this there is no usable leaf detail: the models would upscale 7x or more.
@@ -52,7 +54,7 @@ def decode_rgb(raw_bytes: bytes) -> Tuple[Image.Image, str]:
             with Image.open(io.BytesIO(raw_bytes)) as im:
                 im.load()
                 return ImageOps.exif_transpose(im).convert("RGB"), fmt
-    except ServiceError:
+    except (ServiceError, MemoryError):  # running out of memory is our failure, not a bad photo
         raise
     except (Image.DecompressionBombWarning, Image.DecompressionBombError):
         raise _bad_request("IMAGE_TOO_LARGE", "Image resolution exceeds safe processing limits.")
@@ -87,4 +89,9 @@ async def validate_and_load_rgb(file: UploadFile, max_bytes: int) -> Tuple[Image
         raise _bad_request("EMPTY_FILE", "Uploaded file is empty.")
 
     # Decoding a large photo takes long enough to stall other requests, so keep it off the event loop.
-    return await anyio.to_thread.run_sync(decode_rgb, b"".join(chunks))
+    try:
+        return await anyio.to_thread.run_sync(decode_rgb, b"".join(chunks))
+    except MemoryError:
+        raise ServiceError(
+            status.HTTP_503_SERVICE_UNAVAILABLE, "INSUFFICIENT_MEMORY",
+            "The service is temporarily out of memory. Please try again later.") from None

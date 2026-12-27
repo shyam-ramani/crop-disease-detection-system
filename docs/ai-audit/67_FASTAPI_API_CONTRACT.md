@@ -155,3 +155,48 @@ No existing field, type or status code was removed or changed. The backend's Zod
 
 Two bodies changed shape: unknown routes (`404`) and `/predict/{unsupported crop}` (`404`) used to return
 FastAPI's default `{"detail": "Not Found"}` and now use the error format above.
+
+---
+
+## 5. Reliability additions on 2026-12-26 (backward compatible)
+
+New response fields, error codes (`INVALID_MODEL_OUTPUT`, `INSUFFICIENT_MEMORY`, `INFERENCE_TIMEOUT`) and
+`GET /metrics` are described in [04](../ai-reliability/04_FASTAPI_RESPONSE_VALIDATION.md),
+[05](../ai-reliability/05_ERROR_HANDLING_POLICY.md) and [06](../ai-reliability/06_AI_OBSERVABILITY_SPECIFICATION.md).
+
+MPO camera photos (JPEG files with extra pictures, usually named `.jpg`) are accepted as JPEG. Only the first picture
+is used. See [the MPO report](../ai-reliability/mpo-compatibility/05_FINAL_MPO_COMPATIBILITY_REPORT.md).
+
+---
+
+## 6. Poor photos and crop identity, 2026-12-26 (backward compatible)
+
+No field was removed, renamed or given another type.
+
+| Field, V1 and V2 `200` responses | Meaning |
+| --- | --- |
+| `crop_identity_checked` | **Always `false`.** The service has not verified that the photo shows the selected crop |
+| `do_not_rely_on_prediction` | `true` unless `prediction_status` is `ACCEPTED`. `false` does not mean that the result is correct |
+
+**V1, photo with `BLURRY`, `TOO_DARK` or `OVEREXPOSED`:** `low_confidence` is now always `true`, and `advisory_message`
+says what is wrong with the photo. Before, a confident label had `low_confidence: false` and no message. This replaces
+"advisory" in section 4: the label is still in the response, but it is held back.
+
+**Error bodies are unchanged.** They contain no prediction and neither of the new fields.
+
+```json
+{
+  "prediction_status": "REVIEW_REQUIRED",
+  "decision_reasons": ["BLURRY"],
+  "displayable_class": null,
+  "crop_identity_checked": false,
+  "do_not_rely_on_prediction": true,
+  "low_confidence": true,
+  "quality_warnings": ["BLURRY"],
+  "predicted_class": "late_leaf_spot",
+  "confidence": 0.8994,
+  "advisory_message": "The photo is not sharp enough. This result is not reliable. Take another sharp photo of one leaf in daylight, or ask an agricultural expert. Do not spray based only on this result."
+}
+```
+
+The example is shortened. Details and handling: [implementation report](../ai-reliability/v1-risk-containment-implementation/06_FINAL_IMPLEMENTATION_REPORT.md).

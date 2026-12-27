@@ -1,7 +1,10 @@
-"""Logging setup with a per-request id on every line."""
+"""Logging setup: one UTC timestamp format and a per-request id on every line."""
 
+import json
 import logging
+import time
 from contextvars import ContextVar
+from typing import Any
 
 request_id_var: ContextVar[str] = ContextVar("request_id", default="-")
 
@@ -12,11 +15,42 @@ class RequestIdFilter(logging.Filter):
         return True
 
 
-def configure_logging(level: str) -> None:
+def _utc(record: logging.LogRecord) -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(record.created)) + f".{int(record.msecs):03d}Z"
+
+
+class TextFormatter(logging.Formatter):
+    def formatTime(self, record: logging.LogRecord, datefmt: str | None = None) -> str:
+        return _utc(record)
+
+
+class JsonFormatter(logging.Formatter):
+    """One JSON object per line. Event fields become keys of their own."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        line = {
+            "timestamp": _utc(record), "level": record.levelname, "logger": record.name,
+            "request_id": getattr(record, "request_id", "-"),
+        }
+        fields = getattr(record, "event_fields", None)
+        line.update({"event": record.event_name, **fields} if fields is not None else {"message": record.getMessage()})
+        if record.exc_info:
+            line["exception"] = self.formatException(record.exc_info)
+        return json.dumps(line, default=str)
+
+
+def log_event(logger: logging.Logger, level: int, event: str, **fields: Any) -> None:
+    """Log `event key=value ...`. Pass only safe values: no image data, file names, tokens or personal data."""
+    if logger.isEnabledFor(level):
+        text = " ".join(f"{k}={','.join(map(str, v)) or 'none' if isinstance(v, (list, tuple)) else v}"
+                        for k, v in fields.items())
+        logger.log(level, "%s %s", event, text, extra={"event_name": event, "event_fields": fields})
+
+
+def configure_logging(level: str, fmt: str = "text") -> None:
     handler = logging.StreamHandler()
     handler.addFilter(RequestIdFilter())
-    handler.setFormatter(
-        logging.Formatter("%(asctime)s | %(levelname)s | %(name)s | request_id=%(request_id)s | %(message)s")
-    )
+    handler.setFormatter(JsonFormatter() if fmt == "json" else TextFormatter(
+        "%(asctime)s | %(levelname)s | %(name)s | request_id=%(request_id)s | %(message)s"))
     # No-op when the host process (e.g. pytest) has already configured the root logger.
     logging.basicConfig(level=getattr(logging, level.upper(), logging.INFO), handlers=[handler])

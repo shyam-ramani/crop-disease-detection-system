@@ -15,6 +15,7 @@ for _path in (_AI_SERVICE_ROOT, _TESTS):
 
 import synthetic
 from app.core.config import Settings, settings
+from app.core.metrics import metrics
 from app.main import app
 from app.services.model_manager import ModelManager
 from app.services.quality import load_quality_config
@@ -50,9 +51,10 @@ def pytest_collection_modifyitems(items):
 
 @pytest.fixture(autouse=True)
 def _isolated_app_state():
-    """Every test starts without managers left over from the previous one."""
+    """Every test starts without managers or counters left over from the previous one."""
+    metrics.reset()
     yield
-    for name in ("model_manager", "reliability_manager", "quality_config"):
+    for name in ("model_manager", "reliability_manager", "quality_config", "knowledge_base"):
         if hasattr(app.state, name):
             delattr(app.state, name)
 
