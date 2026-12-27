@@ -1,0 +1,5515 @@
+{
+  "note": "Analysis only. The live limit is 0.70 for every label and was not changed.",
+  "limits": [
+    0.7,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "v1": {
+    "own_test": {
+      "photos": 712,
+      "sick": 483,
+      "groups": 674,
+      "healthy_limit_only": {
+        "0.70": {
+          "sick_shown_as_healthy": {
+            "k": 27,
+            "n": 483,
+            "share": 0.0559,
+            "exact_95": [
+              0.0372,
+              0.0803
+            ],
+            "grouped_95": [
+              0.035,
+              0.0798
+            ]
+          },
+          "of_these_doubtful_labels": 22,
+          "healthy_kept": {
+            "k": 212,
+            "n": 229,
+            "share": 0.9258,
+            "exact_95": [
+              0.8838,
+              0.9562
+            ],
+            "grouped_95": [
+              0.8908,
+              0.9567
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 4,
+            "n": 229,
+            "share": 0.0175,
+            "exact_95": [
+              0.0048,
+              0.0441
+            ],
+            "grouped_95": [
+              0.0043,
+              0.0352
+            ]
+          },
+          "correct_healthy_held_back": 11,
+          "correct_disease_held_back": 41,
+          "sick_among_healthy_answers": {
+            "k": 27,
+            "n": 239,
+            "share": 0.113,
+            "exact_95": [
+              0.0758,
+              0.1601
+            ],
+            "grouped_95": [
+              0.0736,
+              0.1577
+            ]
+          },
+          "no_answer": {
+            "k": 72,
+            "n": 712,
+            "share": 0.1011,
+            "exact_95": [
+              0.08,
+              0.1257
+            ],
+            "grouped_95": [
+              0.0785,
+              0.1243
+            ]
+          }
+        },
+        "0.80": {
+          "sick_shown_as_healthy": {
+            "k": 20,
+            "n": 483,
+            "share": 0.0414,
+            "exact_95": [
+              0.0255,
+              0.0632
+            ],
+            "grouped_95": [
+              0.0231,
+              0.0629
+            ]
+          },
+          "of_these_doubtful_labels": 16,
+          "healthy_kept": {
+            "k": 208,
+            "n": 229,
+            "share": 0.9083,
+            "exact_95": [
+              0.8632,
+              0.9423
+            ],
+            "grouped_95": [
+              0.8684,
+              0.9435
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 4,
+            "n": 229,
+            "share": 0.0175,
+            "exact_95": [
+              0.0048,
+              0.0441
+            ],
+            "grouped_95": [
+              0.0043,
+              0.0352
+            ]
+          },
+          "correct_healthy_held_back": 15,
+          "correct_disease_held_back": 41,
+          "sick_among_healthy_answers": {
+            "k": 20,
+            "n": 228,
+            "share": 0.0877,
+            "exact_95": [
+              0.0544,
+              0.1322
+            ],
+            "grouped_95": [
+              0.0493,
+              0.1293
+            ]
+          },
+          "no_answer": {
+            "k": 83,
+            "n": 712,
+            "share": 0.1166,
+            "exact_95": [
+              0.0939,
+              0.1425
+            ],
+            "grouped_95": [
+              0.0922,
+              0.1402
+            ]
+          }
+        },
+        "0.85": {
+          "sick_shown_as_healthy": {
+            "k": 18,
+            "n": 483,
+            "share": 0.0373,
+            "exact_95": [
+              0.0222,
+              0.0583
+            ],
+            "grouped_95": [
+              0.0206,
+              0.0576
+            ]
+          },
+          "of_these_doubtful_labels": 14,
+          "healthy_kept": {
+            "k": 205,
+            "n": 229,
+            "share": 0.8952,
+            "exact_95": [
+              0.8481,
+              0.9317
+            ],
+            "grouped_95": [
+              0.854,
+              0.9331
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 4,
+            "n": 229,
+            "share": 0.0175,
+            "exact_95": [
+              0.0048,
+              0.0441
+            ],
+            "grouped_95": [
+              0.0043,
+              0.0352
+            ]
+          },
+          "correct_healthy_held_back": 18,
+          "correct_disease_held_back": 41,
+          "sick_among_healthy_answers": {
+            "k": 18,
+            "n": 223,
+            "share": 0.0807,
+            "exact_95": [
+              0.0485,
+              0.1246
+            ],
+            "grouped_95": [
+              0.0448,
+              0.1216
+            ]
+          },
+          "no_answer": {
+            "k": 88,
+            "n": 712,
+            "share": 0.1236,
+            "exact_95": [
+              0.1003,
+              0.15
+            ],
+            "grouped_95": [
+              0.0982,
+              0.1472
+            ]
+          }
+        },
+        "0.90": {
+          "sick_shown_as_healthy": {
+            "k": 12,
+            "n": 483,
+            "share": 0.0248,
+            "exact_95": [
+              0.0129,
+              0.043
+            ],
+            "grouped_95": [
+              0.0123,
+              0.04
+            ]
+          },
+          "of_these_doubtful_labels": 11,
+          "healthy_kept": {
+            "k": 194,
+            "n": 229,
+            "share": 0.8472,
+            "exact_95": [
+              0.7939,
+              0.8912
+            ],
+            "grouped_95": [
+              0.8009,
+              0.8927
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 4,
+            "n": 229,
+            "share": 0.0175,
+            "exact_95": [
+              0.0048,
+              0.0441
+            ],
+            "grouped_95": [
+              0.0043,
+              0.0352
+            ]
+          },
+          "correct_healthy_held_back": 29,
+          "correct_disease_held_back": 41,
+          "sick_among_healthy_answers": {
+            "k": 12,
+            "n": 206,
+            "share": 0.0583,
+            "exact_95": [
+              0.0305,
+              0.0995
+            ],
+            "grouped_95": [
+              0.0287,
+              0.0922
+            ]
+          },
+          "no_answer": {
+            "k": 105,
+            "n": 712,
+            "share": 0.1475,
+            "exact_95": [
+              0.1222,
+              0.1757
+            ],
+            "grouped_95": [
+              0.1205,
+              0.1736
+            ]
+          }
+        },
+        "0.95": {
+          "sick_shown_as_healthy": {
+            "k": 5,
+            "n": 483,
+            "share": 0.0104,
+            "exact_95": [
+              0.0034,
+              0.024
+            ],
+            "grouped_95": [
+              0.0021,
+              0.0205
+            ]
+          },
+          "of_these_doubtful_labels": 5,
+          "healthy_kept": {
+            "k": 183,
+            "n": 229,
+            "share": 0.7991,
+            "exact_95": [
+              0.7413,
+              0.849
+            ],
+            "grouped_95": [
+              0.7466,
+              0.8502
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 4,
+            "n": 229,
+            "share": 0.0175,
+            "exact_95": [
+              0.0048,
+              0.0441
+            ],
+            "grouped_95": [
+              0.0043,
+              0.0352
+            ]
+          },
+          "correct_healthy_held_back": 40,
+          "correct_disease_held_back": 41,
+          "sick_among_healthy_answers": {
+            "k": 5,
+            "n": 188,
+            "share": 0.0266,
+            "exact_95": [
+              0.0087,
+              0.061
+            ],
+            "grouped_95": [
+              0.0053,
+              0.0521
+            ]
+          },
+          "no_answer": {
+            "k": 123,
+            "n": 712,
+            "share": 0.1728,
+            "exact_95": [
+              0.1457,
+              0.2026
+            ],
+            "grouped_95": [
+              0.1444,
+              0.2009
+            ]
+          }
+        }
+      },
+      "extra_cost": {
+        "0.70->0.80": {
+          "sick_saved": 7,
+          "healthy_lost": 4,
+          "lost_per_saved": 0.57
+        },
+        "0.80->0.85": {
+          "sick_saved": 2,
+          "healthy_lost": 3,
+          "lost_per_saved": 1.5
+        },
+        "0.85->0.90": {
+          "sick_saved": 6,
+          "healthy_lost": 11,
+          "lost_per_saved": 1.83
+        },
+        "0.90->0.95": {
+          "sick_saved": 7,
+          "healthy_lost": 11,
+          "lost_per_saved": 1.57
+        }
+      }
+    },
+    "own_validation_part": {
+      "photos": 219,
+      "sick": 155,
+      "groups": 208,
+      "healthy_limit_only": {
+        "0.70": {
+          "sick_shown_as_healthy": {
+            "k": 7,
+            "n": 155,
+            "share": 0.0452,
+            "exact_95": [
+              0.0183,
+              0.0908
+            ],
+            "grouped_95": [
+              0.0185,
+              0.0784
+            ]
+          },
+          "of_these_doubtful_labels": 6,
+          "healthy_kept": {
+            "k": 61,
+            "n": 64,
+            "share": 0.9531,
+            "exact_95": [
+              0.8691,
+              0.9902
+            ],
+            "grouped_95": [
+              0.9032,
+              1.0
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 0,
+            "n": 64,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.056
+            ]
+          },
+          "correct_healthy_held_back": 3,
+          "correct_disease_held_back": 12,
+          "sick_among_healthy_answers": {
+            "k": 7,
+            "n": 68,
+            "share": 0.1029,
+            "exact_95": [
+              0.0424,
+              0.2007
+            ],
+            "grouped_95": [
+              0.0422,
+              0.1819
+            ]
+          },
+          "no_answer": {
+            "k": 22,
+            "n": 219,
+            "share": 0.1005,
+            "exact_95": [
+              0.064,
+              0.1481
+            ],
+            "grouped_95": [
+              0.0636,
+              0.1422
+            ]
+          }
+        },
+        "0.80": {
+          "sick_shown_as_healthy": {
+            "k": 6,
+            "n": 155,
+            "share": 0.0387,
+            "exact_95": [
+              0.0143,
+              0.0823
+            ],
+            "grouped_95": [
+              0.0128,
+              0.0714
+            ]
+          },
+          "of_these_doubtful_labels": 5,
+          "healthy_kept": {
+            "k": 59,
+            "n": 64,
+            "share": 0.9219,
+            "exact_95": [
+              0.827,
+              0.9741
+            ],
+            "grouped_95": [
+              0.8548,
+              0.9844
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 0,
+            "n": 64,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.056
+            ]
+          },
+          "correct_healthy_held_back": 5,
+          "correct_disease_held_back": 12,
+          "sick_among_healthy_answers": {
+            "k": 6,
+            "n": 65,
+            "share": 0.0923,
+            "exact_95": [
+              0.0346,
+              0.1902
+            ],
+            "grouped_95": [
+              0.0303,
+              0.1714
+            ]
+          },
+          "no_answer": {
+            "k": 25,
+            "n": 219,
+            "share": 0.1142,
+            "exact_95": [
+              0.0753,
+              0.1639
+            ],
+            "grouped_95": [
+              0.0755,
+              0.1574
+            ]
+          }
+        },
+        "0.85": {
+          "sick_shown_as_healthy": {
+            "k": 5,
+            "n": 155,
+            "share": 0.0323,
+            "exact_95": [
+              0.0106,
+              0.0737
+            ],
+            "grouped_95": [
+              0.0065,
+              0.0637
+            ]
+          },
+          "of_these_doubtful_labels": 4,
+          "healthy_kept": {
+            "k": 58,
+            "n": 64,
+            "share": 0.9062,
+            "exact_95": [
+              0.807,
+              0.9648
+            ],
+            "grouped_95": [
+              0.8281,
+              0.9692
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 0,
+            "n": 64,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.056
+            ]
+          },
+          "correct_healthy_held_back": 6,
+          "correct_disease_held_back": 12,
+          "sick_among_healthy_answers": {
+            "k": 5,
+            "n": 63,
+            "share": 0.0794,
+            "exact_95": [
+              0.0263,
+              0.1756
+            ],
+            "grouped_95": [
+              0.0161,
+              0.1587
+            ]
+          },
+          "no_answer": {
+            "k": 27,
+            "n": 219,
+            "share": 0.1233,
+            "exact_95": [
+              0.0828,
+              0.1743
+            ],
+            "grouped_95": [
+              0.0829,
+              0.1682
+            ]
+          }
+        },
+        "0.90": {
+          "sick_shown_as_healthy": {
+            "k": 5,
+            "n": 155,
+            "share": 0.0323,
+            "exact_95": [
+              0.0106,
+              0.0737
+            ],
+            "grouped_95": [
+              0.0065,
+              0.0637
+            ]
+          },
+          "of_these_doubtful_labels": 4,
+          "healthy_kept": {
+            "k": 57,
+            "n": 64,
+            "share": 0.8906,
+            "exact_95": [
+              0.7875,
+              0.9549
+            ],
+            "grouped_95": [
+              0.8095,
+              0.9552
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 0,
+            "n": 64,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.056
+            ]
+          },
+          "correct_healthy_held_back": 7,
+          "correct_disease_held_back": 12,
+          "sick_among_healthy_answers": {
+            "k": 5,
+            "n": 62,
+            "share": 0.0806,
+            "exact_95": [
+              0.0267,
+              0.1783
+            ],
+            "grouped_95": [
+              0.0161,
+              0.1587
+            ]
+          },
+          "no_answer": {
+            "k": 28,
+            "n": 219,
+            "share": 0.1279,
+            "exact_95": [
+              0.0867,
+              0.1795
+            ],
+            "grouped_95": [
+              0.0868,
+              0.1745
+            ]
+          }
+        },
+        "0.95": {
+          "sick_shown_as_healthy": {
+            "k": 3,
+            "n": 155,
+            "share": 0.0194,
+            "exact_95": [
+              0.004,
+              0.0555
+            ],
+            "grouped_95": [
+              0.0,
+              0.0452
+            ]
+          },
+          "of_these_doubtful_labels": 3,
+          "healthy_kept": {
+            "k": 52,
+            "n": 64,
+            "share": 0.8125,
+            "exact_95": [
+              0.6954,
+              0.8992
+            ],
+            "grouped_95": [
+              0.7188,
+              0.9032
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 0,
+            "n": 64,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.056
+            ]
+          },
+          "correct_healthy_held_back": 12,
+          "correct_disease_held_back": 12,
+          "sick_among_healthy_answers": {
+            "k": 3,
+            "n": 55,
+            "share": 0.0545,
+            "exact_95": [
+              0.0114,
+              0.1512
+            ],
+            "grouped_95": [
+              0.0,
+              0.1273
+            ]
+          },
+          "no_answer": {
+            "k": 35,
+            "n": 219,
+            "share": 0.1598,
+            "exact_95": [
+              0.1139,
+              0.2152
+            ],
+            "grouped_95": [
+              0.1164,
+              0.2083
+            ]
+          }
+        }
+      },
+      "extra_cost": {
+        "0.70->0.80": {
+          "sick_saved": 1,
+          "healthy_lost": 2,
+          "lost_per_saved": 2.0
+        },
+        "0.80->0.85": {
+          "sick_saved": 1,
+          "healthy_lost": 1,
+          "lost_per_saved": 1.0
+        },
+        "0.85->0.90": {
+          "sick_saved": 0,
+          "healthy_lost": 1,
+          "lost_per_saved": null
+        },
+        "0.90->0.95": {
+          "sick_saved": 2,
+          "healthy_lost": 5,
+          "lost_per_saved": 2.5
+        }
+      }
+    },
+    "fair_for_both_versions": {
+      "photos": 96,
+      "sick": 63,
+      "groups": 88,
+      "healthy_limit_only": {
+        "0.70": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 63,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0569
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 31,
+            "n": 33,
+            "share": 0.9394,
+            "exact_95": [
+              0.7977,
+              0.9926
+            ],
+            "grouped_95": [
+              0.8485,
+              1.0
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 1,
+            "n": 33,
+            "share": 0.0303,
+            "exact_95": [
+              0.0008,
+              0.1576
+            ],
+            "grouped_95": [
+              0.0,
+              0.0938
+            ]
+          },
+          "correct_healthy_held_back": 1,
+          "correct_disease_held_back": 7,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 31,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.1122
+            ]
+          },
+          "no_answer": {
+            "k": 11,
+            "n": 96,
+            "share": 0.1146,
+            "exact_95": [
+              0.0586,
+              0.1958
+            ],
+            "grouped_95": [
+              0.0521,
+              0.1848
+            ]
+          }
+        },
+        "0.80": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 63,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0569
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 31,
+            "n": 33,
+            "share": 0.9394,
+            "exact_95": [
+              0.7977,
+              0.9926
+            ],
+            "grouped_95": [
+              0.8485,
+              1.0
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 1,
+            "n": 33,
+            "share": 0.0303,
+            "exact_95": [
+              0.0008,
+              0.1576
+            ],
+            "grouped_95": [
+              0.0,
+              0.0938
+            ]
+          },
+          "correct_healthy_held_back": 1,
+          "correct_disease_held_back": 7,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 31,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.1122
+            ]
+          },
+          "no_answer": {
+            "k": 11,
+            "n": 96,
+            "share": 0.1146,
+            "exact_95": [
+              0.0586,
+              0.1958
+            ],
+            "grouped_95": [
+              0.0521,
+              0.1848
+            ]
+          }
+        },
+        "0.85": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 63,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0569
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 31,
+            "n": 33,
+            "share": 0.9394,
+            "exact_95": [
+              0.7977,
+              0.9926
+            ],
+            "grouped_95": [
+              0.8485,
+              1.0
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 1,
+            "n": 33,
+            "share": 0.0303,
+            "exact_95": [
+              0.0008,
+              0.1576
+            ],
+            "grouped_95": [
+              0.0,
+              0.0938
+            ]
+          },
+          "correct_healthy_held_back": 1,
+          "correct_disease_held_back": 7,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 31,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.1122
+            ]
+          },
+          "no_answer": {
+            "k": 11,
+            "n": 96,
+            "share": 0.1146,
+            "exact_95": [
+              0.0586,
+              0.1958
+            ],
+            "grouped_95": [
+              0.0521,
+              0.1848
+            ]
+          }
+        },
+        "0.90": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 63,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0569
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 29,
+            "n": 33,
+            "share": 0.8788,
+            "exact_95": [
+              0.718,
+              0.966
+            ],
+            "grouped_95": [
+              0.7576,
+              0.9706
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 1,
+            "n": 33,
+            "share": 0.0303,
+            "exact_95": [
+              0.0008,
+              0.1576
+            ],
+            "grouped_95": [
+              0.0,
+              0.0938
+            ]
+          },
+          "correct_healthy_held_back": 3,
+          "correct_disease_held_back": 7,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 29,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.1194
+            ]
+          },
+          "no_answer": {
+            "k": 13,
+            "n": 96,
+            "share": 0.1354,
+            "exact_95": [
+              0.0741,
+              0.2204
+            ],
+            "grouped_95": [
+              0.07,
+              0.2088
+            ]
+          }
+        },
+        "0.95": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 63,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0569
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 28,
+            "n": 33,
+            "share": 0.8485,
+            "exact_95": [
+              0.681,
+              0.9489
+            ],
+            "grouped_95": [
+              0.7188,
+              0.9688
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 1,
+            "n": 33,
+            "share": 0.0303,
+            "exact_95": [
+              0.0008,
+              0.1576
+            ],
+            "grouped_95": [
+              0.0,
+              0.0938
+            ]
+          },
+          "correct_healthy_held_back": 4,
+          "correct_disease_held_back": 7,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 28,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.1234
+            ]
+          },
+          "no_answer": {
+            "k": 14,
+            "n": 96,
+            "share": 0.1458,
+            "exact_95": [
+              0.0821,
+              0.2326
+            ],
+            "grouped_95": [
+              0.0744,
+              0.2222
+            ]
+          }
+        }
+      },
+      "extra_cost": {
+        "0.70->0.80": {
+          "sick_saved": 0,
+          "healthy_lost": 0,
+          "lost_per_saved": null
+        },
+        "0.80->0.85": {
+          "sick_saved": 0,
+          "healthy_lost": 0,
+          "lost_per_saved": null
+        },
+        "0.85->0.90": {
+          "sick_saved": 0,
+          "healthy_lost": 2,
+          "lost_per_saved": null
+        },
+        "0.90->0.95": {
+          "sick_saved": 0,
+          "healthy_lost": 1,
+          "lost_per_saved": null
+        }
+      }
+    },
+    "own_test_without_early_leaf_spot": {
+      "photos": 580,
+      "sick": 351,
+      "groups": 543,
+      "healthy_limit_only": {
+        "0.70": {
+          "sick_shown_as_healthy": {
+            "k": 5,
+            "n": 351,
+            "share": 0.0142,
+            "exact_95": [
+              0.0046,
+              0.0329
+            ],
+            "grouped_95": [
+              0.0028,
+              0.0311
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 212,
+            "n": 229,
+            "share": 0.9258,
+            "exact_95": [
+              0.8838,
+              0.9562
+            ],
+            "grouped_95": [
+              0.8908,
+              0.9567
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 4,
+            "n": 229,
+            "share": 0.0175,
+            "exact_95": [
+              0.0048,
+              0.0441
+            ],
+            "grouped_95": [
+              0.0043,
+              0.0352
+            ]
+          },
+          "correct_healthy_held_back": 11,
+          "correct_disease_held_back": 25,
+          "sick_among_healthy_answers": {
+            "k": 5,
+            "n": 217,
+            "share": 0.023,
+            "exact_95": [
+              0.0075,
+              0.0529
+            ],
+            "grouped_95": [
+              0.0045,
+              0.05
+            ]
+          },
+          "no_answer": {
+            "k": 44,
+            "n": 580,
+            "share": 0.0759,
+            "exact_95": [
+              0.0557,
+              0.1005
+            ],
+            "grouped_95": [
+              0.0546,
+              0.0979
+            ]
+          }
+        },
+        "0.80": {
+          "sick_shown_as_healthy": {
+            "k": 4,
+            "n": 351,
+            "share": 0.0114,
+            "exact_95": [
+              0.0031,
+              0.0289
+            ],
+            "grouped_95": [
+              0.0,
+              0.0279
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 208,
+            "n": 229,
+            "share": 0.9083,
+            "exact_95": [
+              0.8632,
+              0.9423
+            ],
+            "grouped_95": [
+              0.8684,
+              0.9435
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 4,
+            "n": 229,
+            "share": 0.0175,
+            "exact_95": [
+              0.0048,
+              0.0441
+            ],
+            "grouped_95": [
+              0.0043,
+              0.0352
+            ]
+          },
+          "correct_healthy_held_back": 15,
+          "correct_disease_held_back": 25,
+          "sick_among_healthy_answers": {
+            "k": 4,
+            "n": 212,
+            "share": 0.0189,
+            "exact_95": [
+              0.0052,
+              0.0476
+            ],
+            "grouped_95": [
+              0.0,
+              0.0427
+            ]
+          },
+          "no_answer": {
+            "k": 49,
+            "n": 580,
+            "share": 0.0845,
+            "exact_95": [
+              0.0632,
+              0.1102
+            ],
+            "grouped_95": [
+              0.0627,
+              0.1071
+            ]
+          }
+        },
+        "0.85": {
+          "sick_shown_as_healthy": {
+            "k": 4,
+            "n": 351,
+            "share": 0.0114,
+            "exact_95": [
+              0.0031,
+              0.0289
+            ],
+            "grouped_95": [
+              0.0,
+              0.0279
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 205,
+            "n": 229,
+            "share": 0.8952,
+            "exact_95": [
+              0.8481,
+              0.9317
+            ],
+            "grouped_95": [
+              0.854,
+              0.9331
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 4,
+            "n": 229,
+            "share": 0.0175,
+            "exact_95": [
+              0.0048,
+              0.0441
+            ],
+            "grouped_95": [
+              0.0043,
+              0.0352
+            ]
+          },
+          "correct_healthy_held_back": 18,
+          "correct_disease_held_back": 25,
+          "sick_among_healthy_answers": {
+            "k": 4,
+            "n": 209,
+            "share": 0.0191,
+            "exact_95": [
+              0.0052,
+              0.0483
+            ],
+            "grouped_95": [
+              0.0,
+              0.0437
+            ]
+          },
+          "no_answer": {
+            "k": 52,
+            "n": 580,
+            "share": 0.0897,
+            "exact_95": [
+              0.0677,
+              0.1159
+            ],
+            "grouped_95": [
+              0.0672,
+              0.1127
+            ]
+          }
+        },
+        "0.90": {
+          "sick_shown_as_healthy": {
+            "k": 1,
+            "n": 351,
+            "share": 0.0028,
+            "exact_95": [
+              0.0001,
+              0.0158
+            ],
+            "grouped_95": [
+              0.0,
+              0.0087
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 194,
+            "n": 229,
+            "share": 0.8472,
+            "exact_95": [
+              0.7939,
+              0.8912
+            ],
+            "grouped_95": [
+              0.8009,
+              0.8927
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 4,
+            "n": 229,
+            "share": 0.0175,
+            "exact_95": [
+              0.0048,
+              0.0441
+            ],
+            "grouped_95": [
+              0.0043,
+              0.0352
+            ]
+          },
+          "correct_healthy_held_back": 29,
+          "correct_disease_held_back": 25,
+          "sick_among_healthy_answers": {
+            "k": 1,
+            "n": 195,
+            "share": 0.0051,
+            "exact_95": [
+              0.0001,
+              0.0282
+            ],
+            "grouped_95": [
+              0.0,
+              0.0156
+            ]
+          },
+          "no_answer": {
+            "k": 66,
+            "n": 580,
+            "share": 0.1138,
+            "exact_95": [
+              0.0891,
+              0.1425
+            ],
+            "grouped_95": [
+              0.0882,
+              0.1404
+            ]
+          }
+        },
+        "0.95": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 351,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0105
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 183,
+            "n": 229,
+            "share": 0.7991,
+            "exact_95": [
+              0.7413,
+              0.849
+            ],
+            "grouped_95": [
+              0.7466,
+              0.8502
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 4,
+            "n": 229,
+            "share": 0.0175,
+            "exact_95": [
+              0.0048,
+              0.0441
+            ],
+            "grouped_95": [
+              0.0043,
+              0.0352
+            ]
+          },
+          "correct_healthy_held_back": 40,
+          "correct_disease_held_back": 25,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 183,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.02
+            ]
+          },
+          "no_answer": {
+            "k": 78,
+            "n": 580,
+            "share": 0.1345,
+            "exact_95": [
+              0.1078,
+              0.165
+            ],
+            "grouped_95": [
+              0.1062,
+              0.1638
+            ]
+          }
+        }
+      },
+      "extra_cost": {
+        "0.70->0.80": {
+          "sick_saved": 1,
+          "healthy_lost": 4,
+          "lost_per_saved": 4.0
+        },
+        "0.80->0.85": {
+          "sick_saved": 0,
+          "healthy_lost": 3,
+          "lost_per_saved": null
+        },
+        "0.85->0.90": {
+          "sick_saved": 3,
+          "healthy_lost": 11,
+          "lost_per_saved": 3.67
+        },
+        "0.90->0.95": {
+          "sick_saved": 1,
+          "healthy_lost": 11,
+          "lost_per_saved": 11.0
+        }
+      }
+    },
+    "own_test_by_source": {
+      "groundnut_mendeley_10361": {
+        "photos": 460,
+        "sick": 320,
+        "groups": 459,
+        "healthy_limit_only": {
+          "0.70": {
+            "sick_shown_as_healthy": {
+              "k": 22,
+              "n": 320,
+              "share": 0.0688,
+              "exact_95": [
+                0.0436,
+                0.1022
+              ],
+              "grouped_95": [
+                0.0408,
+                0.1
+              ]
+            },
+            "of_these_doubtful_labels": 22,
+            "healthy_kept": {
+              "k": 123,
+              "n": 140,
+              "share": 0.8786,
+              "exact_95": [
+                0.8127,
+                0.9276
+              ],
+              "grouped_95": [
+                0.8214,
+                0.9286
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 4,
+              "n": 140,
+              "share": 0.0286,
+              "exact_95": [
+                0.0078,
+                0.0715
+              ],
+              "grouped_95": [
+                0.0071,
+                0.0571
+              ]
+            },
+            "correct_healthy_held_back": 11,
+            "correct_disease_held_back": 22,
+            "sick_among_healthy_answers": {
+              "k": 22,
+              "n": 145,
+              "share": 0.1517,
+              "exact_95": [
+                0.0976,
+                0.2207
+              ],
+              "grouped_95": [
+                0.0965,
+                0.2138
+              ]
+            },
+            "no_answer": {
+              "k": 52,
+              "n": 460,
+              "share": 0.113,
+              "exact_95": [
+                0.0856,
+                0.1456
+              ],
+              "grouped_95": [
+                0.0848,
+                0.1413
+              ]
+            }
+          },
+          "0.80": {
+            "sick_shown_as_healthy": {
+              "k": 16,
+              "n": 320,
+              "share": 0.05,
+              "exact_95": [
+                0.0288,
+                0.0799
+              ],
+              "grouped_95": [
+                0.0281,
+                0.0776
+              ]
+            },
+            "of_these_doubtful_labels": 16,
+            "healthy_kept": {
+              "k": 119,
+              "n": 140,
+              "share": 0.85,
+              "exact_95": [
+                0.7799,
+                0.9047
+              ],
+              "grouped_95": [
+                0.7857,
+                0.9071
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 4,
+              "n": 140,
+              "share": 0.0286,
+              "exact_95": [
+                0.0078,
+                0.0715
+              ],
+              "grouped_95": [
+                0.0071,
+                0.0571
+              ]
+            },
+            "correct_healthy_held_back": 15,
+            "correct_disease_held_back": 22,
+            "sick_among_healthy_answers": {
+              "k": 16,
+              "n": 135,
+              "share": 0.1185,
+              "exact_95": [
+                0.0693,
+                0.1853
+              ],
+              "grouped_95": [
+                0.0667,
+                0.1792
+              ]
+            },
+            "no_answer": {
+              "k": 62,
+              "n": 460,
+              "share": 0.1348,
+              "exact_95": [
+                0.1049,
+                0.1694
+              ],
+              "grouped_95": [
+                0.1041,
+                0.1656
+              ]
+            }
+          },
+          "0.85": {
+            "sick_shown_as_healthy": {
+              "k": 14,
+              "n": 320,
+              "share": 0.0437,
+              "exact_95": [
+                0.0241,
+                0.0723
+              ],
+              "grouped_95": [
+                0.0219,
+                0.0712
+              ]
+            },
+            "of_these_doubtful_labels": 14,
+            "healthy_kept": {
+              "k": 116,
+              "n": 140,
+              "share": 0.8286,
+              "exact_95": [
+                0.7558,
+                0.887
+              ],
+              "grouped_95": [
+                0.7571,
+                0.8929
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 4,
+              "n": 140,
+              "share": 0.0286,
+              "exact_95": [
+                0.0078,
+                0.0715
+              ],
+              "grouped_95": [
+                0.0071,
+                0.0571
+              ]
+            },
+            "correct_healthy_held_back": 18,
+            "correct_disease_held_back": 22,
+            "sick_among_healthy_answers": {
+              "k": 14,
+              "n": 130,
+              "share": 0.1077,
+              "exact_95": [
+                0.0601,
+                0.1741
+              ],
+              "grouped_95": [
+                0.0543,
+                0.1692
+              ]
+            },
+            "no_answer": {
+              "k": 67,
+              "n": 460,
+              "share": 0.1457,
+              "exact_95": [
+                0.1147,
+                0.1812
+              ],
+              "grouped_95": [
+                0.1133,
+                0.1765
+              ]
+            }
+          },
+          "0.90": {
+            "sick_shown_as_healthy": {
+              "k": 11,
+              "n": 320,
+              "share": 0.0344,
+              "exact_95": [
+                0.0173,
+                0.0607
+              ],
+              "grouped_95": [
+                0.0157,
+                0.0563
+              ]
+            },
+            "of_these_doubtful_labels": 11,
+            "healthy_kept": {
+              "k": 105,
+              "n": 140,
+              "share": 0.75,
+              "exact_95": [
+                0.6698,
+                0.8193
+              ],
+              "grouped_95": [
+                0.6786,
+                0.8214
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 4,
+              "n": 140,
+              "share": 0.0286,
+              "exact_95": [
+                0.0078,
+                0.0715
+              ],
+              "grouped_95": [
+                0.0071,
+                0.0571
+              ]
+            },
+            "correct_healthy_held_back": 29,
+            "correct_disease_held_back": 22,
+            "sick_among_healthy_answers": {
+              "k": 11,
+              "n": 116,
+              "share": 0.0948,
+              "exact_95": [
+                0.0483,
+                0.1633
+              ],
+              "grouped_95": [
+                0.0431,
+                0.1466
+              ]
+            },
+            "no_answer": {
+              "k": 81,
+              "n": 460,
+              "share": 0.1761,
+              "exact_95": [
+                0.1424,
+                0.214
+              ],
+              "grouped_95": [
+                0.1416,
+                0.2109
+              ]
+            }
+          },
+          "0.95": {
+            "sick_shown_as_healthy": {
+              "k": 5,
+              "n": 320,
+              "share": 0.0156,
+              "exact_95": [
+                0.0051,
+                0.0361
+              ],
+              "grouped_95": [
+                0.0031,
+                0.0312
+              ]
+            },
+            "of_these_doubtful_labels": 5,
+            "healthy_kept": {
+              "k": 96,
+              "n": 140,
+              "share": 0.6857,
+              "exact_95": [
+                0.6019,
+                0.7615
+              ],
+              "grouped_95": [
+                0.6071,
+                0.7643
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 4,
+              "n": 140,
+              "share": 0.0286,
+              "exact_95": [
+                0.0078,
+                0.0715
+              ],
+              "grouped_95": [
+                0.0071,
+                0.0571
+              ]
+            },
+            "correct_healthy_held_back": 38,
+            "correct_disease_held_back": 22,
+            "sick_among_healthy_answers": {
+              "k": 5,
+              "n": 101,
+              "share": 0.0495,
+              "exact_95": [
+                0.0163,
+                0.1118
+              ],
+              "grouped_95": [
+                0.0099,
+                0.099
+              ]
+            },
+            "no_answer": {
+              "k": 96,
+              "n": 460,
+              "share": 0.2087,
+              "exact_95": [
+                0.1724,
+                0.2487
+              ],
+              "grouped_95": [
+                0.1721,
+                0.2473
+              ]
+            }
+          }
+        },
+        "extra_cost": {
+          "0.70->0.80": {
+            "sick_saved": 6,
+            "healthy_lost": 4,
+            "lost_per_saved": 0.67
+          },
+          "0.80->0.85": {
+            "sick_saved": 2,
+            "healthy_lost": 3,
+            "lost_per_saved": 1.5
+          },
+          "0.85->0.90": {
+            "sick_saved": 3,
+            "healthy_lost": 11,
+            "lost_per_saved": 3.67
+          },
+          "0.90->0.95": {
+            "sick_saved": 6,
+            "healthy_lost": 9,
+            "lost_per_saved": 1.5
+          }
+        }
+      },
+      "groundnut_mendeley_1720": {
+        "photos": 252,
+        "sick": 163,
+        "groups": 215,
+        "healthy_limit_only": {
+          "0.70": {
+            "sick_shown_as_healthy": {
+              "k": 5,
+              "n": 163,
+              "share": 0.0307,
+              "exact_95": [
+                0.01,
+                0.0701
+              ],
+              "grouped_95": [
+                0.006,
+                0.0667
+              ]
+            },
+            "of_these_doubtful_labels": 0,
+            "healthy_kept": {
+              "k": 89,
+              "n": 89,
+              "share": 1.0,
+              "exact_95": [
+                0.9594,
+                1.0
+              ],
+              "grouped_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 0,
+              "n": 89,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0406
+              ]
+            },
+            "correct_healthy_held_back": 0,
+            "correct_disease_held_back": 19,
+            "sick_among_healthy_answers": {
+              "k": 5,
+              "n": 94,
+              "share": 0.0532,
+              "exact_95": [
+                0.0175,
+                0.1198
+              ],
+              "grouped_95": [
+                0.0103,
+                0.1099
+              ]
+            },
+            "no_answer": {
+              "k": 20,
+              "n": 252,
+              "share": 0.0794,
+              "exact_95": [
+                0.0492,
+                0.1199
+              ],
+              "grouped_95": [
+                0.048,
+                0.1155
+              ]
+            }
+          },
+          "0.80": {
+            "sick_shown_as_healthy": {
+              "k": 4,
+              "n": 163,
+              "share": 0.0245,
+              "exact_95": [
+                0.0067,
+                0.0616
+              ],
+              "grouped_95": [
+                0.0,
+                0.0599
+              ]
+            },
+            "of_these_doubtful_labels": 0,
+            "healthy_kept": {
+              "k": 89,
+              "n": 89,
+              "share": 1.0,
+              "exact_95": [
+                0.9594,
+                1.0
+              ],
+              "grouped_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 0,
+              "n": 89,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0406
+              ]
+            },
+            "correct_healthy_held_back": 0,
+            "correct_disease_held_back": 19,
+            "sick_among_healthy_answers": {
+              "k": 4,
+              "n": 93,
+              "share": 0.043,
+              "exact_95": [
+                0.0118,
+                0.1065
+              ],
+              "grouped_95": [
+                0.0,
+                0.0978
+              ]
+            },
+            "no_answer": {
+              "k": 21,
+              "n": 252,
+              "share": 0.0833,
+              "exact_95": [
+                0.0523,
+                0.1246
+              ],
+              "grouped_95": [
+                0.0512,
+                0.121
+              ]
+            }
+          },
+          "0.85": {
+            "sick_shown_as_healthy": {
+              "k": 4,
+              "n": 163,
+              "share": 0.0245,
+              "exact_95": [
+                0.0067,
+                0.0616
+              ],
+              "grouped_95": [
+                0.0,
+                0.0599
+              ]
+            },
+            "of_these_doubtful_labels": 0,
+            "healthy_kept": {
+              "k": 89,
+              "n": 89,
+              "share": 1.0,
+              "exact_95": [
+                0.9594,
+                1.0
+              ],
+              "grouped_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 0,
+              "n": 89,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0406
+              ]
+            },
+            "correct_healthy_held_back": 0,
+            "correct_disease_held_back": 19,
+            "sick_among_healthy_answers": {
+              "k": 4,
+              "n": 93,
+              "share": 0.043,
+              "exact_95": [
+                0.0118,
+                0.1065
+              ],
+              "grouped_95": [
+                0.0,
+                0.0978
+              ]
+            },
+            "no_answer": {
+              "k": 21,
+              "n": 252,
+              "share": 0.0833,
+              "exact_95": [
+                0.0523,
+                0.1246
+              ],
+              "grouped_95": [
+                0.0512,
+                0.121
+              ]
+            }
+          },
+          "0.90": {
+            "sick_shown_as_healthy": {
+              "k": 1,
+              "n": 163,
+              "share": 0.0061,
+              "exact_95": [
+                0.0002,
+                0.0337
+              ],
+              "grouped_95": [
+                0.0,
+                0.0233
+              ]
+            },
+            "of_these_doubtful_labels": 0,
+            "healthy_kept": {
+              "k": 89,
+              "n": 89,
+              "share": 1.0,
+              "exact_95": [
+                0.9594,
+                1.0
+              ],
+              "grouped_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 0,
+              "n": 89,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0406
+              ]
+            },
+            "correct_healthy_held_back": 0,
+            "correct_disease_held_back": 19,
+            "sick_among_healthy_answers": {
+              "k": 1,
+              "n": 90,
+              "share": 0.0111,
+              "exact_95": [
+                0.0003,
+                0.0604
+              ],
+              "grouped_95": [
+                0.0,
+                0.0349
+              ]
+            },
+            "no_answer": {
+              "k": 24,
+              "n": 252,
+              "share": 0.0952,
+              "exact_95": [
+                0.062,
+                0.1384
+              ],
+              "grouped_95": [
+                0.0615,
+                0.1336
+              ]
+            }
+          },
+          "0.95": {
+            "sick_shown_as_healthy": {
+              "k": 0,
+              "n": 163,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0224
+              ]
+            },
+            "of_these_doubtful_labels": 0,
+            "healthy_kept": {
+              "k": 87,
+              "n": 89,
+              "share": 0.9775,
+              "exact_95": [
+                0.9212,
+                0.9973
+              ],
+              "grouped_95": [
+                0.9419,
+                1.0
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 0,
+              "n": 89,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0406
+              ]
+            },
+            "correct_healthy_held_back": 2,
+            "correct_disease_held_back": 19,
+            "sick_among_healthy_answers": {
+              "k": 0,
+              "n": 87,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0415
+              ]
+            },
+            "no_answer": {
+              "k": 27,
+              "n": 252,
+              "share": 0.1071,
+              "exact_95": [
+                0.0718,
+                0.1521
+              ],
+              "grouped_95": [
+                0.0682,
+                0.1475
+              ]
+            }
+          }
+        },
+        "extra_cost": {
+          "0.70->0.80": {
+            "sick_saved": 1,
+            "healthy_lost": 0,
+            "lost_per_saved": 0.0
+          },
+          "0.80->0.85": {
+            "sick_saved": 0,
+            "healthy_lost": 0,
+            "lost_per_saved": null
+          },
+          "0.85->0.90": {
+            "sick_saved": 3,
+            "healthy_lost": 0,
+            "lost_per_saved": 0.0
+          },
+          "0.90->0.95": {
+            "sick_saved": 1,
+            "healthy_lost": 2,
+            "lost_per_saved": 2.0
+          }
+        }
+      }
+    },
+    "own_test_limit_for_every_label": {
+      "0.70": {
+        "sick_shown_as_healthy": {
+          "k": 27,
+          "n": 483,
+          "share": 0.0559,
+          "exact_95": [
+            0.0372,
+            0.0803
+          ],
+          "grouped_95": [
+            0.035,
+            0.0798
+          ]
+        },
+        "of_these_doubtful_labels": 22,
+        "healthy_kept": {
+          "k": 212,
+          "n": 229,
+          "share": 0.9258,
+          "exact_95": [
+            0.8838,
+            0.9562
+          ],
+          "grouped_95": [
+            0.8908,
+            0.9567
+          ]
+        },
+        "healthy_shown_as_sick": {
+          "k": 4,
+          "n": 229,
+          "share": 0.0175,
+          "exact_95": [
+            0.0048,
+            0.0441
+          ],
+          "grouped_95": [
+            0.0043,
+            0.0352
+          ]
+        },
+        "correct_healthy_held_back": 11,
+        "correct_disease_held_back": 41,
+        "sick_among_healthy_answers": {
+          "k": 27,
+          "n": 239,
+          "share": 0.113,
+          "exact_95": [
+            0.0758,
+            0.1601
+          ],
+          "grouped_95": [
+            0.0736,
+            0.1577
+          ]
+        },
+        "no_answer": {
+          "k": 72,
+          "n": 712,
+          "share": 0.1011,
+          "exact_95": [
+            0.08,
+            0.1257
+          ],
+          "grouped_95": [
+            0.0785,
+            0.1243
+          ]
+        }
+      },
+      "0.80": {
+        "sick_shown_as_healthy": {
+          "k": 20,
+          "n": 483,
+          "share": 0.0414,
+          "exact_95": [
+            0.0255,
+            0.0632
+          ],
+          "grouped_95": [
+            0.0231,
+            0.0629
+          ]
+        },
+        "of_these_doubtful_labels": 16,
+        "healthy_kept": {
+          "k": 208,
+          "n": 229,
+          "share": 0.9083,
+          "exact_95": [
+            0.8632,
+            0.9423
+          ],
+          "grouped_95": [
+            0.8684,
+            0.9435
+          ]
+        },
+        "healthy_shown_as_sick": {
+          "k": 1,
+          "n": 229,
+          "share": 0.0044,
+          "exact_95": [
+            0.0001,
+            0.0241
+          ],
+          "grouped_95": [
+            0.0,
+            0.0133
+          ]
+        },
+        "correct_healthy_held_back": 15,
+        "correct_disease_held_back": 54,
+        "sick_among_healthy_answers": {
+          "k": 20,
+          "n": 228,
+          "share": 0.0877,
+          "exact_95": [
+            0.0544,
+            0.1322
+          ],
+          "grouped_95": [
+            0.0493,
+            0.1293
+          ]
+        },
+        "no_answer": {
+          "k": 99,
+          "n": 712,
+          "share": 0.139,
+          "exact_95": [
+            0.1145,
+            0.1667
+          ],
+          "grouped_95": [
+            0.1128,
+            0.1646
+          ]
+        }
+      },
+      "0.85": {
+        "sick_shown_as_healthy": {
+          "k": 18,
+          "n": 483,
+          "share": 0.0373,
+          "exact_95": [
+            0.0222,
+            0.0583
+          ],
+          "grouped_95": [
+            0.0206,
+            0.0576
+          ]
+        },
+        "of_these_doubtful_labels": 14,
+        "healthy_kept": {
+          "k": 205,
+          "n": 229,
+          "share": 0.8952,
+          "exact_95": [
+            0.8481,
+            0.9317
+          ],
+          "grouped_95": [
+            0.854,
+            0.9331
+          ]
+        },
+        "healthy_shown_as_sick": {
+          "k": 1,
+          "n": 229,
+          "share": 0.0044,
+          "exact_95": [
+            0.0001,
+            0.0241
+          ],
+          "grouped_95": [
+            0.0,
+            0.0133
+          ]
+        },
+        "correct_healthy_held_back": 18,
+        "correct_disease_held_back": 68,
+        "sick_among_healthy_answers": {
+          "k": 18,
+          "n": 223,
+          "share": 0.0807,
+          "exact_95": [
+            0.0485,
+            0.1246
+          ],
+          "grouped_95": [
+            0.0448,
+            0.1216
+          ]
+        },
+        "no_answer": {
+          "k": 122,
+          "n": 712,
+          "share": 0.1713,
+          "exact_95": [
+            0.1444,
+            0.2011
+          ],
+          "grouped_95": [
+            0.1433,
+            0.2
+          ]
+        }
+      },
+      "0.90": {
+        "sick_shown_as_healthy": {
+          "k": 12,
+          "n": 483,
+          "share": 0.0248,
+          "exact_95": [
+            0.0129,
+            0.043
+          ],
+          "grouped_95": [
+            0.0123,
+            0.04
+          ]
+        },
+        "of_these_doubtful_labels": 11,
+        "healthy_kept": {
+          "k": 194,
+          "n": 229,
+          "share": 0.8472,
+          "exact_95": [
+            0.7939,
+            0.8912
+          ],
+          "grouped_95": [
+            0.8009,
+            0.8927
+          ]
+        },
+        "healthy_shown_as_sick": {
+          "k": 0,
+          "n": 229,
+          "share": 0.0,
+          "exact_95": [
+            0.0,
+            0.016
+          ]
+        },
+        "correct_healthy_held_back": 29,
+        "correct_disease_held_back": 81,
+        "sick_among_healthy_answers": {
+          "k": 12,
+          "n": 206,
+          "share": 0.0583,
+          "exact_95": [
+            0.0305,
+            0.0995
+          ],
+          "grouped_95": [
+            0.0287,
+            0.0922
+          ]
+        },
+        "no_answer": {
+          "k": 155,
+          "n": 712,
+          "share": 0.2177,
+          "exact_95": [
+            0.1879,
+            0.2498
+          ],
+          "grouped_95": [
+            0.1857,
+            0.2486
+          ]
+        }
+      },
+      "0.95": {
+        "sick_shown_as_healthy": {
+          "k": 5,
+          "n": 483,
+          "share": 0.0104,
+          "exact_95": [
+            0.0034,
+            0.024
+          ],
+          "grouped_95": [
+            0.0021,
+            0.0205
+          ]
+        },
+        "of_these_doubtful_labels": 5,
+        "healthy_kept": {
+          "k": 183,
+          "n": 229,
+          "share": 0.7991,
+          "exact_95": [
+            0.7413,
+            0.849
+          ],
+          "grouped_95": [
+            0.7466,
+            0.8502
+          ]
+        },
+        "healthy_shown_as_sick": {
+          "k": 0,
+          "n": 229,
+          "share": 0.0,
+          "exact_95": [
+            0.0,
+            0.016
+          ]
+        },
+        "correct_healthy_held_back": 40,
+        "correct_disease_held_back": 100,
+        "sick_among_healthy_answers": {
+          "k": 5,
+          "n": 188,
+          "share": 0.0266,
+          "exact_95": [
+            0.0087,
+            0.061
+          ],
+          "grouped_95": [
+            0.0053,
+            0.0521
+          ]
+        },
+        "no_answer": {
+          "k": 193,
+          "n": 712,
+          "share": 0.2711,
+          "exact_95": [
+            0.2387,
+            0.3053
+          ],
+          "grouped_95": [
+            0.2371,
+            0.3056
+          ]
+        }
+      }
+    },
+    "disease_model_confusion_with_healthy": {
+      "sick_called_healthy": {
+        "early_leaf_spot": 33,
+        "alternaria_leaf_spot": 1,
+        "leaf_spot_combined": 4,
+        "rosette_virus": 1
+      },
+      "healthy_called_sick": {
+        "early_leaf_spot": 6
+      }
+    },
+    "kenya_new_source_publisher_labels": {
+      "photos": 500,
+      "sick": 335,
+      "groups": 390,
+      "healthy_limit_only": {
+        "0.70": {
+          "sick_shown_as_healthy": {
+            "k": 1,
+            "n": 335,
+            "share": 0.003,
+            "exact_95": [
+              0.0001,
+              0.0165
+            ],
+            "grouped_95": [
+              0.0,
+              0.0092
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 15,
+            "n": 165,
+            "share": 0.0909,
+            "exact_95": [
+              0.0518,
+              0.1455
+            ],
+            "grouped_95": [
+              0.0483,
+              0.1379
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 12,
+            "n": 165,
+            "share": 0.0727,
+            "exact_95": [
+              0.0381,
+              0.1236
+            ],
+            "grouped_95": [
+              0.0155,
+              0.1238
+            ]
+          },
+          "correct_healthy_held_back": 69,
+          "correct_disease_held_back": 71,
+          "sick_among_healthy_answers": {
+            "k": 1,
+            "n": 16,
+            "share": 0.0625,
+            "exact_95": [
+              0.0016,
+              0.3023
+            ],
+            "grouped_95": [
+              0.0,
+              0.2143
+            ]
+          },
+          "no_answer": {
+            "k": 377,
+            "n": 500,
+            "share": 0.754,
+            "exact_95": [
+              0.7138,
+              0.7912
+            ],
+            "grouped_95": [
+              0.7124,
+              0.7961
+            ]
+          }
+        },
+        "0.80": {
+          "sick_shown_as_healthy": {
+            "k": 1,
+            "n": 335,
+            "share": 0.003,
+            "exact_95": [
+              0.0001,
+              0.0165
+            ],
+            "grouped_95": [
+              0.0,
+              0.0092
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 3,
+            "n": 165,
+            "share": 0.0182,
+            "exact_95": [
+              0.0038,
+              0.0522
+            ],
+            "grouped_95": [
+              0.0,
+              0.044
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 12,
+            "n": 165,
+            "share": 0.0727,
+            "exact_95": [
+              0.0381,
+              0.1236
+            ],
+            "grouped_95": [
+              0.0155,
+              0.1238
+            ]
+          },
+          "correct_healthy_held_back": 81,
+          "correct_disease_held_back": 71,
+          "sick_among_healthy_answers": {
+            "k": 1,
+            "n": 4,
+            "share": 0.25,
+            "exact_95": [
+              0.0063,
+              0.8059
+            ],
+            "grouped_95": [
+              0.0,
+              0.75
+            ]
+          },
+          "no_answer": {
+            "k": 389,
+            "n": 500,
+            "share": 0.778,
+            "exact_95": [
+              0.739,
+              0.8137
+            ],
+            "grouped_95": [
+              0.7386,
+              0.8184
+            ]
+          }
+        },
+        "0.85": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 335,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.011
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 1,
+            "n": 165,
+            "share": 0.0061,
+            "exact_95": [
+              0.0002,
+              0.0333
+            ],
+            "grouped_95": [
+              0.0,
+              0.0221
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 12,
+            "n": 165,
+            "share": 0.0727,
+            "exact_95": [
+              0.0381,
+              0.1236
+            ],
+            "grouped_95": [
+              0.0155,
+              0.1238
+            ]
+          },
+          "correct_healthy_held_back": 83,
+          "correct_disease_held_back": 71,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 1,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.975
+            ]
+          },
+          "no_answer": {
+            "k": 392,
+            "n": 500,
+            "share": 0.784,
+            "exact_95": [
+              0.7453,
+              0.8193
+            ],
+            "grouped_95": [
+              0.7452,
+              0.8222
+            ]
+          }
+        },
+        "0.90": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 335,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.011
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 0,
+            "n": 165,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0221
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 12,
+            "n": 165,
+            "share": 0.0727,
+            "exact_95": [
+              0.0381,
+              0.1236
+            ],
+            "grouped_95": [
+              0.0155,
+              0.1238
+            ]
+          },
+          "correct_healthy_held_back": 84,
+          "correct_disease_held_back": 71,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 0,
+            "share": null,
+            "exact_95": null
+          },
+          "no_answer": {
+            "k": 393,
+            "n": 500,
+            "share": 0.786,
+            "exact_95": [
+              0.7474,
+              0.8212
+            ],
+            "grouped_95": [
+              0.7479,
+              0.8237
+            ]
+          }
+        },
+        "0.95": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 335,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.011
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 0,
+            "n": 165,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0221
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 12,
+            "n": 165,
+            "share": 0.0727,
+            "exact_95": [
+              0.0381,
+              0.1236
+            ],
+            "grouped_95": [
+              0.0155,
+              0.1238
+            ]
+          },
+          "correct_healthy_held_back": 84,
+          "correct_disease_held_back": 71,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 0,
+            "share": null,
+            "exact_95": null
+          },
+          "no_answer": {
+            "k": 393,
+            "n": 500,
+            "share": 0.786,
+            "exact_95": [
+              0.7474,
+              0.8212
+            ],
+            "grouped_95": [
+              0.7479,
+              0.8237
+            ]
+          }
+        }
+      },
+      "extra_cost": {
+        "0.70->0.80": {
+          "sick_saved": 0,
+          "healthy_lost": 12,
+          "lost_per_saved": null
+        },
+        "0.80->0.85": {
+          "sick_saved": 1,
+          "healthy_lost": 2,
+          "lost_per_saved": 2.0
+        },
+        "0.85->0.90": {
+          "sick_saved": 0,
+          "healthy_lost": 1,
+          "lost_per_saved": null
+        },
+        "0.90->0.95": {
+          "sick_saved": 0,
+          "healthy_lost": 0,
+          "lost_per_saved": null
+        }
+      }
+    },
+    "kenya_unknown_disease_shown_as_healthy": {
+      "0.70": {
+        "k": 2,
+        "n": 116,
+        "share": 0.0172,
+        "exact_95": [
+          0.0021,
+          0.0609
+        ],
+        "grouped_95": [
+          0.0,
+          0.0442
+        ]
+      },
+      "0.80": {
+        "k": 0,
+        "n": 116,
+        "share": 0.0,
+        "exact_95": [
+          0.0,
+          0.0313
+        ]
+      },
+      "0.85": {
+        "k": 0,
+        "n": 116,
+        "share": 0.0,
+        "exact_95": [
+          0.0,
+          0.0313
+        ]
+      },
+      "0.90": {
+        "k": 0,
+        "n": 116,
+        "share": 0.0,
+        "exact_95": [
+          0.0,
+          0.0313
+        ]
+      },
+      "0.95": {
+        "k": 0,
+        "n": 116,
+        "share": 0.0,
+        "exact_95": [
+          0.0,
+          0.0313
+        ]
+      }
+    },
+    "wrong_photos_shown_as_healthy_groundnut": {
+      "0.70": {
+        "k": 190,
+        "n": 1789,
+        "share": 0.1062,
+        "exact_95": [
+          0.0923,
+          0.1214
+        ],
+        "grouped_95": [
+          0.0863,
+          0.128
+        ]
+      },
+      "0.80": {
+        "k": 139,
+        "n": 1789,
+        "share": 0.0777,
+        "exact_95": [
+          0.0657,
+          0.0911
+        ],
+        "grouped_95": [
+          0.0623,
+          0.0955
+        ]
+      },
+      "0.85": {
+        "k": 112,
+        "n": 1789,
+        "share": 0.0626,
+        "exact_95": [
+          0.0518,
+          0.0748
+        ],
+        "grouped_95": [
+          0.0491,
+          0.0777
+        ]
+      },
+      "0.90": {
+        "k": 77,
+        "n": 1789,
+        "share": 0.043,
+        "exact_95": [
+          0.0341,
+          0.0535
+        ],
+        "grouped_95": [
+          0.0321,
+          0.0552
+        ]
+      },
+      "0.95": {
+        "k": 46,
+        "n": 1789,
+        "share": 0.0257,
+        "exact_95": [
+          0.0189,
+          0.0341
+        ],
+        "grouped_95": [
+          0.0181,
+          0.0351
+        ]
+      }
+    }
+  },
+  "v2": {
+    "own_test": {
+      "photos": 715,
+      "sick": 485,
+      "groups": 670,
+      "healthy_limit_only": {
+        "0.70": {
+          "sick_shown_as_healthy": {
+            "k": 8,
+            "n": 485,
+            "share": 0.0165,
+            "exact_95": [
+              0.0071,
+              0.0322
+            ],
+            "grouped_95": [
+              0.0062,
+              0.0287
+            ]
+          },
+          "of_these_doubtful_labels": 7,
+          "healthy_kept": {
+            "k": 189,
+            "n": 230,
+            "share": 0.8217,
+            "exact_95": [
+              0.766,
+              0.8689
+            ],
+            "grouped_95": [
+              0.7689,
+              0.8707
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 5,
+            "n": 230,
+            "share": 0.0217,
+            "exact_95": [
+              0.0071,
+              0.05
+            ],
+            "grouped_95": [
+              0.0044,
+              0.0433
+            ]
+          },
+          "correct_healthy_held_back": 28,
+          "correct_disease_held_back": 79,
+          "sick_among_healthy_answers": {
+            "k": 8,
+            "n": 197,
+            "share": 0.0406,
+            "exact_95": [
+              0.0177,
+              0.0784
+            ],
+            "grouped_95": [
+              0.0152,
+              0.0707
+            ]
+          },
+          "no_answer": {
+            "k": 140,
+            "n": 715,
+            "share": 0.1958,
+            "exact_95": [
+              0.1673,
+              0.2268
+            ],
+            "grouped_95": [
+              0.165,
+              0.2274
+            ]
+          }
+        },
+        "0.80": {
+          "sick_shown_as_healthy": {
+            "k": 4,
+            "n": 485,
+            "share": 0.0082,
+            "exact_95": [
+              0.0023,
+              0.021
+            ],
+            "grouped_95": [
+              0.002,
+              0.017
+            ]
+          },
+          "of_these_doubtful_labels": 4,
+          "healthy_kept": {
+            "k": 173,
+            "n": 230,
+            "share": 0.7522,
+            "exact_95": [
+              0.6912,
+              0.8066
+            ],
+            "grouped_95": [
+              0.6956,
+              0.8079
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 5,
+            "n": 230,
+            "share": 0.0217,
+            "exact_95": [
+              0.0071,
+              0.05
+            ],
+            "grouped_95": [
+              0.0044,
+              0.0433
+            ]
+          },
+          "correct_healthy_held_back": 44,
+          "correct_disease_held_back": 79,
+          "sick_among_healthy_answers": {
+            "k": 4,
+            "n": 177,
+            "share": 0.0226,
+            "exact_95": [
+              0.0062,
+              0.0568
+            ],
+            "grouped_95": [
+              0.0055,
+              0.0462
+            ]
+          },
+          "no_answer": {
+            "k": 160,
+            "n": 715,
+            "share": 0.2238,
+            "exact_95": [
+              0.1937,
+              0.2561
+            ],
+            "grouped_95": [
+              0.1914,
+              0.256
+            ]
+          }
+        },
+        "0.85": {
+          "sick_shown_as_healthy": {
+            "k": 2,
+            "n": 485,
+            "share": 0.0041,
+            "exact_95": [
+              0.0005,
+              0.0148
+            ],
+            "grouped_95": [
+              0.0,
+              0.0104
+            ]
+          },
+          "of_these_doubtful_labels": 2,
+          "healthy_kept": {
+            "k": 168,
+            "n": 230,
+            "share": 0.7304,
+            "exact_95": [
+              0.6682,
+              0.7866
+            ],
+            "grouped_95": [
+              0.6682,
+              0.7899
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 5,
+            "n": 230,
+            "share": 0.0217,
+            "exact_95": [
+              0.0071,
+              0.05
+            ],
+            "grouped_95": [
+              0.0044,
+              0.0433
+            ]
+          },
+          "correct_healthy_held_back": 49,
+          "correct_disease_held_back": 79,
+          "sick_among_healthy_answers": {
+            "k": 2,
+            "n": 170,
+            "share": 0.0118,
+            "exact_95": [
+              0.0014,
+              0.0419
+            ],
+            "grouped_95": [
+              0.0,
+              0.0299
+            ]
+          },
+          "no_answer": {
+            "k": 167,
+            "n": 715,
+            "share": 0.2336,
+            "exact_95": [
+              0.203,
+              0.2663
+            ],
+            "grouped_95": [
+              0.2003,
+              0.2664
+            ]
+          }
+        },
+        "0.90": {
+          "sick_shown_as_healthy": {
+            "k": 1,
+            "n": 485,
+            "share": 0.0021,
+            "exact_95": [
+              0.0001,
+              0.0114
+            ],
+            "grouped_95": [
+              0.0,
+              0.0063
+            ]
+          },
+          "of_these_doubtful_labels": 1,
+          "healthy_kept": {
+            "k": 146,
+            "n": 230,
+            "share": 0.6348,
+            "exact_95": [
+              0.569,
+              0.6971
+            ],
+            "grouped_95": [
+              0.5702,
+              0.6979
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 5,
+            "n": 230,
+            "share": 0.0217,
+            "exact_95": [
+              0.0071,
+              0.05
+            ],
+            "grouped_95": [
+              0.0044,
+              0.0433
+            ]
+          },
+          "correct_healthy_held_back": 71,
+          "correct_disease_held_back": 79,
+          "sick_among_healthy_answers": {
+            "k": 1,
+            "n": 147,
+            "share": 0.0068,
+            "exact_95": [
+              0.0002,
+              0.0373
+            ],
+            "grouped_95": [
+              0.0,
+              0.0211
+            ]
+          },
+          "no_answer": {
+            "k": 190,
+            "n": 715,
+            "share": 0.2657,
+            "exact_95": [
+              0.2337,
+              0.2997
+            ],
+            "grouped_95": [
+              0.2305,
+              0.2982
+            ]
+          }
+        },
+        "0.95": {
+          "sick_shown_as_healthy": {
+            "k": 1,
+            "n": 485,
+            "share": 0.0021,
+            "exact_95": [
+              0.0001,
+              0.0114
+            ],
+            "grouped_95": [
+              0.0,
+              0.0063
+            ]
+          },
+          "of_these_doubtful_labels": 1,
+          "healthy_kept": {
+            "k": 116,
+            "n": 230,
+            "share": 0.5043,
+            "exact_95": [
+              0.4379,
+              0.5707
+            ],
+            "grouped_95": [
+              0.4342,
+              0.5702
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 5,
+            "n": 230,
+            "share": 0.0217,
+            "exact_95": [
+              0.0071,
+              0.05
+            ],
+            "grouped_95": [
+              0.0044,
+              0.0433
+            ]
+          },
+          "correct_healthy_held_back": 101,
+          "correct_disease_held_back": 79,
+          "sick_among_healthy_answers": {
+            "k": 1,
+            "n": 117,
+            "share": 0.0085,
+            "exact_95": [
+              0.0002,
+              0.0467
+            ],
+            "grouped_95": [
+              0.0,
+              0.0265
+            ]
+          },
+          "no_answer": {
+            "k": 220,
+            "n": 715,
+            "share": 0.3077,
+            "exact_95": [
+              0.274,
+              0.343
+            ],
+            "grouped_95": [
+              0.2694,
+              0.3423
+            ]
+          }
+        }
+      },
+      "extra_cost": {
+        "0.70->0.80": {
+          "sick_saved": 4,
+          "healthy_lost": 16,
+          "lost_per_saved": 4.0
+        },
+        "0.80->0.85": {
+          "sick_saved": 2,
+          "healthy_lost": 5,
+          "lost_per_saved": 2.5
+        },
+        "0.85->0.90": {
+          "sick_saved": 1,
+          "healthy_lost": 22,
+          "lost_per_saved": 22.0
+        },
+        "0.90->0.95": {
+          "sick_saved": 0,
+          "healthy_lost": 30,
+          "lost_per_saved": null
+        }
+      }
+    },
+    "own_validation_part": {
+      "photos": 712,
+      "sick": 483,
+      "groups": 674,
+      "healthy_limit_only": {
+        "0.70": {
+          "sick_shown_as_healthy": {
+            "k": 12,
+            "n": 483,
+            "share": 0.0248,
+            "exact_95": [
+              0.0129,
+              0.043
+            ],
+            "grouped_95": [
+              0.0123,
+              0.0395
+            ]
+          },
+          "of_these_doubtful_labels": 8,
+          "healthy_kept": {
+            "k": 182,
+            "n": 229,
+            "share": 0.7948,
+            "exact_95": [
+              0.7366,
+              0.8451
+            ],
+            "grouped_95": [
+              0.7434,
+              0.8475
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 10,
+            "n": 229,
+            "share": 0.0437,
+            "exact_95": [
+              0.0211,
+              0.0788
+            ],
+            "grouped_95": [
+              0.0213,
+              0.0711
+            ]
+          },
+          "correct_healthy_held_back": 21,
+          "correct_disease_held_back": 79,
+          "sick_among_healthy_answers": {
+            "k": 12,
+            "n": 194,
+            "share": 0.0619,
+            "exact_95": [
+              0.0324,
+              0.1056
+            ],
+            "grouped_95": [
+              0.0305,
+              0.0974
+            ]
+          },
+          "no_answer": {
+            "k": 145,
+            "n": 712,
+            "share": 0.2037,
+            "exact_95": [
+              0.1746,
+              0.2351
+            ],
+            "grouped_95": [
+              0.1735,
+              0.2338
+            ]
+          }
+        },
+        "0.80": {
+          "sick_shown_as_healthy": {
+            "k": 5,
+            "n": 483,
+            "share": 0.0104,
+            "exact_95": [
+              0.0034,
+              0.024
+            ],
+            "grouped_95": [
+              0.0021,
+              0.0206
+            ]
+          },
+          "of_these_doubtful_labels": 3,
+          "healthy_kept": {
+            "k": 166,
+            "n": 229,
+            "share": 0.7249,
+            "exact_95": [
+              0.6622,
+              0.7817
+            ],
+            "grouped_95": [
+              0.6667,
+              0.7832
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 10,
+            "n": 229,
+            "share": 0.0437,
+            "exact_95": [
+              0.0211,
+              0.0788
+            ],
+            "grouped_95": [
+              0.0213,
+              0.0711
+            ]
+          },
+          "correct_healthy_held_back": 37,
+          "correct_disease_held_back": 79,
+          "sick_among_healthy_answers": {
+            "k": 5,
+            "n": 171,
+            "share": 0.0292,
+            "exact_95": [
+              0.0096,
+              0.0669
+            ],
+            "grouped_95": [
+              0.0058,
+              0.0578
+            ]
+          },
+          "no_answer": {
+            "k": 168,
+            "n": 712,
+            "share": 0.236,
+            "exact_95": [
+              0.2052,
+              0.2689
+            ],
+            "grouped_95": [
+              0.2034,
+              0.2684
+            ]
+          }
+        },
+        "0.85": {
+          "sick_shown_as_healthy": {
+            "k": 5,
+            "n": 483,
+            "share": 0.0104,
+            "exact_95": [
+              0.0034,
+              0.024
+            ],
+            "grouped_95": [
+              0.0021,
+              0.0206
+            ]
+          },
+          "of_these_doubtful_labels": 3,
+          "healthy_kept": {
+            "k": 155,
+            "n": 229,
+            "share": 0.6769,
+            "exact_95": [
+              0.6121,
+              0.737
+            ],
+            "grouped_95": [
+              0.6147,
+              0.7382
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 10,
+            "n": 229,
+            "share": 0.0437,
+            "exact_95": [
+              0.0211,
+              0.0788
+            ],
+            "grouped_95": [
+              0.0213,
+              0.0711
+            ]
+          },
+          "correct_healthy_held_back": 48,
+          "correct_disease_held_back": 79,
+          "sick_among_healthy_answers": {
+            "k": 5,
+            "n": 160,
+            "share": 0.0312,
+            "exact_95": [
+              0.0102,
+              0.0714
+            ],
+            "grouped_95": [
+              0.0063,
+              0.0585
+            ]
+          },
+          "no_answer": {
+            "k": 179,
+            "n": 712,
+            "share": 0.2514,
+            "exact_95": [
+              0.2199,
+              0.285
+            ],
+            "grouped_95": [
+              0.2182,
+              0.2837
+            ]
+          }
+        },
+        "0.90": {
+          "sick_shown_as_healthy": {
+            "k": 5,
+            "n": 483,
+            "share": 0.0104,
+            "exact_95": [
+              0.0034,
+              0.024
+            ],
+            "grouped_95": [
+              0.0021,
+              0.0206
+            ]
+          },
+          "of_these_doubtful_labels": 3,
+          "healthy_kept": {
+            "k": 136,
+            "n": 229,
+            "share": 0.5939,
+            "exact_95": [
+              0.5272,
+              0.6581
+            ],
+            "grouped_95": [
+              0.5286,
+              0.6594
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 10,
+            "n": 229,
+            "share": 0.0437,
+            "exact_95": [
+              0.0211,
+              0.0788
+            ],
+            "grouped_95": [
+              0.0213,
+              0.0711
+            ]
+          },
+          "correct_healthy_held_back": 67,
+          "correct_disease_held_back": 79,
+          "sick_among_healthy_answers": {
+            "k": 5,
+            "n": 141,
+            "share": 0.0355,
+            "exact_95": [
+              0.0116,
+              0.0808
+            ],
+            "grouped_95": [
+              0.0071,
+              0.0677
+            ]
+          },
+          "no_answer": {
+            "k": 198,
+            "n": 712,
+            "share": 0.2781,
+            "exact_95": [
+              0.2455,
+              0.3126
+            ],
+            "grouped_95": [
+              0.2438,
+              0.311
+            ]
+          }
+        },
+        "0.95": {
+          "sick_shown_as_healthy": {
+            "k": 3,
+            "n": 483,
+            "share": 0.0062,
+            "exact_95": [
+              0.0013,
+              0.018
+            ],
+            "grouped_95": [
+              0.0,
+              0.0145
+            ]
+          },
+          "of_these_doubtful_labels": 1,
+          "healthy_kept": {
+            "k": 114,
+            "n": 229,
+            "share": 0.4978,
+            "exact_95": [
+              0.4313,
+              0.5644
+            ],
+            "grouped_95": [
+              0.4317,
+              0.5639
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 10,
+            "n": 229,
+            "share": 0.0437,
+            "exact_95": [
+              0.0211,
+              0.0788
+            ],
+            "grouped_95": [
+              0.0213,
+              0.0711
+            ]
+          },
+          "correct_healthy_held_back": 89,
+          "correct_disease_held_back": 79,
+          "sick_among_healthy_answers": {
+            "k": 3,
+            "n": 117,
+            "share": 0.0256,
+            "exact_95": [
+              0.0053,
+              0.0731
+            ],
+            "grouped_95": [
+              0.0,
+              0.0583
+            ]
+          },
+          "no_answer": {
+            "k": 222,
+            "n": 712,
+            "share": 0.3118,
+            "exact_95": [
+              0.2779,
+              0.3473
+            ],
+            "grouped_95": [
+              0.2764,
+              0.3474
+            ]
+          }
+        }
+      },
+      "extra_cost": {
+        "0.70->0.80": {
+          "sick_saved": 7,
+          "healthy_lost": 16,
+          "lost_per_saved": 2.29
+        },
+        "0.80->0.85": {
+          "sick_saved": 0,
+          "healthy_lost": 11,
+          "lost_per_saved": null
+        },
+        "0.85->0.90": {
+          "sick_saved": 0,
+          "healthy_lost": 19,
+          "lost_per_saved": null
+        },
+        "0.90->0.95": {
+          "sick_saved": 2,
+          "healthy_lost": 22,
+          "lost_per_saved": 11.0
+        }
+      }
+    },
+    "fair_for_both_versions": {
+      "photos": 96,
+      "sick": 63,
+      "groups": 88,
+      "healthy_limit_only": {
+        "0.70": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 63,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0569
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 28,
+            "n": 33,
+            "share": 0.8485,
+            "exact_95": [
+              0.681,
+              0.9489
+            ],
+            "grouped_95": [
+              0.7188,
+              0.9688
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 1,
+            "n": 33,
+            "share": 0.0303,
+            "exact_95": [
+              0.0008,
+              0.1576
+            ],
+            "grouped_95": [
+              0.0,
+              0.0938
+            ]
+          },
+          "correct_healthy_held_back": 4,
+          "correct_disease_held_back": 11,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 28,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.1234
+            ]
+          },
+          "no_answer": {
+            "k": 18,
+            "n": 96,
+            "share": 0.1875,
+            "exact_95": [
+              0.1151,
+              0.28
+            ],
+            "grouped_95": [
+              0.1047,
+              0.2737
+            ]
+          }
+        },
+        "0.80": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 63,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0569
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 26,
+            "n": 33,
+            "share": 0.7879,
+            "exact_95": [
+              0.6109,
+              0.9102
+            ],
+            "grouped_95": [
+              0.6364,
+              0.9118
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 1,
+            "n": 33,
+            "share": 0.0303,
+            "exact_95": [
+              0.0008,
+              0.1576
+            ],
+            "grouped_95": [
+              0.0,
+              0.0938
+            ]
+          },
+          "correct_healthy_held_back": 6,
+          "correct_disease_held_back": 11,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 26,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.1323
+            ]
+          },
+          "no_answer": {
+            "k": 20,
+            "n": 96,
+            "share": 0.2083,
+            "exact_95": [
+              0.1321,
+              0.3033
+            ],
+            "grouped_95": [
+              0.1237,
+              0.3021
+            ]
+          }
+        },
+        "0.85": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 63,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0569
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 25,
+            "n": 33,
+            "share": 0.7576,
+            "exact_95": [
+              0.5774,
+              0.8891
+            ],
+            "grouped_95": [
+              0.6061,
+              0.8857
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 1,
+            "n": 33,
+            "share": 0.0303,
+            "exact_95": [
+              0.0008,
+              0.1576
+            ],
+            "grouped_95": [
+              0.0,
+              0.0938
+            ]
+          },
+          "correct_healthy_held_back": 7,
+          "correct_disease_held_back": 11,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 25,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.1372
+            ]
+          },
+          "no_answer": {
+            "k": 21,
+            "n": 96,
+            "share": 0.2188,
+            "exact_95": [
+              0.1408,
+              0.3147
+            ],
+            "grouped_95": [
+              0.1333,
+              0.3152
+            ]
+          }
+        },
+        "0.90": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 63,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0569
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 22,
+            "n": 33,
+            "share": 0.6667,
+            "exact_95": [
+              0.4817,
+              0.8204
+            ],
+            "grouped_95": [
+              0.5,
+              0.8182
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 1,
+            "n": 33,
+            "share": 0.0303,
+            "exact_95": [
+              0.0008,
+              0.1576
+            ],
+            "grouped_95": [
+              0.0,
+              0.0938
+            ]
+          },
+          "correct_healthy_held_back": 10,
+          "correct_disease_held_back": 11,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 22,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.1544
+            ]
+          },
+          "no_answer": {
+            "k": 24,
+            "n": 96,
+            "share": 0.25,
+            "exact_95": [
+              0.1672,
+              0.3488
+            ],
+            "grouped_95": [
+              0.16,
+              0.3441
+            ]
+          }
+        },
+        "0.95": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 63,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0569
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 14,
+            "n": 33,
+            "share": 0.4242,
+            "exact_95": [
+              0.2548,
+              0.6078
+            ],
+            "grouped_95": [
+              0.25,
+              0.6
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 1,
+            "n": 33,
+            "share": 0.0303,
+            "exact_95": [
+              0.0008,
+              0.1576
+            ],
+            "grouped_95": [
+              0.0,
+              0.0938
+            ]
+          },
+          "correct_healthy_held_back": 18,
+          "correct_disease_held_back": 11,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 14,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.2316
+            ]
+          },
+          "no_answer": {
+            "k": 32,
+            "n": 96,
+            "share": 0.3333,
+            "exact_95": [
+              0.2404,
+              0.4369
+            ],
+            "grouped_95": [
+              0.2381,
+              0.433
+            ]
+          }
+        }
+      },
+      "extra_cost": {
+        "0.70->0.80": {
+          "sick_saved": 0,
+          "healthy_lost": 2,
+          "lost_per_saved": null
+        },
+        "0.80->0.85": {
+          "sick_saved": 0,
+          "healthy_lost": 1,
+          "lost_per_saved": null
+        },
+        "0.85->0.90": {
+          "sick_saved": 0,
+          "healthy_lost": 3,
+          "lost_per_saved": null
+        },
+        "0.90->0.95": {
+          "sick_saved": 0,
+          "healthy_lost": 8,
+          "lost_per_saved": null
+        }
+      }
+    },
+    "own_test_without_early_leaf_spot": {
+      "photos": 583,
+      "sick": 353,
+      "groups": 538,
+      "healthy_limit_only": {
+        "0.70": {
+          "sick_shown_as_healthy": {
+            "k": 1,
+            "n": 353,
+            "share": 0.0028,
+            "exact_95": [
+              0.0001,
+              0.0157
+            ],
+            "grouped_95": [
+              0.0,
+              0.0087
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 189,
+            "n": 230,
+            "share": 0.8217,
+            "exact_95": [
+              0.766,
+              0.8689
+            ],
+            "grouped_95": [
+              0.7689,
+              0.8707
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 5,
+            "n": 230,
+            "share": 0.0217,
+            "exact_95": [
+              0.0071,
+              0.05
+            ],
+            "grouped_95": [
+              0.0044,
+              0.0433
+            ]
+          },
+          "correct_healthy_held_back": 28,
+          "correct_disease_held_back": 50,
+          "sick_among_healthy_answers": {
+            "k": 1,
+            "n": 190,
+            "share": 0.0053,
+            "exact_95": [
+              0.0001,
+              0.029
+            ],
+            "grouped_95": [
+              0.0,
+              0.0162
+            ]
+          },
+          "no_answer": {
+            "k": 96,
+            "n": 583,
+            "share": 0.1647,
+            "exact_95": [
+              0.1355,
+              0.1973
+            ],
+            "grouped_95": [
+              0.1346,
+              0.1962
+            ]
+          }
+        },
+        "0.80": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 353,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0104
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 173,
+            "n": 230,
+            "share": 0.7522,
+            "exact_95": [
+              0.6912,
+              0.8066
+            ],
+            "grouped_95": [
+              0.6956,
+              0.8079
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 5,
+            "n": 230,
+            "share": 0.0217,
+            "exact_95": [
+              0.0071,
+              0.05
+            ],
+            "grouped_95": [
+              0.0044,
+              0.0433
+            ]
+          },
+          "correct_healthy_held_back": 44,
+          "correct_disease_held_back": 50,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 173,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0211
+            ]
+          },
+          "no_answer": {
+            "k": 113,
+            "n": 583,
+            "share": 0.1938,
+            "exact_95": [
+              0.1625,
+              0.2283
+            ],
+            "grouped_95": [
+              0.161,
+              0.2262
+            ]
+          }
+        },
+        "0.85": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 353,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0104
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 168,
+            "n": 230,
+            "share": 0.7304,
+            "exact_95": [
+              0.6682,
+              0.7866
+            ],
+            "grouped_95": [
+              0.6682,
+              0.7899
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 5,
+            "n": 230,
+            "share": 0.0217,
+            "exact_95": [
+              0.0071,
+              0.05
+            ],
+            "grouped_95": [
+              0.0044,
+              0.0433
+            ]
+          },
+          "correct_healthy_held_back": 49,
+          "correct_disease_held_back": 50,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 168,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0217
+            ]
+          },
+          "no_answer": {
+            "k": 118,
+            "n": 583,
+            "share": 0.2024,
+            "exact_95": [
+              0.1705,
+              0.2373
+            ],
+            "grouped_95": [
+              0.1694,
+              0.236
+            ]
+          }
+        },
+        "0.90": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 353,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0104
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 146,
+            "n": 230,
+            "share": 0.6348,
+            "exact_95": [
+              0.569,
+              0.6971
+            ],
+            "grouped_95": [
+              0.5702,
+              0.6979
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 5,
+            "n": 230,
+            "share": 0.0217,
+            "exact_95": [
+              0.0071,
+              0.05
+            ],
+            "grouped_95": [
+              0.0044,
+              0.0433
+            ]
+          },
+          "correct_healthy_held_back": 71,
+          "correct_disease_held_back": 50,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 146,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0249
+            ]
+          },
+          "no_answer": {
+            "k": 140,
+            "n": 583,
+            "share": 0.2401,
+            "exact_95": [
+              0.206,
+              0.2769
+            ],
+            "grouped_95": [
+              0.2052,
+              0.2761
+            ]
+          }
+        },
+        "0.95": {
+          "sick_shown_as_healthy": {
+            "k": 0,
+            "n": 353,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0104
+            ]
+          },
+          "of_these_doubtful_labels": 0,
+          "healthy_kept": {
+            "k": 116,
+            "n": 230,
+            "share": 0.5043,
+            "exact_95": [
+              0.4379,
+              0.5707
+            ],
+            "grouped_95": [
+              0.4342,
+              0.5702
+            ]
+          },
+          "healthy_shown_as_sick": {
+            "k": 5,
+            "n": 230,
+            "share": 0.0217,
+            "exact_95": [
+              0.0071,
+              0.05
+            ],
+            "grouped_95": [
+              0.0044,
+              0.0433
+            ]
+          },
+          "correct_healthy_held_back": 101,
+          "correct_disease_held_back": 50,
+          "sick_among_healthy_answers": {
+            "k": 0,
+            "n": 116,
+            "share": 0.0,
+            "exact_95": [
+              0.0,
+              0.0313
+            ]
+          },
+          "no_answer": {
+            "k": 170,
+            "n": 583,
+            "share": 0.2916,
+            "exact_95": [
+              0.255,
+              0.3303
+            ],
+            "grouped_95": [
+              0.2551,
+              0.3305
+            ]
+          }
+        }
+      },
+      "extra_cost": {
+        "0.70->0.80": {
+          "sick_saved": 1,
+          "healthy_lost": 16,
+          "lost_per_saved": 16.0
+        },
+        "0.80->0.85": {
+          "sick_saved": 0,
+          "healthy_lost": 5,
+          "lost_per_saved": null
+        },
+        "0.85->0.90": {
+          "sick_saved": 0,
+          "healthy_lost": 22,
+          "lost_per_saved": null
+        },
+        "0.90->0.95": {
+          "sick_saved": 0,
+          "healthy_lost": 30,
+          "lost_per_saved": null
+        }
+      }
+    },
+    "own_test_by_source": {
+      "groundnut_mendeley_10361": {
+        "photos": 460,
+        "sick": 320,
+        "groups": 460,
+        "healthy_limit_only": {
+          "0.70": {
+            "sick_shown_as_healthy": {
+              "k": 7,
+              "n": 320,
+              "share": 0.0219,
+              "exact_95": [
+                0.0088,
+                0.0445
+              ],
+              "grouped_95": [
+                0.0063,
+                0.0376
+              ]
+            },
+            "of_these_doubtful_labels": 7,
+            "healthy_kept": {
+              "k": 100,
+              "n": 140,
+              "share": 0.7143,
+              "exact_95": [
+                0.6319,
+                0.7874
+              ],
+              "grouped_95": [
+                0.6357,
+                0.7857
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 5,
+              "n": 140,
+              "share": 0.0357,
+              "exact_95": [
+                0.0117,
+                0.0814
+              ],
+              "grouped_95": [
+                0.0071,
+                0.0714
+              ]
+            },
+            "correct_healthy_held_back": 27,
+            "correct_disease_held_back": 50,
+            "sick_among_healthy_answers": {
+              "k": 7,
+              "n": 107,
+              "share": 0.0654,
+              "exact_95": [
+                0.0267,
+                0.1302
+              ],
+              "grouped_95": [
+                0.028,
+                0.1121
+              ]
+            },
+            "no_answer": {
+              "k": 107,
+              "n": 460,
+              "share": 0.2326,
+              "exact_95": [
+                0.1947,
+                0.274
+              ],
+              "grouped_95": [
+                0.1935,
+                0.2717
+              ]
+            }
+          },
+          "0.80": {
+            "sick_shown_as_healthy": {
+              "k": 4,
+              "n": 320,
+              "share": 0.0125,
+              "exact_95": [
+                0.0034,
+                0.0317
+              ],
+              "grouped_95": [
+                0.0031,
+                0.025
+              ]
+            },
+            "of_these_doubtful_labels": 4,
+            "healthy_kept": {
+              "k": 85,
+              "n": 140,
+              "share": 0.6071,
+              "exact_95": [
+                0.5211,
+                0.6885
+              ],
+              "grouped_95": [
+                0.5214,
+                0.6857
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 5,
+              "n": 140,
+              "share": 0.0357,
+              "exact_95": [
+                0.0117,
+                0.0814
+              ],
+              "grouped_95": [
+                0.0071,
+                0.0714
+              ]
+            },
+            "correct_healthy_held_back": 42,
+            "correct_disease_held_back": 50,
+            "sick_among_healthy_answers": {
+              "k": 4,
+              "n": 89,
+              "share": 0.0449,
+              "exact_95": [
+                0.0124,
+                0.1111
+              ],
+              "grouped_95": [
+                0.0112,
+                0.0899
+              ]
+            },
+            "no_answer": {
+              "k": 125,
+              "n": 460,
+              "share": 0.2717,
+              "exact_95": [
+                0.2316,
+                0.3149
+              ],
+              "grouped_95": [
+                0.2326,
+                0.313
+              ]
+            }
+          },
+          "0.85": {
+            "sick_shown_as_healthy": {
+              "k": 2,
+              "n": 320,
+              "share": 0.0063,
+              "exact_95": [
+                0.0008,
+                0.0224
+              ],
+              "grouped_95": [
+                0.0,
+                0.0156
+              ]
+            },
+            "of_these_doubtful_labels": 2,
+            "healthy_kept": {
+              "k": 81,
+              "n": 140,
+              "share": 0.5786,
+              "exact_95": [
+                0.4923,
+                0.6615
+              ],
+              "grouped_95": [
+                0.4929,
+                0.6571
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 5,
+              "n": 140,
+              "share": 0.0357,
+              "exact_95": [
+                0.0117,
+                0.0814
+              ],
+              "grouped_95": [
+                0.0071,
+                0.0714
+              ]
+            },
+            "correct_healthy_held_back": 46,
+            "correct_disease_held_back": 50,
+            "sick_among_healthy_answers": {
+              "k": 2,
+              "n": 83,
+              "share": 0.0241,
+              "exact_95": [
+                0.0029,
+                0.0843
+              ],
+              "grouped_95": [
+                0.0,
+                0.0602
+              ]
+            },
+            "no_answer": {
+              "k": 131,
+              "n": 460,
+              "share": 0.2848,
+              "exact_95": [
+                0.244,
+                0.3284
+              ],
+              "grouped_95": [
+                0.2435,
+                0.3283
+              ]
+            }
+          },
+          "0.90": {
+            "sick_shown_as_healthy": {
+              "k": 1,
+              "n": 320,
+              "share": 0.0031,
+              "exact_95": [
+                0.0001,
+                0.0173
+              ],
+              "grouped_95": [
+                0.0,
+                0.0094
+              ]
+            },
+            "of_these_doubtful_labels": 1,
+            "healthy_kept": {
+              "k": 61,
+              "n": 140,
+              "share": 0.4357,
+              "exact_95": [
+                0.3522,
+                0.522
+              ],
+              "grouped_95": [
+                0.3571,
+                0.5214
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 5,
+              "n": 140,
+              "share": 0.0357,
+              "exact_95": [
+                0.0117,
+                0.0814
+              ],
+              "grouped_95": [
+                0.0071,
+                0.0714
+              ]
+            },
+            "correct_healthy_held_back": 66,
+            "correct_disease_held_back": 50,
+            "sick_among_healthy_answers": {
+              "k": 1,
+              "n": 62,
+              "share": 0.0161,
+              "exact_95": [
+                0.0004,
+                0.0866
+              ],
+              "grouped_95": [
+                0.0,
+                0.0484
+              ]
+            },
+            "no_answer": {
+              "k": 152,
+              "n": 460,
+              "share": 0.3304,
+              "exact_95": [
+                0.2876,
+                0.3755
+              ],
+              "grouped_95": [
+                0.2891,
+                0.374
+              ]
+            }
+          },
+          "0.95": {
+            "sick_shown_as_healthy": {
+              "k": 1,
+              "n": 320,
+              "share": 0.0031,
+              "exact_95": [
+                0.0001,
+                0.0173
+              ],
+              "grouped_95": [
+                0.0,
+                0.0094
+              ]
+            },
+            "of_these_doubtful_labels": 1,
+            "healthy_kept": {
+              "k": 34,
+              "n": 140,
+              "share": 0.2429,
+              "exact_95": [
+                0.1744,
+                0.3225
+              ],
+              "grouped_95": [
+                0.1714,
+                0.3143
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 5,
+              "n": 140,
+              "share": 0.0357,
+              "exact_95": [
+                0.0117,
+                0.0814
+              ],
+              "grouped_95": [
+                0.0071,
+                0.0714
+              ]
+            },
+            "correct_healthy_held_back": 93,
+            "correct_disease_held_back": 50,
+            "sick_among_healthy_answers": {
+              "k": 1,
+              "n": 35,
+              "share": 0.0286,
+              "exact_95": [
+                0.0007,
+                0.1492
+              ],
+              "grouped_95": [
+                0.0,
+                0.0857
+              ]
+            },
+            "no_answer": {
+              "k": 179,
+              "n": 460,
+              "share": 0.3891,
+              "exact_95": [
+                0.3443,
+                0.4354
+              ],
+              "grouped_95": [
+                0.3457,
+                0.4348
+              ]
+            }
+          }
+        },
+        "extra_cost": {
+          "0.70->0.80": {
+            "sick_saved": 3,
+            "healthy_lost": 15,
+            "lost_per_saved": 5.0
+          },
+          "0.80->0.85": {
+            "sick_saved": 2,
+            "healthy_lost": 4,
+            "lost_per_saved": 2.0
+          },
+          "0.85->0.90": {
+            "sick_saved": 1,
+            "healthy_lost": 20,
+            "lost_per_saved": 20.0
+          },
+          "0.90->0.95": {
+            "sick_saved": 0,
+            "healthy_lost": 27,
+            "lost_per_saved": null
+          }
+        }
+      },
+      "groundnut_mendeley_1720": {
+        "photos": 255,
+        "sick": 165,
+        "groups": 210,
+        "healthy_limit_only": {
+          "0.70": {
+            "sick_shown_as_healthy": {
+              "k": 1,
+              "n": 165,
+              "share": 0.0061,
+              "exact_95": [
+                0.0002,
+                0.0333
+              ],
+              "grouped_95": [
+                0.0,
+                0.0189
+              ]
+            },
+            "of_these_doubtful_labels": 0,
+            "healthy_kept": {
+              "k": 89,
+              "n": 90,
+              "share": 0.9889,
+              "exact_95": [
+                0.9396,
+                0.9997
+              ],
+              "grouped_95": [
+                0.9655,
+                1.0
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 0,
+              "n": 90,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0402
+              ]
+            },
+            "correct_healthy_held_back": 1,
+            "correct_disease_held_back": 29,
+            "sick_among_healthy_answers": {
+              "k": 1,
+              "n": 90,
+              "share": 0.0111,
+              "exact_95": [
+                0.0003,
+                0.0604
+              ],
+              "grouped_95": [
+                0.0,
+                0.0349
+              ]
+            },
+            "no_answer": {
+              "k": 33,
+              "n": 255,
+              "share": 0.1294,
+              "exact_95": [
+                0.0908,
+                0.1769
+              ],
+              "grouped_95": [
+                0.0859,
+                0.1744
+              ]
+            }
+          },
+          "0.80": {
+            "sick_shown_as_healthy": {
+              "k": 0,
+              "n": 165,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0221
+              ]
+            },
+            "of_these_doubtful_labels": 0,
+            "healthy_kept": {
+              "k": 88,
+              "n": 90,
+              "share": 0.9778,
+              "exact_95": [
+                0.922,
+                0.9973
+              ],
+              "grouped_95": [
+                0.9432,
+                1.0
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 0,
+              "n": 90,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0402
+              ]
+            },
+            "correct_healthy_held_back": 2,
+            "correct_disease_held_back": 29,
+            "sick_among_healthy_answers": {
+              "k": 0,
+              "n": 88,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0411
+              ]
+            },
+            "no_answer": {
+              "k": 35,
+              "n": 255,
+              "share": 0.1373,
+              "exact_95": [
+                0.0975,
+                0.1857
+              ],
+              "grouped_95": [
+                0.0927,
+                0.1829
+              ]
+            }
+          },
+          "0.85": {
+            "sick_shown_as_healthy": {
+              "k": 0,
+              "n": 165,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0221
+              ]
+            },
+            "of_these_doubtful_labels": 0,
+            "healthy_kept": {
+              "k": 87,
+              "n": 90,
+              "share": 0.9667,
+              "exact_95": [
+                0.9057,
+                0.9931
+              ],
+              "grouped_95": [
+                0.9239,
+                1.0
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 0,
+              "n": 90,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0402
+              ]
+            },
+            "correct_healthy_held_back": 3,
+            "correct_disease_held_back": 29,
+            "sick_among_healthy_answers": {
+              "k": 0,
+              "n": 87,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0415
+              ]
+            },
+            "no_answer": {
+              "k": 36,
+              "n": 255,
+              "share": 0.1412,
+              "exact_95": [
+                0.1009,
+                0.1901
+              ],
+              "grouped_95": [
+                0.0958,
+                0.188
+              ]
+            }
+          },
+          "0.90": {
+            "sick_shown_as_healthy": {
+              "k": 0,
+              "n": 165,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0221
+              ]
+            },
+            "of_these_doubtful_labels": 0,
+            "healthy_kept": {
+              "k": 85,
+              "n": 90,
+              "share": 0.9444,
+              "exact_95": [
+                0.8751,
+                0.9817
+              ],
+              "grouped_95": [
+                0.8901,
+                0.9889
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 0,
+              "n": 90,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0402
+              ]
+            },
+            "correct_healthy_held_back": 5,
+            "correct_disease_held_back": 29,
+            "sick_among_healthy_answers": {
+              "k": 0,
+              "n": 85,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0425
+              ]
+            },
+            "no_answer": {
+              "k": 38,
+              "n": 255,
+              "share": 0.149,
+              "exact_95": [
+                0.1077,
+                0.1988
+              ],
+              "grouped_95": [
+                0.1024,
+                0.1976
+              ]
+            }
+          },
+          "0.95": {
+            "sick_shown_as_healthy": {
+              "k": 0,
+              "n": 165,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0221
+              ]
+            },
+            "of_these_doubtful_labels": 0,
+            "healthy_kept": {
+              "k": 82,
+              "n": 90,
+              "share": 0.9111,
+              "exact_95": [
+                0.8323,
+                0.9608
+              ],
+              "grouped_95": [
+                0.8444,
+                0.9667
+              ]
+            },
+            "healthy_shown_as_sick": {
+              "k": 0,
+              "n": 90,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.0402
+              ]
+            },
+            "correct_healthy_held_back": 8,
+            "correct_disease_held_back": 29,
+            "sick_among_healthy_answers": {
+              "k": 0,
+              "n": 82,
+              "share": 0.0,
+              "exact_95": [
+                0.0,
+                0.044
+              ]
+            },
+            "no_answer": {
+              "k": 41,
+              "n": 255,
+              "share": 0.1608,
+              "exact_95": [
+                0.1179,
+                0.2117
+              ],
+              "grouped_95": [
+                0.1133,
+                0.2099
+              ]
+            }
+          }
+        },
+        "extra_cost": {
+          "0.70->0.80": {
+            "sick_saved": 1,
+            "healthy_lost": 1,
+            "lost_per_saved": 1.0
+          },
+          "0.80->0.85": {
+            "sick_saved": 0,
+            "healthy_lost": 1,
+            "lost_per_saved": null
+          },
+          "0.85->0.90": {
+            "sick_saved": 0,
+            "healthy_lost": 2,
+            "lost_per_saved": null
+          },
+          "0.90->0.95": {
+            "sick_saved": 0,
+            "healthy_lost": 3,
+            "lost_per_saved": null
+          }
+        }
+      }
+    },
+    "own_test_limit_for_every_label": {
+      "0.70": {
+        "sick_shown_as_healthy": {
+          "k": 8,
+          "n": 485,
+          "share": 0.0165,
+          "exact_95": [
+            0.0071,
+            0.0322
+          ],
+          "grouped_95": [
+            0.0062,
+            0.0287
+          ]
+        },
+        "of_these_doubtful_labels": 7,
+        "healthy_kept": {
+          "k": 189,
+          "n": 230,
+          "share": 0.8217,
+          "exact_95": [
+            0.766,
+            0.8689
+          ],
+          "grouped_95": [
+            0.7689,
+            0.8707
+          ]
+        },
+        "healthy_shown_as_sick": {
+          "k": 5,
+          "n": 230,
+          "share": 0.0217,
+          "exact_95": [
+            0.0071,
+            0.05
+          ],
+          "grouped_95": [
+            0.0044,
+            0.0433
+          ]
+        },
+        "correct_healthy_held_back": 28,
+        "correct_disease_held_back": 79,
+        "sick_among_healthy_answers": {
+          "k": 8,
+          "n": 197,
+          "share": 0.0406,
+          "exact_95": [
+            0.0177,
+            0.0784
+          ],
+          "grouped_95": [
+            0.0152,
+            0.0707
+          ]
+        },
+        "no_answer": {
+          "k": 140,
+          "n": 715,
+          "share": 0.1958,
+          "exact_95": [
+            0.1673,
+            0.2268
+          ],
+          "grouped_95": [
+            0.165,
+            0.2274
+          ]
+        }
+      },
+      "0.80": {
+        "sick_shown_as_healthy": {
+          "k": 4,
+          "n": 485,
+          "share": 0.0082,
+          "exact_95": [
+            0.0023,
+            0.021
+          ],
+          "grouped_95": [
+            0.002,
+            0.017
+          ]
+        },
+        "of_these_doubtful_labels": 4,
+        "healthy_kept": {
+          "k": 173,
+          "n": 230,
+          "share": 0.7522,
+          "exact_95": [
+            0.6912,
+            0.8066
+          ],
+          "grouped_95": [
+            0.6956,
+            0.8079
+          ]
+        },
+        "healthy_shown_as_sick": {
+          "k": 2,
+          "n": 230,
+          "share": 0.0087,
+          "exact_95": [
+            0.0011,
+            0.0311
+          ],
+          "grouped_95": [
+            0.0,
+            0.022
+          ]
+        },
+        "correct_healthy_held_back": 44,
+        "correct_disease_held_back": 104,
+        "sick_among_healthy_answers": {
+          "k": 4,
+          "n": 177,
+          "share": 0.0226,
+          "exact_95": [
+            0.0062,
+            0.0568
+          ],
+          "grouped_95": [
+            0.0055,
+            0.0462
+          ]
+        },
+        "no_answer": {
+          "k": 190,
+          "n": 715,
+          "share": 0.2657,
+          "exact_95": [
+            0.2337,
+            0.2997
+          ],
+          "grouped_95": [
+            0.2316,
+            0.2999
+          ]
+        }
+      },
+      "0.85": {
+        "sick_shown_as_healthy": {
+          "k": 2,
+          "n": 485,
+          "share": 0.0041,
+          "exact_95": [
+            0.0005,
+            0.0148
+          ],
+          "grouped_95": [
+            0.0,
+            0.0104
+          ]
+        },
+        "of_these_doubtful_labels": 2,
+        "healthy_kept": {
+          "k": 168,
+          "n": 230,
+          "share": 0.7304,
+          "exact_95": [
+            0.6682,
+            0.7866
+          ],
+          "grouped_95": [
+            0.6682,
+            0.7899
+          ]
+        },
+        "healthy_shown_as_sick": {
+          "k": 2,
+          "n": 230,
+          "share": 0.0087,
+          "exact_95": [
+            0.0011,
+            0.0311
+          ],
+          "grouped_95": [
+            0.0,
+            0.022
+          ]
+        },
+        "correct_healthy_held_back": 49,
+        "correct_disease_held_back": 117,
+        "sick_among_healthy_answers": {
+          "k": 2,
+          "n": 170,
+          "share": 0.0118,
+          "exact_95": [
+            0.0014,
+            0.0419
+          ],
+          "grouped_95": [
+            0.0,
+            0.0299
+          ]
+        },
+        "no_answer": {
+          "k": 210,
+          "n": 715,
+          "share": 0.2937,
+          "exact_95": [
+            0.2605,
+            0.3286
+          ],
+          "grouped_95": [
+            0.2577,
+            0.3296
+          ]
+        }
+      },
+      "0.90": {
+        "sick_shown_as_healthy": {
+          "k": 1,
+          "n": 485,
+          "share": 0.0021,
+          "exact_95": [
+            0.0001,
+            0.0114
+          ],
+          "grouped_95": [
+            0.0,
+            0.0063
+          ]
+        },
+        "of_these_doubtful_labels": 1,
+        "healthy_kept": {
+          "k": 146,
+          "n": 230,
+          "share": 0.6348,
+          "exact_95": [
+            0.569,
+            0.6971
+          ],
+          "grouped_95": [
+            0.5702,
+            0.6979
+          ]
+        },
+        "healthy_shown_as_sick": {
+          "k": 0,
+          "n": 230,
+          "share": 0.0,
+          "exact_95": [
+            0.0,
+            0.0159
+          ]
+        },
+        "correct_healthy_held_back": 71,
+        "correct_disease_held_back": 141,
+        "sick_among_healthy_answers": {
+          "k": 1,
+          "n": 147,
+          "share": 0.0068,
+          "exact_95": [
+            0.0002,
+            0.0373
+          ],
+          "grouped_95": [
+            0.0,
+            0.0211
+          ]
+        },
+        "no_answer": {
+          "k": 262,
+          "n": 715,
+          "share": 0.3664,
+          "exact_95": [
+            0.331,
+            0.4029
+          ],
+          "grouped_95": [
+            0.3301,
+            0.4028
+          ]
+        }
+      },
+      "0.95": {
+        "sick_shown_as_healthy": {
+          "k": 1,
+          "n": 485,
+          "share": 0.0021,
+          "exact_95": [
+            0.0001,
+            0.0114
+          ],
+          "grouped_95": [
+            0.0,
+            0.0063
+          ]
+        },
+        "of_these_doubtful_labels": 1,
+        "healthy_kept": {
+          "k": 116,
+          "n": 230,
+          "share": 0.5043,
+          "exact_95": [
+            0.4379,
+            0.5707
+          ],
+          "grouped_95": [
+            0.4342,
+            0.5702
+          ]
+        },
+        "healthy_shown_as_sick": {
+          "k": 0,
+          "n": 230,
+          "share": 0.0,
+          "exact_95": [
+            0.0,
+            0.0159
+          ]
+        },
+        "correct_healthy_held_back": 101,
+        "correct_disease_held_back": 181,
+        "sick_among_healthy_answers": {
+          "k": 1,
+          "n": 117,
+          "share": 0.0085,
+          "exact_95": [
+            0.0002,
+            0.0467
+          ],
+          "grouped_95": [
+            0.0,
+            0.0265
+          ]
+        },
+        "no_answer": {
+          "k": 333,
+          "n": 715,
+          "share": 0.4657,
+          "exact_95": [
+            0.4287,
+            0.5031
+          ],
+          "grouped_95": [
+            0.427,
+            0.5042
+          ]
+        }
+      }
+    },
+    "disease_model_confusion_with_healthy": {
+      "sick_called_healthy": {
+        "early_leaf_spot": 21,
+        "leaf_spot_combined": 1
+      },
+      "healthy_called_sick": {
+        "late_leaf_spot": 1,
+        "early_leaf_spot": 11,
+        "nutrition_deficiency": 1
+      }
+    }
+  }
+}

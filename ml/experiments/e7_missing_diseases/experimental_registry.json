@@ -1,0 +1,59 @@
+{
+  "registry": "experimental",
+  "note": "Never read by the AI service. Listing here is not approval.",
+  "auto_promotion": false,
+  "models": [
+    {
+      "model_id": "groundnut-webblotch-e7-exp-0.1.0",
+      "checkpoint": "ml/models/experimental/groundnut-webblotch-e7-exp-0.1.0.pt",
+      "checkpoint_sha256": "339dbce750194a86039cbaccb96e613bc933c10ba05c1b40a95e6e90305a37a1",
+      "class_map": {
+        "0": "early_leaf_spot",
+        "1": "healthy",
+        "2": "late_leaf_spot",
+        "3": "rust",
+        "4": "web_blotch"
+      },
+      "crop": "groundnut",
+      "version": "0.1.0",
+      "architecture": "efficientnet_b0",
+      "temperature": 0.65,
+      "dataset": "groundnut_zenodo_17053222",
+      "dataset_manifest_sha256": "8de3cd3cdc115cdd789ab6ef1f05dd7f15a171229aa5c4a4b25c2bf75fa37beb",
+      "training_config": "e7a_standard_aug",
+      "novelty": {
+        "reference": "ml/models/experimental/groundnut-webblotch-e7-exp-0.1.0-novelty.npz",
+        "reference_sha256": "eb843913a8f810002babd711bca0c8e5db09d2dea415a46e4c6255e54280277b",
+        "max_distance": 0.22119268774986267
+      },
+      "evaluation": "ml/experiments/e7_missing_diseases/outputs/evaluation.json",
+      "new_classes": [
+        "web_blotch"
+      ],
+      "supported_region": "Kenya photos only",
+      "geographic_domain": "Kenya",
+      "approved_for_india": false,
+      "production_selectable": false,
+      "not_approved_reasons": [
+        "Web blotch is not in the list of diseases reported from India",
+        "Trained only on photos from Kenya",
+        "Failed on Indian groundnut photos in our own test",
+        "No plant pathologist has checked the photo labels",
+        "No field test in Gujarat"
+      ],
+      "not_supported": [
+        "India",
+        "groundnut rosette",
+        "Alternaria",
+        "nutrient shortage",
+        "any cotton disease"
+      ],
+      "status": "experimental",
+      "approval": {
+        "state": "not_approved",
+        "approved_by": null,
+        "approved_on": null
+      }
+    }
+  ]
+}

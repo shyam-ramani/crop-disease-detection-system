@@ -1,0 +1,1344 @@
+{
+  "rule": {
+    "max_correct_held_on_validation": 0.05,
+    "min_errors_for_a_conclusion": 10
+  },
+  "cotton": {
+    "v1": {
+      "validation_errors": 4,
+      "chosen_margin": 0.9,
+      "validation_sweep": {
+        "0.40": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 1,
+          "false_acceptance_rate": 0.75,
+          "false_rejection_rate": 0.0061,
+          "coverage": 0.9919,
+          "error_rate_when_accepted": 0.0061
+        },
+        "0.45": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 1,
+          "false_acceptance_rate": 0.75,
+          "false_rejection_rate": 0.0061,
+          "coverage": 0.9919,
+          "error_rate_when_accepted": 0.0061
+        },
+        "0.50": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 2,
+          "false_acceptance_rate": 0.5,
+          "false_rejection_rate": 0.0061,
+          "coverage": 0.9899,
+          "error_rate_when_accepted": 0.0041
+        },
+        "0.55": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 2,
+          "false_acceptance_rate": 0.5,
+          "false_rejection_rate": 0.0102,
+          "coverage": 0.9858,
+          "error_rate_when_accepted": 0.0041
+        },
+        "0.60": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 2,
+          "false_acceptance_rate": 0.5,
+          "false_rejection_rate": 0.0123,
+          "coverage": 0.9838,
+          "error_rate_when_accepted": 0.0041
+        },
+        "0.65": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 2,
+          "false_acceptance_rate": 0.5,
+          "false_rejection_rate": 0.0143,
+          "coverage": 0.9817,
+          "error_rate_when_accepted": 0.0041
+        },
+        "0.70": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 2,
+          "false_acceptance_rate": 0.5,
+          "false_rejection_rate": 0.0164,
+          "coverage": 0.9797,
+          "error_rate_when_accepted": 0.0041
+        },
+        "0.75": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 2,
+          "false_acceptance_rate": 0.5,
+          "false_rejection_rate": 0.0225,
+          "coverage": 0.9736,
+          "error_rate_when_accepted": 0.0042
+        },
+        "0.80": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 2,
+          "false_acceptance_rate": 0.5,
+          "false_rejection_rate": 0.0266,
+          "coverage": 0.9696,
+          "error_rate_when_accepted": 0.0042
+        },
+        "0.85": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 2,
+          "false_acceptance_rate": 0.5,
+          "false_rejection_rate": 0.0307,
+          "coverage": 0.9655,
+          "error_rate_when_accepted": 0.0042
+        },
+        "0.90": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_rate": 0.0368,
+          "coverage": 0.9574,
+          "error_rate_when_accepted": 0.0021
+        },
+        "0.95": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_rate": 0.0654,
+          "coverage": 0.929,
+          "error_rate_when_accepted": 0.0022
+        }
+      },
+      "val": {
+        "error_detection_auroc": {
+          "confidence": 0.9095,
+          "margin": 0.9131,
+          "entropy": 0.9029
+        },
+        "confidence_rule_only": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 1,
+          "false_acceptance_rate": 0.75,
+          "false_rejection_rate": 0.0061,
+          "coverage": 0.9919,
+          "error_rate_when_accepted": 0.0061
+        },
+        "with_chosen_margin": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_rate": 0.0368,
+          "coverage": 0.9574,
+          "error_rate_when_accepted": 0.0021
+        },
+        "extra_errors_held_95ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "test": {
+        "error_detection_auroc": {
+          "confidence": 0.8541,
+          "margin": 0.8558,
+          "entropy": 0.8476
+        },
+        "confidence_rule_only": {
+          "n": 492,
+          "errors": 12,
+          "errors_held": 5,
+          "false_acceptance_rate": 0.5833,
+          "false_rejection_rate": 0.0104,
+          "coverage": 0.9797,
+          "error_rate_when_accepted": 0.0145
+        },
+        "with_chosen_margin": {
+          "n": 492,
+          "errors": 12,
+          "errors_held": 8,
+          "false_acceptance_rate": 0.3333,
+          "false_rejection_rate": 0.0479,
+          "coverage": 0.937,
+          "error_rate_when_accepted": 0.0087
+        },
+        "extra_errors_held_95ci": [
+          0.0,
+          0.5556
+        ]
+      },
+      "confidence_with_equal_cost": {
+        "threshold": 0.935,
+        "val": {
+          "n": 493,
+          "errors": 4,
+          "errors_held": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_rate": 0.0348,
+          "coverage": 0.9594,
+          "error_rate_when_accepted": 0.0021
+        },
+        "test": {
+          "n": 492,
+          "errors": 12,
+          "errors_held": 8,
+          "false_acceptance_rate": 0.3333,
+          "false_rejection_rate": 0.0437,
+          "coverage": 0.9411,
+          "error_rate_when_accepted": 0.0086
+        }
+      },
+      "test_by_predicted_class": {
+        "alternaria_leaf_spot": {
+          "predicted": 24,
+          "wrong": 0,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "bacterial_blight": {
+          "predicted": 67,
+          "wrong": 2,
+          "wrong_not_held": 1,
+          "conclusive": false
+        },
+        "curl_virus": {
+          "predicted": 63,
+          "wrong": 0,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "fusarium_wilt": {
+          "predicted": 45,
+          "wrong": 0,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "healthy": {
+          "predicted": 66,
+          "wrong": 2,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "herbicide_growth_damage": {
+          "predicted": 42,
+          "wrong": 0,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "leaf_hopper_jassids": {
+          "predicted": 34,
+          "wrong": 2,
+          "wrong_not_held": 1,
+          "conclusive": false
+        },
+        "leaf_reddening": {
+          "predicted": 87,
+          "wrong": 1,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "leaf_variegation": {
+          "predicted": 18,
+          "wrong": 0,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "verticillium_wilt": {
+          "predicted": 46,
+          "wrong": 5,
+          "wrong_not_held": 2,
+          "conclusive": false
+        }
+      },
+      "conclusive": false,
+      "adopt_margin": false,
+      "held_labels": {
+        "val": {
+          "AMBIGUOUS": {
+            "n": 4,
+            "best_class_right": 3,
+            "right_class_in_best_two": 3
+          },
+          "LOW_CONFIDENCE": {
+            "n": 0,
+            "best_class_right": 0,
+            "right_class_in_best_two": 0
+          }
+        },
+        "test": {
+          "AMBIGUOUS": {
+            "n": 10,
+            "best_class_right": 5,
+            "right_class_in_best_two": 9
+          },
+          "LOW_CONFIDENCE": {
+            "n": 0,
+            "best_class_right": 0,
+            "right_class_in_best_two": 0
+          }
+        }
+      },
+      "healthy_label_if_it_needed_more_confidence": {
+        "val": {
+          "0.70": {
+            "sick_plants_called_healthy": 1,
+            "of_those_held": 0,
+            "healthy_plants_held": 0,
+            "healthy_plants": 65
+          },
+          "0.80": {
+            "sick_plants_called_healthy": 1,
+            "of_those_held": 0,
+            "healthy_plants_held": 0,
+            "healthy_plants": 65
+          },
+          "0.90": {
+            "sick_plants_called_healthy": 1,
+            "of_those_held": 0,
+            "healthy_plants_held": 0,
+            "healthy_plants": 65
+          },
+          "0.95": {
+            "sick_plants_called_healthy": 1,
+            "of_those_held": 1,
+            "healthy_plants_held": 1,
+            "healthy_plants": 65
+          }
+        },
+        "test": {
+          "0.70": {
+            "sick_plants_called_healthy": 2,
+            "of_those_held": 1,
+            "healthy_plants_held": 1,
+            "healthy_plants": 64
+          },
+          "0.80": {
+            "sick_plants_called_healthy": 2,
+            "of_those_held": 1,
+            "healthy_plants_held": 1,
+            "healthy_plants": 64
+          },
+          "0.90": {
+            "sick_plants_called_healthy": 2,
+            "of_those_held": 1,
+            "healthy_plants_held": 1,
+            "healthy_plants": 64
+          },
+          "0.95": {
+            "sick_plants_called_healthy": 2,
+            "of_those_held": 2,
+            "healthy_plants_held": 3,
+            "healthy_plants": 64
+          }
+        }
+      },
+      "other_crops_named_without_flag": {
+        "n": 150,
+        "confidence_rule_only": 41,
+        "with_chosen_margin": 18
+      }
+    },
+    "v2": {
+      "validation_errors": 15,
+      "chosen_margin": 0.7,
+      "validation_sweep": {
+        "0.40": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 4,
+          "false_acceptance_rate": 0.7333,
+          "false_rejection_rate": 0.0211,
+          "coverage": 0.9714,
+          "error_rate_when_accepted": 0.0231
+        },
+        "0.45": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 4,
+          "false_acceptance_rate": 0.7333,
+          "false_rejection_rate": 0.0211,
+          "coverage": 0.9714,
+          "error_rate_when_accepted": 0.0231
+        },
+        "0.50": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 4,
+          "false_acceptance_rate": 0.7333,
+          "false_rejection_rate": 0.0211,
+          "coverage": 0.9714,
+          "error_rate_when_accepted": 0.0231
+        },
+        "0.55": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 4,
+          "false_acceptance_rate": 0.7333,
+          "false_rejection_rate": 0.0211,
+          "coverage": 0.9714,
+          "error_rate_when_accepted": 0.0231
+        },
+        "0.60": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 4,
+          "false_acceptance_rate": 0.7333,
+          "false_rejection_rate": 0.0253,
+          "coverage": 0.9673,
+          "error_rate_when_accepted": 0.0232
+        },
+        "0.65": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 4,
+          "false_acceptance_rate": 0.7333,
+          "false_rejection_rate": 0.0295,
+          "coverage": 0.9633,
+          "error_rate_when_accepted": 0.0233
+        },
+        "0.70": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 4,
+          "false_acceptance_rate": 0.7333,
+          "false_rejection_rate": 0.04,
+          "coverage": 0.9531,
+          "error_rate_when_accepted": 0.0236
+        },
+        "0.75": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 5,
+          "false_acceptance_rate": 0.6667,
+          "false_rejection_rate": 0.0505,
+          "coverage": 0.9408,
+          "error_rate_when_accepted": 0.0217
+        },
+        "0.80": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 6,
+          "false_acceptance_rate": 0.6,
+          "false_rejection_rate": 0.0568,
+          "coverage": 0.9327,
+          "error_rate_when_accepted": 0.0197
+        },
+        "0.85": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 10,
+          "false_acceptance_rate": 0.3333,
+          "false_rejection_rate": 0.0779,
+          "coverage": 0.9041,
+          "error_rate_when_accepted": 0.0113
+        },
+        "0.90": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 10,
+          "false_acceptance_rate": 0.3333,
+          "false_rejection_rate": 0.1032,
+          "coverage": 0.8796,
+          "error_rate_when_accepted": 0.0116
+        },
+        "0.95": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 12,
+          "false_acceptance_rate": 0.2,
+          "false_rejection_rate": 0.1453,
+          "coverage": 0.8347,
+          "error_rate_when_accepted": 0.0073
+        }
+      },
+      "val": {
+        "error_detection_auroc": {
+          "confidence": 0.9111,
+          "margin": 0.9136,
+          "entropy": 0.9081
+        },
+        "confidence_rule_only": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 4,
+          "false_acceptance_rate": 0.7333,
+          "false_rejection_rate": 0.0211,
+          "coverage": 0.9714,
+          "error_rate_when_accepted": 0.0231
+        },
+        "with_chosen_margin": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 4,
+          "false_acceptance_rate": 0.7333,
+          "false_rejection_rate": 0.04,
+          "coverage": 0.9531,
+          "error_rate_when_accepted": 0.0236
+        },
+        "extra_errors_held_95ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "test": {
+        "error_detection_auroc": {
+          "confidence": 0.9195,
+          "margin": 0.9225,
+          "entropy": 0.916
+        },
+        "confidence_rule_only": {
+          "n": 486,
+          "errors": 16,
+          "errors_held": 7,
+          "false_acceptance_rate": 0.5625,
+          "false_rejection_rate": 0.0234,
+          "coverage": 0.963,
+          "error_rate_when_accepted": 0.0192
+        },
+        "with_chosen_margin": {
+          "n": 486,
+          "errors": 16,
+          "errors_held": 11,
+          "false_acceptance_rate": 0.3125,
+          "false_rejection_rate": 0.0426,
+          "coverage": 0.9362,
+          "error_rate_when_accepted": 0.011
+        },
+        "extra_errors_held_95ci": [
+          0.0556,
+          0.5
+        ]
+      },
+      "confidence_with_equal_cost": {
+        "threshold": 0.82,
+        "val": {
+          "n": 490,
+          "errors": 15,
+          "errors_held": 5,
+          "false_acceptance_rate": 0.6667,
+          "false_rejection_rate": 0.04,
+          "coverage": 0.951,
+          "error_rate_when_accepted": 0.0215
+        },
+        "test": {
+          "n": 486,
+          "errors": 16,
+          "errors_held": 10,
+          "false_acceptance_rate": 0.375,
+          "false_rejection_rate": 0.0362,
+          "coverage": 0.9444,
+          "error_rate_when_accepted": 0.0131
+        }
+      },
+      "test_by_predicted_class": {
+        "alternaria_leaf_spot": {
+          "predicted": 23,
+          "wrong": 0,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "bacterial_blight": {
+          "predicted": 62,
+          "wrong": 3,
+          "wrong_not_held": 1,
+          "conclusive": false
+        },
+        "curl_virus": {
+          "predicted": 62,
+          "wrong": 1,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "fusarium_wilt": {
+          "predicted": 49,
+          "wrong": 2,
+          "wrong_not_held": 1,
+          "conclusive": false
+        },
+        "healthy": {
+          "predicted": 67,
+          "wrong": 3,
+          "wrong_not_held": 1,
+          "conclusive": false
+        },
+        "herbicide_growth_damage": {
+          "predicted": 44,
+          "wrong": 2,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "leaf_hopper_jassids": {
+          "predicted": 35,
+          "wrong": 3,
+          "wrong_not_held": 2,
+          "conclusive": false
+        },
+        "leaf_reddening": {
+          "predicted": 85,
+          "wrong": 2,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "leaf_variegation": {
+          "predicted": 18,
+          "wrong": 0,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "verticillium_wilt": {
+          "predicted": 41,
+          "wrong": 0,
+          "wrong_not_held": 0,
+          "conclusive": false
+        }
+      },
+      "conclusive": true,
+      "adopt_margin": false,
+      "held_labels": {
+        "val": {
+          "AMBIGUOUS": {
+            "n": 12,
+            "best_class_right": 10,
+            "right_class_in_best_two": 12
+          },
+          "LOW_CONFIDENCE": {
+            "n": 2,
+            "best_class_right": 0,
+            "right_class_in_best_two": 1
+          }
+        },
+        "test": {
+          "AMBIGUOUS": {
+            "n": 15,
+            "best_class_right": 11,
+            "right_class_in_best_two": 15
+          },
+          "LOW_CONFIDENCE": {
+            "n": 3,
+            "best_class_right": 0,
+            "right_class_in_best_two": 1
+          }
+        }
+      },
+      "healthy_label_if_it_needed_more_confidence": {
+        "val": {
+          "0.70": {
+            "sick_plants_called_healthy": 2,
+            "of_those_held": 0,
+            "healthy_plants_held": 0,
+            "healthy_plants": 64
+          },
+          "0.80": {
+            "sick_plants_called_healthy": 2,
+            "of_those_held": 0,
+            "healthy_plants_held": 0,
+            "healthy_plants": 64
+          },
+          "0.90": {
+            "sick_plants_called_healthy": 2,
+            "of_those_held": 0,
+            "healthy_plants_held": 1,
+            "healthy_plants": 64
+          },
+          "0.95": {
+            "sick_plants_called_healthy": 2,
+            "of_those_held": 1,
+            "healthy_plants_held": 3,
+            "healthy_plants": 64
+          }
+        },
+        "test": {
+          "0.70": {
+            "sick_plants_called_healthy": 3,
+            "of_those_held": 0,
+            "healthy_plants_held": 0,
+            "healthy_plants": 64
+          },
+          "0.80": {
+            "sick_plants_called_healthy": 3,
+            "of_those_held": 0,
+            "healthy_plants_held": 0,
+            "healthy_plants": 64
+          },
+          "0.90": {
+            "sick_plants_called_healthy": 3,
+            "of_those_held": 3,
+            "healthy_plants_held": 2,
+            "healthy_plants": 64
+          },
+          "0.95": {
+            "sick_plants_called_healthy": 3,
+            "of_those_held": 3,
+            "healthy_plants_held": 2,
+            "healthy_plants": 64
+          }
+        }
+      },
+      "other_crops_named_without_flag": {
+        "n": 150,
+        "confidence_rule_only": 38,
+        "with_chosen_margin": 25
+      }
+    },
+    "v2_status_on_test_photos": {
+      "ACCEPTED": 464,
+      "REJECTED_LOW_GATE_MARGIN": 1,
+      "REJECTED_OOD": 14,
+      "REJECTED_QUALITY": 7
+    },
+    "v2_whole_pipeline_on_test_photos": {
+      "n": 486,
+      "shown_without_warning": 449,
+      "of_those_wrong": 6,
+      "wrong_labels_before_the_checks": 16,
+      "correct_labels_held_or_rejected": 27,
+      "rejected_as_ood": 14,
+      "of_those_the_label_was_wrong": 3
+    }
+  },
+  "groundnut": {
+    "v1": {
+      "validation_errors": 53,
+      "chosen_margin": 0.45,
+      "validation_sweep": {
+        "0.40": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 30,
+          "false_acceptance_rate": 0.434,
+          "false_rejection_rate": 0.0394,
+          "coverage": 0.9215,
+          "error_rate_when_accepted": 0.035
+        },
+        "0.45": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 32,
+          "false_acceptance_rate": 0.3962,
+          "false_rejection_rate": 0.0485,
+          "coverage": 0.9102,
+          "error_rate_when_accepted": 0.0324
+        },
+        "0.50": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 32,
+          "false_acceptance_rate": 0.3962,
+          "false_rejection_rate": 0.0545,
+          "coverage": 0.9046,
+          "error_rate_when_accepted": 0.0326
+        },
+        "0.55": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 34,
+          "false_acceptance_rate": 0.3585,
+          "false_rejection_rate": 0.0606,
+          "coverage": 0.8962,
+          "error_rate_when_accepted": 0.0297
+        },
+        "0.60": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 34,
+          "false_acceptance_rate": 0.3585,
+          "false_rejection_rate": 0.0758,
+          "coverage": 0.8822,
+          "error_rate_when_accepted": 0.0302
+        },
+        "0.65": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 35,
+          "false_acceptance_rate": 0.3396,
+          "false_rejection_rate": 0.0803,
+          "coverage": 0.8766,
+          "error_rate_when_accepted": 0.0288
+        },
+        "0.70": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 37,
+          "false_acceptance_rate": 0.3019,
+          "false_rejection_rate": 0.0833,
+          "coverage": 0.871,
+          "error_rate_when_accepted": 0.0258
+        },
+        "0.75": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 37,
+          "false_acceptance_rate": 0.3019,
+          "false_rejection_rate": 0.0939,
+          "coverage": 0.8612,
+          "error_rate_when_accepted": 0.0261
+        },
+        "0.80": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 38,
+          "false_acceptance_rate": 0.283,
+          "false_rejection_rate": 0.1106,
+          "coverage": 0.8443,
+          "error_rate_when_accepted": 0.0249
+        },
+        "0.85": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 40,
+          "false_acceptance_rate": 0.2453,
+          "false_rejection_rate": 0.1288,
+          "coverage": 0.8247,
+          "error_rate_when_accepted": 0.0221
+        },
+        "0.90": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 44,
+          "false_acceptance_rate": 0.1698,
+          "false_rejection_rate": 0.1712,
+          "coverage": 0.7798,
+          "error_rate_when_accepted": 0.0162
+        },
+        "0.95": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 50,
+          "false_acceptance_rate": 0.0566,
+          "false_rejection_rate": 0.2379,
+          "coverage": 0.7097,
+          "error_rate_when_accepted": 0.0059
+        }
+      },
+      "val": {
+        "error_detection_auroc": {
+          "confidence": 0.9137,
+          "margin": 0.9162,
+          "entropy": 0.9056
+        },
+        "confidence_rule_only": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 30,
+          "false_acceptance_rate": 0.434,
+          "false_rejection_rate": 0.0394,
+          "coverage": 0.9215,
+          "error_rate_when_accepted": 0.035
+        },
+        "with_chosen_margin": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 32,
+          "false_acceptance_rate": 0.3962,
+          "false_rejection_rate": 0.0485,
+          "coverage": 0.9102,
+          "error_rate_when_accepted": 0.0324
+        },
+        "extra_errors_held_95ci": [
+          0.0,
+          0.098
+        ]
+      },
+      "test": {
+        "error_detection_auroc": {
+          "confidence": 0.9013,
+          "margin": 0.9004,
+          "entropy": 0.9011
+        },
+        "confidence_rule_only": {
+          "n": 712,
+          "errors": 59,
+          "errors_held": 18,
+          "false_acceptance_rate": 0.6949,
+          "false_rejection_rate": 0.0459,
+          "coverage": 0.9326,
+          "error_rate_when_accepted": 0.0617
+        },
+        "with_chosen_margin": {
+          "n": 712,
+          "errors": 59,
+          "errors_held": 20,
+          "false_acceptance_rate": 0.661,
+          "false_rejection_rate": 0.049,
+          "coverage": 0.927,
+          "error_rate_when_accepted": 0.0591
+        },
+        "extra_errors_held_95ci": [
+          0.0,
+          0.087
+        ]
+      },
+      "confidence_with_equal_cost": {
+        "threshold": 0.71,
+        "val": {
+          "n": 713,
+          "errors": 53,
+          "errors_held": 31,
+          "false_acceptance_rate": 0.4151,
+          "false_rejection_rate": 0.047,
+          "coverage": 0.913,
+          "error_rate_when_accepted": 0.0338
+        },
+        "test": {
+          "n": 712,
+          "errors": 59,
+          "errors_held": 20,
+          "false_acceptance_rate": 0.661,
+          "false_rejection_rate": 0.049,
+          "coverage": 0.927,
+          "error_rate_when_accepted": 0.0591
+        }
+      },
+      "test_by_predicted_class": {
+        "alternaria_leaf_spot": {
+          "predicted": 65,
+          "wrong": 0,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "early_leaf_spot": {
+          "predicted": 107,
+          "wrong": 11,
+          "wrong_not_held": 7,
+          "conclusive": true
+        },
+        "healthy": {
+          "predicted": 262,
+          "wrong": 39,
+          "wrong_not_held": 26,
+          "conclusive": true
+        },
+        "late_leaf_spot": {
+          "predicted": 106,
+          "wrong": 3,
+          "wrong_not_held": 1,
+          "conclusive": false
+        },
+        "leaf_spot_combined": {
+          "predicted": 61,
+          "wrong": 0,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "nutrition_deficiency": {
+          "predicted": 52,
+          "wrong": 5,
+          "wrong_not_held": 4,
+          "conclusive": false
+        },
+        "rosette_virus": {
+          "predicted": 14,
+          "wrong": 0,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "rust": {
+          "predicted": 45,
+          "wrong": 1,
+          "wrong_not_held": 1,
+          "conclusive": false
+        }
+      },
+      "conclusive": true,
+      "adopt_margin": false,
+      "held_labels": {
+        "val": {
+          "AMBIGUOUS": {
+            "n": 56,
+            "best_class_right": 26,
+            "right_class_in_best_two": 52
+          },
+          "LOW_CONFIDENCE": {
+            "n": 0,
+            "best_class_right": 0,
+            "right_class_in_best_two": 0
+          }
+        },
+        "test": {
+          "AMBIGUOUS": {
+            "n": 48,
+            "best_class_right": 30,
+            "right_class_in_best_two": 45
+          },
+          "LOW_CONFIDENCE": {
+            "n": 0,
+            "best_class_right": 0,
+            "right_class_in_best_two": 0
+          }
+        }
+      },
+      "healthy_label_if_it_needed_more_confidence": {
+        "val": {
+          "0.70": {
+            "sick_plants_called_healthy": 32,
+            "of_those_held": 16,
+            "healthy_plants_held": 7,
+            "healthy_plants": 229
+          },
+          "0.80": {
+            "sick_plants_called_healthy": 32,
+            "of_those_held": 17,
+            "healthy_plants_held": 15,
+            "healthy_plants": 229
+          },
+          "0.90": {
+            "sick_plants_called_healthy": 32,
+            "of_those_held": 20,
+            "healthy_plants_held": 22,
+            "healthy_plants": 229
+          },
+          "0.95": {
+            "sick_plants_called_healthy": 32,
+            "of_those_held": 26,
+            "healthy_plants_held": 35,
+            "healthy_plants": 229
+          }
+        },
+        "test": {
+          "0.70": {
+            "sick_plants_called_healthy": 39,
+            "of_those_held": 11,
+            "healthy_plants_held": 9,
+            "healthy_plants": 229
+          },
+          "0.80": {
+            "sick_plants_called_healthy": 39,
+            "of_those_held": 18,
+            "healthy_plants_held": 13,
+            "healthy_plants": 229
+          },
+          "0.90": {
+            "sick_plants_called_healthy": 39,
+            "of_those_held": 27,
+            "healthy_plants_held": 27,
+            "healthy_plants": 229
+          },
+          "0.95": {
+            "sick_plants_called_healthy": 39,
+            "of_those_held": 34,
+            "healthy_plants_held": 38,
+            "healthy_plants": 229
+          }
+        }
+      },
+      "other_crops_named_without_flag": {
+        "n": 150,
+        "confidence_rule_only": 44,
+        "with_chosen_margin": 44
+      }
+    },
+    "v2": {
+      "validation_errors": 73,
+      "chosen_margin": null,
+      "validation_sweep": {
+        "0.40": {
+          "n": 712,
+          "errors": 73,
+          "errors_held": 36,
+          "false_acceptance_rate": 0.5068,
+          "false_rejection_rate": 0.0939,
+          "coverage": 0.8652,
+          "error_rate_when_accepted": 0.0601
+        },
+        "0.45": {
+          "n": 712,
+          "errors": 73,
+          "errors_held": 38,
+          "false_acceptance_rate": 0.4795,
+          "false_rejection_rate": 0.1002,
+          "coverage": 0.8567,
+          "error_rate_when_accepted": 0.0574
+        },
+        "0.50": {
+          "n": 712,
+          "errors": 73,
+          "errors_held": 41,
+          "false_acceptance_rate": 0.4384,
+          "false_rejection_rate": 0.1174,
+          "coverage": 0.8371,
+          "error_rate_when_accepted": 0.0537
+        },
+        "0.55": {
+          "n": 712,
+          "errors": 73,
+          "errors_held": 46,
+          "false_acceptance_rate": 0.3699,
+          "false_rejection_rate": 0.1299,
+          "coverage": 0.8188,
+          "error_rate_when_accepted": 0.0463
+        },
+        "0.60": {
+          "n": 712,
+          "errors": 73,
+          "errors_held": 49,
+          "false_acceptance_rate": 0.3288,
+          "false_rejection_rate": 0.1487,
+          "coverage": 0.7978,
+          "error_rate_when_accepted": 0.0423
+        },
+        "0.65": {
+          "n": 712,
+          "errors": 73,
+          "errors_held": 52,
+          "false_acceptance_rate": 0.2877,
+          "false_rejection_rate": 0.1643,
+          "coverage": 0.7795,
+          "error_rate_when_accepted": 0.0378
+        },
+        "0.70": {
+          "n": 712,
+          "errors": 73,
+          "errors_held": 55,
+          "false_acceptance_rate": 0.2466,
+          "false_rejection_rate": 0.1894,
+          "coverage": 0.7528,
+          "error_rate_when_accepted": 0.0336
+        },
+        "0.75": {
+          "n": 712,
+          "errors": 73,
+          "errors_held": 59,
+          "false_acceptance_rate": 0.1918,
+          "false_rejection_rate": 0.2175,
+          "coverage": 0.7219,
+          "error_rate_when_accepted": 0.0272
+        },
+        "0.80": {
+          "n": 712,
+          "errors": 73,
+          "errors_held": 60,
+          "false_acceptance_rate": 0.1781,
+          "false_rejection_rate": 0.2629,
+          "coverage": 0.6798,
+          "error_rate_when_accepted": 0.0269
+        },
+        "0.85": {
+          "n": 712,
+          "errors": 73,
+          "errors_held": 63,
+          "false_acceptance_rate": 0.137,
+          "false_rejection_rate": 0.3036,
+          "coverage": 0.639,
+          "error_rate_when_accepted": 0.022
+        },
+        "0.90": {
+          "n": 712,
+          "errors": 73,
+          "errors_held": 68,
+          "false_acceptance_rate": 0.0685,
+          "false_rejection_rate": 0.3584,
+          "coverage": 0.5829,
+          "error_rate_when_accepted": 0.012
+        },
+        "0.95": {
+          "n": 712,
+          "errors": 73,
+          "errors_held": 71,
+          "false_acceptance_rate": 0.0274,
+          "false_rejection_rate": 0.4695,
+          "coverage": 0.4789,
+          "error_rate_when_accepted": 0.0059
+        }
+      },
+      "val": {
+        "error_detection_auroc": {
+          "confidence": 0.8575,
+          "margin": 0.8571,
+          "entropy": 0.8529
+        },
+        "confidence_rule_only": {
+          "n": 712,
+          "errors": 73,
+          "errors_held": 36,
+          "false_acceptance_rate": 0.5068,
+          "false_rejection_rate": 0.0939,
+          "coverage": 0.8652,
+          "error_rate_when_accepted": 0.0601
+        }
+      },
+      "test": {
+        "error_detection_auroc": {
+          "confidence": 0.8808,
+          "margin": 0.8814,
+          "entropy": 0.876
+        },
+        "confidence_rule_only": {
+          "n": 715,
+          "errors": 53,
+          "errors_held": 28,
+          "false_acceptance_rate": 0.4717,
+          "false_rejection_rate": 0.0785,
+          "coverage": 0.8881,
+          "error_rate_when_accepted": 0.0394
+        }
+      },
+      "test_by_predicted_class": {
+        "alternaria_leaf_spot": {
+          "predicted": 66,
+          "wrong": 2,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "early_leaf_spot": {
+          "predicted": 128,
+          "wrong": 18,
+          "wrong_not_held": 9,
+          "conclusive": true
+        },
+        "healthy": {
+          "predicted": 239,
+          "wrong": 22,
+          "wrong_not_held": 10,
+          "conclusive": true
+        },
+        "late_leaf_spot": {
+          "predicted": 99,
+          "wrong": 2,
+          "wrong_not_held": 1,
+          "conclusive": false
+        },
+        "leaf_spot_combined": {
+          "predicted": 65,
+          "wrong": 3,
+          "wrong_not_held": 2,
+          "conclusive": false
+        },
+        "nutrition_deficiency": {
+          "predicted": 49,
+          "wrong": 2,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "rosette_virus": {
+          "predicted": 15,
+          "wrong": 0,
+          "wrong_not_held": 0,
+          "conclusive": false
+        },
+        "rust": {
+          "predicted": 54,
+          "wrong": 4,
+          "wrong_not_held": 3,
+          "conclusive": false
+        }
+      },
+      "conclusive": true,
+      "adopt_margin": false,
+      "held_labels": {
+        "val": {
+          "AMBIGUOUS": {
+            "n": 94,
+            "best_class_right": 58,
+            "right_class_in_best_two": 89
+          },
+          "LOW_CONFIDENCE": {
+            "n": 2,
+            "best_class_right": 2,
+            "right_class_in_best_two": 2
+          }
+        },
+        "test": {
+          "AMBIGUOUS": {
+            "n": 78,
+            "best_class_right": 52,
+            "right_class_in_best_two": 76
+          },
+          "LOW_CONFIDENCE": {
+            "n": 2,
+            "best_class_right": 0,
+            "right_class_in_best_two": 1
+          }
+        }
+      },
+      "healthy_label_if_it_needed_more_confidence": {
+        "val": {
+          "0.70": {
+            "sick_plants_called_healthy": 27,
+            "of_those_held": 14,
+            "healthy_plants_held": 19,
+            "healthy_plants": 229
+          },
+          "0.80": {
+            "sick_plants_called_healthy": 27,
+            "of_those_held": 21,
+            "healthy_plants_held": 35,
+            "healthy_plants": 229
+          },
+          "0.90": {
+            "sick_plants_called_healthy": 27,
+            "of_those_held": 22,
+            "healthy_plants_held": 66,
+            "healthy_plants": 229
+          },
+          "0.95": {
+            "sick_plants_called_healthy": 27,
+            "of_those_held": 24,
+            "healthy_plants_held": 89,
+            "healthy_plants": 229
+          }
+        },
+        "test": {
+          "0.70": {
+            "sick_plants_called_healthy": 22,
+            "of_those_held": 12,
+            "healthy_plants_held": 19,
+            "healthy_plants": 230
+          },
+          "0.80": {
+            "sick_plants_called_healthy": 22,
+            "of_those_held": 17,
+            "healthy_plants_held": 37,
+            "healthy_plants": 230
+          },
+          "0.90": {
+            "sick_plants_called_healthy": 22,
+            "of_those_held": 20,
+            "healthy_plants_held": 69,
+            "healthy_plants": 230
+          },
+          "0.95": {
+            "sick_plants_called_healthy": 22,
+            "of_those_held": 21,
+            "healthy_plants_held": 99,
+            "healthy_plants": 230
+          }
+        }
+      },
+      "other_crops_named_without_flag": {
+        "n": 150,
+        "confidence_rule_only": 95,
+        "with_chosen_margin": 95
+      }
+    },
+    "v2_status_on_test_photos": {
+      "ACCEPTED": 652,
+      "REJECTED_LOW_GATE_MARGIN": 7,
+      "REJECTED_NON_PLANT": 1,
+      "REJECTED_OOD": 33,
+      "REJECTED_QUALITY": 18,
+      "REJECTED_UNSUPPORTED_CROP": 4
+    },
+    "v2_whole_pipeline_on_test_photos": {
+      "n": 715,
+      "shown_without_warning": 589,
+      "of_those_wrong": 20,
+      "wrong_labels_before_the_checks": 53,
+      "correct_labels_held_or_rejected": 93,
+      "rejected_as_ood": 33,
+      "of_those_the_label_was_wrong": 8
+    }
+  },
+  "v2_status_on_other_crops": {
+    "REJECTED_LOW_GATE_MARGIN": 2,
+    "REJECTED_QUALITY": 154,
+    "REJECTED_UNSUPPORTED_CROP": 144
+  }
+}

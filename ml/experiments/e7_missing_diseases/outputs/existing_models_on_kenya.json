@@ -1,0 +1,87 @@
+{
+  "images": 616,
+  "source": "groundnut_zenodo_17053222",
+  "v2_crop_check": {
+    "early_leaf_spot": {
+      "cotton_leaf": 9,
+      "other_crop_leaf": 106,
+      "non_plant": 1
+    },
+    "healthy": {
+      "other_crop_leaf": 164,
+      "non_plant": 1
+    },
+    "late_leaf_spot": {
+      "cotton_leaf": 27,
+      "other_crop_leaf": 59,
+      "non_plant": 2
+    },
+    "rosette_virus": {
+      "other_crop_leaf": 41
+    },
+    "rust": {
+      "other_crop_leaf": 52,
+      "cotton_leaf": 36,
+      "non_plant": 2
+    },
+    "web_blotch": {
+      "other_crop_leaf": 110,
+      "cotton_leaf": 6
+    }
+  },
+  "v1_disease_model": {
+    "macro_f1_shared_classes": 0.4211,
+    "recall": {
+      "early_leaf_spot": 0.2845,
+      "healthy": 0.6424,
+      "late_leaf_spot": 0.0455,
+      "rust": 0.5667
+    },
+    "web_blotch_is_called": {
+      "alternaria_leaf_spot": 46,
+      "rust": 21,
+      "leaf_spot_combined": 17,
+      "early_leaf_spot": 14,
+      "healthy": 10,
+      "nutrition_deficiency": 6,
+      "rosette_virus": 2
+    },
+    "rosette_is_called": {
+      "rosette_virus": 9,
+      "nutrition_deficiency": 9,
+      "leaf_spot_combined": 6,
+      "alternaria_leaf_spot": 6,
+      "early_leaf_spot": 5,
+      "healthy": 4,
+      "rust": 1,
+      "late_leaf_spot": 1
+    }
+  },
+  "v2_disease_model_without_crop_check": {
+    "macro_f1_shared_classes": 0.4822,
+    "recall": {
+      "early_leaf_spot": 0.2931,
+      "healthy": 0.5818,
+      "late_leaf_spot": 0.2841,
+      "rust": 0.7444
+    },
+    "web_blotch_is_called": {
+      "rust": 38,
+      "alternaria_leaf_spot": 33,
+      "early_leaf_spot": 15,
+      "healthy": 12,
+      "late_leaf_spot": 9,
+      "leaf_spot_combined": 8,
+      "nutrition_deficiency": 1
+    },
+    "rosette_is_called": {
+      "early_leaf_spot": 12,
+      "alternaria_leaf_spot": 8,
+      "rust": 8,
+      "late_leaf_spot": 5,
+      "leaf_spot_combined": 4,
+      "nutrition_deficiency": 2,
+      "rosette_virus": 2
+    }
+  }
+}

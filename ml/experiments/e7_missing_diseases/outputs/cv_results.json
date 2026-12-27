@@ -1,0 +1,156 @@
+{
+  "selection_metric": "pooled out-of-fold macro F1",
+  "selected": "e7a_standard_aug",
+  "configs": {
+    "majority_class": {
+      "macro_f1": 0.0892,
+      "fold_macro_f1": [
+        0.088,
+        0.088,
+        0.0904,
+        0.0904
+      ],
+      "per_class_f1": {
+        "early_leaf_spot": 0.0,
+        "healthy": 0.4459,
+        "late_leaf_spot": 0.0,
+        "rust": 0.0,
+        "web_blotch": 0.0
+      }
+    },
+    "linear_probe_frozen_backbone": {
+      "macro_f1": 0.8427,
+      "fold_macro_f1": [
+        0.8971,
+        0.7851,
+        0.8918,
+        0.7931
+      ],
+      "per_class_f1": {
+        "early_leaf_spot": 0.7283,
+        "healthy": 1.0,
+        "late_leaf_spot": 0.7518,
+        "rust": 0.9379,
+        "web_blotch": 0.7957
+      }
+    },
+    "background_only_probe": {
+      "macro_f1": 0.6412,
+      "fold_macro_f1": [
+        0.5863,
+        0.6214,
+        0.6687,
+        0.6894
+      ],
+      "per_class_f1": {
+        "early_leaf_spot": 0.4918,
+        "healthy": 0.8779,
+        "late_leaf_spot": 0.6122,
+        "rust": 0.6294,
+        "web_blotch": 0.5946
+      }
+    },
+    "e7a_standard_aug": {
+      "macro_f1": 0.821,
+      "fold_macro_f1": [
+        0.8419,
+        0.7886,
+        0.8214,
+        0.8243
+      ],
+      "per_class_f1": {
+        "early_leaf_spot": 0.6854,
+        "healthy": 0.9888,
+        "late_leaf_spot": 0.7296,
+        "rust": 0.9286,
+        "web_blotch": 0.7727
+      },
+      "seconds": 148
+    },
+    "e7b_strong_aug": {
+      "macro_f1": 0.8004,
+      "fold_macro_f1": [
+        0.8282,
+        0.7605,
+        0.8313,
+        0.7837
+      ],
+      "per_class_f1": {
+        "early_leaf_spot": 0.6581,
+        "healthy": 0.9962,
+        "late_leaf_spot": 0.7117,
+        "rust": 0.9057,
+        "web_blotch": 0.7303
+      },
+      "seconds": 194
+    }
+  },
+  "final_config": {
+    "model_id": "groundnut-webblotch-e7-exp-0.1.0",
+    "crop": "groundnut",
+    "arch": "efficientnet_b0",
+    "class_names": [
+      "early_leaf_spot",
+      "healthy",
+      "late_leaf_spot",
+      "rust",
+      "web_blotch"
+    ],
+    "config_name": "e7a_standard_aug",
+    "strong_aug": false,
+    "label_smoothing": 0.0,
+    "why": "The E3-B recipe already used for V1/V2 classifiers",
+    "seed": 42,
+    "frozen_epochs": 4,
+    "tune_epochs": 8,
+    "batch_size": 32,
+    "head_lr": 0.0002,
+    "backbone_lr": 5e-05,
+    "temperature": 0.65,
+    "temperature_fitted_on": "out-of-fold dev predictions",
+    "dataset": "groundnut_zenodo_17053222",
+    "manifest_sha256": "8de3cd3cdc115cdd789ab6ef1f05dd7f15a171229aa5c4a4b25c2bf75fa37beb",
+    "dev_images": 460,
+    "torch_version": "2.6.0+cu124",
+    "preprocessing": {
+      "exif_transpose": true,
+      "exif_transpose_applied_once": true,
+      "color_mode": "RGB",
+      "resize_short_side": 256,
+      "resize_interpolation": "BILINEAR",
+      "crop_strategy": "CenterCrop",
+      "crop_size": 224,
+      "normalization_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "normalization_std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "static_offline_augmentation": false,
+      "train_online_augmentation": [
+        "RandomHorizontalFlip(p=0.5)",
+        "ReflectRotate(max_degrees=10.0, padding_mode='reflect', interpolation='BILINEAR')"
+      ],
+      "val_test_augmentation": []
+    },
+    "final_train_loss": [
+      1.4009,
+      1.0309,
+      0.8575,
+      0.8026,
+      0.7458,
+      0.5926,
+      0.5023,
+      0.4401,
+      0.4151,
+      0.4135,
+      0.3631,
+      0.3846
+    ]
+  },
+  "checkpoint_sha256": "339dbce750194a86039cbaccb96e613bc933c10ba05c1b40a95e6e90305a37a1"
+}

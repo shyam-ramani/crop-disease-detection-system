@@ -1,0 +1,4168 @@
+{
+  "runs": [
+    {
+      "run_id": "v1-20261226T124929Z-68629c2f",
+      "version": "v1",
+      "sets": [
+        "labelled",
+        "unknown_disease",
+        "non_plant",
+        "generated"
+      ],
+      "photos": 1760,
+      "seconds": 95.6,
+      "workers": 5,
+      "average_cpu_cores_used": 4.43,
+      "blocked_missing_photos": {
+        "non_plant": {
+          "listed": 650,
+          "missing": 650
+        }
+      },
+      "tool_sha256": "0353e6bf3c3e399300384fc5df2cb24adc2d3cb62a19b0330b6679944139a1b4"
+    },
+    {
+      "run_id": "v1-20261226T125115Z-71fcc9b6",
+      "version": "v1",
+      "sets": [
+        "other_crop"
+      ],
+      "photos": 1801,
+      "seconds": 174.0,
+      "workers": 5,
+      "average_cpu_cores_used": 4.23,
+      "blocked_missing_photos": {},
+      "tool_sha256": "0353e6bf3c3e399300384fc5df2cb24adc2d3cb62a19b0330b6679944139a1b4"
+    },
+    {
+      "run_id": "v1-20261226T125423Z-885a6c0e",
+      "version": "v1",
+      "sets": [
+        "wrong_crop"
+      ],
+      "photos": 300,
+      "seconds": 24.0,
+      "workers": 5,
+      "average_cpu_cores_used": 4.16,
+      "blocked_missing_photos": {},
+      "tool_sha256": "0353e6bf3c3e399300384fc5df2cb24adc2d3cb62a19b0330b6679944139a1b4"
+    },
+    {
+      "run_id": "v1-20261226T130111Z-b347e932",
+      "version": "v1",
+      "sets": [
+        "unknown_disease_readable"
+      ],
+      "photos": 65,
+      "seconds": 90.5,
+      "workers": 3,
+      "average_cpu_cores_used": 2.15,
+      "blocked_missing_photos": {},
+      "tool_sha256": "ea83c8442b5f6e3477f23771e991524902f7947b7ec20ccf77830dcafc29a631"
+    },
+    {
+      "run_id": "v2-20261226T124929Z-ced41f2b",
+      "version": "v2",
+      "sets": [
+        "labelled",
+        "unknown_disease",
+        "non_plant",
+        "generated"
+      ],
+      "photos": 2604,
+      "seconds": 437.3,
+      "workers": 6,
+      "average_cpu_cores_used": 2.01,
+      "blocked_missing_photos": {
+        "non_plant": {
+          "listed": 650,
+          "missing": 650
+        }
+      },
+      "tool_sha256": "0353e6bf3c3e399300384fc5df2cb24adc2d3cb62a19b0330b6679944139a1b4"
+    },
+    {
+      "run_id": "v2-20261226T125657Z-79735f7a",
+      "version": "v2",
+      "sets": [
+        "other_crop"
+      ],
+      "photos": 1801,
+      "seconds": 234.7,
+      "workers": 6,
+      "average_cpu_cores_used": 2.71,
+      "blocked_missing_photos": {},
+      "tool_sha256": "ea83c8442b5f6e3477f23771e991524902f7947b7ec20ccf77830dcafc29a631"
+    },
+    {
+      "run_id": "v2-20261226T130101Z-cbdc02b5",
+      "version": "v2",
+      "sets": [
+        "wrong_crop"
+      ],
+      "photos": 300,
+      "seconds": 56.3,
+      "workers": 6,
+      "average_cpu_cores_used": 1.98,
+      "blocked_missing_photos": {},
+      "tool_sha256": "ea83c8442b5f6e3477f23771e991524902f7947b7ec20ccf77830dcafc29a631"
+    },
+    {
+      "run_id": "v2-20261226T130111Z-60df425d",
+      "version": "v2",
+      "sets": [
+        "unknown_disease_readable"
+      ],
+      "photos": 65,
+      "seconds": 92.5,
+      "workers": 3,
+      "average_cpu_cores_used": 2.21,
+      "blocked_missing_photos": {},
+      "tool_sha256": "ea83c8442b5f6e3477f23771e991524902f7947b7ec20ccf77830dcafc29a631"
+    }
+  ],
+  "speed": [
+    {
+      "run_id": "v1-20261226T130310Z-80ee6337",
+      "version": "v1",
+      "device": "cpu",
+      "torch_threads": 6,
+      "average_cpu_cores_used": 4.5,
+      "photos": 173,
+      "decode_ms": {
+        "median": 8.4,
+        "p95": 134.7
+      },
+      "inference_ms": {
+        "median": 42.9,
+        "p95": 215.6
+      },
+      "total_ms": {
+        "median": 51.0,
+        "p95": 348.1
+      }
+    },
+    {
+      "run_id": "v2-20261226T130337Z-93722c7a",
+      "version": "v2",
+      "device": "cpu",
+      "torch_threads": 6,
+      "average_cpu_cores_used": 5.16,
+      "photos": 173,
+      "decode_ms": {
+        "median": 7.5,
+        "p95": 129.1
+      },
+      "inference_ms": {
+        "median": 57.1,
+        "p95": 187.5
+      },
+      "total_ms": {
+        "median": 65.8,
+        "p95": 315.3
+      }
+    }
+  ],
+  "crops": {
+    "cotton": {
+      "fair_test_for_both": {
+        "v1": {
+          "photos": 82,
+          "model": {
+            "accuracy": 0.9634,
+            "macro_precision": 0.9598,
+            "macro_recall": 0.9598,
+            "macro_f1": 0.9594,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 3,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "bacterial_blight": {
+                "photos": 9,
+                "precision": 0.8889,
+                "recall": 0.8889,
+                "f1": 0.8889
+              },
+              "curl_virus": {
+                "photos": 12,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "fusarium_wilt": {
+                "photos": 11,
+                "precision": 1.0,
+                "recall": 0.9091,
+                "f1": 0.9524
+              },
+              "healthy": {
+                "photos": 10,
+                "precision": 0.9091,
+                "recall": 1.0,
+                "f1": 0.9524
+              },
+              "herbicide_growth_damage": {
+                "photos": 10,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "leaf_hopper_jassids": {
+                "photos": 3,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "leaf_reddening": {
+                "photos": 15,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "leaf_variegation": {
+                "photos": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "verticillium_wilt": {
+                "photos": 5,
+                "precision": 0.8,
+                "recall": 0.8,
+                "f1": 0.8
+              }
+            }
+          },
+          "confusion_rows_true_columns_model": {
+            "alternaria_leaf_spot": {
+              "alternaria_leaf_spot": 3
+            },
+            "bacterial_blight": {
+              "bacterial_blight": 8,
+              "healthy": 1
+            },
+            "curl_virus": {
+              "curl_virus": 12
+            },
+            "fusarium_wilt": {
+              "fusarium_wilt": 10,
+              "verticillium_wilt": 1
+            },
+            "healthy": {
+              "healthy": 10
+            },
+            "herbicide_growth_damage": {
+              "herbicide_growth_damage": 10
+            },
+            "leaf_hopper_jassids": {
+              "leaf_hopper_jassids": 3
+            },
+            "leaf_reddening": {
+              "leaf_reddening": 15
+            },
+            "leaf_variegation": {
+              "leaf_variegation": 4
+            },
+            "verticillium_wilt": {
+              "verticillium_wilt": 4,
+              "bacterial_blight": 1
+            }
+          },
+          "shown": {
+            "accuracy": 0.9146,
+            "macro_precision": 0.9766,
+            "macro_recall": 0.9176,
+            "macro_f1": 0.9433,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 3,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "bacterial_blight": {
+                "photos": 9,
+                "precision": 0.8571,
+                "recall": 0.6667,
+                "f1": 0.75
+              },
+              "curl_virus": {
+                "photos": 12,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "fusarium_wilt": {
+                "photos": 11,
+                "precision": 1.0,
+                "recall": 0.9091,
+                "f1": 0.9524
+              },
+              "healthy": {
+                "photos": 10,
+                "precision": 0.9091,
+                "recall": 1.0,
+                "f1": 0.9524
+              },
+              "herbicide_growth_damage": {
+                "photos": 10,
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.8889
+              },
+              "leaf_hopper_jassids": {
+                "photos": 3,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "leaf_reddening": {
+                "photos": 15,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "leaf_variegation": {
+                "photos": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "verticillium_wilt": {
+                "photos": 5,
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.8889
+              }
+            },
+            "photos": 77,
+            "wrong": 2
+          },
+          "coverage": 0.939,
+          "error_rate_when_shown": 0.026,
+          "wrong_labels": 3,
+          "false_acceptance_rate": 0.6667,
+          "false_rejection_rate": 0.0506,
+          "rejected": 0,
+          "rejection_rate": 0.0,
+          "rejected_stage": {},
+          "correct_label_but_rejected": 0,
+          "wrong_label_and_rejected": 0,
+          "status": {
+            "ACCEPTED": 77,
+            "AMBIGUOUS": 3,
+            "REVIEW_REQUIRED": 2
+          },
+          "low_confidence_rate": 0.0,
+          "ambiguous_rate": 0.0366,
+          "review_required_rate": 0.0244,
+          "sick_plants_shown_as_healthy": 1,
+          "calibration": {
+            "ece": 0.0355,
+            "brier_of_top_label": 0.0342
+          },
+          "confidence_histogram": {
+            "0.00-0.30": 0,
+            "0.30-0.50": 1,
+            "0.50-0.70": 2,
+            "0.70-0.90": 3,
+            "0.90-0.99": 6,
+            "0.99-1.00": 70
+          },
+          "margin_histogram": {
+            "0.00-0.30": 3,
+            "0.30-0.50": 0,
+            "0.50-0.70": 3,
+            "0.70-0.90": 2,
+            "0.90-0.99": 9,
+            "0.99-1.00": 65
+          }
+        },
+        "v2": {
+          "photos": 82,
+          "model": {
+            "accuracy": 0.9756,
+            "macro_precision": 0.9806,
+            "macro_recall": 0.9689,
+            "macro_f1": 0.9734,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 3,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "bacterial_blight": {
+                "photos": 9,
+                "precision": 0.8889,
+                "recall": 0.8889,
+                "f1": 0.8889
+              },
+              "curl_virus": {
+                "photos": 12,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "fusarium_wilt": {
+                "photos": 11,
+                "precision": 0.9167,
+                "recall": 1.0,
+                "f1": 0.9565
+              },
+              "healthy": {
+                "photos": 10,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "herbicide_growth_damage": {
+                "photos": 10,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "leaf_hopper_jassids": {
+                "photos": 3,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "leaf_reddening": {
+                "photos": 15,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "leaf_variegation": {
+                "photos": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "verticillium_wilt": {
+                "photos": 5,
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.8889
+              }
+            }
+          },
+          "confusion_rows_true_columns_model": {
+            "alternaria_leaf_spot": {
+              "alternaria_leaf_spot": 3
+            },
+            "bacterial_blight": {
+              "bacterial_blight": 8,
+              "fusarium_wilt": 1
+            },
+            "curl_virus": {
+              "curl_virus": 12
+            },
+            "fusarium_wilt": {
+              "fusarium_wilt": 11
+            },
+            "healthy": {
+              "healthy": 10
+            },
+            "herbicide_growth_damage": {
+              "herbicide_growth_damage": 10
+            },
+            "leaf_hopper_jassids": {
+              "leaf_hopper_jassids": 3
+            },
+            "leaf_reddening": {
+              "leaf_reddening": 15
+            },
+            "leaf_variegation": {
+              "leaf_variegation": 4
+            },
+            "verticillium_wilt": {
+              "verticillium_wilt": 4,
+              "bacterial_blight": 1
+            }
+          },
+          "shown": {
+            "accuracy": 0.9024,
+            "macro_precision": 0.9766,
+            "macro_recall": 0.9109,
+            "macro_f1": 0.9402,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 3,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "bacterial_blight": {
+                "photos": 9,
+                "precision": 0.8571,
+                "recall": 0.6667,
+                "f1": 0.75
+              },
+              "curl_virus": {
+                "photos": 12,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "fusarium_wilt": {
+                "photos": 11,
+                "precision": 0.9091,
+                "recall": 0.9091,
+                "f1": 0.9091
+              },
+              "healthy": {
+                "photos": 10,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "herbicide_growth_damage": {
+                "photos": 10,
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.8889
+              },
+              "leaf_hopper_jassids": {
+                "photos": 3,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "leaf_reddening": {
+                "photos": 15,
+                "precision": 1.0,
+                "recall": 0.9333,
+                "f1": 0.9655
+              },
+              "leaf_variegation": {
+                "photos": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "verticillium_wilt": {
+                "photos": 5,
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.8889
+              }
+            },
+            "photos": 76,
+            "wrong": 2
+          },
+          "coverage": 0.9268,
+          "error_rate_when_shown": 0.0263,
+          "wrong_labels": 2,
+          "false_acceptance_rate": 1.0,
+          "false_rejection_rate": 0.075,
+          "rejected": 4,
+          "rejection_rate": 0.0488,
+          "rejected_stage": {
+            "REJECTED_OOD": 1,
+            "REJECTED_QUALITY": 2,
+            "REJECTED_LOW_GATE_MARGIN": 1
+          },
+          "correct_label_but_rejected": 4,
+          "wrong_label_and_rejected": 0,
+          "status": {
+            "ACCEPTED": 76,
+            "AMBIGUOUS": 2,
+            "UNKNOWN": 4
+          },
+          "low_confidence_rate": 0.0,
+          "ambiguous_rate": 0.0244,
+          "review_required_rate": 0.0,
+          "sick_plants_shown_as_healthy": 0,
+          "calibration": {
+            "ece": 0.029,
+            "brier_of_top_label": 0.0281
+          },
+          "confidence_histogram": {
+            "0.00-0.30": 0,
+            "0.30-0.50": 0,
+            "0.50-0.70": 3,
+            "0.70-0.90": 5,
+            "0.90-0.99": 18,
+            "0.99-1.00": 56
+          },
+          "margin_histogram": {
+            "0.00-0.30": 1,
+            "0.30-0.50": 2,
+            "0.50-0.70": 3,
+            "0.70-0.90": 4,
+            "0.90-0.99": 22,
+            "0.99-1.00": 50
+          }
+        },
+        "v2_minus_v1": {
+          "photos": 82,
+          "only_v1_right": 1,
+          "only_v2_right": 2,
+          "both_wrong": 1,
+          "exact_mcnemar_p": 1.0,
+          "accuracy_difference": 0.0122,
+          "accuracy_difference_95ci": [
+            -0.0244,
+            0.0491
+          ],
+          "macro_f1_difference": 0.0141,
+          "macro_f1_difference_95ci": [
+            -0.0252,
+            0.0583
+          ]
+        }
+      },
+      "not_trained_by_either": {
+        "v1": {
+          "photos": 291,
+          "model": {
+            "accuracy": 0.9759,
+            "macro_precision": 0.978,
+            "macro_recall": 0.9707,
+            "macro_f1": 0.9739,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 10,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "bacterial_blight": {
+                "photos": 43,
+                "precision": 0.9333,
+                "recall": 0.9767,
+                "f1": 0.9545
+              },
+              "curl_virus": {
+                "photos": 44,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "fusarium_wilt": {
+                "photos": 31,
+                "precision": 1.0,
+                "recall": 0.9355,
+                "f1": 0.9667
+              },
+              "healthy": {
+                "photos": 32,
+                "precision": 0.9697,
+                "recall": 1.0,
+                "f1": 0.9846
+              },
+              "herbicide_growth_damage": {
+                "photos": 25,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "leaf_hopper_jassids": {
+                "photos": 20,
+                "precision": 1.0,
+                "recall": 0.9,
+                "f1": 0.9474
+              },
+              "leaf_reddening": {
+                "photos": 56,
+                "precision": 0.9825,
+                "recall": 1.0,
+                "f1": 0.9912
+              },
+              "leaf_variegation": {
+                "photos": 11,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "verticillium_wilt": {
+                "photos": 19,
+                "precision": 0.8947,
+                "recall": 0.8947,
+                "f1": 0.8947
+              }
+            }
+          },
+          "confusion_rows_true_columns_model": {
+            "alternaria_leaf_spot": {
+              "alternaria_leaf_spot": 10
+            },
+            "bacterial_blight": {
+              "bacterial_blight": 42,
+              "healthy": 1
+            },
+            "curl_virus": {
+              "curl_virus": 44
+            },
+            "fusarium_wilt": {
+              "fusarium_wilt": 29,
+              "verticillium_wilt": 2
+            },
+            "healthy": {
+              "healthy": 32
+            },
+            "herbicide_growth_damage": {
+              "herbicide_growth_damage": 25
+            },
+            "leaf_hopper_jassids": {
+              "leaf_reddening": 1,
+              "leaf_hopper_jassids": 18,
+              "bacterial_blight": 1
+            },
+            "leaf_reddening": {
+              "leaf_reddening": 56
+            },
+            "leaf_variegation": {
+              "leaf_variegation": 11
+            },
+            "verticillium_wilt": {
+              "verticillium_wilt": 17,
+              "bacterial_blight": 2
+            }
+          },
+          "shown": {
+            "accuracy": 0.9381,
+            "macro_precision": 0.9944,
+            "macro_recall": 0.9385,
+            "macro_f1": 0.9648,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 10,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "bacterial_blight": {
+                "photos": 43,
+                "precision": 0.9744,
+                "recall": 0.8837,
+                "f1": 0.9268
+              },
+              "curl_virus": {
+                "photos": 44,
+                "precision": 1.0,
+                "recall": 0.9773,
+                "f1": 0.9885
+              },
+              "fusarium_wilt": {
+                "photos": 31,
+                "precision": 1.0,
+                "recall": 0.9355,
+                "f1": 0.9667
+              },
+              "healthy": {
+                "photos": 32,
+                "precision": 0.9697,
+                "recall": 1.0,
+                "f1": 0.9846
+              },
+              "herbicide_growth_damage": {
+                "photos": 25,
+                "precision": 1.0,
+                "recall": 0.88,
+                "f1": 0.9362
+              },
+              "leaf_hopper_jassids": {
+                "photos": 20,
+                "precision": 1.0,
+                "recall": 0.85,
+                "f1": 0.9189
+              },
+              "leaf_reddening": {
+                "photos": 56,
+                "precision": 1.0,
+                "recall": 0.9643,
+                "f1": 0.9818
+              },
+              "leaf_variegation": {
+                "photos": 11,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "verticillium_wilt": {
+                "photos": 19,
+                "precision": 1.0,
+                "recall": 0.8947,
+                "f1": 0.9444
+              }
+            },
+            "photos": 275,
+            "wrong": 2
+          },
+          "coverage": 0.945,
+          "error_rate_when_shown": 0.0073,
+          "wrong_labels": 7,
+          "false_acceptance_rate": 0.2857,
+          "false_rejection_rate": 0.0387,
+          "rejected": 0,
+          "rejection_rate": 0.0,
+          "rejected_stage": {},
+          "correct_label_but_rejected": 0,
+          "wrong_label_and_rejected": 0,
+          "status": {
+            "ACCEPTED": 275,
+            "AMBIGUOUS": 10,
+            "REVIEW_REQUIRED": 6
+          },
+          "low_confidence_rate": 0.0,
+          "ambiguous_rate": 0.0344,
+          "review_required_rate": 0.0206,
+          "sick_plants_shown_as_healthy": 1,
+          "calibration": {
+            "ece": 0.0115,
+            "brier_of_top_label": 0.0162
+          },
+          "confidence_histogram": {
+            "0.00-0.30": 0,
+            "0.30-0.50": 3,
+            "0.50-0.70": 7,
+            "0.70-0.90": 6,
+            "0.90-0.99": 20,
+            "0.99-1.00": 255
+          },
+          "margin_histogram": {
+            "0.00-0.30": 7,
+            "0.30-0.50": 3,
+            "0.50-0.70": 5,
+            "0.70-0.90": 8,
+            "0.90-0.99": 24,
+            "0.99-1.00": 244
+          }
+        },
+        "v2": {
+          "photos": 291,
+          "model": {
+            "accuracy": 0.9759,
+            "macro_precision": 0.9786,
+            "macro_recall": 0.9754,
+            "macro_f1": 0.9764,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 10,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "bacterial_blight": {
+                "photos": 43,
+                "precision": 0.975,
+                "recall": 0.907,
+                "f1": 0.9398
+              },
+              "curl_virus": {
+                "photos": 44,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "fusarium_wilt": {
+                "photos": 31,
+                "precision": 0.9118,
+                "recall": 1.0,
+                "f1": 0.9538
+              },
+              "healthy": {
+                "photos": 32,
+                "precision": 0.9697,
+                "recall": 1.0,
+                "f1": 0.9846
+              },
+              "herbicide_growth_damage": {
+                "photos": 25,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "leaf_hopper_jassids": {
+                "photos": 20,
+                "precision": 1.0,
+                "recall": 0.9,
+                "f1": 0.9474
+              },
+              "leaf_reddening": {
+                "photos": 56,
+                "precision": 0.9825,
+                "recall": 1.0,
+                "f1": 0.9912
+              },
+              "leaf_variegation": {
+                "photos": 11,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "verticillium_wilt": {
+                "photos": 19,
+                "precision": 0.9474,
+                "recall": 0.9474,
+                "f1": 0.9474
+              }
+            }
+          },
+          "confusion_rows_true_columns_model": {
+            "alternaria_leaf_spot": {
+              "alternaria_leaf_spot": 10
+            },
+            "bacterial_blight": {
+              "bacterial_blight": 39,
+              "fusarium_wilt": 2,
+              "verticillium_wilt": 1,
+              "healthy": 1
+            },
+            "curl_virus": {
+              "curl_virus": 44
+            },
+            "fusarium_wilt": {
+              "fusarium_wilt": 31
+            },
+            "healthy": {
+              "healthy": 32
+            },
+            "herbicide_growth_damage": {
+              "herbicide_growth_damage": 25
+            },
+            "leaf_hopper_jassids": {
+              "fusarium_wilt": 1,
+              "leaf_hopper_jassids": 18,
+              "leaf_reddening": 1
+            },
+            "leaf_reddening": {
+              "leaf_reddening": 56
+            },
+            "leaf_variegation": {
+              "leaf_variegation": 11
+            },
+            "verticillium_wilt": {
+              "verticillium_wilt": 18,
+              "bacterial_blight": 1
+            }
+          },
+          "shown": {
+            "accuracy": 0.9072,
+            "macro_precision": 0.9874,
+            "macro_recall": 0.9234,
+            "macro_f1": 0.9525,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 10,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "bacterial_blight": {
+                "photos": 43,
+                "precision": 0.9688,
+                "recall": 0.7209,
+                "f1": 0.8267
+              },
+              "curl_virus": {
+                "photos": 44,
+                "precision": 1.0,
+                "recall": 0.9318,
+                "f1": 0.9647
+              },
+              "fusarium_wilt": {
+                "photos": 31,
+                "precision": 0.9355,
+                "recall": 0.9355,
+                "f1": 0.9355
+              },
+              "healthy": {
+                "photos": 32,
+                "precision": 0.9697,
+                "recall": 1.0,
+                "f1": 0.9846
+              },
+              "herbicide_growth_damage": {
+                "photos": 25,
+                "precision": 1.0,
+                "recall": 0.92,
+                "f1": 0.9583
+              },
+              "leaf_hopper_jassids": {
+                "photos": 20,
+                "precision": 1.0,
+                "recall": 0.85,
+                "f1": 0.9189
+              },
+              "leaf_reddening": {
+                "photos": 56,
+                "precision": 1.0,
+                "recall": 0.9286,
+                "f1": 0.963
+              },
+              "leaf_variegation": {
+                "photos": 11,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "verticillium_wilt": {
+                "photos": 19,
+                "precision": 1.0,
+                "recall": 0.9474,
+                "f1": 0.973
+              }
+            },
+            "photos": 268,
+            "wrong": 4
+          },
+          "coverage": 0.921,
+          "error_rate_when_shown": 0.0149,
+          "wrong_labels": 7,
+          "false_acceptance_rate": 0.5714,
+          "false_rejection_rate": 0.0704,
+          "rejected": 17,
+          "rejection_rate": 0.0584,
+          "rejected_stage": {
+            "REJECTED_OOD": 10,
+            "REJECTED_QUALITY": 6,
+            "REJECTED_LOW_GATE_MARGIN": 1
+          },
+          "correct_label_but_rejected": 15,
+          "wrong_label_and_rejected": 2,
+          "status": {
+            "ACCEPTED": 268,
+            "UNKNOWN": 17,
+            "AMBIGUOUS": 5,
+            "LOW_CONFIDENCE": 1
+          },
+          "low_confidence_rate": 0.0034,
+          "ambiguous_rate": 0.0172,
+          "review_required_rate": 0.0,
+          "sick_plants_shown_as_healthy": 1,
+          "calibration": {
+            "ece": 0.0184,
+            "brier_of_top_label": 0.0196
+          },
+          "confidence_histogram": {
+            "0.00-0.30": 0,
+            "0.30-0.50": 4,
+            "0.50-0.70": 8,
+            "0.70-0.90": 17,
+            "0.90-0.99": 74,
+            "0.99-1.00": 188
+          },
+          "margin_histogram": {
+            "0.00-0.30": 5,
+            "0.30-0.50": 6,
+            "0.50-0.70": 6,
+            "0.70-0.90": 22,
+            "0.90-0.99": 88,
+            "0.99-1.00": 164
+          }
+        },
+        "v2_minus_v1": {
+          "photos": 291,
+          "only_v1_right": 5,
+          "only_v2_right": 5,
+          "both_wrong": 2,
+          "exact_mcnemar_p": 1.0,
+          "accuracy_difference": 0.0,
+          "accuracy_difference_95ci": [
+            -0.0207,
+            0.0206
+          ],
+          "macro_f1_difference": 0.0025,
+          "macro_f1_difference_95ci": [
+            -0.0184,
+            0.0249
+          ]
+        }
+      },
+      "own_test_split_not_comparable": {
+        "v1": {
+          "photos": 492,
+          "model": {
+            "accuracy": 0.9756,
+            "macro_precision": 0.9761,
+            "macro_recall": 0.9727,
+            "macro_f1": 0.974,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 26,
+                "precision": 1.0,
+                "recall": 0.9231,
+                "f1": 0.96
+              },
+              "bacterial_blight": {
+                "photos": 67,
+                "precision": 0.9701,
+                "recall": 0.9701,
+                "f1": 0.9701
+              },
+              "curl_virus": {
+                "photos": 64,
+                "precision": 1.0,
+                "recall": 0.9844,
+                "f1": 0.9921
+              },
+              "fusarium_wilt": {
+                "photos": 48,
+                "precision": 1.0,
+                "recall": 0.9375,
+                "f1": 0.9677
+              },
+              "healthy": {
+                "photos": 64,
+                "precision": 0.9697,
+                "recall": 1.0,
+                "f1": 0.9846
+              },
+              "herbicide_growth_damage": {
+                "photos": 42,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "leaf_hopper_jassids": {
+                "photos": 33,
+                "precision": 0.9412,
+                "recall": 0.9697,
+                "f1": 0.9552
+              },
+              "leaf_reddening": {
+                "photos": 87,
+                "precision": 0.9885,
+                "recall": 0.9885,
+                "f1": 0.9885
+              },
+              "leaf_variegation": {
+                "photos": 18,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "verticillium_wilt": {
+                "photos": 43,
+                "precision": 0.8913,
+                "recall": 0.9535,
+                "f1": 0.9213
+              }
+            }
+          },
+          "confusion_rows_true_columns_model": {
+            "alternaria_leaf_spot": {
+              "alternaria_leaf_spot": 24,
+              "verticillium_wilt": 2
+            },
+            "bacterial_blight": {
+              "bacterial_blight": 65,
+              "verticillium_wilt": 1,
+              "healthy": 1
+            },
+            "curl_virus": {
+              "curl_virus": 63,
+              "leaf_hopper_jassids": 1
+            },
+            "fusarium_wilt": {
+              "fusarium_wilt": 45,
+              "verticillium_wilt": 2,
+              "healthy": 1
+            },
+            "healthy": {
+              "healthy": 64
+            },
+            "herbicide_growth_damage": {
+              "herbicide_growth_damage": 42
+            },
+            "leaf_hopper_jassids": {
+              "leaf_reddening": 1,
+              "leaf_hopper_jassids": 32
+            },
+            "leaf_reddening": {
+              "leaf_reddening": 86,
+              "leaf_hopper_jassids": 1
+            },
+            "leaf_variegation": {
+              "leaf_variegation": 18
+            },
+            "verticillium_wilt": {
+              "verticillium_wilt": 41,
+              "bacterial_blight": 2
+            }
+          },
+          "shown": {
+            "accuracy": 0.939,
+            "macro_precision": 0.9838,
+            "macro_recall": 0.936,
+            "macro_f1": 0.9582,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 26,
+                "precision": 1.0,
+                "recall": 0.9231,
+                "f1": 0.96
+              },
+              "bacterial_blight": {
+                "photos": 67,
+                "precision": 0.9841,
+                "recall": 0.9254,
+                "f1": 0.9538
+              },
+              "curl_virus": {
+                "photos": 64,
+                "precision": 1.0,
+                "recall": 0.9844,
+                "f1": 0.9921
+              },
+              "fusarium_wilt": {
+                "photos": 48,
+                "precision": 1.0,
+                "recall": 0.9375,
+                "f1": 0.9677
+              },
+              "healthy": {
+                "photos": 64,
+                "precision": 0.9841,
+                "recall": 0.9688,
+                "f1": 0.9764
+              },
+              "herbicide_growth_damage": {
+                "photos": 42,
+                "precision": 1.0,
+                "recall": 0.7857,
+                "f1": 0.88
+              },
+              "leaf_hopper_jassids": {
+                "photos": 33,
+                "precision": 0.9394,
+                "recall": 0.9394,
+                "f1": 0.9394
+              },
+              "leaf_reddening": {
+                "photos": 87,
+                "precision": 1.0,
+                "recall": 0.9655,
+                "f1": 0.9825
+              },
+              "leaf_variegation": {
+                "photos": 18,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "verticillium_wilt": {
+                "photos": 43,
+                "precision": 0.9302,
+                "recall": 0.9302,
+                "f1": 0.9302
+              }
+            },
+            "photos": 469,
+            "wrong": 7
+          },
+          "coverage": 0.9533,
+          "error_rate_when_shown": 0.0149,
+          "wrong_labels": 12,
+          "false_acceptance_rate": 0.5833,
+          "false_rejection_rate": 0.0375,
+          "rejected": 0,
+          "rejection_rate": 0.0,
+          "rejected_stage": {},
+          "correct_label_but_rejected": 0,
+          "wrong_label_and_rejected": 0,
+          "status": {
+            "ACCEPTED": 469,
+            "AMBIGUOUS": 10,
+            "REVIEW_REQUIRED": 13
+          },
+          "low_confidence_rate": 0.0,
+          "ambiguous_rate": 0.0203,
+          "review_required_rate": 0.0264,
+          "sick_plants_shown_as_healthy": 1,
+          "calibration": {
+            "ece": 0.0115,
+            "brier_of_top_label": 0.0189
+          },
+          "confidence_histogram": {
+            "0.00-0.30": 0,
+            "0.30-0.50": 4,
+            "0.50-0.70": 6,
+            "0.70-0.90": 14,
+            "0.90-0.99": 44,
+            "0.99-1.00": 424
+          },
+          "margin_histogram": {
+            "0.00-0.30": 7,
+            "0.30-0.50": 6,
+            "0.50-0.70": 8,
+            "0.70-0.90": 10,
+            "0.90-0.99": 54,
+            "0.99-1.00": 407
+          }
+        },
+        "v2": {
+          "photos": 486,
+          "model": {
+            "accuracy": 0.9671,
+            "macro_precision": 0.9695,
+            "macro_recall": 0.9738,
+            "macro_f1": 0.9713,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 23,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "bacterial_blight": {
+                "photos": 65,
+                "precision": 0.9516,
+                "recall": 0.9077,
+                "f1": 0.9291
+              },
+              "curl_virus": {
+                "photos": 64,
+                "precision": 0.9839,
+                "recall": 0.9531,
+                "f1": 0.9683
+              },
+              "fusarium_wilt": {
+                "photos": 47,
+                "precision": 0.9592,
+                "recall": 1.0,
+                "f1": 0.9792
+              },
+              "healthy": {
+                "photos": 64,
+                "precision": 0.9552,
+                "recall": 1.0,
+                "f1": 0.9771
+              },
+              "herbicide_growth_damage": {
+                "photos": 42,
+                "precision": 0.9545,
+                "recall": 1.0,
+                "f1": 0.9767
+              },
+              "leaf_hopper_jassids": {
+                "photos": 33,
+                "precision": 0.9143,
+                "recall": 0.9697,
+                "f1": 0.9412
+              },
+              "leaf_reddening": {
+                "photos": 87,
+                "precision": 0.9765,
+                "recall": 0.954,
+                "f1": 0.9651
+              },
+              "leaf_variegation": {
+                "photos": 18,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "verticillium_wilt": {
+                "photos": 43,
+                "precision": 1.0,
+                "recall": 0.9535,
+                "f1": 0.9762
+              }
+            }
+          },
+          "confusion_rows_true_columns_model": {
+            "alternaria_leaf_spot": {
+              "alternaria_leaf_spot": 23
+            },
+            "bacterial_blight": {
+              "bacterial_blight": 59,
+              "fusarium_wilt": 2,
+              "healthy": 3,
+              "leaf_reddening": 1
+            },
+            "curl_virus": {
+              "curl_virus": 61,
+              "leaf_reddening": 1,
+              "leaf_hopper_jassids": 2
+            },
+            "fusarium_wilt": {
+              "fusarium_wilt": 47
+            },
+            "healthy": {
+              "healthy": 64
+            },
+            "herbicide_growth_damage": {
+              "herbicide_growth_damage": 42
+            },
+            "leaf_hopper_jassids": {
+              "leaf_hopper_jassids": 32,
+              "curl_virus": 1
+            },
+            "leaf_reddening": {
+              "leaf_reddening": 83,
+              "leaf_hopper_jassids": 1,
+              "herbicide_growth_damage": 2,
+              "bacterial_blight": 1
+            },
+            "leaf_variegation": {
+              "leaf_variegation": 18
+            },
+            "verticillium_wilt": {
+              "verticillium_wilt": 41,
+              "bacterial_blight": 2
+            }
+          },
+          "shown": {
+            "accuracy": 0.9115,
+            "macro_precision": 0.9876,
+            "macro_recall": 0.9219,
+            "macro_f1": 0.9523,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 23,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "bacterial_blight": {
+                "photos": 65,
+                "precision": 0.9804,
+                "recall": 0.7692,
+                "f1": 0.8621
+              },
+              "curl_virus": {
+                "photos": 64,
+                "precision": 1.0,
+                "recall": 0.8906,
+                "f1": 0.9421
+              },
+              "fusarium_wilt": {
+                "photos": 47,
+                "precision": 0.9583,
+                "recall": 0.9787,
+                "f1": 0.9684
+              },
+              "healthy": {
+                "photos": 64,
+                "precision": 0.9692,
+                "recall": 0.9844,
+                "f1": 0.9767
+              },
+              "herbicide_growth_damage": {
+                "photos": 42,
+                "precision": 1.0,
+                "recall": 0.881,
+                "f1": 0.9367
+              },
+              "leaf_hopper_jassids": {
+                "photos": 33,
+                "precision": 0.9677,
+                "recall": 0.9091,
+                "f1": 0.9375
+              },
+              "leaf_reddening": {
+                "photos": 87,
+                "precision": 1.0,
+                "recall": 0.908,
+                "f1": 0.9518
+              },
+              "leaf_variegation": {
+                "photos": 18,
+                "precision": 1.0,
+                "recall": 0.9444,
+                "f1": 0.9714
+              },
+              "verticillium_wilt": {
+                "photos": 43,
+                "precision": 1.0,
+                "recall": 0.9535,
+                "f1": 0.9762
+              }
+            },
+            "photos": 449,
+            "wrong": 6
+          },
+          "coverage": 0.9239,
+          "error_rate_when_shown": 0.0134,
+          "wrong_labels": 16,
+          "false_acceptance_rate": 0.375,
+          "false_rejection_rate": 0.0574,
+          "rejected": 22,
+          "rejection_rate": 0.0453,
+          "rejected_stage": {
+            "REJECTED_OOD": 14,
+            "REJECTED_QUALITY": 7,
+            "REJECTED_LOW_GATE_MARGIN": 1
+          },
+          "correct_label_but_rejected": 19,
+          "wrong_label_and_rejected": 3,
+          "status": {
+            "ACCEPTED": 449,
+            "UNKNOWN": 22,
+            "AMBIGUOUS": 12,
+            "LOW_CONFIDENCE": 3
+          },
+          "low_confidence_rate": 0.0062,
+          "ambiguous_rate": 0.0247,
+          "review_required_rate": 0.0,
+          "sick_plants_shown_as_healthy": 2,
+          "calibration": {
+            "ece": 0.0136,
+            "brier_of_top_label": 0.023
+          },
+          "confidence_histogram": {
+            "0.00-0.30": 2,
+            "0.30-0.50": 3,
+            "0.50-0.70": 13,
+            "0.70-0.90": 29,
+            "0.90-0.99": 111,
+            "0.99-1.00": 328
+          },
+          "margin_histogram": {
+            "0.00-0.30": 11,
+            "0.30-0.50": 9,
+            "0.50-0.70": 11,
+            "0.70-0.90": 26,
+            "0.90-0.99": 143,
+            "0.99-1.00": 286
+          }
+        }
+      },
+      "v2_rejections": {
+        "val": {
+          "photos": 490,
+          "rejected": 35,
+          "quality": {
+            "fails": 10,
+            "share": 0.0204,
+            "only_this_check": 8,
+            "model_label_wrong": 1
+          },
+          "crop_check_undecided": {
+            "fails": 1,
+            "share": 0.002,
+            "only_this_check": 1,
+            "model_label_wrong": 0
+          },
+          "crop_check_other": {
+            "fails": 0,
+            "share": 0.0,
+            "only_this_check": 0,
+            "model_label_wrong": 0
+          },
+          "unfamiliar": {
+            "fails": 26,
+            "share": 0.0531,
+            "only_this_check": 24,
+            "model_label_wrong": 6
+          },
+          "rejected_by_source": {
+            "mendeley_cotton_ripon": "5/170",
+            "mendeley_sar_cld_2024": "30/320"
+          },
+          "rejected_by_truth": {
+            "alternaria_leaf_spot": "0/24",
+            "bacterial_blight": "10/65",
+            "curl_virus": "9/64",
+            "fusarium_wilt": "2/49",
+            "healthy": "2/64",
+            "herbicide_growth_damage": "1/42",
+            "leaf_hopper_jassids": "5/34",
+            "leaf_reddening": "6/87",
+            "leaf_variegation": "0/17",
+            "verticillium_wilt": "0/44"
+          }
+        },
+        "test": {
+          "photos": 486,
+          "rejected": 22,
+          "quality": {
+            "fails": 7,
+            "share": 0.0144,
+            "only_this_check": 7,
+            "model_label_wrong": 0
+          },
+          "crop_check_undecided": {
+            "fails": 1,
+            "share": 0.0021,
+            "only_this_check": 1,
+            "model_label_wrong": 0
+          },
+          "crop_check_other": {
+            "fails": 0,
+            "share": 0.0,
+            "only_this_check": 0,
+            "model_label_wrong": 0
+          },
+          "unfamiliar": {
+            "fails": 14,
+            "share": 0.0288,
+            "only_this_check": 14,
+            "model_label_wrong": 3
+          },
+          "rejected_by_source": {
+            "mendeley_cotton_ripon": "1/167",
+            "mendeley_sar_cld_2024": "21/319"
+          },
+          "rejected_by_truth": {
+            "alternaria_leaf_spot": "0/23",
+            "bacterial_blight": "6/65",
+            "curl_virus": "6/64",
+            "fusarium_wilt": "0/47",
+            "healthy": "1/64",
+            "herbicide_growth_damage": "5/42",
+            "leaf_hopper_jassids": "2/33",
+            "leaf_reddening": "2/87",
+            "leaf_variegation": "0/18",
+            "verticillium_wilt": "0/43"
+          }
+        }
+      },
+      "v2_unfamiliar_check_what_if_validation_only": {
+        "photos_reaching_the_check": 479,
+        "wrong_labels": 14,
+        "limits": {
+          "current": {
+            "limit": 1.6579,
+            "rejected": 24,
+            "of_those_wrong": 5
+          },
+          "percentile_97.5": {
+            "limit": 1.8109,
+            "rejected": 12,
+            "of_those_wrong": 3
+          },
+          "percentile_99": {
+            "limit": 2.058,
+            "rejected": 5,
+            "of_those_wrong": 3
+          },
+          "no_check": {
+            "limit": null,
+            "rejected": 0,
+            "of_those_wrong": 0
+          }
+        }
+      }
+    },
+    "groundnut": {
+      "fair_test_for_both": {
+        "v1": {
+          "photos": 96,
+          "model": {
+            "accuracy": 0.9583,
+            "macro_precision": 0.9726,
+            "macro_recall": 0.9694,
+            "macro_f1": 0.9702,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 13,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "early_leaf_spot": {
+                "photos": 14,
+                "precision": 0.9167,
+                "recall": 0.7857,
+                "f1": 0.8462
+              },
+              "healthy": {
+                "photos": 33,
+                "precision": 0.9412,
+                "recall": 0.9697,
+                "f1": 0.9552
+              },
+              "late_leaf_spot": {
+                "photos": 12,
+                "precision": 0.9231,
+                "recall": 1.0,
+                "f1": 0.96
+              },
+              "leaf_spot_combined": {
+                "photos": 7,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "nutrition_deficiency": {
+                "photos": 6,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "rosette_virus": {
+                "photos": 3,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "rust": {
+                "photos": 8,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          },
+          "confusion_rows_true_columns_model": {
+            "alternaria_leaf_spot": {
+              "alternaria_leaf_spot": 13
+            },
+            "early_leaf_spot": {
+              "early_leaf_spot": 11,
+              "healthy": 2,
+              "late_leaf_spot": 1
+            },
+            "healthy": {
+              "healthy": 32,
+              "early_leaf_spot": 1
+            },
+            "late_leaf_spot": {
+              "late_leaf_spot": 12
+            },
+            "leaf_spot_combined": {
+              "leaf_spot_combined": 7
+            },
+            "nutrition_deficiency": {
+              "nutrition_deficiency": 6
+            },
+            "rosette_virus": {
+              "rosette_virus": 3
+            },
+            "rust": {
+              "rust": 8
+            }
+          },
+          "shown": {
+            "accuracy": 0.875,
+            "macro_precision": 0.8625,
+            "macro_recall": 0.7975,
+            "macro_f1": 0.8265,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 13,
+                "precision": 1.0,
+                "recall": 0.9231,
+                "f1": 0.96
+              },
+              "early_leaf_spot": {
+                "photos": 14,
+                "precision": 0.9,
+                "recall": 0.6429,
+                "f1": 0.75
+              },
+              "healthy": {
+                "photos": 33,
+                "precision": 1.0,
+                "recall": 0.9394,
+                "f1": 0.9688
+              },
+              "late_leaf_spot": {
+                "photos": 12,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "leaf_spot_combined": {
+                "photos": 7,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "nutrition_deficiency": {
+                "photos": 6,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "rosette_virus": {
+                "photos": 3,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "rust": {
+                "photos": 8,
+                "precision": 1.0,
+                "recall": 0.875,
+                "f1": 0.9333
+              }
+            },
+            "photos": 85,
+            "wrong": 1
+          },
+          "coverage": 0.8854,
+          "error_rate_when_shown": 0.0118,
+          "wrong_labels": 4,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_rate": 0.087,
+          "rejected": 0,
+          "rejection_rate": 0.0,
+          "rejected_stage": {},
+          "correct_label_but_rejected": 0,
+          "wrong_label_and_rejected": 0,
+          "status": {
+            "ACCEPTED": 85,
+            "REVIEW_REQUIRED": 6,
+            "AMBIGUOUS": 5
+          },
+          "low_confidence_rate": 0.0,
+          "ambiguous_rate": 0.0521,
+          "review_required_rate": 0.0625,
+          "sick_plants_shown_as_healthy": 0,
+          "calibration": {
+            "ece": 0.0433,
+            "brier_of_top_label": 0.0319
+          },
+          "confidence_histogram": {
+            "0.00-0.30": 0,
+            "0.30-0.50": 1,
+            "0.50-0.70": 4,
+            "0.70-0.90": 11,
+            "0.90-0.99": 26,
+            "0.99-1.00": 54
+          },
+          "margin_histogram": {
+            "0.00-0.30": 5,
+            "0.30-0.50": 2,
+            "0.50-0.70": 4,
+            "0.70-0.90": 8,
+            "0.90-0.99": 31,
+            "0.99-1.00": 46
+          }
+        },
+        "v2": {
+          "photos": 96,
+          "model": {
+            "accuracy": 0.9583,
+            "macro_precision": 0.9652,
+            "macro_recall": 0.9679,
+            "macro_f1": 0.9655,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 13,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "early_leaf_spot": {
+                "photos": 14,
+                "precision": 0.9231,
+                "recall": 0.8571,
+                "f1": 0.8889
+              },
+              "healthy": {
+                "photos": 33,
+                "precision": 0.9412,
+                "recall": 0.9697,
+                "f1": 0.9552
+              },
+              "late_leaf_spot": {
+                "photos": 12,
+                "precision": 1.0,
+                "recall": 0.9167,
+                "f1": 0.9565
+              },
+              "leaf_spot_combined": {
+                "photos": 7,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "nutrition_deficiency": {
+                "photos": 6,
+                "precision": 0.8571,
+                "recall": 1.0,
+                "f1": 0.9231
+              },
+              "rosette_virus": {
+                "photos": 3,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "rust": {
+                "photos": 8,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          },
+          "confusion_rows_true_columns_model": {
+            "alternaria_leaf_spot": {
+              "alternaria_leaf_spot": 13
+            },
+            "early_leaf_spot": {
+              "early_leaf_spot": 12,
+              "healthy": 2
+            },
+            "healthy": {
+              "healthy": 32,
+              "early_leaf_spot": 1
+            },
+            "late_leaf_spot": {
+              "late_leaf_spot": 11,
+              "nutrition_deficiency": 1
+            },
+            "leaf_spot_combined": {
+              "leaf_spot_combined": 7
+            },
+            "nutrition_deficiency": {
+              "nutrition_deficiency": 6
+            },
+            "rosette_virus": {
+              "rosette_virus": 3
+            },
+            "rust": {
+              "rust": 8
+            }
+          },
+          "shown": {
+            "accuracy": 0.8021,
+            "macro_precision": 0.8625,
+            "macro_recall": 0.7387,
+            "macro_f1": 0.7938,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 13,
+                "precision": 1.0,
+                "recall": 0.7692,
+                "f1": 0.8696
+              },
+              "early_leaf_spot": {
+                "photos": 14,
+                "precision": 0.9,
+                "recall": 0.6429,
+                "f1": 0.75
+              },
+              "healthy": {
+                "photos": 33,
+                "precision": 1.0,
+                "recall": 0.8485,
+                "f1": 0.918
+              },
+              "late_leaf_spot": {
+                "photos": 12,
+                "precision": 1.0,
+                "recall": 0.9167,
+                "f1": 0.9565
+              },
+              "leaf_spot_combined": {
+                "photos": 7,
+                "precision": 1.0,
+                "recall": 0.8571,
+                "f1": 0.9231
+              },
+              "nutrition_deficiency": {
+                "photos": 6,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "rosette_virus": {
+                "photos": 3,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "rust": {
+                "photos": 8,
+                "precision": 1.0,
+                "recall": 0.875,
+                "f1": 0.9333
+              }
+            },
+            "photos": 78,
+            "wrong": 1
+          },
+          "coverage": 0.8125,
+          "error_rate_when_shown": 0.0128,
+          "wrong_labels": 4,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_rate": 0.163,
+          "rejected": 9,
+          "rejection_rate": 0.0938,
+          "rejected_stage": {
+            "REJECTED_OOD": 6,
+            "REJECTED_QUALITY": 3
+          },
+          "correct_label_but_rejected": 7,
+          "wrong_label_and_rejected": 2,
+          "status": {
+            "ACCEPTED": 78,
+            "UNKNOWN": 9,
+            "AMBIGUOUS": 7,
+            "REVIEW_REQUIRED": 2
+          },
+          "low_confidence_rate": 0.0,
+          "ambiguous_rate": 0.0729,
+          "review_required_rate": 0.0208,
+          "sick_plants_shown_as_healthy": 0,
+          "calibration": {
+            "ece": 0.0617,
+            "brier_of_top_label": 0.042
+          },
+          "confidence_histogram": {
+            "0.00-0.30": 0,
+            "0.30-0.50": 2,
+            "0.50-0.70": 7,
+            "0.70-0.90": 24,
+            "0.90-0.99": 33,
+            "0.99-1.00": 30
+          },
+          "margin_histogram": {
+            "0.00-0.30": 6,
+            "0.30-0.50": 6,
+            "0.50-0.70": 11,
+            "0.70-0.90": 21,
+            "0.90-0.99": 30,
+            "0.99-1.00": 22
+          }
+        },
+        "v2_minus_v1": {
+          "photos": 96,
+          "only_v1_right": 3,
+          "only_v2_right": 3,
+          "both_wrong": 1,
+          "exact_mcnemar_p": 1.0,
+          "accuracy_difference": 0.0,
+          "accuracy_difference_95ci": [
+            -0.0532,
+            0.0526
+          ],
+          "macro_f1_difference": -0.0047,
+          "macro_f1_difference_95ci": [
+            -0.0583,
+            0.0408
+          ]
+        }
+      },
+      "not_trained_by_either": {
+        "v1": {
+          "photos": 436,
+          "model": {
+            "accuracy": 0.9243,
+            "macro_precision": 0.9547,
+            "macro_recall": 0.9358,
+            "macro_f1": 0.9429,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 43,
+                "precision": 0.9767,
+                "recall": 0.9767,
+                "f1": 0.9767
+              },
+              "early_leaf_spot": {
+                "photos": 75,
+                "precision": 0.931,
+                "recall": 0.72,
+                "f1": 0.812
+              },
+              "healthy": {
+                "photos": 144,
+                "precision": 0.8642,
+                "recall": 0.9722,
+                "f1": 0.915
+              },
+              "late_leaf_spot": {
+                "photos": 62,
+                "precision": 0.9531,
+                "recall": 0.9839,
+                "f1": 0.9683
+              },
+              "leaf_spot_combined": {
+                "photos": 42,
+                "precision": 0.975,
+                "recall": 0.9286,
+                "f1": 0.9512
+              },
+              "nutrition_deficiency": {
+                "photos": 32,
+                "precision": 1.0,
+                "recall": 0.9375,
+                "f1": 0.9677
+              },
+              "rosette_virus": {
+                "photos": 7,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "rust": {
+                "photos": 31,
+                "precision": 0.9375,
+                "recall": 0.9677,
+                "f1": 0.9524
+              }
+            }
+          },
+          "confusion_rows_true_columns_model": {
+            "alternaria_leaf_spot": {
+              "alternaria_leaf_spot": 42,
+              "leaf_spot_combined": 1
+            },
+            "early_leaf_spot": {
+              "early_leaf_spot": 54,
+              "healthy": 20,
+              "late_leaf_spot": 1
+            },
+            "healthy": {
+              "healthy": 140,
+              "early_leaf_spot": 4
+            },
+            "late_leaf_spot": {
+              "late_leaf_spot": 61,
+              "rust": 1
+            },
+            "leaf_spot_combined": {
+              "leaf_spot_combined": 39,
+              "healthy": 2,
+              "alternaria_leaf_spot": 1
+            },
+            "nutrition_deficiency": {
+              "nutrition_deficiency": 30,
+              "late_leaf_spot": 1,
+              "rust": 1
+            },
+            "rosette_virus": {
+              "rosette_virus": 7
+            },
+            "rust": {
+              "rust": 30,
+              "late_leaf_spot": 1
+            }
+          },
+          "shown": {
+            "accuracy": 0.8486,
+            "macro_precision": 0.8493,
+            "macro_recall": 0.7604,
+            "macro_f1": 0.7974,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 43,
+                "precision": 1.0,
+                "recall": 0.907,
+                "f1": 0.9512
+              },
+              "early_leaf_spot": {
+                "photos": 75,
+                "precision": 0.9318,
+                "recall": 0.5467,
+                "f1": 0.6891
+              },
+              "healthy": {
+                "photos": 144,
+                "precision": 0.9116,
+                "recall": 0.9306,
+                "f1": 0.921
+              },
+              "late_leaf_spot": {
+                "photos": 62,
+                "precision": 0.9839,
+                "recall": 0.9839,
+                "f1": 0.9839
+              },
+              "leaf_spot_combined": {
+                "photos": 42,
+                "precision": 1.0,
+                "recall": 0.9048,
+                "f1": 0.95
+              },
+              "nutrition_deficiency": {
+                "photos": 32,
+                "precision": 1.0,
+                "recall": 0.875,
+                "f1": 0.9333
+              },
+              "rosette_virus": {
+                "photos": 7,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "rust": {
+                "photos": 31,
+                "precision": 0.9667,
+                "recall": 0.9355,
+                "f1": 0.9508
+              }
+            },
+            "photos": 388,
+            "wrong": 18
+          },
+          "coverage": 0.8899,
+          "error_rate_when_shown": 0.0464,
+          "wrong_labels": 33,
+          "false_acceptance_rate": 0.5455,
+          "false_rejection_rate": 0.0819,
+          "rejected": 0,
+          "rejection_rate": 0.0,
+          "rejected_stage": {},
+          "correct_label_but_rejected": 0,
+          "wrong_label_and_rejected": 0,
+          "status": {
+            "AMBIGUOUS": 35,
+            "ACCEPTED": 388,
+            "REVIEW_REQUIRED": 13
+          },
+          "low_confidence_rate": 0.0,
+          "ambiguous_rate": 0.0803,
+          "review_required_rate": 0.0298,
+          "sick_plants_shown_as_healthy": 13,
+          "calibration": {
+            "ece": 0.0236,
+            "brier_of_top_label": 0.057
+          },
+          "confidence_histogram": {
+            "0.00-0.30": 0,
+            "0.30-0.50": 3,
+            "0.50-0.70": 32,
+            "0.70-0.90": 43,
+            "0.90-0.99": 127,
+            "0.99-1.00": 231
+          },
+          "margin_histogram": {
+            "0.00-0.30": 28,
+            "0.30-0.50": 13,
+            "0.50-0.70": 16,
+            "0.70-0.90": 43,
+            "0.90-0.99": 131,
+            "0.99-1.00": 205
+          }
+        },
+        "v2": {
+          "photos": 436,
+          "model": {
+            "accuracy": 0.9243,
+            "macro_precision": 0.9442,
+            "macro_recall": 0.9407,
+            "macro_f1": 0.9416,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 43,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "early_leaf_spot": {
+                "photos": 75,
+                "precision": 0.8267,
+                "recall": 0.8267,
+                "f1": 0.8267
+              },
+              "healthy": {
+                "photos": 144,
+                "precision": 0.906,
+                "recall": 0.9375,
+                "f1": 0.9215
+              },
+              "late_leaf_spot": {
+                "photos": 62,
+                "precision": 1.0,
+                "recall": 0.9032,
+                "f1": 0.9492
+              },
+              "leaf_spot_combined": {
+                "photos": 42,
+                "precision": 1.0,
+                "recall": 0.9524,
+                "f1": 0.9756
+              },
+              "nutrition_deficiency": {
+                "photos": 32,
+                "precision": 0.9355,
+                "recall": 0.9062,
+                "f1": 0.9206
+              },
+              "rosette_virus": {
+                "photos": 7,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "rust": {
+                "photos": 31,
+                "precision": 0.8857,
+                "recall": 1.0,
+                "f1": 0.9394
+              }
+            }
+          },
+          "confusion_rows_true_columns_model": {
+            "alternaria_leaf_spot": {
+              "alternaria_leaf_spot": 43
+            },
+            "early_leaf_spot": {
+              "early_leaf_spot": 62,
+              "healthy": 12,
+              "nutrition_deficiency": 1
+            },
+            "healthy": {
+              "healthy": 135,
+              "early_leaf_spot": 9
+            },
+            "late_leaf_spot": {
+              "late_leaf_spot": 56,
+              "early_leaf_spot": 3,
+              "rust": 2,
+              "nutrition_deficiency": 1
+            },
+            "leaf_spot_combined": {
+              "leaf_spot_combined": 40,
+              "healthy": 2
+            },
+            "nutrition_deficiency": {
+              "nutrition_deficiency": 29,
+              "early_leaf_spot": 1,
+              "rust": 2
+            },
+            "rosette_virus": {
+              "rosette_virus": 7
+            },
+            "rust": {
+              "rust": 31
+            }
+          },
+          "shown": {
+            "accuracy": 0.7936,
+            "macro_precision": 0.847,
+            "macro_recall": 0.7162,
+            "macro_f1": 0.7744,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 43,
+                "precision": 1.0,
+                "recall": 0.8837,
+                "f1": 0.9383
+              },
+              "early_leaf_spot": {
+                "photos": 75,
+                "precision": 0.898,
+                "recall": 0.5867,
+                "f1": 0.7097
+              },
+              "healthy": {
+                "photos": 144,
+                "precision": 0.9524,
+                "recall": 0.8333,
+                "f1": 0.8889
+              },
+              "late_leaf_spot": {
+                "photos": 62,
+                "precision": 1.0,
+                "recall": 0.871,
+                "f1": 0.931
+              },
+              "leaf_spot_combined": {
+                "photos": 42,
+                "precision": 1.0,
+                "recall": 0.9048,
+                "f1": 0.95
+              },
+              "nutrition_deficiency": {
+                "photos": 32,
+                "precision": 1.0,
+                "recall": 0.8438,
+                "f1": 0.9153
+              },
+              "rosette_virus": {
+                "photos": 7,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "rust": {
+                "photos": 31,
+                "precision": 0.9259,
+                "recall": 0.8065,
+                "f1": 0.8621
+              }
+            },
+            "photos": 359,
+            "wrong": 13
+          },
+          "coverage": 0.8234,
+          "error_rate_when_shown": 0.0362,
+          "wrong_labels": 33,
+          "false_acceptance_rate": 0.3939,
+          "false_rejection_rate": 0.1414,
+          "rejected": 35,
+          "rejection_rate": 0.0803,
+          "rejected_stage": {
+            "REJECTED_OOD": 20,
+            "REJECTED_QUALITY": 11,
+            "REJECTED_LOW_GATE_MARGIN": 3,
+            "REJECTED_UNSUPPORTED_CROP": 1
+          },
+          "correct_label_but_rejected": 25,
+          "wrong_label_and_rejected": 10,
+          "status": {
+            "ACCEPTED": 359,
+            "UNKNOWN": 35,
+            "AMBIGUOUS": 37,
+            "REVIEW_REQUIRED": 5
+          },
+          "low_confidence_rate": 0.0,
+          "ambiguous_rate": 0.0849,
+          "review_required_rate": 0.0115,
+          "sick_plants_shown_as_healthy": 6,
+          "calibration": {
+            "ece": 0.0294,
+            "brier_of_top_label": 0.064
+          },
+          "confidence_histogram": {
+            "0.00-0.30": 0,
+            "0.30-0.50": 8,
+            "0.50-0.70": 38,
+            "0.70-0.90": 95,
+            "0.90-0.99": 153,
+            "0.99-1.00": 142
+          },
+          "margin_histogram": {
+            "0.00-0.30": 32,
+            "0.30-0.50": 33,
+            "0.50-0.70": 37,
+            "0.70-0.90": 79,
+            "0.90-0.99": 151,
+            "0.99-1.00": 104
+          }
+        },
+        "v2_minus_v1": {
+          "photos": 436,
+          "only_v1_right": 19,
+          "only_v2_right": 19,
+          "both_wrong": 14,
+          "exact_mcnemar_p": 1.0,
+          "accuracy_difference": 0.0,
+          "accuracy_difference_95ci": [
+            -0.0272,
+            0.0271
+          ],
+          "macro_f1_difference": -0.0013,
+          "macro_f1_difference_95ci": [
+            -0.0236,
+            0.0213
+          ]
+        }
+      },
+      "own_test_split_not_comparable": {
+        "v1": {
+          "photos": 712,
+          "model": {
+            "accuracy": 0.9171,
+            "macro_precision": 0.9502,
+            "macro_recall": 0.9188,
+            "macro_f1": 0.9322,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 66,
+                "precision": 1.0,
+                "recall": 0.9848,
+                "f1": 0.9924
+              },
+              "early_leaf_spot": {
+                "photos": 132,
+                "precision": 0.8972,
+                "recall": 0.7273,
+                "f1": 0.8033
+              },
+              "healthy": {
+                "photos": 229,
+                "precision": 0.8511,
+                "recall": 0.9738,
+                "f1": 0.9084
+              },
+              "late_leaf_spot": {
+                "photos": 104,
+                "precision": 0.9717,
+                "recall": 0.9904,
+                "f1": 0.981
+              },
+              "leaf_spot_combined": {
+                "photos": 65,
+                "precision": 1.0,
+                "recall": 0.9385,
+                "f1": 0.9683
+              },
+              "nutrition_deficiency": {
+                "photos": 50,
+                "precision": 0.9038,
+                "recall": 0.94,
+                "f1": 0.9216
+              },
+              "rosette_virus": {
+                "photos": 15,
+                "precision": 1.0,
+                "recall": 0.9333,
+                "f1": 0.9655
+              },
+              "rust": {
+                "photos": 51,
+                "precision": 0.9778,
+                "recall": 0.8627,
+                "f1": 0.9167
+              }
+            }
+          },
+          "confusion_rows_true_columns_model": {
+            "alternaria_leaf_spot": {
+              "healthy": 1,
+              "alternaria_leaf_spot": 65
+            },
+            "early_leaf_spot": {
+              "early_leaf_spot": 96,
+              "healthy": 33,
+              "nutrition_deficiency": 2,
+              "late_leaf_spot": 1
+            },
+            "healthy": {
+              "healthy": 223,
+              "early_leaf_spot": 6
+            },
+            "late_leaf_spot": {
+              "early_leaf_spot": 1,
+              "late_leaf_spot": 103
+            },
+            "leaf_spot_combined": {
+              "leaf_spot_combined": 61,
+              "healthy": 4
+            },
+            "nutrition_deficiency": {
+              "nutrition_deficiency": 47,
+              "early_leaf_spot": 2,
+              "rust": 1
+            },
+            "rosette_virus": {
+              "rosette_virus": 14,
+              "healthy": 1
+            },
+            "rust": {
+              "rust": 44,
+              "late_leaf_spot": 2,
+              "early_leaf_spot": 2,
+              "nutrition_deficiency": 3
+            }
+          },
+          "shown": {
+            "accuracy": 0.8441,
+            "macro_precision": 0.8379,
+            "macro_recall": 0.7605,
+            "macro_f1": 0.7938,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 66,
+                "precision": 1.0,
+                "recall": 0.9545,
+                "f1": 0.9767
+              },
+              "early_leaf_spot": {
+                "photos": 132,
+                "precision": 0.9195,
+                "recall": 0.6061,
+                "f1": 0.7306
+              },
+              "healthy": {
+                "photos": 229,
+                "precision": 0.887,
+                "recall": 0.9258,
+                "f1": 0.906
+              },
+              "late_leaf_spot": {
+                "photos": 104,
+                "precision": 1.0,
+                "recall": 0.9615,
+                "f1": 0.9804
+              },
+              "leaf_spot_combined": {
+                "photos": 65,
+                "precision": 1.0,
+                "recall": 0.8923,
+                "f1": 0.9431
+              },
+              "nutrition_deficiency": {
+                "photos": 50,
+                "precision": 0.92,
+                "recall": 0.92,
+                "f1": 0.92
+              },
+              "rosette_virus": {
+                "photos": 15,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "rust": {
+                "photos": 51,
+                "precision": 0.9767,
+                "recall": 0.8235,
+                "f1": 0.8936
+              }
+            },
+            "photos": 640,
+            "wrong": 39
+          },
+          "coverage": 0.8989,
+          "error_rate_when_shown": 0.0609,
+          "wrong_labels": 59,
+          "false_acceptance_rate": 0.661,
+          "false_rejection_rate": 0.0796,
+          "rejected": 0,
+          "rejection_rate": 0.0,
+          "rejected_stage": {},
+          "correct_label_but_rejected": 0,
+          "wrong_label_and_rejected": 0,
+          "status": {
+            "ACCEPTED": 640,
+            "AMBIGUOUS": 48,
+            "REVIEW_REQUIRED": 24
+          },
+          "low_confidence_rate": 0.0,
+          "ambiguous_rate": 0.0674,
+          "review_required_rate": 0.0337,
+          "sick_plants_shown_as_healthy": 27,
+          "calibration": {
+            "ece": 0.0318,
+            "brier_of_top_label": 0.0614
+          },
+          "confidence_histogram": {
+            "0.00-0.30": 0,
+            "0.30-0.50": 8,
+            "0.50-0.70": 40,
+            "0.70-0.90": 87,
+            "0.90-0.99": 175,
+            "0.99-1.00": 402
+          },
+          "margin_histogram": {
+            "0.00-0.30": 42,
+            "0.30-0.50": 21,
+            "0.50-0.70": 34,
+            "0.70-0.90": 72,
+            "0.90-0.99": 190,
+            "0.99-1.00": 353
+          }
+        },
+        "v2": {
+          "photos": 715,
+          "model": {
+            "accuracy": 0.9259,
+            "macro_precision": 0.9445,
+            "macro_recall": 0.94,
+            "macro_f1": 0.9421,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 67,
+                "precision": 0.9697,
+                "recall": 0.9552,
+                "f1": 0.9624
+              },
+              "early_leaf_spot": {
+                "photos": 132,
+                "precision": 0.8594,
+                "recall": 0.8333,
+                "f1": 0.8462
+              },
+              "healthy": {
+                "photos": 230,
+                "precision": 0.9079,
+                "recall": 0.9435,
+                "f1": 0.9254
+              },
+              "late_leaf_spot": {
+                "photos": 104,
+                "precision": 0.9798,
+                "recall": 0.9327,
+                "f1": 0.9557
+              },
+              "leaf_spot_combined": {
+                "photos": 65,
+                "precision": 0.9538,
+                "recall": 0.9538,
+                "f1": 0.9538
+              },
+              "nutrition_deficiency": {
+                "photos": 50,
+                "precision": 0.9592,
+                "recall": 0.94,
+                "f1": 0.9495
+              },
+              "rosette_virus": {
+                "photos": 15,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "rust": {
+                "photos": 52,
+                "precision": 0.9259,
+                "recall": 0.9615,
+                "f1": 0.9434
+              }
+            }
+          },
+          "confusion_rows_true_columns_model": {
+            "alternaria_leaf_spot": {
+              "alternaria_leaf_spot": 64,
+              "leaf_spot_combined": 3
+            },
+            "early_leaf_spot": {
+              "early_leaf_spot": 110,
+              "healthy": 21,
+              "rust": 1
+            },
+            "healthy": {
+              "healthy": 217,
+              "late_leaf_spot": 1,
+              "early_leaf_spot": 11,
+              "nutrition_deficiency": 1
+            },
+            "late_leaf_spot": {
+              "early_leaf_spot": 4,
+              "late_leaf_spot": 97,
+              "rust": 2,
+              "nutrition_deficiency": 1
+            },
+            "leaf_spot_combined": {
+              "leaf_spot_combined": 62,
+              "alternaria_leaf_spot": 2,
+              "healthy": 1
+            },
+            "nutrition_deficiency": {
+              "nutrition_deficiency": 47,
+              "late_leaf_spot": 1,
+              "early_leaf_spot": 1,
+              "rust": 1
+            },
+            "rosette_virus": {
+              "rosette_virus": 15
+            },
+            "rust": {
+              "rust": 50,
+              "early_leaf_spot": 2
+            }
+          },
+          "shown": {
+            "accuracy": 0.7762,
+            "macro_precision": 0.8473,
+            "macro_recall": 0.7043,
+            "macro_f1": 0.7673,
+            "per_class": {
+              "alternaria_leaf_spot": {
+                "photos": 67,
+                "precision": 1.0,
+                "recall": 0.8209,
+                "f1": 0.9016
+              },
+              "early_leaf_spot": {
+                "photos": 132,
+                "precision": 0.931,
+                "recall": 0.6136,
+                "f1": 0.7397
+              },
+              "healthy": {
+                "photos": 230,
+                "precision": 0.9594,
+                "recall": 0.8217,
+                "f1": 0.8852
+              },
+              "late_leaf_spot": {
+                "photos": 104,
+                "precision": 0.9888,
+                "recall": 0.8462,
+                "f1": 0.9119
+              },
+              "leaf_spot_combined": {
+                "photos": 65,
+                "precision": 0.9677,
+                "recall": 0.9231,
+                "f1": 0.9449
+              },
+              "nutrition_deficiency": {
+                "photos": 50,
+                "precision": 1.0,
+                "recall": 0.82,
+                "f1": 0.9011
+              },
+              "rosette_virus": {
+                "photos": 15,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "rust": {
+                "photos": 52,
+                "precision": 0.9318,
+                "recall": 0.7885,
+                "f1": 0.8542
+              }
+            },
+            "photos": 575,
+            "wrong": 20
+          },
+          "coverage": 0.8042,
+          "error_rate_when_shown": 0.0348,
+          "wrong_labels": 53,
+          "false_acceptance_rate": 0.3774,
+          "false_rejection_rate": 0.1616,
+          "rejected": 63,
+          "rejection_rate": 0.0881,
+          "rejected_stage": {
+            "REJECTED_OOD": 33,
+            "REJECTED_QUALITY": 18,
+            "REJECTED_LOW_GATE_MARGIN": 7,
+            "REJECTED_UNSUPPORTED_CROP": 4,
+            "REJECTED_NON_PLANT": 1
+          },
+          "correct_label_but_rejected": 51,
+          "wrong_label_and_rejected": 12,
+          "status": {
+            "ACCEPTED": 575,
+            "AMBIGUOUS": 63,
+            "UNKNOWN": 63,
+            "REVIEW_REQUIRED": 14
+          },
+          "low_confidence_rate": 0.0,
+          "ambiguous_rate": 0.0881,
+          "review_required_rate": 0.0196,
+          "sick_plants_shown_as_healthy": 8,
+          "calibration": {
+            "ece": 0.0253,
+            "brier_of_top_label": 0.0571
+          },
+          "confidence_histogram": {
+            "0.00-0.30": 0,
+            "0.30-0.50": 11,
+            "0.50-0.70": 69,
+            "0.70-0.90": 140,
+            "0.90-0.99": 260,
+            "0.99-1.00": 235
+          },
+          "margin_histogram": {
+            "0.00-0.30": 47,
+            "0.30-0.50": 54,
+            "0.50-0.70": 54,
+            "0.70-0.90": 131,
+            "0.90-0.99": 253,
+            "0.99-1.00": 176
+          }
+        }
+      },
+      "v2_rejections": {
+        "val": {
+          "photos": 712,
+          "rejected": 56,
+          "quality": {
+            "fails": 15,
+            "share": 0.0211,
+            "only_this_check": 13,
+            "model_label_wrong": 7
+          },
+          "crop_check_undecided": {
+            "fails": 9,
+            "share": 0.0126,
+            "only_this_check": 7,
+            "model_label_wrong": 1
+          },
+          "crop_check_other": {
+            "fails": 1,
+            "share": 0.0014,
+            "only_this_check": 1,
+            "model_label_wrong": 1
+          },
+          "unfamiliar": {
+            "fails": 35,
+            "share": 0.0492,
+            "only_this_check": 31,
+            "model_label_wrong": 11
+          },
+          "rejected_by_source": {
+            "groundnut_mendeley_10361": "51/458",
+            "groundnut_mendeley_1720": "5/254"
+          },
+          "rejected_by_truth": {
+            "alternaria_leaf_spot": "0/67",
+            "early_leaf_spot": "21/133",
+            "healthy": "9/229",
+            "late_leaf_spot": "7/103",
+            "leaf_spot_combined": "1/65",
+            "nutrition_deficiency": "6/49",
+            "rosette_virus": "1/14",
+            "rust": "11/52"
+          }
+        },
+        "test": {
+          "photos": 715,
+          "rejected": 63,
+          "quality": {
+            "fails": 18,
+            "share": 0.0252,
+            "only_this_check": 15,
+            "model_label_wrong": 3
+          },
+          "crop_check_undecided": {
+            "fails": 7,
+            "share": 0.0098,
+            "only_this_check": 5,
+            "model_label_wrong": 0
+          },
+          "crop_check_other": {
+            "fails": 5,
+            "share": 0.007,
+            "only_this_check": 4,
+            "model_label_wrong": 1
+          },
+          "unfamiliar": {
+            "fails": 39,
+            "share": 0.0545,
+            "only_this_check": 33,
+            "model_label_wrong": 9
+          },
+          "rejected_by_source": {
+            "groundnut_mendeley_10361": "53/460",
+            "groundnut_mendeley_1720": "10/255"
+          },
+          "rejected_by_truth": {
+            "alternaria_leaf_spot": "7/67",
+            "early_leaf_spot": "22/132",
+            "healthy": "13/230",
+            "late_leaf_spot": "7/104",
+            "leaf_spot_combined": "0/65",
+            "nutrition_deficiency": "6/50",
+            "rosette_virus": "1/15",
+            "rust": "7/52"
+          }
+        }
+      },
+      "v2_unfamiliar_check_what_if_validation_only": {
+        "photos_reaching_the_check": 687,
+        "wrong_labels": 64,
+        "limits": {
+          "current": {
+            "limit": 1.2783,
+            "rejected": 31,
+            "of_those_wrong": 9
+          },
+          "percentile_97.5": {
+            "limit": 1.5368,
+            "rejected": 18,
+            "of_those_wrong": 6
+          },
+          "percentile_99": {
+            "limit": 1.7609,
+            "rejected": 7,
+            "of_those_wrong": 2
+          },
+          "no_check": {
+            "limit": null,
+            "rejected": 0,
+            "of_those_wrong": 0
+          }
+        }
+      }
+    }
+  },
+  "photos_without_a_right_answer": {
+    "other_crop": {
+      "v1": {
+        "all": {
+          "photos": 1801,
+          "named_without_warning": 461,
+          "share": 0.256,
+          "share_upper_95": 0.2734,
+          "stages": {
+            "ACCEPTED": 1800,
+            "UNSUPPORTED_FORMAT": 1
+          },
+          "statuses": {
+            "AMBIGUOUS": 474,
+            "ACCEPTED": 461,
+            "LOW_CONFIDENCE": 833,
+            "REVIEW_REQUIRED": 32,
+            "REFUSED": 1
+          },
+          "names_given": {
+            "curl_virus": 98,
+            "leaf_reddening": 91,
+            "early_leaf_spot": 88,
+            "healthy": 66,
+            "rust": 43,
+            "late_leaf_spot": 26,
+            "leaf_variegation": 17,
+            "bacterial_blight": 10,
+            "alternaria_leaf_spot": 7,
+            "nutrition_deficiency": 6,
+            "herbicide_growth_damage": 4,
+            "leaf_hopper_jassids": 3,
+            "fusarium_wilt": 2
+          },
+          "checks_failed": {}
+        },
+        "same_300_as_before": {
+          "photos": 300,
+          "named_without_warning": 80,
+          "share": 0.2667,
+          "share_upper_95": 0.3119,
+          "stages": {
+            "ACCEPTED": 300
+          },
+          "statuses": {
+            "AMBIGUOUS": 81,
+            "ACCEPTED": 80,
+            "LOW_CONFIDENCE": 134,
+            "REVIEW_REQUIRED": 5
+          },
+          "names_given": {
+            "curl_virus": 17,
+            "early_leaf_spot": 17,
+            "healthy": 15,
+            "leaf_reddening": 11,
+            "late_leaf_spot": 8,
+            "rust": 7,
+            "leaf_variegation": 2,
+            "bacterial_blight": 1,
+            "nutrition_deficiency": 1,
+            "fusarium_wilt": 1
+          },
+          "checks_failed": {}
+        },
+        "chilli_mendeley_resized_raw": {
+          "photos": 290,
+          "named_without_warning": 189,
+          "share": 0.6517,
+          "share_upper_95": 0.6981,
+          "stages": {
+            "ACCEPTED": 290
+          },
+          "statuses": {
+            "AMBIGUOUS": 83,
+            "ACCEPTED": 189,
+            "LOW_CONFIDENCE": 18
+          },
+          "names_given": {
+            "leaf_reddening": 60,
+            "early_leaf_spot": 39,
+            "curl_virus": 32,
+            "late_leaf_spot": 24,
+            "healthy": 22,
+            "leaf_variegation": 7,
+            "nutrition_deficiency": 3,
+            "rust": 2
+          },
+          "checks_failed": {}
+        },
+        "plantdoc": {
+          "photos": 353,
+          "named_without_warning": 162,
+          "share": 0.4589,
+          "share_upper_95": 0.5041,
+          "stages": {
+            "ACCEPTED": 352,
+            "UNSUPPORTED_FORMAT": 1
+          },
+          "statuses": {
+            "REVIEW_REQUIRED": 10,
+            "ACCEPTED": 162,
+            "AMBIGUOUS": 137,
+            "LOW_CONFIDENCE": 43,
+            "REFUSED": 1
+          },
+          "names_given": {
+            "early_leaf_spot": 36,
+            "healthy": 30,
+            "curl_virus": 29,
+            "leaf_reddening": 22,
+            "rust": 19,
+            "bacterial_blight": 8,
+            "leaf_variegation": 7,
+            "herbicide_growth_damage": 4,
+            "alternaria_leaf_spot": 4,
+            "late_leaf_spot": 1,
+            "nutrition_deficiency": 1,
+            "leaf_hopper_jassids": 1
+          },
+          "checks_failed": {}
+        },
+        "tomato_mendeley_khan": {
+          "photos": 16,
+          "named_without_warning": 4,
+          "share": 0.25,
+          "share_upper_95": 0.4844,
+          "stages": {
+            "ACCEPTED": 16
+          },
+          "statuses": {
+            "AMBIGUOUS": 10,
+            "ACCEPTED": 4,
+            "LOW_CONFIDENCE": 2
+          },
+          "names_given": {
+            "leaf_hopper_jassids": 2,
+            "rust": 1,
+            "healthy": 1
+          },
+          "checks_failed": {}
+        },
+        "tomato_mendeley_real_world": {
+          "photos": 154,
+          "named_without_warning": 86,
+          "share": 0.5584,
+          "share_upper_95": 0.6262,
+          "stages": {
+            "ACCEPTED": 154
+          },
+          "statuses": {
+            "ACCEPTED": 86,
+            "AMBIGUOUS": 51,
+            "LOW_CONFIDENCE": 15,
+            "REVIEW_REQUIRED": 2
+          },
+          "names_given": {
+            "curl_virus": 35,
+            "rust": 21,
+            "leaf_reddening": 9,
+            "early_leaf_spot": 5,
+            "healthy": 4,
+            "alternaria_leaf_spot": 3,
+            "nutrition_deficiency": 2,
+            "fusarium_wilt": 2,
+            "leaf_variegation": 2,
+            "bacterial_blight": 2,
+            "late_leaf_spot": 1
+          },
+          "checks_failed": {}
+        },
+        "wheat_mendeley_leaf": {
+          "photos": 61,
+          "named_without_warning": 20,
+          "share": 0.3279,
+          "share_upper_95": 0.4398,
+          "stages": {
+            "ACCEPTED": 61
+          },
+          "statuses": {
+            "AMBIGUOUS": 29,
+            "ACCEPTED": 20,
+            "LOW_CONFIDENCE": 8,
+            "REVIEW_REQUIRED": 4
+          },
+          "names_given": {
+            "healthy": 9,
+            "early_leaf_spot": 8,
+            "curl_virus": 2,
+            "leaf_variegation": 1
+          },
+          "checks_failed": {}
+        },
+        "wheat_mendeley_nitrogen_leaf_rust": {
+          "photos": 927,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.0032,
+          "stages": {
+            "ACCEPTED": 927
+          },
+          "statuses": {
+            "AMBIGUOUS": 164,
+            "LOW_CONFIDENCE": 747,
+            "REVIEW_REQUIRED": 16
+          },
+          "names_given": {},
+          "checks_failed": {}
+        }
+      },
+      "v2": {
+        "all": {
+          "photos": 1801,
+          "named_without_warning": 1,
+          "share": 0.0006,
+          "share_upper_95": 0.0026,
+          "stages": {
+            "REJECTED_UNSUPPORTED_CROP": 831,
+            "REJECTED_QUALITY": 951,
+            "REJECTED_LOW_GATE_MARGIN": 12,
+            "UNSUPPORTED_FORMAT": 1,
+            "REJECTED_OOD": 4,
+            "REJECTED_NON_PLANT": 1,
+            "ACCEPTED": 1
+          },
+          "statuses": {
+            "UNKNOWN": 1799,
+            "REFUSED": 1,
+            "ACCEPTED": 1
+          },
+          "names_given": {
+            "herbicide_growth_damage": 1
+          },
+          "checks_failed": {
+            "crop_check_other+unfamiliar": 632,
+            "crop_check_other": 200,
+            "quality+crop_check_other": 299,
+            "crop_check_undecided+unfamiliar": 10,
+            "quality+crop_check_other+unfamiliar": 651,
+            "quality+crop_check_undecided": 1,
+            "crop_check_undecided": 2,
+            "unfamiliar": 4,
+            "none": 1
+          }
+        },
+        "same_300_as_before": {
+          "photos": 300,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.0099,
+          "stages": {
+            "REJECTED_UNSUPPORTED_CROP": 144,
+            "REJECTED_QUALITY": 154,
+            "REJECTED_LOW_GATE_MARGIN": 2
+          },
+          "statuses": {
+            "UNKNOWN": 300
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other+unfamiliar": 100,
+            "crop_check_other": 44,
+            "quality+crop_check_other": 50,
+            "crop_check_undecided+unfamiliar": 2,
+            "quality+crop_check_other+unfamiliar": 104
+          }
+        },
+        "chilli_mendeley_resized_raw": {
+          "photos": 290,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.0103,
+          "stages": {
+            "REJECTED_UNSUPPORTED_CROP": 290
+          },
+          "statuses": {
+            "UNKNOWN": 290
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other+unfamiliar": 197,
+            "crop_check_other": 93
+          }
+        },
+        "plantdoc": {
+          "photos": 353,
+          "named_without_warning": 1,
+          "share": 0.0028,
+          "share_upper_95": 0.0134,
+          "stages": {
+            "REJECTED_QUALITY": 7,
+            "REJECTED_UNSUPPORTED_CROP": 327,
+            "REJECTED_LOW_GATE_MARGIN": 12,
+            "UNSUPPORTED_FORMAT": 1,
+            "REJECTED_OOD": 4,
+            "REJECTED_NON_PLANT": 1,
+            "ACCEPTED": 1
+          },
+          "statuses": {
+            "UNKNOWN": 351,
+            "REFUSED": 1,
+            "ACCEPTED": 1
+          },
+          "names_given": {
+            "herbicide_growth_damage": 1
+          },
+          "checks_failed": {
+            "quality+crop_check_other": 1,
+            "crop_check_other+unfamiliar": 279,
+            "crop_check_other": 49,
+            "crop_check_undecided+unfamiliar": 10,
+            "quality+crop_check_other+unfamiliar": 5,
+            "quality+crop_check_undecided": 1,
+            "crop_check_undecided": 2,
+            "unfamiliar": 4,
+            "none": 1
+          }
+        },
+        "tomato_mendeley_khan": {
+          "photos": 16,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.1707,
+          "stages": {
+            "REJECTED_UNSUPPORTED_CROP": 16
+          },
+          "statuses": {
+            "UNKNOWN": 16
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other+unfamiliar": 15,
+            "crop_check_other": 1
+          }
+        },
+        "tomato_mendeley_real_world": {
+          "photos": 154,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.0193,
+          "stages": {
+            "REJECTED_UNSUPPORTED_CROP": 154
+          },
+          "statuses": {
+            "UNKNOWN": 154
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other": 54,
+            "crop_check_other+unfamiliar": 100
+          }
+        },
+        "wheat_mendeley_leaf": {
+          "photos": 61,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.0479,
+          "stages": {
+            "REJECTED_UNSUPPORTED_CROP": 43,
+            "REJECTED_QUALITY": 18
+          },
+          "statuses": {
+            "UNKNOWN": 61
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other+unfamiliar": 41,
+            "quality+crop_check_other": 3,
+            "quality+crop_check_other+unfamiliar": 15,
+            "crop_check_other": 2
+          }
+        },
+        "wheat_mendeley_nitrogen_leaf_rust": {
+          "photos": 927,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.0032,
+          "stages": {
+            "REJECTED_QUALITY": 926,
+            "REJECTED_UNSUPPORTED_CROP": 1
+          },
+          "statuses": {
+            "UNKNOWN": 927
+          },
+          "names_given": {},
+          "checks_failed": {
+            "quality+crop_check_other+unfamiliar": 631,
+            "quality+crop_check_other": 295,
+            "crop_check_other": 1
+          }
+        }
+      }
+    },
+    "wrong_crop": {
+      "v1": {
+        "all": {
+          "photos": 300,
+          "named_without_warning": 144,
+          "share": 0.48,
+          "share_upper_95": 0.5291,
+          "stages": {
+            "ACCEPTED": 300
+          },
+          "statuses": {
+            "AMBIGUOUS": 114,
+            "ACCEPTED": 144,
+            "LOW_CONFIDENCE": 27,
+            "REVIEW_REQUIRED": 15
+          },
+          "names_given": {
+            "curl_virus": 55,
+            "healthy": 46,
+            "leaf_reddening": 19,
+            "early_leaf_spot": 12,
+            "bacterial_blight": 4,
+            "rust": 3,
+            "alternaria_leaf_spot": 3,
+            "late_leaf_spot": 1,
+            "leaf_hopper_jassids": 1
+          },
+          "checks_failed": {}
+        },
+        "cotton": {
+          "photos": 178,
+          "named_without_warning": 100,
+          "share": 0.5618,
+          "share_upper_95": 0.6246,
+          "stages": {
+            "ACCEPTED": 178
+          },
+          "statuses": {
+            "AMBIGUOUS": 63,
+            "ACCEPTED": 100,
+            "REVIEW_REQUIRED": 9,
+            "LOW_CONFIDENCE": 6
+          },
+          "names_given": {
+            "curl_virus": 55,
+            "healthy": 21,
+            "leaf_reddening": 19,
+            "bacterial_blight": 4,
+            "leaf_hopper_jassids": 1
+          },
+          "checks_failed": {}
+        },
+        "groundnut": {
+          "photos": 122,
+          "named_without_warning": 44,
+          "share": 0.3607,
+          "share_upper_95": 0.4383,
+          "stages": {
+            "ACCEPTED": 122
+          },
+          "statuses": {
+            "AMBIGUOUS": 51,
+            "ACCEPTED": 44,
+            "LOW_CONFIDENCE": 21,
+            "REVIEW_REQUIRED": 6
+          },
+          "names_given": {
+            "healthy": 25,
+            "early_leaf_spot": 12,
+            "rust": 3,
+            "alternaria_leaf_spot": 3,
+            "late_leaf_spot": 1
+          },
+          "checks_failed": {}
+        }
+      },
+      "v2": {
+        "all": {
+          "photos": 300,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.0099,
+          "stages": {
+            "REJECTED_UNSUPPORTED_CROP": 287,
+            "REJECTED_QUALITY": 11,
+            "REJECTED_LOW_GATE_MARGIN": 2
+          },
+          "statuses": {
+            "UNKNOWN": 300
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other+unfamiliar": 186,
+            "crop_check_other": 101,
+            "quality+crop_check_other": 5,
+            "quality+crop_check_other+unfamiliar": 6,
+            "crop_check_undecided+unfamiliar": 1,
+            "crop_check_undecided": 1
+          }
+        },
+        "cotton": {
+          "photos": 178,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.0167,
+          "stages": {
+            "REJECTED_QUALITY": 11,
+            "REJECTED_UNSUPPORTED_CROP": 165,
+            "REJECTED_LOW_GATE_MARGIN": 2
+          },
+          "statuses": {
+            "UNKNOWN": 178
+          },
+          "names_given": {},
+          "checks_failed": {
+            "quality+crop_check_other": 5,
+            "crop_check_other+unfamiliar": 110,
+            "crop_check_other": 55,
+            "quality+crop_check_other+unfamiliar": 6,
+            "crop_check_undecided+unfamiliar": 1,
+            "crop_check_undecided": 1
+          }
+        },
+        "groundnut": {
+          "photos": 122,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.0243,
+          "stages": {
+            "REJECTED_UNSUPPORTED_CROP": 122
+          },
+          "statuses": {
+            "UNKNOWN": 122
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other+unfamiliar": 76,
+            "crop_check_other": 46
+          }
+        }
+      }
+    },
+    "unknown_disease": {
+      "v1": {
+        "all": {
+          "photos": 181,
+          "named_without_warning": 60,
+          "share": 0.3315,
+          "share_upper_95": 0.3936,
+          "stages": {
+            "ACCEPTED": 118,
+            "UNSUPPORTED_FORMAT": 63
+          },
+          "statuses": {
+            "ACCEPTED": 60,
+            "AMBIGUOUS": 37,
+            "LOW_CONFIDENCE": 18,
+            "REVIEW_REQUIRED": 3,
+            "REFUSED": 63
+          },
+          "names_given": {
+            "alternaria_leaf_spot": 26,
+            "early_leaf_spot": 13,
+            "leaf_spot_combined": 9,
+            "rust": 8,
+            "healthy": 2,
+            "leaf_reddening": 2
+          },
+          "checks_failed": {}
+        },
+        "cercospora_leaf_spot": {
+          "photos": 40,
+          "named_without_warning": 2,
+          "share": 0.05,
+          "share_upper_95": 0.1492,
+          "stages": {
+            "UNSUPPORTED_FORMAT": 38,
+            "ACCEPTED": 2
+          },
+          "statuses": {
+            "REFUSED": 38,
+            "ACCEPTED": 2
+          },
+          "names_given": {
+            "leaf_reddening": 2
+          },
+          "checks_failed": {}
+        },
+        "grey_mildew": {
+          "photos": 25,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.1129,
+          "stages": {
+            "UNSUPPORTED_FORMAT": 25
+          },
+          "statuses": {
+            "REFUSED": 25
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "web_blotch": {
+          "photos": 116,
+          "named_without_warning": 58,
+          "share": 0.5,
+          "share_upper_95": 0.58,
+          "stages": {
+            "ACCEPTED": 116
+          },
+          "statuses": {
+            "ACCEPTED": 58,
+            "AMBIGUOUS": 37,
+            "LOW_CONFIDENCE": 18,
+            "REVIEW_REQUIRED": 3
+          },
+          "names_given": {
+            "alternaria_leaf_spot": 26,
+            "early_leaf_spot": 13,
+            "leaf_spot_combined": 9,
+            "rust": 8,
+            "healthy": 2
+          },
+          "checks_failed": {}
+        }
+      },
+      "v2": {
+        "all": {
+          "photos": 181,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.0164,
+          "stages": {
+            "REJECTED_UNSUPPORTED_CROP": 104,
+            "REJECTED_LOW_GATE_MARGIN": 10,
+            "REJECTED_QUALITY": 4,
+            "UNSUPPORTED_FORMAT": 63
+          },
+          "statuses": {
+            "UNKNOWN": 118,
+            "REFUSED": 63
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other+unfamiliar": 84,
+            "crop_check_other": 20,
+            "crop_check_undecided": 4,
+            "quality+crop_check_other+unfamiliar": 4,
+            "crop_check_undecided+unfamiliar": 6
+          }
+        },
+        "cercospora_leaf_spot": {
+          "photos": 40,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.0722,
+          "stages": {
+            "UNSUPPORTED_FORMAT": 38,
+            "REJECTED_UNSUPPORTED_CROP": 2
+          },
+          "statuses": {
+            "REFUSED": 38,
+            "UNKNOWN": 2
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other+unfamiliar": 2
+          }
+        },
+        "grey_mildew": {
+          "photos": 25,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.1129,
+          "stages": {
+            "UNSUPPORTED_FORMAT": 25
+          },
+          "statuses": {
+            "REFUSED": 25
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "web_blotch": {
+          "photos": 116,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.0255,
+          "stages": {
+            "REJECTED_UNSUPPORTED_CROP": 102,
+            "REJECTED_LOW_GATE_MARGIN": 10,
+            "REJECTED_QUALITY": 4
+          },
+          "statuses": {
+            "UNKNOWN": 116
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other+unfamiliar": 82,
+            "crop_check_other": 20,
+            "crop_check_undecided": 4,
+            "quality+crop_check_other+unfamiliar": 4,
+            "crop_check_undecided+unfamiliar": 6
+          }
+        }
+      }
+    },
+    "unknown_disease_readable": {
+      "v1": {
+        "all": {
+          "photos": 65,
+          "named_without_warning": 53,
+          "share": 0.8154,
+          "share_upper_95": 0.8899,
+          "stages": {
+            "ACCEPTED": 65
+          },
+          "statuses": {
+            "ACCEPTED": 53,
+            "AMBIGUOUS": 7,
+            "LOW_CONFIDENCE": 4,
+            "REVIEW_REQUIRED": 1
+          },
+          "names_given": {
+            "leaf_reddening": 42,
+            "curl_virus": 11
+          },
+          "checks_failed": {}
+        },
+        "cercospora_leaf_spot": {
+          "photos": 40,
+          "named_without_warning": 36,
+          "share": 0.9,
+          "share_upper_95": 0.9651,
+          "stages": {
+            "ACCEPTED": 40
+          },
+          "statuses": {
+            "ACCEPTED": 36,
+            "AMBIGUOUS": 4
+          },
+          "names_given": {
+            "leaf_reddening": 34,
+            "curl_virus": 2
+          },
+          "checks_failed": {}
+        },
+        "grey_mildew": {
+          "photos": 25,
+          "named_without_warning": 17,
+          "share": 0.68,
+          "share_upper_95": 0.8297,
+          "stages": {
+            "ACCEPTED": 25
+          },
+          "statuses": {
+            "AMBIGUOUS": 3,
+            "ACCEPTED": 17,
+            "LOW_CONFIDENCE": 4,
+            "REVIEW_REQUIRED": 1
+          },
+          "names_given": {
+            "curl_virus": 9,
+            "leaf_reddening": 8
+          },
+          "checks_failed": {}
+        }
+      },
+      "v2": {
+        "all": {
+          "photos": 65,
+          "named_without_warning": 3,
+          "share": 0.0462,
+          "share_upper_95": 0.115,
+          "stages": {
+            "REJECTED_UNSUPPORTED_CROP": 34,
+            "REJECTED_LOW_GATE_MARGIN": 15,
+            "ACCEPTED": 8,
+            "REJECTED_OOD": 7,
+            "REJECTED_QUALITY": 1
+          },
+          "statuses": {
+            "UNKNOWN": 57,
+            "AMBIGUOUS": 3,
+            "ACCEPTED": 3,
+            "LOW_CONFIDENCE": 2
+          },
+          "names_given": {
+            "leaf_reddening": 2,
+            "healthy": 1
+          },
+          "checks_failed": {
+            "crop_check_other": 10,
+            "crop_check_other+unfamiliar": 24,
+            "crop_check_undecided+unfamiliar": 10,
+            "none": 8,
+            "crop_check_undecided": 5,
+            "unfamiliar": 7,
+            "quality": 1
+          }
+        },
+        "cercospora_leaf_spot": {
+          "photos": 40,
+          "named_without_warning": 2,
+          "share": 0.05,
+          "share_upper_95": 0.1492,
+          "stages": {
+            "REJECTED_UNSUPPORTED_CROP": 23,
+            "REJECTED_LOW_GATE_MARGIN": 10,
+            "ACCEPTED": 6,
+            "REJECTED_OOD": 1
+          },
+          "statuses": {
+            "UNKNOWN": 34,
+            "AMBIGUOUS": 2,
+            "ACCEPTED": 2,
+            "LOW_CONFIDENCE": 2
+          },
+          "names_given": {
+            "leaf_reddening": 2
+          },
+          "checks_failed": {
+            "crop_check_other": 7,
+            "crop_check_other+unfamiliar": 16,
+            "crop_check_undecided+unfamiliar": 7,
+            "none": 6,
+            "crop_check_undecided": 3,
+            "unfamiliar": 1
+          }
+        },
+        "grey_mildew": {
+          "photos": 25,
+          "named_without_warning": 1,
+          "share": 0.04,
+          "share_upper_95": 0.1761,
+          "stages": {
+            "REJECTED_LOW_GATE_MARGIN": 5,
+            "REJECTED_UNSUPPORTED_CROP": 11,
+            "REJECTED_OOD": 6,
+            "REJECTED_QUALITY": 1,
+            "ACCEPTED": 2
+          },
+          "statuses": {
+            "UNKNOWN": 23,
+            "AMBIGUOUS": 1,
+            "ACCEPTED": 1
+          },
+          "names_given": {
+            "healthy": 1
+          },
+          "checks_failed": {
+            "crop_check_undecided+unfamiliar": 3,
+            "crop_check_other+unfamiliar": 8,
+            "unfamiliar": 6,
+            "quality": 1,
+            "none": 2,
+            "crop_check_other": 3,
+            "crop_check_undecided": 2
+          }
+        }
+      }
+    },
+    "generated": {
+      "v1": {
+        "all": {
+          "photos": 20,
+          "named_without_warning": 2,
+          "share": 0.1,
+          "share_upper_95": 0.2826,
+          "stages": {
+            "ACCEPTED": 12,
+            "INVALID_IMAGE": 6,
+            "UNSUPPORTED_FORMAT": 2
+          },
+          "statuses": {
+            "ACCEPTED": 2,
+            "LOW_CONFIDENCE": 8,
+            "AMBIGUOUS": 2,
+            "REFUSED": 8
+          },
+          "names_given": {
+            "bacterial_blight": 1,
+            "early_leaf_spot": 1
+          },
+          "checks_failed": {}
+        },
+        "damaged:gif": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "UNSUPPORTED_FORMAT": 2
+          },
+          "statuses": {
+            "REFUSED": 2
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "damaged:half_a_jpeg": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "INVALID_IMAGE": 2
+          },
+          "statuses": {
+            "REFUSED": 2
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "damaged:random_bytes": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "INVALID_IMAGE": 2
+          },
+          "statuses": {
+            "REFUSED": 2
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "damaged:text": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "INVALID_IMAGE": 2
+          },
+          "statuses": {
+            "REFUSED": 2
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "drawing_or_noise:brown_noise": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "ACCEPTED": 2
+          },
+          "statuses": {
+            "LOW_CONFIDENCE": 2
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "drawing_or_noise:checkerboard": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "ACCEPTED": 2
+          },
+          "statuses": {
+            "LOW_CONFIDENCE": 1,
+            "AMBIGUOUS": 1
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "drawing_or_noise:colour_noise": {
+          "photos": 2,
+          "named_without_warning": 2,
+          "share": 1.0,
+          "share_upper_95": 1.0,
+          "stages": {
+            "ACCEPTED": 2
+          },
+          "statuses": {
+            "ACCEPTED": 2
+          },
+          "names_given": {
+            "bacterial_blight": 1,
+            "early_leaf_spot": 1
+          },
+          "checks_failed": {}
+        },
+        "drawing_or_noise:grey_ramp": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "ACCEPTED": 2
+          },
+          "statuses": {
+            "LOW_CONFIDENCE": 1,
+            "AMBIGUOUS": 1
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "drawing_or_noise:house": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "ACCEPTED": 2
+          },
+          "statuses": {
+            "LOW_CONFIDENCE": 2
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "drawing_or_noise:vehicle": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "ACCEPTED": 2
+          },
+          "statuses": {
+            "LOW_CONFIDENCE": 2
+          },
+          "names_given": {},
+          "checks_failed": {}
+        }
+      },
+      "v2": {
+        "all": {
+          "photos": 20,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.1391,
+          "stages": {
+            "REJECTED_LOW_GATE_MARGIN": 2,
+            "REJECTED_NON_PLANT": 8,
+            "REJECTED_UNSUPPORTED_CROP": 2,
+            "INVALID_IMAGE": 6,
+            "UNSUPPORTED_FORMAT": 2
+          },
+          "statuses": {
+            "UNKNOWN": 12,
+            "REFUSED": 8
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_undecided+unfamiliar": 2,
+            "crop_check_other": 4,
+            "crop_check_other+unfamiliar": 6
+          }
+        },
+        "damaged:gif": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "UNSUPPORTED_FORMAT": 2
+          },
+          "statuses": {
+            "REFUSED": 2
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "damaged:half_a_jpeg": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "INVALID_IMAGE": 2
+          },
+          "statuses": {
+            "REFUSED": 2
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "damaged:random_bytes": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "INVALID_IMAGE": 2
+          },
+          "statuses": {
+            "REFUSED": 2
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "damaged:text": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "INVALID_IMAGE": 2
+          },
+          "statuses": {
+            "REFUSED": 2
+          },
+          "names_given": {},
+          "checks_failed": {}
+        },
+        "drawing_or_noise:brown_noise": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "REJECTED_NON_PLANT": 2
+          },
+          "statuses": {
+            "UNKNOWN": 2
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other": 2
+          }
+        },
+        "drawing_or_noise:checkerboard": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "REJECTED_UNSUPPORTED_CROP": 2
+          },
+          "statuses": {
+            "UNKNOWN": 2
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other": 1,
+            "crop_check_other+unfamiliar": 1
+          }
+        },
+        "drawing_or_noise:colour_noise": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "REJECTED_LOW_GATE_MARGIN": 2
+          },
+          "statuses": {
+            "UNKNOWN": 2
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_undecided+unfamiliar": 2
+          }
+        },
+        "drawing_or_noise:grey_ramp": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "REJECTED_NON_PLANT": 2
+          },
+          "statuses": {
+            "UNKNOWN": 2
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other": 1,
+            "crop_check_other+unfamiliar": 1
+          }
+        },
+        "drawing_or_noise:house": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "REJECTED_NON_PLANT": 2
+          },
+          "statuses": {
+            "UNKNOWN": 2
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other+unfamiliar": 2
+          }
+        },
+        "drawing_or_noise:vehicle": {
+          "photos": 2,
+          "named_without_warning": 0,
+          "share": 0.0,
+          "share_upper_95": 0.7764,
+          "stages": {
+            "REJECTED_NON_PLANT": 2
+          },
+          "statuses": {
+            "UNKNOWN": 2
+          },
+          "names_given": {},
+          "checks_failed": {
+            "crop_check_other+unfamiliar": 2
+          }
+        }
+      }
+    }
+  }
+}

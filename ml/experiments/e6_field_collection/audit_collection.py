@@ -90,7 +90,7 @@ def _norm_rel(path: str) -> str:
 def _load_csv_rows(path: str) -> List[Dict[str, str]]:
     if not os.path.isfile(path):
         return []
-    with open(path, "r", encoding="utf-8", newline="") as f:
+    with open(path, "r", encoding="utf-8-sig", newline="") as f:  # Excel adds a byte-order mark
         return [{k: (v or "").strip() for k, v in row.items()} for row in csv.DictReader(f)]
 
 
@@ -332,13 +332,13 @@ def run_audit(data_dir: str, output_dir: str, qcfg: Optional[QualityConfig] = No
             status = "corrupt_unreadable"
         elif "consent_missing_or_unverified" in errs:
             status = "consent_missing"
-        elif "invalid_crop_type" in errs or item["farm_id"] in conflicted_farms:
+        elif "invalid_crop_type" in errs or item["farm_id"] in conflicted_farms or item["expert_review_status"] == "rejected":
             status = "excluded_documented"
         elif errs:
             status = "pending_metadata"
         elif rel in non_primary_dups:
             status = "duplicate_candidate"
-        elif item["expert_review_status"] == "pending":
+        elif item["expert_review_status"] != "confirmed":  # empty, pending or disagreement: no agreed label yet
             status = "pending_expert_review"
         else:
             status = "accepted_for_evaluation"

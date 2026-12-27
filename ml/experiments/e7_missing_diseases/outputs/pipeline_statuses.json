@@ -1,0 +1,30 @@
+{
+  "kenya_holdout_trained_classes": {
+    "images": 60,
+    "statuses": {
+      "WRONG_OR_UNCLEAR_CROP": 60
+    }
+  },
+  "kenya_rosette_not_trained": {
+    "images": 41,
+    "statuses": {
+      "WRONG_OR_UNCLEAR_CROP": 41
+    }
+  },
+  "indian_groundnut": {
+    "images": 60,
+    "statuses": {
+      "UNKNOWN_CONDITION": 55,
+      "WRONG_OR_UNCLEAR_CROP": 1,
+      "QUALITY_FAILURE": 3,
+      "NON_PLANT": 1
+    }
+  },
+  "cotton": {
+    "images": 60,
+    "statuses": {
+      "WRONG_OR_UNCLEAR_CROP": 60
+    }
+  },
+  "non_plant": "not_tested: photos are not on this machine"
+}

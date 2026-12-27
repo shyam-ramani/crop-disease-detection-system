@@ -1,0 +1,105 @@
+{
+  "same_leaf_cosine": 0.92,
+  "cotton": {
+    "v2_macro_f1_all": 0.9713,
+    "v2_macro_f1_without_close": 0.9678,
+    "v2_accuracy_all": 0.9671,
+    "v2_accuracy_without_close": 0.9634,
+    "test_images": 486,
+    "close_to_a_training_image": 104,
+    "by_class": {
+      "alternaria_leaf_spot": "1/23",
+      "bacterial_blight": "13/65",
+      "curl_virus": "6/64",
+      "fusarium_wilt": "13/47",
+      "healthy": "33/64",
+      "herbicide_growth_damage": "4/42",
+      "leaf_hopper_jassids": "3/33",
+      "leaf_reddening": "4/87",
+      "leaf_variegation": "3/18",
+      "verticillium_wilt": "24/43"
+    },
+    "examples": [
+      [
+        "ml\\datasets\\raw\\cotton\\mendeley_cotton_ripon\\extracted\\Cotton_Original_Dataset\\Cotton_Original_Dataset\\Verticillium Wilt\\verticillium_(168).png",
+        "ml\\datasets\\raw\\cotton\\mendeley_cotton_ripon\\extracted\\Cotton_Original_Dataset\\Cotton_Original_Dataset\\Verticillium Wilt\\verticillium_(261).png",
+        0.962
+      ],
+      [
+        "ml\\datasets\\raw\\cotton\\mendeley_sar_cld_2024\\extracted\\Original_Dataset\\Original Dataset\\Herbicide Growth Damage\\HGD00002.jpg",
+        "ml\\datasets\\raw\\cotton\\mendeley_sar_cld_2024\\extracted\\Original_Dataset\\Original Dataset\\Herbicide Growth Damage\\HGD00001.jpg",
+        0.94
+      ],
+      [
+        "ml\\datasets\\raw\\cotton\\mendeley_cotton_ripon\\extracted\\Cotton_Original_Dataset\\Cotton_Original_Dataset\\Healthy Leaf\\healthy_(22).png",
+        "ml\\datasets\\raw\\cotton\\mendeley_cotton_ripon\\extracted\\Cotton_Original_Dataset\\Cotton_Original_Dataset\\Healthy Leaf\\healthy_(31).png",
+        0.943
+      ],
+      [
+        "ml\\datasets\\raw\\cotton\\mendeley_cotton_ripon\\extracted\\Cotton_Original_Dataset\\Cotton_Original_Dataset\\Fusarium Wilt\\fusarium_(186).png",
+        "ml\\datasets\\raw\\cotton\\mendeley_cotton_ripon\\extracted\\Cotton_Original_Dataset\\Cotton_Original_Dataset\\Fusarium Wilt\\fusarium_(182).png",
+        0.942
+      ],
+      [
+        "ml\\datasets\\raw\\cotton\\mendeley_cotton_ripon\\extracted\\Cotton_Original_Dataset\\Cotton_Original_Dataset\\Bacterial Blight\\bacterial_(175).png",
+        "ml\\datasets\\raw\\cotton\\mendeley_cotton_ripon\\extracted\\Cotton_Original_Dataset\\Cotton_Original_Dataset\\Bacterial Blight\\bacterial_(153).png",
+        0.953
+      ],
+      [
+        "ml\\datasets\\raw\\cotton\\mendeley_cotton_ripon\\extracted\\Cotton_Original_Dataset\\Cotton_Original_Dataset\\Healthy Leaf\\healthy_(102).png",
+        "ml\\datasets\\raw\\cotton\\mendeley_cotton_ripon\\extracted\\Cotton_Original_Dataset\\Cotton_Original_Dataset\\Healthy Leaf\\healthy_(91).png",
+        0.973
+      ]
+    ]
+  },
+  "groundnut": {
+    "v2_macro_f1_all": 0.942,
+    "v2_macro_f1_without_close": 0.9369,
+    "v2_accuracy_all": 0.9259,
+    "v2_accuracy_without_close": 0.9167,
+    "test_images": 715,
+    "close_to_a_training_image": 91,
+    "by_class": {
+      "alternaria_leaf_spot": "10/67",
+      "early_leaf_spot": "3/132",
+      "healthy": "58/230",
+      "late_leaf_spot": "0/104",
+      "leaf_spot_combined": "10/65",
+      "nutrition_deficiency": "1/50",
+      "rosette_virus": "6/15",
+      "rust": "3/52"
+    },
+    "examples": [
+      [
+        "ml\\datasets\\raw\\groundnut\\mendeley_1720\\extracted\\A novel groundnut leaf dataset for detection and classification of groundnut leaf diseases\\ALTERNARIA LEAF SPOT\\Alternaria Leaf Spot (440).jpg",
+        "ml\\datasets\\raw\\groundnut\\mendeley_1720\\extracted\\A novel groundnut leaf dataset for detection and classification of groundnut leaf diseases\\ALTERNARIA LEAF SPOT\\Alternaria Leaf Spot (445).jpg",
+        0.921
+      ],
+      [
+        "ml\\datasets\\raw\\groundnut\\mendeley_1720\\extracted\\A novel groundnut leaf dataset for detection and classification of groundnut leaf diseases\\ALTERNARIA LEAF SPOT\\Alternaria Leaf Spot (267).jpg",
+        "ml\\datasets\\raw\\groundnut\\mendeley_1720\\extracted\\A novel groundnut leaf dataset for detection and classification of groundnut leaf diseases\\ALTERNARIA LEAF SPOT\\Alternaria Leaf Spot (261).jpg",
+        0.975
+      ],
+      [
+        "ml\\datasets\\raw\\groundnut\\mendeley_1720\\extracted\\A novel groundnut leaf dataset for detection and classification of groundnut leaf diseases\\HEALTHY\\Healthy (374).jpg",
+        "ml\\datasets\\raw\\groundnut\\mendeley_1720\\extracted\\A novel groundnut leaf dataset for detection and classification of groundnut leaf diseases\\HEALTHY\\Healthy (441).jpg",
+        0.925
+      ],
+      [
+        "ml\\datasets\\raw\\groundnut\\mendeley_1720\\extracted\\A novel groundnut leaf dataset for detection and classification of groundnut leaf diseases\\HEALTHY\\Healthy (111).jpg",
+        "ml\\datasets\\raw\\groundnut\\mendeley_1720\\extracted\\A novel groundnut leaf dataset for detection and classification of groundnut leaf diseases\\HEALTHY\\Healthy (464).jpg",
+        0.943
+      ],
+      [
+        "ml\\datasets\\raw\\groundnut\\mendeley_1720\\extracted\\A novel groundnut leaf dataset for detection and classification of groundnut leaf diseases\\HEALTHY\\Healthy (529).jpg",
+        "ml\\datasets\\raw\\groundnut\\mendeley_1720\\extracted\\A novel groundnut leaf dataset for detection and classification of groundnut leaf diseases\\HEALTHY\\Healthy (517).jpg",
+        0.926
+      ],
+      [
+        "ml\\datasets\\raw\\groundnut\\mendeley_10361\\extracted\\Dataset of groundnut plant leaf images for classification and detection\\Raw_Data\\healthy leaf\\IMG_1636.JPG",
+        "ml\\datasets\\raw\\groundnut\\mendeley_10361\\extracted\\Dataset of groundnut plant leaf images for classification and detection\\Raw_Data\\healthy leaf\\IMG_1635.JPG",
+        0.927
+      ]
+    ]
+  }
+}
