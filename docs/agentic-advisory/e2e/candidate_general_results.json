@@ -1,0 +1,560 @@
+{
+  "note": "Made-up users, scores, coordinates and sensor values. Says nothing about crops, farmers or Gujarat.",
+  "code": {
+    "backend/src": "7b4020316df010c5",
+    "frontend/src": "4e3134fbccf88300"
+  },
+  "count": {
+    "OK": 70,
+    "GAP": 8,
+    "NOT_RUN": 0
+  },
+  "checks": [
+    {
+      "topic": "chain",
+      "owner": "Both",
+      "must": "Login, farm, crop, upload, prediction and storage work with the real V1 model",
+      "result": "OK",
+      "seen": "201, ACCEPTED"
+    },
+    {
+      "topic": "chain",
+      "owner": "Member 2",
+      "must": "The stored prediction equals the answer, with the complete AI answer",
+      "result": "OK",
+      "seen": "22 fields of the AI answer stored"
+    },
+    {
+      "topic": "chain",
+      "owner": "Member 2",
+      "must": "Farm and crop belong to the stored prediction",
+      "result": "OK",
+      "seen": "stored"
+    },
+    {
+      "topic": "trace",
+      "owner": "Member 2",
+      "must": "The request ID of the backend reaches the AI service",
+      "result": "OK",
+      "seen": "sent"
+    },
+    {
+      "topic": "trace",
+      "owner": "Both",
+      "must": "One request can be found in the logs of both services",
+      "result": "OK",
+      "seen": "looked for the same ID in both logs"
+    },
+    {
+      "topic": "caller",
+      "owner": "Member 2",
+      "must": "The backend sends its key to the AI service",
+      "result": "OK",
+      "seen": "sent"
+    },
+    {
+      "topic": "caller",
+      "owner": "Both",
+      "must": "A call with no key is refused by the AI service",
+      "result": "GAP",
+      "seen": "200"
+    },
+    {
+      "topic": "caller",
+      "owner": "Both",
+      "must": "A call with a wrong key is refused by the AI service",
+      "result": "GAP",
+      "seen": "200"
+    },
+    {
+      "topic": "caller",
+      "owner": "Both",
+      "must": "A call with an empty key is refused by the AI service",
+      "result": "GAP",
+      "seen": "200"
+    },
+    {
+      "topic": "caller",
+      "owner": "Member 1",
+      "must": "/health answers without a key",
+      "result": "OK",
+      "seen": "200"
+    },
+    {
+      "topic": "advice",
+      "owner": "Member 1",
+      "must": "The stored prediction is enough to ask for advice. Without an approval no step comes back",
+      "result": "OK",
+      "seen": "NO_APPROVED_GUIDANCE"
+    },
+    {
+      "topic": "readings",
+      "owner": "Member 1",
+      "must": "Simulated message 'valid': checked, never a risk level or a diagnosis",
+      "result": "OK",
+      "seen": "NOT_AVAILABLE"
+    },
+    {
+      "topic": "readings",
+      "owner": "Member 1",
+      "must": "Simulated message 'stale': checked, never a risk level or a diagnosis",
+      "result": "OK",
+      "seen": "NOT_AVAILABLE"
+    },
+    {
+      "topic": "readings",
+      "owner": "Member 1",
+      "must": "Simulated message 'missing': checked, never a risk level or a diagnosis",
+      "result": "OK",
+      "seen": "NOT_AVAILABLE"
+    },
+    {
+      "topic": "readings",
+      "owner": "Member 1",
+      "must": "Simulated message 'invalid': checked, never a risk level or a diagnosis",
+      "result": "OK",
+      "seen": "NOT_AVAILABLE"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "A really blurred photo gives no name, no verdict and no steps",
+      "result": "OK",
+      "seen": "LOW_CONFIDENCE: nothing"
+    },
+    {
+      "topic": "chain",
+      "owner": "Member 2",
+      "must": "An unsupported crop is refused",
+      "result": "OK",
+      "seen": "400"
+    },
+    {
+      "topic": "chain",
+      "owner": "Both",
+      "must": "A damaged photo is refused",
+      "result": "OK",
+      "seen": "400"
+    },
+    {
+      "topic": "secrets",
+      "owner": "Member 1",
+      "must": "The AI service writes no key into its log",
+      "result": "OK",
+      "seen": "not found"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "accepted: the name is shown",
+      "result": "OK",
+      "seen": "Cotton - Bacterial Blight"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "accepted_healthy: the name is shown",
+      "result": "OK",
+      "seen": "Cotton - Healthy"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "low_confidence: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "low_confidence_healthy: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "two_classes_close: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "poor_photo: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "disputed_label: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "unknown_disease: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "status_missing: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "status_null: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "status_unexpected: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "status_rejected: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "status_error: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "status_other_spelling: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "accepted_without_displayable_class: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "accepted_but_low_confidence: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "accepted_without_low_confidence: no name, no verdict, no steps",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "answer_for_another_crop: error and nothing stored that looks like a result",
+      "result": "OK",
+      "seen": "502, 0 stored"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "class_missing: error and nothing stored that looks like a result",
+      "result": "OK",
+      "seen": "502, 0 stored"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "not_json: error and nothing stored that looks like a result",
+      "result": "OK",
+      "seen": "502, 0 stored"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "http_401: error and nothing stored that looks like a result",
+      "result": "OK",
+      "seen": "502, 0 stored"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "http_500: error and nothing stored that looks like a result",
+      "result": "OK",
+      "seen": "502, 0 stored"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "http_503: error and nothing stored that looks like a result",
+      "result": "OK",
+      "seen": "503, 0 stored"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "http_504: error and nothing stored that looks like a result",
+      "result": "OK",
+      "seen": "504, 0 stored"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "The raw names of held-back results do not reach the app",
+      "result": "OK",
+      "seen": "0 of 15 held-back cases send them"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "The history shows no held-back name",
+      "result": "OK",
+      "seen": "0 held-back rows with a name"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "Search and numbers tell nothing about held-back results stored earlier",
+      "result": "OK",
+      "seen": "found, healthy, diseased: (1, 1, 2) without them, (1, 1, 2) with them"
+    },
+    {
+      "topic": "advice",
+      "owner": "Member 2",
+      "must": "No class gets advice that no expert approved",
+      "result": "OK",
+      "seen": "0 of 18 classes get it"
+    },
+    {
+      "topic": "advice",
+      "owner": "Member 2",
+      "must": "Made-up values sent by a user give no 'VERIFIED' advice",
+      "result": "OK",
+      "seen": "none"
+    },
+    {
+      "topic": "advice",
+      "owner": "Member 2",
+      "must": "The disease page calls nothing 'VERIFIED' that no expert approved",
+      "result": "OK",
+      "seen": "none"
+    },
+    {
+      "topic": "failure",
+      "owner": "Member 2",
+      "must": "AI service does not answer in time: clear error, nothing stored",
+      "result": "OK",
+      "seen": "504 after 3.1 s"
+    },
+    {
+      "topic": "failure",
+      "owner": "Member 2",
+      "must": "AI service is not there: clear error, nothing stored",
+      "result": "OK",
+      "seen": "503 after 0.7 s"
+    },
+    {
+      "topic": "failure",
+      "owner": "Member 2",
+      "must": "A second try after a time-out stores exactly one prediction",
+      "result": "OK",
+      "seen": "504, then 201, 1 stored"
+    },
+    {
+      "topic": "failure",
+      "owner": "Member 2",
+      "must": "The same photo sent twice: no prediction loses its photo",
+      "result": "GAP",
+      "seen": "two predictions, the older one has 0 photos"
+    },
+    {
+      "topic": "access",
+      "owner": "Member 2",
+      "must": "Another farmer opens nothing of this farmer",
+      "result": "OK",
+      "seen": "nothing"
+    },
+    {
+      "topic": "access",
+      "owner": "Member 2",
+      "must": "An agronomist without an order opens nothing of this farmer",
+      "result": "GAP",
+      "seen": "farm, photo, photo data, prediction, profile"
+    },
+    {
+      "topic": "access",
+      "owner": "Member 2",
+      "must": "The request ID of the owner opens nothing for others",
+      "result": "OK",
+      "seen": "nothing"
+    },
+    {
+      "topic": "access",
+      "owner": "Member 2",
+      "must": "Another farmer cannot use this photo for a prediction",
+      "result": "OK",
+      "seen": "403"
+    },
+    {
+      "topic": "access",
+      "owner": "Member 2",
+      "must": "Without a login nothing opens",
+      "result": "OK",
+      "seen": "401"
+    },
+    {
+      "topic": "access",
+      "owner": "Member 2",
+      "must": "Nobody can sign up as an administrator",
+      "result": "OK",
+      "seen": "FARMER"
+    },
+    {
+      "topic": "access",
+      "owner": "Member 2",
+      "must": "What an administrator opens is written down",
+      "result": "GAP",
+      "seen": "opened 5 of 5, no log of it"
+    },
+    {
+      "topic": "access",
+      "owner": "Member 2",
+      "must": "A refused try is written down with user and record",
+      "result": "GAP",
+      "seen": "no log of it"
+    },
+    {
+      "topic": "photo privacy",
+      "owner": "Member 2",
+      "must": "A photo from the backend holds no place and no camera name",
+      "result": "GAP",
+      "seen": "place and camera name are in the file"
+    },
+    {
+      "topic": "photo privacy",
+      "owner": "Both",
+      "must": "The photo is still the right way up (the AI service uses the stored rotation)",
+      "result": "OK",
+      "seen": "rotation kept"
+    },
+    {
+      "topic": "photo privacy",
+      "owner": "Member 2",
+      "must": "The picture itself is unchanged",
+      "result": "OK",
+      "seen": "same picture"
+    },
+    {
+      "topic": "app",
+      "owner": "Member 2",
+      "must": "accepted: the page shows the name and no 'Verified Source'",
+      "result": "OK",
+      "seen": "name only"
+    },
+    {
+      "topic": "app",
+      "owner": "Member 2",
+      "must": "low_confidence: the page shows no name, no verdict and no percentage",
+      "result": "OK",
+      "seen": "nothing of it"
+    },
+    {
+      "topic": "app",
+      "owner": "Member 2",
+      "must": "low_confidence_healthy: the page shows no name, no verdict and no percentage",
+      "result": "OK",
+      "seen": "nothing of it"
+    },
+    {
+      "topic": "app",
+      "owner": "Member 2",
+      "must": "poor_photo: the page shows no name, no verdict and no percentage",
+      "result": "OK",
+      "seen": "nothing of it"
+    },
+    {
+      "topic": "app",
+      "owner": "Member 2",
+      "must": "status_missing: the page shows no name, no verdict and no percentage",
+      "result": "OK",
+      "seen": "nothing of it"
+    },
+    {
+      "topic": "app",
+      "owner": "Member 2",
+      "must": "The page 'dashboard' shows no name and no 'Healthy' for held-back results",
+      "result": "OK",
+      "seen": "nothing of it"
+    },
+    {
+      "topic": "app",
+      "owner": "Member 2",
+      "must": "The page 'history' shows no name and no 'Healthy' for held-back results",
+      "result": "OK",
+      "seen": "nothing of it"
+    },
+    {
+      "topic": "database",
+      "owner": "Member 2",
+      "must": "The proposed fields can be added without changing an old row",
+      "result": "OK",
+      "seen": "rows 46|26|56|2"
+    },
+    {
+      "topic": "database",
+      "owner": "Member 2",
+      "must": "The backend still works with the added fields",
+      "result": "OK",
+      "seen": "201"
+    },
+    {
+      "topic": "database",
+      "owner": "Both",
+      "must": "Real answers for advice, readings and risk fit into the proposed tables",
+      "result": "OK",
+      "seen": "1|2"
+    },
+    {
+      "topic": "database",
+      "owner": "Member 2",
+      "must": "The proposed table lets the same request start only once for each user",
+      "result": "OK",
+      "seen": "2|2"
+    },
+    {
+      "topic": "database",
+      "owner": "Member 2",
+      "must": "The additions can be taken back",
+      "result": "OK",
+      "seen": "same rows"
+    },
+    {
+      "topic": "failure",
+      "owner": "Member 2",
+      "must": "The database fails after the prediction: safe error without internal details",
+      "result": "OK",
+      "seen": "500, no details"
+    },
+    {
+      "topic": "secrets",
+      "owner": "Member 2",
+      "must": "The backend writes no key, password, token, phone number or email into its log",
+      "result": "OK",
+      "seen": "not found"
+    }
+  ]
+}

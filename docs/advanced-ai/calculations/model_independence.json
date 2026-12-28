@@ -1,0 +1,313 @@
+{
+ "device": "cuda",
+ "sure_from": 0.7,
+ "rule": "V1's answer counts only if the second model gives the same class, also sure",
+ "sets": [
+  {
+   "set": "new source, known disease",
+   "crop": "both",
+   "photos": 558,
+   "v1_sure_right": 61,
+   "v1_sure_wrong": 119,
+   "resnet18": {
+    "wrong_stopped": 63,
+    "same_wrong_answer_and_sure": 56,
+    "right_withheld": 18
+   },
+   "v2_disease": {
+    "wrong_stopped": 83,
+    "same_wrong_answer_and_sure": 36,
+    "right_withheld": 28
+   }
+  },
+  {
+   "set": "new source, known disease",
+   "crop": "cotton",
+   "photos": 58,
+   "v1_sure_right": 14,
+   "v1_sure_wrong": 38,
+   "resnet18": {
+    "wrong_stopped": 5,
+    "same_wrong_answer_and_sure": 33,
+    "right_withheld": 0
+   },
+   "v2_disease": {
+    "wrong_stopped": 17,
+    "same_wrong_answer_and_sure": 21,
+    "right_withheld": 2
+   }
+  },
+  {
+   "set": "new source, known disease",
+   "crop": "groundnut",
+   "photos": 500,
+   "v1_sure_right": 47,
+   "v1_sure_wrong": 81,
+   "resnet18": {
+    "wrong_stopped": 58,
+    "same_wrong_answer_and_sure": 23,
+    "right_withheld": 18
+   },
+   "v2_disease": {
+    "wrong_stopped": 66,
+    "same_wrong_answer_and_sure": 15,
+    "right_withheld": 26
+   }
+  },
+  {
+   "set": "new source, unknown disease",
+   "crop": "both",
+   "photos": 181,
+   "v1_sure_right": 0,
+   "v1_sure_wrong": 114,
+   "resnet18": {
+    "wrong_stopped": 57,
+    "same_wrong_answer_and_sure": 57,
+    "right_withheld": 0
+   },
+   "v2_disease": {
+    "wrong_stopped": 59,
+    "same_wrong_answer_and_sure": 55,
+    "right_withheld": 0
+   }
+  },
+  {
+   "set": "new source, unknown disease",
+   "crop": "cotton",
+   "photos": 65,
+   "v1_sure_right": 0,
+   "v1_sure_wrong": 55,
+   "resnet18": {
+    "wrong_stopped": 12,
+    "same_wrong_answer_and_sure": 43,
+    "right_withheld": 0
+   },
+   "v2_disease": {
+    "wrong_stopped": 28,
+    "same_wrong_answer_and_sure": 27,
+    "right_withheld": 0
+   }
+  },
+  {
+   "set": "new source, unknown disease",
+   "crop": "groundnut",
+   "photos": 116,
+   "v1_sure_right": 0,
+   "v1_sure_wrong": 59,
+   "resnet18": {
+    "wrong_stopped": 45,
+    "same_wrong_answer_and_sure": 14,
+    "right_withheld": 0
+   },
+   "v2_disease": {
+    "wrong_stopped": 31,
+    "same_wrong_answer_and_sure": 28,
+    "right_withheld": 0
+   }
+  },
+  {
+   "set": "new source, wrong crop chosen",
+   "crop": "both",
+   "photos": 739,
+   "v1_sure_right": 0,
+   "v1_sure_wrong": 402,
+   "resnet18": {
+    "wrong_stopped": 156,
+    "same_wrong_answer_and_sure": 246,
+    "right_withheld": 0
+   },
+   "v2_disease": {
+    "wrong_stopped": 237,
+    "same_wrong_answer_and_sure": 165,
+    "right_withheld": 0
+   }
+  },
+  {
+   "set": "new source, wrong crop chosen",
+   "crop": "cotton",
+   "photos": 616,
+   "v1_sure_right": 0,
+   "v1_sure_wrong": 344,
+   "resnet18": {
+    "wrong_stopped": 110,
+    "same_wrong_answer_and_sure": 234,
+    "right_withheld": 0
+   },
+   "v2_disease": {
+    "wrong_stopped": 187,
+    "same_wrong_answer_and_sure": 157,
+    "right_withheld": 0
+   }
+  },
+  {
+   "set": "new source, wrong crop chosen",
+   "crop": "groundnut",
+   "photos": 123,
+   "v1_sure_right": 0,
+   "v1_sure_wrong": 58,
+   "resnet18": {
+    "wrong_stopped": 46,
+    "same_wrong_answer_and_sure": 12,
+    "right_withheld": 0
+   },
+   "v2_disease": {
+    "wrong_stopped": 50,
+    "same_wrong_answer_and_sure": 8,
+    "right_withheld": 0
+   }
+  },
+  {
+   "set": "other crops",
+   "crop": "both",
+   "photos": 300,
+   "v1_sure_right": 0,
+   "v1_sure_wrong": 86,
+   "resnet18": {
+    "wrong_stopped": 43,
+    "same_wrong_answer_and_sure": 43,
+    "right_withheld": 0
+   },
+   "v2_disease": {
+    "wrong_stopped": 42,
+    "same_wrong_answer_and_sure": 44,
+    "right_withheld": 0
+   }
+  },
+  {
+   "set": "other crops",
+   "crop": "cotton",
+   "photos": 150,
+   "v1_sure_right": 0,
+   "v1_sure_wrong": 42,
+   "resnet18": {
+    "wrong_stopped": 18,
+    "same_wrong_answer_and_sure": 24,
+    "right_withheld": 0
+   },
+   "v2_disease": {
+    "wrong_stopped": 19,
+    "same_wrong_answer_and_sure": 23,
+    "right_withheld": 0
+   }
+  },
+  {
+   "set": "other crops",
+   "crop": "groundnut",
+   "photos": 150,
+   "v1_sure_right": 0,
+   "v1_sure_wrong": 44,
+   "resnet18": {
+    "wrong_stopped": 25,
+    "same_wrong_answer_and_sure": 19,
+    "right_withheld": 0
+   },
+   "v2_disease": {
+    "wrong_stopped": 23,
+    "same_wrong_answer_and_sure": 21,
+    "right_withheld": 0
+   }
+  },
+  {
+   "set": "same sources, unseen by V1 and ResNet18",
+   "crop": "both",
+   "photos": 1026,
+   "v1_sure_right": 933,
+   "v1_sure_wrong": 42,
+   "resnet18": {
+    "wrong_stopped": 18,
+    "same_wrong_answer_and_sure": 24,
+    "right_withheld": 40
+   },
+   "v2_disease": {
+    "wrong_stopped": 39,
+    "same_wrong_answer_and_sure": 3,
+    "right_withheld": 24
+   }
+  },
+  {
+   "set": "same sources, unseen by V1 and ResNet18",
+   "crop": "cotton",
+   "photos": 410,
+   "v1_sure_right": 398,
+   "v1_sure_wrong": 5,
+   "resnet18": {
+    "wrong_stopped": 2,
+    "same_wrong_answer_and_sure": 3,
+    "right_withheld": 10
+   },
+   "v2_disease": {
+    "wrong_stopped": 4,
+    "same_wrong_answer_and_sure": 1,
+    "right_withheld": 6
+   }
+  },
+  {
+   "set": "same sources, unseen by V1 and ResNet18",
+   "crop": "groundnut",
+   "photos": 616,
+   "v1_sure_right": 535,
+   "v1_sure_wrong": 37,
+   "resnet18": {
+    "wrong_stopped": 16,
+    "same_wrong_answer_and_sure": 21,
+    "right_withheld": 30
+   },
+   "v2_disease": {
+    "wrong_stopped": 35,
+    "same_wrong_answer_and_sure": 2,
+    "right_withheld": 18
+   }
+  },
+  {
+   "set": "same sources, unseen by all three",
+   "crop": "both",
+   "photos": 178,
+   "v1_sure_right": 165,
+   "v1_sure_wrong": 5,
+   "resnet18": {
+    "wrong_stopped": 4,
+    "same_wrong_answer_and_sure": 1,
+    "right_withheld": 2
+   },
+   "v2_disease": {
+    "wrong_stopped": 4,
+    "same_wrong_answer_and_sure": 1,
+    "right_withheld": 7
+   }
+  },
+  {
+   "set": "same sources, unseen by all three",
+   "crop": "cotton",
+   "photos": 82,
+   "v1_sure_right": 77,
+   "v1_sure_wrong": 2,
+   "resnet18": {
+    "wrong_stopped": 1,
+    "same_wrong_answer_and_sure": 1,
+    "right_withheld": 0
+   },
+   "v2_disease": {
+    "wrong_stopped": 1,
+    "same_wrong_answer_and_sure": 1,
+    "right_withheld": 1
+   }
+  },
+  {
+   "set": "same sources, unseen by all three",
+   "crop": "groundnut",
+   "photos": 96,
+   "v1_sure_right": 88,
+   "v1_sure_wrong": 3,
+   "resnet18": {
+    "wrong_stopped": 3,
+    "same_wrong_answer_and_sure": 0,
+    "right_withheld": 2
+   },
+   "v2_disease": {
+    "wrong_stopped": 3,
+    "same_wrong_answer_and_sure": 0,
+    "right_withheld": 6
+   }
+  }
+ ]
+}

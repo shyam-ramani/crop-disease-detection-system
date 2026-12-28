@@ -1,0 +1,103 @@
+{
+  "generated_at_utc": "2026-12-28T07:30:07+00:00",
+  "split_version": "split_v1 (locked v3_shared_x3)",
+  "verification_passed": true,
+  "exact_sha256_cross_split_overlaps": {},
+  "source_group_cross_split_overlaps": {},
+  "train_val_sources": [
+    "groundnut_mendeley_10361",
+    "groundnut_mendeley_1720",
+    "mendeley_cotton_ripon",
+    "mendeley_sar_cld_2024"
+  ],
+  "unseen_test_sources": [
+    "cotton_agml_6hm6pc3y43",
+    "cotton_cosev",
+    "cotton_zenodo_17011709",
+    "groundnut_zenodo_17053222"
+  ],
+  "source_leakage_into_unseen_test": [],
+  "turned_mirrored_cross_split_pairs": {},
+  "development_folds": {
+    "D1": {
+      "counts": {
+        "train": 2345,
+        "val": 488,
+        "dev_test": 882
+      },
+      "classes_with_train_photos": 10,
+      "sha256_leak_count": 0,
+      "source_shared_train_and_dev_test": []
+    },
+    "D2": {
+      "counts": {
+        "dev_test": 944,
+        "train": 1969,
+        "val": 476
+      },
+      "classes_with_train_photos": 10,
+      "sha256_leak_count": 0,
+      "source_shared_train_and_dev_test": []
+    }
+  },
+  "unknown_test_breakdown": {
+    "groundnut_mendeley_1720|rosette_virus": 95,
+    "groundnut_zenodo_17053222|rosette_virus": 41,
+    "groundnut_zenodo_17053222|web_blotch": 116,
+    "cotton_agml_6hm6pc3y43|cercospora_leaf_spot": 40,
+    "cotton_agml_6hm6pc3y43|grey_mildew": 25,
+    "cotton_cosev|leaf_enation": 23
+  },
+  "visual_likeness_links_from_split_summary": {
+    "train and val": {
+      "same_file": 0,
+      "same_recorded_group": 0,
+      "same_shooting_unit": 0,
+      "same_collection": 3,
+      "photos_above_likeness_limit": 0,
+      "median_likeness_of_the_nearest": 0.78
+    },
+    "train and familiar_test": {
+      "same_file": 0,
+      "same_recorded_group": 0,
+      "same_shooting_unit": 0,
+      "same_collection": 3,
+      "photos_above_likeness_limit": 0,
+      "median_likeness_of_the_nearest": 0.755
+    },
+    "train and unseen_test": {
+      "same_file": 0,
+      "same_recorded_group": 0,
+      "same_shooting_unit": 0,
+      "same_collection": 0,
+      "photos_above_likeness_limit": 0,
+      "median_likeness_of_the_nearest": 0.665
+    },
+    "val and familiar_test": {
+      "same_file": 0,
+      "same_recorded_group": 0,
+      "same_shooting_unit": 0,
+      "same_collection": 3,
+      "photos_above_likeness_limit": 0,
+      "median_likeness_of_the_nearest": 0.751
+    },
+    "val and unseen_test": {
+      "same_file": 0,
+      "same_recorded_group": 0,
+      "same_shooting_unit": 0,
+      "same_collection": 0,
+      "photos_above_likeness_limit": 0,
+      "median_likeness_of_the_nearest": 0.614
+    },
+    "for comparison, X2 train and familiar test": {
+      "median_likeness_of_the_nearest": 0.862
+    }
+  },
+  "honest_limitations": [
+    "6hm6pc3y43 and Zenodo 17011709 share 1 identical file and 20 very similar pairs -> treat as ONE independent cotton collection.",
+    "groundnut_mendeley_10361 and groundnut_mendeley_1720 share 710 very similar pairs -> fold D1/D2 groundnut scores are optimistic.",
+    "Ripon has no timestamps or filename gaps; separation uses weak file-number blocks with 20-photo buffers.",
+    "95 of 340 unknown_test photos are groundnut/rosette_virus from collection 1720 (same source as training); must report separately.",
+    "8 of 16 classes have zero unseen_test photos; no Gujarat field photos; no expert-verified labels."
+  ]
+}

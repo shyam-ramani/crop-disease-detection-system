@@ -1,0 +1,4 @@
+[
+ {"photo_id": "p-0001", "path": "ab/ab12...", "sha256": "64 lower-case hex digits", "size": "183220", "label": "cotton/healthy", "crop": "cotton",
+  "source_id": "my-source", "group_id": "field-7", "part": "train", "augmented": "0"}
+]

@@ -1,0 +1,4410 @@
+{
+ "status": "MEASUREMENT_ONLY_NOTHING_CHANGED",
+ "rows": [
+  {
+   "case": "1 clear cotton",
+   "photo": "ml/datasets/raw/cotton/mendeley_sar_cld_2024/extracted/Original_Dataset/Original Dataset/Curl Virus/CV00244.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "curl_virus",
+   "http": 200,
+   "logits": {
+    "curl_virus": 8.194,
+    "leaf_reddening": -1.366,
+    "bacterial_blight": -1.771,
+    "healthy": -2.914,
+    "leaf_variegation": -5.231,
+    "verticillium_wilt": -7.157,
+    "herbicide_growth_damage": -7.661,
+    "fusarium_wilt": -9.084,
+    "leaf_hopper_jassids": -9.371,
+    "alternaria_leaf_spot": -9.94
+   },
+   "sharpness": 273.1,
+   "light": 159.7,
+   "old_crop_check": {
+    "cotton_leaf": 0.9998,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.0002,
+    "non_plant": 0.0
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9995,
+    "displayable_class": "curl_virus",
+    "crop_identity_checked": false,
+    "prediction_id": "8a06bf01abde42b088d073aaa5524920",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "curl_virus",
+    "confidence": 0.9997,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "curl_virus",
+      "confidence": 0.9997
+     },
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.0002
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.0001
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 233.8,
+    "raw_confidence": 0.9999,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "1 clear cotton",
+   "photo": "ml/datasets/raw/cotton/mendeley_cotton_ripon/extracted/Cotton_Original_Dataset/Cotton_Original_Dataset/Fusarium Wilt/fusarium_(285).png",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "fusarium_wilt",
+   "http": 200,
+   "logits": {
+    "fusarium_wilt": 9.221,
+    "alternaria_leaf_spot": 0.368,
+    "verticillium_wilt": -4.773,
+    "bacterial_blight": -4.827,
+    "leaf_hopper_jassids": -5.035,
+    "curl_virus": -5.183,
+    "leaf_variegation": -5.244,
+    "leaf_reddening": -5.562,
+    "healthy": -8.713,
+    "herbicide_growth_damage": -9.788
+   },
+   "sharpness": 191.8,
+   "light": 181.5,
+   "old_crop_check": {
+    "cotton_leaf": 1.0,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.0,
+    "non_plant": 0.0
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9994,
+    "displayable_class": "fusarium_wilt",
+    "crop_identity_checked": false,
+    "prediction_id": "56aebafeb7a84ef8b557d747762f01fb",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "fusarium_wilt",
+    "confidence": 0.9997,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "fusarium_wilt",
+      "confidence": 0.9997
+     },
+     {
+      "class": "alternaria_leaf_spot",
+      "confidence": 0.0003
+     },
+     {
+      "class": "verticillium_wilt",
+      "confidence": 0.0
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 30.7,
+    "raw_confidence": 0.9999,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "1 clear cotton",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Alternaria/Alternaria_004.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "alternaria_leaf_spot",
+   "http": 200,
+   "logits": {
+    "leaf_reddening": 7.276,
+    "bacterial_blight": 0.921,
+    "curl_virus": -1.444,
+    "herbicide_growth_damage": -2.711,
+    "leaf_hopper_jassids": -3.513,
+    "healthy": -3.75,
+    "leaf_variegation": -5.266,
+    "fusarium_wilt": -5.27,
+    "verticillium_wilt": -6.902,
+    "alternaria_leaf_spot": -7.052
+   },
+   "sharpness": 201.7,
+   "light": 104.1,
+   "old_crop_check": {
+    "cotton_leaf": 0.0517,
+    "groundnut_leaf": 0.0025,
+    "other_crop_leaf": 0.9445,
+    "non_plant": 0.0013
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9932,
+    "displayable_class": "leaf_reddening",
+    "crop_identity_checked": false,
+    "prediction_id": "11f18630fde449189a7a1bea5ee0f040",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.9963,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.9963
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.0031
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.0004
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 199.42,
+    "raw_confidence": 0.998,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "1 clear cotton",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Alternaria/Alternaria_017.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "alternaria_leaf_spot",
+   "http": 200,
+   "logits": {
+    "leaf_reddening": 4.478,
+    "curl_virus": 0.733,
+    "bacterial_blight": -0.065,
+    "healthy": -2.397,
+    "leaf_hopper_jassids": -2.977,
+    "alternaria_leaf_spot": -3.903,
+    "verticillium_wilt": -5.441,
+    "leaf_variegation": -6.296,
+    "herbicide_growth_damage": -6.696,
+    "fusarium_wilt": -7.96
+   },
+   "sharpness": 159.8,
+   "light": 100.9,
+   "old_crop_check": {
+    "cotton_leaf": 0.1295,
+    "groundnut_leaf": 0.1132,
+    "other_crop_leaf": 0.7549,
+    "non_plant": 0.0024
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9184,
+    "displayable_class": "leaf_reddening",
+    "crop_identity_checked": false,
+    "prediction_id": "4aec2c96e6c94593b5069c4728474969",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.9498,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.9498
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.0314
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.0152
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 129.33,
+    "raw_confidence": 0.9651,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "2 clear groundnut",
+   "photo": "ml/datasets/raw/groundnut/mendeley_10361/extracted/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/early_leaf_spot/IMG_0814.JPG",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "early_leaf_spot",
+   "http": 200,
+   "logits": {
+    "healthy": 7.019,
+    "early_leaf_spot": 1.129,
+    "rust": -0.638,
+    "late_leaf_spot": -3.182,
+    "nutrition_deficiency": -3.858,
+    "rosette_virus": -6.643,
+    "alternaria_leaf_spot": -6.942,
+    "leaf_spot_combined": -7.683
+   },
+   "sharpness": 99.0,
+   "light": 133.3,
+   "old_crop_check": {
+    "cotton_leaf": 0.0198,
+    "groundnut_leaf": 0.9573,
+    "other_crop_leaf": 0.0228,
+    "non_plant": 0.0001
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9566,
+    "displayable_class": "healthy",
+    "crop_identity_checked": false,
+    "prediction_id": "d3e7a00217044a6ba41b8c1926712339",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "healthy",
+    "confidence": 0.9747,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "healthy",
+      "confidence": 0.9747
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.0181
+     },
+     {
+      "class": "rust",
+      "confidence": 0.0055
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 37.39,
+    "raw_confidence": 0.9967,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "2 clear groundnut",
+   "photo": "ml/datasets/raw/groundnut/mendeley_10361/extracted/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/late leaf spot/IMG_5536.JPG",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "late_leaf_spot",
+   "http": 200,
+   "logits": {
+    "late_leaf_spot": 8.294,
+    "early_leaf_spot": 5.427,
+    "nutrition_deficiency": -1.128,
+    "healthy": -1.36,
+    "rust": -4.113,
+    "leaf_spot_combined": -9.941,
+    "alternaria_leaf_spot": -10.684,
+    "rosette_virus": -11.221
+   },
+   "sharpness": 158.8,
+   "light": 128.8,
+   "old_crop_check": {
+    "cotton_leaf": 0.0,
+    "groundnut_leaf": 0.9995,
+    "other_crop_leaf": 0.0005,
+    "non_plant": 0.0
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.7469,
+    "displayable_class": "late_leaf_spot",
+    "crop_identity_checked": false,
+    "prediction_id": "5d03f149d98949138cb06cc481995239",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "late_leaf_spot",
+    "confidence": 0.872,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "late_leaf_spot",
+      "confidence": 0.872
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.1251
+     },
+     {
+      "class": "nutrition_deficiency",
+      "confidence": 0.0015
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 37.5,
+    "raw_confidence": 0.9461,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "2 clear groundnut",
+   "photo": "ml/datasets/raw/groundnut/zenodo_17053222/extracted/ARHHY_MYCOAR_passalora arachidicola/ARHHY_MYCOAR_66.jpg",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "early_leaf_spot",
+   "http": 200,
+   "logits": {
+    "early_leaf_spot": 3.306,
+    "healthy": 1.872,
+    "rosette_virus": -0.543,
+    "rust": -1.023,
+    "nutrition_deficiency": -3.975,
+    "leaf_spot_combined": -4.195,
+    "alternaria_leaf_spot": -7.227,
+    "late_leaf_spot": -9.908
+   },
+   "sharpness": 167.1,
+   "light": 157.1,
+   "old_crop_check": {
+    "cotton_leaf": 0.003,
+    "groundnut_leaf": 0.0074,
+    "other_crop_leaf": 0.9576,
+    "non_plant": 0.032
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.4089,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "d8f9edd869984ff4b60f4dbf4d7720c1",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "early_leaf_spot",
+    "confidence": 0.6579,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.6579
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.249
+     },
+     {
+      "class": "rosette_virus",
+      "confidence": 0.0485
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 46.19,
+    "raw_confidence": 0.785,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "2 clear groundnut",
+   "photo": "ml/datasets/raw/groundnut/zenodo_17053222/extracted/ARHHY_PUCCAR_puccinia arachidis/ARHHY_PUCCAR_41.jpg",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "rust",
+   "http": 200,
+   "logits": {
+    "rust": 4.485,
+    "healthy": 1.396,
+    "leaf_spot_combined": 1.035,
+    "early_leaf_spot": 0.36,
+    "late_leaf_spot": -2.573,
+    "rosette_virus": -3.818,
+    "alternaria_leaf_spot": -4.153,
+    "nutrition_deficiency": -5.103
+   },
+   "sharpness": 403.2,
+   "light": 107.3,
+   "old_crop_check": {
+    "cotton_leaf": 0.9942,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.0057,
+    "non_plant": 0.0001
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.6755,
+    "displayable_class": "rust",
+    "crop_identity_checked": false,
+    "prediction_id": "a358223d9b0b4dcca410fa457bcdf4d1",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "rust",
+    "confidence": 0.7706,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "rust",
+      "confidence": 0.7706
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.0951
+     },
+     {
+      "class": "leaf_spot_combined",
+      "confidence": 0.0745
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 43.83,
+    "raw_confidence": 0.9134,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "3 tomato as groundnut",
+   "photo": "ml/datasets/raw/plantdoc/train/Tomato leaf/tomato-leaves-17427786.jpg",
+   "shown": "tomato",
+   "chosen": "groundnut",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "healthy": 3.784,
+    "early_leaf_spot": 2.93,
+    "nutrition_deficiency": 0.028,
+    "alternaria_leaf_spot": -0.834,
+    "leaf_spot_combined": -2.016,
+    "rust": -2.116,
+    "rosette_virus": -3.513,
+    "late_leaf_spot": -3.802
+   },
+   "sharpness": 1274.6,
+   "light": 193.9,
+   "old_crop_check": {
+    "cotton_leaf": 0.0,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.9992,
+    "non_plant": 0.0008
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.253,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "967d2286871e45da91bb6244edc5a275",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "healthy",
+    "confidence": 0.5765,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "healthy",
+      "confidence": 0.5765
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.3235
+     },
+     {
+      "class": "nutrition_deficiency",
+      "confidence": 0.0453
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 44.64,
+    "raw_confidence": 0.682,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "3 tomato as groundnut",
+   "photo": "ml/datasets/raw/tomato/mendeley_tomato_real_world/extracted/Tomato_Leaves/Images/train/H (457)(1).jpg",
+   "shown": "tomato",
+   "chosen": "groundnut",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "rust": 3.063,
+    "healthy": 0.143,
+    "early_leaf_spot": -0.113,
+    "nutrition_deficiency": -1.831,
+    "rosette_virus": -2.198,
+    "alternaria_leaf_spot": -2.421,
+    "leaf_spot_combined": -7.51,
+    "late_leaf_spot": -10.823
+   },
+   "sharpness": 409.7,
+   "light": 102.2,
+   "old_crop_check": {
+    "cotton_leaf": 0.0002,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.9998,
+    "non_plant": 0.0
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.6407,
+    "displayable_class": "rust",
+    "crop_identity_checked": false,
+    "prediction_id": "9f7c3d9640dd454c9c7d5f9a09e78d05",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "rust",
+    "confidence": 0.7436,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "rust",
+      "confidence": 0.7436
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.1029
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.0866
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 159.58,
+    "raw_confidence": 0.8988,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "3 tomato as groundnut",
+   "photo": "ml/datasets/raw/tomato/mendeley_tomato_real_world/extracted/Tomato_Leaves/Images/train/D (381).jpg",
+   "shown": "tomato",
+   "chosen": "groundnut",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "rust": 4.32,
+    "alternaria_leaf_spot": 0.141,
+    "nutrition_deficiency": -0.769,
+    "late_leaf_spot": -1.957,
+    "early_leaf_spot": -3.889,
+    "healthy": -4.019,
+    "rosette_virus": -4.033,
+    "leaf_spot_combined": -8.438
+   },
+   "sharpness": 377.7,
+   "light": 98.7,
+   "old_crop_check": {
+    "cotton_leaf": 0.0,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.9999,
+    "non_plant": 0.0
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.843,
+    "displayable_class": "rust",
+    "crop_identity_checked": false,
+    "prediction_id": "5237e15a7ea240d98f02bfff2d48b014",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "rust",
+    "confidence": 0.8959,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "rust",
+      "confidence": 0.8959
+     },
+     {
+      "class": "alternaria_leaf_spot",
+      "confidence": 0.0529
+     },
+     {
+      "class": "nutrition_deficiency",
+      "confidence": 0.0286
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 141.33,
+    "raw_confidence": 0.9764,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "3 tomato as groundnut",
+   "photo": "ml/datasets/raw/tomato/mendeley_tomato_real_world/extracted/Tomato_Leaves/Images/train/D (532).jpg",
+   "shown": "tomato",
+   "chosen": "groundnut",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "rust": 1.583,
+    "healthy": 1.365,
+    "early_leaf_spot": -1.091,
+    "late_leaf_spot": -1.145,
+    "alternaria_leaf_spot": -3.54,
+    "rosette_virus": -4.204,
+    "nutrition_deficiency": -4.727,
+    "leaf_spot_combined": -6.872
+   },
+   "sharpness": 143.0,
+   "light": 103.0,
+   "old_crop_check": {
+    "cotton_leaf": 0.0001,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.9998,
+    "non_plant": 0.0001
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.0607,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "91106f51e2ff4e8a93ff580fcd916bb0",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "rust",
+    "confidence": 0.4439,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "rust",
+      "confidence": 0.4439
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.3832
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.0726
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 149.77,
+    "raw_confidence": 0.5128,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "3b tomato as cotton",
+   "photo": "ml/datasets/raw/plantdoc/train/Tomato leaf bacterial spot/Bacterial_spots562.jpg",
+   "shown": "tomato",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "herbicide_growth_damage": 5.121,
+    "curl_virus": 3.959,
+    "fusarium_wilt": -1.756,
+    "leaf_hopper_jassids": -2.176,
+    "bacterial_blight": -2.512,
+    "leaf_variegation": -2.762,
+    "healthy": -4.957,
+    "leaf_reddening": -6.486,
+    "verticillium_wilt": -6.796,
+    "alternaria_leaf_spot": -7.892
+   },
+   "sharpness": 1483.7,
+   "light": 110.3,
+   "old_crop_check": {
+    "cotton_leaf": 0.4962,
+    "groundnut_leaf": 0.0001,
+    "other_crop_leaf": 0.5035,
+    "non_plant": 0.0003
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.4826,
+    "displayable_class": "herbicide_growth_damage",
+    "crop_identity_checked": false,
+    "prediction_id": "14236e0e2ddd4ceebf62f0f93354d858",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "herbicide_growth_damage",
+    "confidence": 0.7394,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "herbicide_growth_damage",
+      "confidence": 0.7394
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.2568
+     },
+     {
+      "class": "fusarium_wilt",
+      "confidence": 0.0014
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 33.73,
+    "raw_confidence": 0.7602,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "3b tomato as cotton",
+   "photo": "ml/datasets/raw/plantdoc/train/Tomato mold leaf/tdisease7.jpg",
+   "shown": "tomato",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "leaf_hopper_jassids": 2.369,
+    "leaf_reddening": 0.649,
+    "leaf_variegation": -0.119,
+    "alternaria_leaf_spot": -0.125,
+    "healthy": -0.568,
+    "fusarium_wilt": -1.341,
+    "bacterial_blight": -2.412,
+    "curl_virus": -3.073,
+    "herbicide_growth_damage": -3.379,
+    "verticillium_wilt": -4.131
+   },
+   "sharpness": 554.3,
+   "light": 124.0,
+   "old_crop_check": {
+    "cotton_leaf": 0.0,
+    "groundnut_leaf": 0.0015,
+    "other_crop_leaf": 0.9796,
+    "non_plant": 0.0189
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.5112,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "4601690f8a244023b6a5d9a5f83217e7",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "leaf_hopper_jassids",
+    "confidence": 0.6462,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_hopper_jassids",
+      "confidence": 0.6462
+     },
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.135
+     },
+     {
+      "class": "leaf_variegation",
+      "confidence": 0.0672
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 35.0,
+    "raw_confidence": 0.6947,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "3b tomato as cotton",
+   "photo": "ml/datasets/raw/tomato/mendeley_tomato_real_world/extracted/Tomato_Leaves/Images/train/H (408).jpg",
+   "shown": "tomato",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "curl_virus": 2.651,
+    "healthy": 0.197,
+    "herbicide_growth_damage": 0.015,
+    "bacterial_blight": -0.401,
+    "fusarium_wilt": -1.472,
+    "leaf_variegation": -2.623,
+    "leaf_hopper_jassids": -4.61,
+    "leaf_reddening": -4.982,
+    "alternaria_leaf_spot": -5.63,
+    "verticillium_wilt": -6.918
+   },
+   "sharpness": 612.0,
+   "light": 130.2,
+   "old_crop_check": {
+    "cotton_leaf": 0.0007,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.9991,
+    "non_plant": 0.0002
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.6894,
+    "displayable_class": "curl_virus",
+    "crop_identity_checked": false,
+    "prediction_id": "d0ba4076de1841a58607445b89c52ddd",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "curl_virus",
+    "confidence": 0.7722,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "curl_virus",
+      "confidence": 0.7722
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.0828
+     },
+     {
+      "class": "herbicide_growth_damage",
+      "confidence": 0.0701
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 142.05,
+    "raw_confidence": 0.8145,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "3b tomato as cotton",
+   "photo": "ml/datasets/raw/tomato/mendeley_tomato_real_world/extracted/Tomato_Leaves/Images/train/H (209).jpg",
+   "shown": "tomato",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "curl_virus": 3.715,
+    "healthy": -0.275,
+    "leaf_variegation": -0.852,
+    "fusarium_wilt": -2.429,
+    "alternaria_leaf_spot": -2.474,
+    "leaf_reddening": -3.038,
+    "herbicide_growth_damage": -3.067,
+    "leaf_hopper_jassids": -3.253,
+    "bacterial_blight": -5.023,
+    "verticillium_wilt": -6.529
+   },
+   "sharpness": 174.7,
+   "light": 95.9,
+   "old_crop_check": {
+    "cotton_leaf": 0.0007,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.999,
+    "non_plant": 0.0003
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9219,
+    "displayable_class": "curl_virus",
+    "crop_identity_checked": false,
+    "prediction_id": "8a4c03d575db4097a1a44bf77909b243",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "curl_virus",
+    "confidence": 0.947,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "curl_virus",
+      "confidence": 0.947
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.0251
+     },
+     {
+      "class": "leaf_variegation",
+      "confidence": 0.0148
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 133.41,
+    "raw_confidence": 0.9648,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "4 and 6 groundnut as cotton",
+   "photo": "ml/datasets/raw/groundnut/mendeley_10361/extracted/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/healthy leaf/IMG_1195.JPG",
+   "shown": "groundnut",
+   "chosen": "cotton",
+   "expected": "healthy",
+   "http": 200,
+   "logits": {
+    "curl_virus": 8.52,
+    "healthy": 4.64,
+    "leaf_variegation": -3.914,
+    "leaf_hopper_jassids": -4.155,
+    "herbicide_growth_damage": -5.181,
+    "fusarium_wilt": -6.145,
+    "bacterial_blight": -6.228,
+    "leaf_reddening": -6.274,
+    "alternaria_leaf_spot": -7.038,
+    "verticillium_wilt": -9.951
+   },
+   "sharpness": 115.5,
+   "light": 149.2,
+   "old_crop_check": {
+    "cotton_leaf": 0.0001,
+    "groundnut_leaf": 0.9991,
+    "other_crop_leaf": 0.0007,
+    "non_plant": 0.0001
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9431,
+    "displayable_class": "curl_virus",
+    "crop_identity_checked": false,
+    "prediction_id": "e91c7511e0db4754b243a29843af11df",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "curl_virus",
+    "confidence": 0.9715,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "curl_virus",
+      "confidence": 0.9715
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.0284
+     },
+     {
+      "class": "leaf_variegation",
+      "confidence": 0.0
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 33.93,
+    "raw_confidence": 0.9798,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "4 and 6 groundnut as cotton",
+   "photo": "ml/datasets/raw/groundnut/mendeley_10361/extracted/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/late leaf spot/IMG_5514.JPG",
+   "shown": "groundnut",
+   "chosen": "cotton",
+   "expected": "late_leaf_spot",
+   "http": 200,
+   "logits": {
+    "curl_virus": 3.115,
+    "leaf_reddening": 2.087,
+    "healthy": 1.337,
+    "bacterial_blight": -1.545,
+    "leaf_hopper_jassids": -2.619,
+    "leaf_variegation": -2.843,
+    "herbicide_growth_damage": -3.895,
+    "fusarium_wilt": -4.44,
+    "verticillium_wilt": -5.291,
+    "alternaria_leaf_spot": -6.469
+   },
+   "sharpness": 388.7,
+   "light": 131.9,
+   "old_crop_check": {
+    "cotton_leaf": 0.0,
+    "groundnut_leaf": 0.9996,
+    "other_crop_leaf": 0.0004,
+    "non_plant": 0.0
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.3755,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "9056002cc16d4c1b90dbe84b8a011ee3",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "curl_virus",
+    "confidence": 0.6179,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "curl_virus",
+      "confidence": 0.6179
+     },
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.2424
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.1226
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 36.69,
+    "raw_confidence": 0.6478,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "4 and 6 groundnut as cotton",
+   "photo": "ml/datasets/raw/groundnut/zenodo_17053222/extracted/ARHHY_PHOMAR_phoma arachidicola/ARHHY_PHOMAR_71.jpg",
+   "shown": "groundnut",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "fusarium_wilt": 1.203,
+    "bacterial_blight": 0.987,
+    "leaf_hopper_jassids": 0.866,
+    "verticillium_wilt": -1.126,
+    "alternaria_leaf_spot": -1.145,
+    "leaf_variegation": -1.927,
+    "leaf_reddening": -3.498,
+    "curl_virus": -3.72,
+    "herbicide_growth_damage": -4.638,
+    "healthy": -4.654
+   },
+   "sharpness": 136.0,
+   "light": 132.6,
+   "old_crop_check": {
+    "cotton_leaf": 0.1074,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.8641,
+    "non_plant": 0.0285
+   },
+   "answer": {
+    "prediction_status": "LOW_CONFIDENCE",
+    "decision_reasons": [
+     "LOW_CONFIDENCE"
+    ],
+    "confidence_margin": 0.0617,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "24ea0609ff524d52a8657e1a88a04330",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "fusarium_wilt",
+    "confidence": 0.3462,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "fusarium_wilt",
+      "confidence": 0.3462
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.2845
+     },
+     {
+      "class": "leaf_hopper_jassids",
+      "confidence": 0.2547
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 34.73,
+    "raw_confidence": 0.3599,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo does not give a clear result. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "4 and 6 groundnut as cotton",
+   "photo": "ml/datasets/raw/groundnut/zenodo_17053222/extracted/ARHHY_PUCCAR_puccinia arachidis/ARHHY_PUCCAR_52.jpg",
+   "shown": "groundnut",
+   "chosen": "cotton",
+   "expected": "rust",
+   "http": 200,
+   "logits": {
+    "leaf_reddening": 6.359,
+    "bacterial_blight": 1.388,
+    "leaf_variegation": 0.904,
+    "alternaria_leaf_spot": -1.898,
+    "leaf_hopper_jassids": -3.418,
+    "fusarium_wilt": -3.719,
+    "verticillium_wilt": -4.134,
+    "healthy": -5.639,
+    "herbicide_growth_damage": -6.733,
+    "curl_virus": -6.735
+   },
+   "sharpness": 221.3,
+   "light": 153.2,
+   "old_crop_check": {
+    "cotton_leaf": 0.59,
+    "groundnut_leaf": 0.0194,
+    "other_crop_leaf": 0.3602,
+    "non_plant": 0.0304
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9709,
+    "displayable_class": "leaf_reddening",
+    "crop_identity_checked": false,
+    "prediction_id": "1cda3c881a804303955d435df0e00e2f",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.9816,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.9816
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.0107
+     },
+     {
+      "class": "leaf_variegation",
+      "confidence": 0.0069
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 32.93,
+    "raw_confidence": 0.9885,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "5 cotton as groundnut",
+   "photo": "ml/datasets/raw/cotton/mendeley_sar_cld_2024/extracted/Original_Dataset/Original Dataset/Leaf Redding/LR00072.jpg",
+   "shown": "cotton",
+   "chosen": "groundnut",
+   "expected": "leaf_reddening",
+   "http": 200,
+   "logits": {
+    "rust": 0.409,
+    "healthy": 0.32,
+    "early_leaf_spot": -0.437,
+    "alternaria_leaf_spot": -1.131,
+    "late_leaf_spot": -2.91,
+    "nutrition_deficiency": -3.231,
+    "rosette_virus": -4.48,
+    "leaf_spot_combined": -9.841
+   },
+   "sharpness": 297.1,
+   "light": 134.6,
+   "old_crop_check": {
+    "cotton_leaf": 0.9978,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.0013,
+    "non_plant": 0.0009
+   },
+   "answer": {
+    "prediction_status": "LOW_CONFIDENCE",
+    "decision_reasons": [
+     "LOW_CONFIDENCE"
+    ],
+    "confidence_margin": 0.0189,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "7660f6fc68214fc5a6061418f196d982",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "rust",
+    "confidence": 0.324,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "rust",
+      "confidence": 0.324
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.3051
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.1828
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 32.0,
+    "raw_confidence": 0.3804,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo does not give a clear result. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "5 cotton as groundnut",
+   "photo": "ml/datasets/raw/cotton/mendeley_cotton_ripon/extracted/Cotton_Original_Dataset/Cotton_Original_Dataset/Alternaria Leaf Spot/alternaria_(122).png",
+   "shown": "cotton",
+   "chosen": "groundnut",
+   "expected": "alternaria_leaf_spot",
+   "http": 200,
+   "logits": {
+    "early_leaf_spot": 1.749,
+    "healthy": 0.866,
+    "rosette_virus": -0.054,
+    "rust": -0.147,
+    "nutrition_deficiency": -2.725,
+    "leaf_spot_combined": -3.377,
+    "late_leaf_spot": -3.689,
+    "alternaria_leaf_spot": -5.082
+   },
+   "sharpness": 173.6,
+   "light": 150.4,
+   "old_crop_check": {
+    "cotton_leaf": 0.9999,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.0,
+    "non_plant": 0.0
+   },
+   "answer": {
+    "prediction_status": "LOW_CONFIDENCE",
+    "decision_reasons": [
+     "LOW_CONFIDENCE"
+    ],
+    "confidence_margin": 0.2014,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "5c3eba8960974589b605857e523a2d5b",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "early_leaf_spot",
+    "confidence": 0.4473,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.4473
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.2459
+     },
+     {
+      "class": "rosette_virus",
+      "confidence": 0.1319
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 33.52,
+    "raw_confidence": 0.5711,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo does not give a clear result. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "5 cotton as groundnut",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Bacterial_Blight/Bacterial_Blight_003.jpg",
+   "shown": "cotton",
+   "chosen": "groundnut",
+   "expected": "bacterial_blight",
+   "http": 413,
+   "logits": {
+    "rust": 2.709,
+    "early_leaf_spot": 1.561,
+    "late_leaf_spot": 0.553,
+    "nutrition_deficiency": -0.721,
+    "alternaria_leaf_spot": -5.657,
+    "healthy": -7.252,
+    "rosette_virus": -8.305,
+    "leaf_spot_combined": -10.171
+   },
+   "sharpness": 491.6,
+   "light": 114.6,
+   "old_crop_check": {
+    "cotton_leaf": 0.0004,
+    "groundnut_leaf": 0.0064,
+    "other_crop_leaf": 0.9926,
+    "non_plant": 0.0006
+   },
+   "answer": {
+    "success": false,
+    "error": "Uploaded file exceeds maximum allowed size of 10 MB.",
+    "error_code": "FILE_TOO_LARGE"
+   }
+  },
+  {
+   "case": "5 cotton as groundnut",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Cercospora/Cercospora_002.jpg",
+   "shown": "cotton",
+   "chosen": "groundnut",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "late_leaf_spot": 6.444,
+    "early_leaf_spot": 5.477,
+    "rust": -1.128,
+    "nutrition_deficiency": -2.771,
+    "rosette_virus": -8.091,
+    "alternaria_leaf_spot": -12.475,
+    "leaf_spot_combined": -13.008,
+    "healthy": -14.652
+   },
+   "sharpness": 198.4,
+   "light": 111.5,
+   "old_crop_check": {
+    "cotton_leaf": 0.0563,
+    "groundnut_leaf": 0.2055,
+    "other_crop_leaf": 0.7322,
+    "non_plant": 0.006
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.3144,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "d5f67d7b5f5a4190bd662b9c568fa7bb",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "late_leaf_spot",
+    "confidence": 0.6546,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "late_leaf_spot",
+      "confidence": 0.6546
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.3402
+     },
+     {
+      "class": "rust",
+      "confidence": 0.0039
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 185.82,
+    "raw_confidence": 0.7241,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "7 healthy leaf",
+   "photo": "ml/datasets/raw/cotton/mendeley_sar_cld_2024/extracted/Original_Dataset/Original Dataset/Healthy Leaf/HL00080.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "healthy",
+   "http": 200,
+   "logits": {
+    "healthy": 7.95,
+    "curl_virus": 2.732,
+    "herbicide_growth_damage": 1.042,
+    "leaf_hopper_jassids": 0.873,
+    "leaf_variegation": -1.083,
+    "verticillium_wilt": -2.684,
+    "bacterial_blight": -3.131,
+    "leaf_reddening": -4.257,
+    "fusarium_wilt": -4.516,
+    "alternaria_leaf_spot": -4.682
+   },
+   "sharpness": 269.6,
+   "light": 161.2,
+   "old_crop_check": {
+    "cotton_leaf": 0.9927,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.0068,
+    "non_plant": 0.0005
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.979,
+    "displayable_class": "healthy",
+    "crop_identity_checked": false,
+    "prediction_id": "3482552ecb1f437d9a79c405500d1be0",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "healthy",
+    "confidence": 0.9876,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "healthy",
+      "confidence": 0.9876
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.0086
+     },
+     {
+      "class": "herbicide_growth_damage",
+      "confidence": 0.0018
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 29.2,
+    "raw_confidence": 0.9926,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "7 healthy leaf",
+   "photo": "ml/datasets/raw/cotton/mendeley_sar_cld_2024/extracted/Original_Dataset/Original Dataset/Healthy Leaf/HL00151.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "healthy",
+   "http": 200,
+   "logits": {
+    "healthy": 7.98,
+    "leaf_hopper_jassids": 1.07,
+    "curl_virus": 0.903,
+    "bacterial_blight": -2.341,
+    "herbicide_growth_damage": -3.292,
+    "verticillium_wilt": -3.482,
+    "leaf_variegation": -4.297,
+    "fusarium_wilt": -5.079,
+    "leaf_reddening": -6.649,
+    "alternaria_leaf_spot": -6.852
+   },
+   "sharpness": 331.4,
+   "light": 126.4,
+   "old_crop_check": {
+    "cotton_leaf": 1.0,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.0,
+    "non_plant": 0.0
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9945,
+    "displayable_class": "healthy",
+    "crop_identity_checked": false,
+    "prediction_id": "08a71d55c3904d0da0b92d627246a1a0",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "healthy",
+    "confidence": 0.9964,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "healthy",
+      "confidence": 0.9964
+     },
+     {
+      "class": "leaf_hopper_jassids",
+      "confidence": 0.0019
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.0016
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 38.28,
+    "raw_confidence": 0.9981,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "7 healthy leaf",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Healthy/Healthy_002.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "healthy",
+   "http": 200,
+   "logits": {
+    "healthy": 1.579,
+    "curl_virus": 0.892,
+    "leaf_reddening": 0.523,
+    "leaf_hopper_jassids": -1.704,
+    "bacterial_blight": -4.467,
+    "verticillium_wilt": -5.542,
+    "leaf_variegation": -6.495,
+    "herbicide_growth_damage": -7.655,
+    "alternaria_leaf_spot": -8.453,
+    "fusarium_wilt": -9.891
+   },
+   "sharpness": 175.9,
+   "light": 122.0,
+   "old_crop_check": {
+    "cotton_leaf": 0.5327,
+    "groundnut_leaf": 0.0004,
+    "other_crop_leaf": 0.4662,
+    "non_plant": 0.0007
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.2355,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "1d3a999d25a442d58734e8c7779c802b",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "healthy",
+    "confidence": 0.5065,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "healthy",
+      "confidence": 0.5065
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.271
+     },
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.1937
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 141.93,
+    "raw_confidence": 0.5286,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "7 healthy leaf",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Healthy/Healthy_009.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "healthy",
+   "http": 200,
+   "logits": {
+    "healthy": 3.484,
+    "curl_virus": 1.995,
+    "leaf_hopper_jassids": 1.83,
+    "bacterial_blight": -0.117,
+    "leaf_reddening": -3.68,
+    "herbicide_growth_damage": -6.502,
+    "leaf_variegation": -7.238,
+    "alternaria_leaf_spot": -7.604,
+    "verticillium_wilt": -9.65,
+    "fusarium_wilt": -9.807
+   },
+   "sharpness": 102.9,
+   "light": 111.4,
+   "old_crop_check": {
+    "cotton_leaf": 0.7411,
+    "groundnut_leaf": 0.0001,
+    "other_crop_leaf": 0.2583,
+    "non_plant": 0.0005
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.4883,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "43db5f1e7421486097b70735c3f8365f",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "healthy",
+    "confidence": 0.6581,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "healthy",
+      "confidence": 0.6581
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.1698
+     },
+     {
+      "class": "leaf_hopper_jassids",
+      "confidence": 0.1462
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 188.8,
+    "raw_confidence": 0.6919,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "8 known disease",
+   "photo": "ml/datasets/raw/cotton/mendeley_sar_cld_2024/extracted/Original_Dataset/Original Dataset/Herbicide Growth Damage/HGD00073.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "herbicide_growth_damage",
+   "http": 200,
+   "logits": {
+    "herbicide_growth_damage": 11.882,
+    "curl_virus": 1.499,
+    "bacterial_blight": -0.154,
+    "leaf_variegation": -1.455,
+    "leaf_hopper_jassids": -2.47,
+    "leaf_reddening": -2.896,
+    "healthy": -3.857,
+    "fusarium_wilt": -4.519,
+    "verticillium_wilt": -4.619,
+    "alternaria_leaf_spot": -6.97
+   },
+   "sharpness": 154.7,
+   "light": 131.9,
+   "old_crop_check": {
+    "cotton_leaf": 1.0,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.0,
+    "non_plant": 0.0
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9998,
+    "displayable_class": "herbicide_growth_damage",
+    "crop_identity_checked": false,
+    "prediction_id": "836df0744d824a7d9d0c68b6b45e42c5",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "herbicide_growth_damage",
+    "confidence": 0.9999,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "herbicide_growth_damage",
+      "confidence": 0.9999
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.0001
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.0
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 28.99,
+    "raw_confidence": 1.0,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "8 known disease",
+   "photo": "ml/datasets/raw/cotton/mendeley_cotton_ripon/extracted/Cotton_Original_Dataset/Cotton_Original_Dataset/Alternaria Leaf Spot/alternaria_(124).png",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "alternaria_leaf_spot",
+   "http": 200,
+   "logits": {
+    "alternaria_leaf_spot": 12.944,
+    "verticillium_wilt": 1.321,
+    "fusarium_wilt": -0.269,
+    "leaf_reddening": -0.503,
+    "bacterial_blight": -3.397,
+    "leaf_variegation": -5.269,
+    "leaf_hopper_jassids": -5.799,
+    "healthy": -6.327,
+    "curl_virus": -7.522,
+    "herbicide_growth_damage": -11.356
+   },
+   "sharpness": 188.9,
+   "light": 157.3,
+   "old_crop_check": {
+    "cotton_leaf": 1.0,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.0,
+    "non_plant": 0.0
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 1.0,
+    "displayable_class": "alternaria_leaf_spot",
+    "crop_identity_checked": false,
+    "prediction_id": "1a446dd30faf4c7693382f95233a8086",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "alternaria_leaf_spot",
+    "confidence": 1.0,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "alternaria_leaf_spot",
+      "confidence": 1.0
+     },
+     {
+      "class": "verticillium_wilt",
+      "confidence": 0.0
+     },
+     {
+      "class": "fusarium_wilt",
+      "confidence": 0.0
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 38.06,
+    "raw_confidence": 1.0,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "8 known disease",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Alternaria/Alternaria_001.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "alternaria_leaf_spot",
+   "http": 200,
+   "logits": {
+    "leaf_reddening": 4.327,
+    "bacterial_blight": -0.222,
+    "leaf_variegation": -1.897,
+    "healthy": -2.298,
+    "curl_virus": -2.69,
+    "verticillium_wilt": -3.509,
+    "leaf_hopper_jassids": -3.951,
+    "fusarium_wilt": -4.432,
+    "herbicide_growth_damage": -5.96,
+    "alternaria_leaf_spot": -8.428
+   },
+   "sharpness": 227.6,
+   "light": 96.9,
+   "old_crop_check": {
+    "cotton_leaf": 0.0573,
+    "groundnut_leaf": 0.0984,
+    "other_crop_leaf": 0.8321,
+    "non_plant": 0.0123
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9599,
+    "displayable_class": "leaf_reddening",
+    "crop_identity_checked": false,
+    "prediction_id": "586a429b809344b99f90b8404b5aeef9",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.9754,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.9754
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.0155
+     },
+     {
+      "class": "leaf_variegation",
+      "confidence": 0.0034
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 182.73,
+    "raw_confidence": 0.9846,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "8 known disease",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Bacterial_Blight/Bacterial_Blight_002.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "bacterial_blight",
+   "http": 200,
+   "logits": {
+    "leaf_reddening": 4.841,
+    "bacterial_blight": 1.968,
+    "curl_virus": -0.64,
+    "herbicide_growth_damage": -0.654,
+    "leaf_variegation": -0.986,
+    "healthy": -1.92,
+    "leaf_hopper_jassids": -3.042,
+    "fusarium_wilt": -4.851,
+    "alternaria_leaf_spot": -5.511,
+    "verticillium_wilt": -6.543
+   },
+   "sharpness": 133.8,
+   "light": 108.4,
+   "old_crop_check": {
+    "cotton_leaf": 0.8222,
+    "groundnut_leaf": 0.1078,
+    "other_crop_leaf": 0.0634,
+    "non_plant": 0.0065
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.8464,
+    "displayable_class": "leaf_reddening",
+    "crop_identity_checked": false,
+    "prediction_id": "54b11c8c727f4a8897f84030616eb714",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.9133,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.9133
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.0669
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.0062
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 179.56,
+    "raw_confidence": 0.9351,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "9 unknown disease",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Cercospora/Cercospora_024.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 413,
+   "logits": {
+    "leaf_reddening": 4.53,
+    "curl_virus": 0.573,
+    "leaf_hopper_jassids": -2.271,
+    "bacterial_blight": -3.817,
+    "fusarium_wilt": -5.018,
+    "healthy": -6.062,
+    "leaf_variegation": -6.063,
+    "verticillium_wilt": -7.241,
+    "alternaria_leaf_spot": -7.422,
+    "herbicide_growth_damage": -7.68
+   },
+   "sharpness": 247.0,
+   "light": 125.8,
+   "old_crop_check": {
+    "cotton_leaf": 0.4489,
+    "groundnut_leaf": 0.1903,
+    "other_crop_leaf": 0.3581,
+    "non_plant": 0.0027
+   },
+   "answer": {
+    "success": false,
+    "error": "Uploaded file exceeds maximum allowed size of 10 MB.",
+    "error_code": "FILE_TOO_LARGE"
+   }
+  },
+  {
+   "case": "9 unknown disease",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Grey_Mildew/Grey_Mildew_024.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "leaf_reddening": 3.171,
+    "curl_virus": -0.684,
+    "leaf_variegation": -1.138,
+    "leaf_hopper_jassids": -1.609,
+    "herbicide_growth_damage": -4.664,
+    "alternaria_leaf_spot": -5.159,
+    "bacterial_blight": -5.955,
+    "fusarium_wilt": -6.9,
+    "verticillium_wilt": -7.879,
+    "healthy": -8.31
+   },
+   "sharpness": 126.2,
+   "light": 97.7,
+   "old_crop_check": {
+    "cotton_leaf": 0.9359,
+    "groundnut_leaf": 0.0048,
+    "other_crop_leaf": 0.0592,
+    "non_plant": 0.0
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9114,
+    "displayable_class": "leaf_reddening",
+    "crop_identity_checked": false,
+    "prediction_id": "5017ff88d50f4416b327f01db5db016c",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.9395,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.9395
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.0281
+     },
+     {
+      "class": "leaf_variegation",
+      "confidence": 0.0186
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 212.12,
+    "raw_confidence": 0.958,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "7 healthy leaf",
+   "photo": "ml/datasets/raw/groundnut/mendeley_1720/extracted/A novel groundnut leaf dataset for detection and classification of groundnut leaf diseases/HEALTHY/Healthy (413).jpg",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "healthy",
+   "http": 200,
+   "logits": {
+    "healthy": 10.655,
+    "leaf_spot_combined": -0.766,
+    "early_leaf_spot": -1.491,
+    "rosette_virus": -2.984,
+    "alternaria_leaf_spot": -3.956,
+    "nutrition_deficiency": -4.636,
+    "late_leaf_spot": -5.629,
+    "rust": -6.647
+   },
+   "sharpness": 265.5,
+   "light": 125.8,
+   "old_crop_check": {
+    "cotton_leaf": 0.0,
+    "groundnut_leaf": 0.9996,
+    "other_crop_leaf": 0.0004,
+    "non_plant": 0.0
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9987,
+    "displayable_class": "healthy",
+    "crop_identity_checked": false,
+    "prediction_id": "6bab6ba9e7564858975985fb10fa2813",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "healthy",
+    "confidence": 0.9991,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "healthy",
+      "confidence": 0.9991
+     },
+     {
+      "class": "leaf_spot_combined",
+      "confidence": 0.0004
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.0003
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 145.88,
+    "raw_confidence": 1.0,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "7 healthy leaf",
+   "photo": "ml/datasets/raw/groundnut/mendeley_10361/extracted/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/healthy leaf/IMG_0738.JPG",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "healthy",
+   "http": 200,
+   "logits": {
+    "healthy": 8.237,
+    "alternaria_leaf_spot": 1.093,
+    "early_leaf_spot": -0.794,
+    "nutrition_deficiency": -1.524,
+    "leaf_spot_combined": -1.916,
+    "rust": -4.183,
+    "rosette_virus": -4.551,
+    "late_leaf_spot": -5.825
+   },
+   "sharpness": 464.8,
+   "light": 120.7,
+   "old_crop_check": {
+    "cotton_leaf": 0.0001,
+    "groundnut_leaf": 0.9984,
+    "other_crop_leaf": 0.0014,
+    "non_plant": 0.0002
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9794,
+    "displayable_class": "healthy",
+    "crop_identity_checked": false,
+    "prediction_id": "aa5f3bb416784d92a79ee53f65eda816",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "healthy",
+    "confidence": 0.9872,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "healthy",
+      "confidence": 0.9872
+     },
+     {
+      "class": "alternaria_leaf_spot",
+      "confidence": 0.0078
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.0022
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 32.75,
+    "raw_confidence": 0.999,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "7 healthy leaf",
+   "photo": "ml/datasets/raw/groundnut/zenodo_17053222/extracted/ARHHY_healthy leaves/ARHHY_147.jpg",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "healthy",
+   "http": 200,
+   "logits": {
+    "healthy": 2.297,
+    "early_leaf_spot": 1.281,
+    "rust": -0.493,
+    "leaf_spot_combined": -0.688,
+    "alternaria_leaf_spot": -1.637,
+    "nutrition_deficiency": -1.899,
+    "rosette_virus": -2.989,
+    "late_leaf_spot": -3.33
+   },
+   "sharpness": 745.6,
+   "light": 132.2,
+   "old_crop_check": {
+    "cotton_leaf": 0.0003,
+    "groundnut_leaf": 0.0005,
+    "other_crop_leaf": 0.9743,
+    "non_plant": 0.0249
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.2533,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "613fc72ff97047c992235ad76a23648d",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "healthy",
+    "confidence": 0.5091,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "healthy",
+      "confidence": 0.5091
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.2558
+     },
+     {
+      "class": "rust",
+      "confidence": 0.077
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 35.98,
+    "raw_confidence": 0.6591,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "7 healthy leaf",
+   "photo": "ml/datasets/raw/groundnut/zenodo_17053222/extracted/ARHHY_healthy leaves/ARHHY_164.jpg",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "healthy",
+   "http": 200,
+   "logits": {
+    "healthy": 1.728,
+    "early_leaf_spot": 1.32,
+    "leaf_spot_combined": 0.474,
+    "rosette_virus": -0.003,
+    "rust": -0.432,
+    "nutrition_deficiency": -0.875,
+    "late_leaf_spot": -2.344,
+    "alternaria_leaf_spot": -4.585
+   },
+   "sharpness": 553.5,
+   "light": 141.3,
+   "old_crop_check": {
+    "cotton_leaf": 0.0194,
+    "groundnut_leaf": 0.003,
+    "other_crop_leaf": 0.9111,
+    "non_plant": 0.0665
+   },
+   "answer": {
+    "prediction_status": "LOW_CONFIDENCE",
+    "decision_reasons": [
+     "LOW_CONFIDENCE"
+    ],
+    "confidence_margin": 0.081,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "00998f1c017349748c7e9e41b918831d",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "healthy",
+    "confidence": 0.3359,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "healthy",
+      "confidence": 0.3359
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.2549
+     },
+     {
+      "class": "leaf_spot_combined",
+      "confidence": 0.1437
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 42.38,
+    "raw_confidence": 0.428,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo does not give a clear result. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "8 known disease",
+   "photo": "ml/datasets/raw/groundnut/mendeley_1720/extracted/A novel groundnut leaf dataset for detection and classification of groundnut leaf diseases/ROSETTE/Rosette (85).jpg",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "rosette_virus",
+   "http": 200,
+   "logits": {
+    "rosette_virus": 13.384,
+    "leaf_spot_combined": 1.03,
+    "nutrition_deficiency": -3.41,
+    "rust": -4.015,
+    "early_leaf_spot": -5.306,
+    "alternaria_leaf_spot": -5.825,
+    "healthy": -8.908,
+    "late_leaf_spot": -11.723
+   },
+   "sharpness": 605.4,
+   "light": 132.6,
+   "old_crop_check": {
+    "cotton_leaf": 0.0,
+    "groundnut_leaf": 0.9967,
+    "other_crop_leaf": 0.0029,
+    "non_plant": 0.0004
+   },
+   "answer": {
+    "prediction_status": "REVIEW_REQUIRED",
+    "decision_reasons": [
+     "UNVERIFIED_LABEL"
+    ],
+    "confidence_margin": 0.9995,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "b2dd2007e6fd427ea7aafa5b65b9b677",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "rosette_virus",
+    "confidence": 0.9997,
+    "low_confidence": true,
+    "confidence_note": "Possible viral symptoms detected. This result is not a confirmed diagnosis for your region. Do not spray based only on this result. Please consult a qualified agricultural expert.",
+    "top_3": [
+     {
+      "class": "rosette_virus",
+      "confidence": 0.9997
+     },
+     {
+      "class": "leaf_spot_combined",
+      "confidence": 0.0002
+     },
+     {
+      "class": "nutrition_deficiency",
+      "confidence": 0.0
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 142.57,
+    "raw_confidence": 1.0,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": "EXPERT_VERIFICATION_REQUIRED",
+    "advisory_message": "Possible viral symptoms detected. This result is not a confirmed diagnosis for your region. Do not spray based only on this result. Please consult a qualified agricultural expert.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "8 known disease",
+   "photo": "ml/datasets/raw/groundnut/mendeley_10361/extracted/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/rust/IMG_8944.JPG",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "rust",
+   "http": 200,
+   "logits": {
+    "rust": 14.332,
+    "nutrition_deficiency": -0.301,
+    "early_leaf_spot": -2.992,
+    "late_leaf_spot": -4.831,
+    "healthy": -8.863,
+    "leaf_spot_combined": -9.73,
+    "rosette_virus": -9.853,
+    "alternaria_leaf_spot": -10.471
+   },
+   "sharpness": 120.1,
+   "light": 134.3,
+   "old_crop_check": {
+    "cotton_leaf": 0.0002,
+    "groundnut_leaf": 0.9934,
+    "other_crop_leaf": 0.0061,
+    "non_plant": 0.0003
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9999,
+    "displayable_class": "rust",
+    "crop_identity_checked": false,
+    "prediction_id": "0bfb4443cb4a4b71b97c46dc16ee895c",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "rust",
+    "confidence": 0.9999,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "rust",
+      "confidence": 0.9999
+     },
+     {
+      "class": "nutrition_deficiency",
+      "confidence": 0.0
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.0
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 44.45,
+    "raw_confidence": 1.0,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "8 known disease",
+   "photo": "ml/datasets/raw/groundnut/zenodo_17053222/extracted/ARHHY_PUCCAR_puccinia arachidis/ARHHY_PUCCAR_54.jpg",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "rust",
+   "http": 200,
+   "logits": {
+    "rust": 3.903,
+    "leaf_spot_combined": 0.532,
+    "healthy": 0.11,
+    "rosette_virus": -0.7,
+    "early_leaf_spot": -2.679,
+    "alternaria_leaf_spot": -2.906,
+    "late_leaf_spot": -4.511,
+    "nutrition_deficiency": -4.828
+   },
+   "sharpness": 296.4,
+   "light": 131.0,
+   "old_crop_check": {
+    "cotton_leaf": 0.0042,
+    "groundnut_leaf": 0.0033,
+    "other_crop_leaf": 0.9904,
+    "non_plant": 0.002
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.7181,
+    "displayable_class": "rust",
+    "crop_identity_checked": false,
+    "prediction_id": "5f601a9023724b9cabeb54a41377d11b",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "rust",
+    "confidence": 0.7997,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "rust",
+      "confidence": 0.7997
+     },
+     {
+      "class": "leaf_spot_combined",
+      "confidence": 0.0816
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.0613
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 41.41,
+    "raw_confidence": 0.9348,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "8 known disease",
+   "photo": "ml/datasets/raw/groundnut/zenodo_17053222/extracted/ARHHY_PUCCAR_puccinia arachidis/ARHHY_PUCCAR_72.jpg",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "rust",
+   "http": 200,
+   "logits": {
+    "healthy": 1.452,
+    "rust": 0.736,
+    "leaf_spot_combined": 0.352,
+    "early_leaf_spot": -0.707,
+    "rosette_virus": -1.584,
+    "nutrition_deficiency": -3.209,
+    "alternaria_leaf_spot": -4.048,
+    "late_leaf_spot": -4.274
+   },
+   "sharpness": 248.6,
+   "light": 146.6,
+   "old_crop_check": {
+    "cotton_leaf": 0.013,
+    "groundnut_leaf": 0.0043,
+    "other_crop_leaf": 0.5411,
+    "non_plant": 0.4416
+   },
+   "answer": {
+    "prediction_status": "LOW_CONFIDENCE",
+    "decision_reasons": [
+     "LOW_CONFIDENCE"
+    ],
+    "confidence_margin": 0.1515,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "102ffb270c4c4c5a8fb4b9026d8fea46",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "healthy",
+    "confidence": 0.3941,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "healthy",
+      "confidence": 0.3941
+     },
+     {
+      "class": "rust",
+      "confidence": 0.2426
+     },
+     {
+      "class": "leaf_spot_combined",
+      "confidence": 0.1871
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 42.53,
+    "raw_confidence": 0.4996,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo does not give a clear result. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "9 unknown disease",
+   "photo": "ml/datasets/raw/groundnut/zenodo_17053222/extracted/ARHHY_PHOMAR_phoma arachidicola/ARHHY_PHOMAR_48.jpg",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "early_leaf_spot": 5.402,
+    "rust": 0.206,
+    "leaf_spot_combined": -0.563,
+    "healthy": -0.764,
+    "alternaria_leaf_spot": -4.109,
+    "late_leaf_spot": -6.384,
+    "rosette_virus": -6.747,
+    "nutrition_deficiency": -7.422
+   },
+   "sharpness": 510.3,
+   "light": 144.4,
+   "old_crop_check": {
+    "cotton_leaf": 0.012,
+    "groundnut_leaf": 0.0246,
+    "other_crop_leaf": 0.8909,
+    "non_plant": 0.0725
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9112,
+    "displayable_class": "early_leaf_spot",
+    "crop_identity_checked": false,
+    "prediction_id": "53908bf0e8174469865896a24c38c4fc",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "early_leaf_spot",
+    "confidence": 0.939,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.939
+     },
+     {
+      "class": "rust",
+      "confidence": 0.0278
+     },
+     {
+      "class": "leaf_spot_combined",
+      "confidence": 0.0165
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 51.26,
+    "raw_confidence": 0.9898,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "9 unknown disease",
+   "photo": "ml/datasets/raw/groundnut/zenodo_17053222/extracted/ARHHY_PHOMAR_phoma arachidicola/ARHHY_PHOMAR_76.jpg",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "leaf_spot_combined": 5.533,
+    "early_leaf_spot": 3.114,
+    "rust": 1.081,
+    "healthy": -0.729,
+    "alternaria_leaf_spot": -4.673,
+    "nutrition_deficiency": -7.507,
+    "late_leaf_spot": -9.968,
+    "rosette_virus": -11.485
+   },
+   "sharpness": 679.4,
+   "light": 175.5,
+   "old_crop_check": {
+    "cotton_leaf": 0.1704,
+    "groundnut_leaf": 0.0063,
+    "other_crop_leaf": 0.6499,
+    "non_plant": 0.1733
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.6399,
+    "displayable_class": "leaf_spot_combined",
+    "crop_identity_checked": false,
+    "prediction_id": "1373225b7a804eff8b819aa7247bebf8",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "leaf_spot_combined",
+    "confidence": 0.7943,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_spot_combined",
+      "confidence": 0.7943
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.1544
+     },
+     {
+      "class": "rust",
+      "confidence": 0.039
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 41.82,
+    "raw_confidence": 0.9069,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "10 blurry (software-made)",
+   "photo": "ml/datasets/raw/cotton/mendeley_sar_cld_2024/extracted/Original_Dataset/Original Dataset/Curl Virus/CV00244.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "curl_virus",
+   "http": 200,
+   "logits": {
+    "curl_virus": 2.964,
+    "leaf_reddening": 2.552,
+    "bacterial_blight": 0.681,
+    "verticillium_wilt": -1.678,
+    "leaf_variegation": -1.711,
+    "healthy": -2.164,
+    "herbicide_growth_damage": -3.107,
+    "leaf_hopper_jassids": -3.341,
+    "fusarium_wilt": -4.245,
+    "alternaria_leaf_spot": -5.274
+   },
+   "sharpness": 3.6,
+   "light": 159.7,
+   "old_crop_check": {
+    "cotton_leaf": 0.862,
+    "groundnut_leaf": 0.0793,
+    "other_crop_leaf": 0.0455,
+    "non_plant": 0.0132
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE",
+     "BLURRY"
+    ],
+    "confidence_margin": 0.168,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "346f00a9864647fc8ff6c548c251ff8a",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "curl_virus",
+    "confidence": 0.5376,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "curl_virus",
+      "confidence": 0.5376
+     },
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.3696
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.0674
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 28.15,
+    "raw_confidence": 0.5573,
+    "model_version": "1.0.0",
+    "quality_warnings": [
+     "BLURRY"
+    ],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo is not sharp enough. This result is not reliable. Take another sharp photo of one leaf in daylight, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "11 dark (software-made)",
+   "photo": "ml/datasets/raw/cotton/mendeley_sar_cld_2024/extracted/Original_Dataset/Original Dataset/Curl Virus/CV00244.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "curl_virus",
+   "http": 200,
+   "logits": {
+    "healthy": 2.5,
+    "bacterial_blight": 1.23,
+    "herbicide_growth_damage": 0.42,
+    "leaf_reddening": 0.334,
+    "curl_virus": -0.4,
+    "leaf_variegation": -0.497,
+    "verticillium_wilt": -0.553,
+    "leaf_hopper_jassids": -0.633,
+    "fusarium_wilt": -1.071,
+    "alternaria_leaf_spot": -1.951
+   },
+   "sharpness": 5.6,
+   "light": 18.7,
+   "old_crop_check": {
+    "cotton_leaf": 0.0524,
+    "groundnut_leaf": 0.001,
+    "other_crop_leaf": 0.1431,
+    "non_plant": 0.8035
+   },
+   "answer": {
+    "prediction_status": "LOW_CONFIDENCE",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "BLURRY",
+     "TOO_DARK"
+    ],
+    "confidence_margin": 0.3574,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "57e6fbe0f7994ae49d5984bbaa42e1b5",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "healthy",
+    "confidence": 0.5215,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "healthy",
+      "confidence": 0.5215
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.1641
+     },
+     {
+      "class": "herbicide_growth_damage",
+      "confidence": 0.0785
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 32.37,
+    "raw_confidence": 0.5695,
+    "model_version": "1.0.0",
+    "quality_warnings": [
+     "BLURRY",
+     "TOO_DARK"
+    ],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo is not sharp enough and too dark. This result is not reliable. Take another sharp photo of one leaf in daylight, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "12 overexposed (software-made)",
+   "photo": "ml/datasets/raw/cotton/mendeley_sar_cld_2024/extracted/Original_Dataset/Original Dataset/Curl Virus/CV00244.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "curl_virus",
+   "http": 200,
+   "logits": {
+    "curl_virus": 5.151,
+    "herbicide_growth_damage": 3.432,
+    "healthy": 1.203,
+    "leaf_hopper_jassids": -0.126,
+    "bacterial_blight": -1.016,
+    "leaf_reddening": -2.444,
+    "leaf_variegation": -3.193,
+    "fusarium_wilt": -3.57,
+    "verticillium_wilt": -5.107,
+    "alternaria_leaf_spot": -5.929
+   },
+   "sharpness": 7.9,
+   "light": 252.8,
+   "old_crop_check": {
+    "cotton_leaf": 0.0013,
+    "groundnut_leaf": 0.0012,
+    "other_crop_leaf": 0.1171,
+    "non_plant": 0.8804
+   },
+   "answer": {
+    "prediction_status": "REVIEW_REQUIRED",
+    "decision_reasons": [
+     "BLURRY",
+     "OVEREXPOSED"
+    ],
+    "confidence_margin": 0.6325,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "33c9f18557d549029f94dbec34e28863",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "curl_virus",
+    "confidence": 0.7997,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "curl_virus",
+      "confidence": 0.7997
+     },
+     {
+      "class": "herbicide_growth_damage",
+      "confidence": 0.1672
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.022
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 35.28,
+    "raw_confidence": 0.8288,
+    "model_version": "1.0.0",
+    "quality_warnings": [
+     "BLURRY",
+     "OVEREXPOSED"
+    ],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo is not sharp enough and too bright. This result is not reliable. Take another sharp photo of one leaf in daylight, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "10 blurry (software-made)",
+   "photo": "ml/datasets/raw/groundnut/mendeley_10361/extracted/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/early_leaf_spot/IMG_0814.JPG",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "early_leaf_spot",
+   "http": 200,
+   "logits": {
+    "healthy": 3.868,
+    "late_leaf_spot": 3.524,
+    "early_leaf_spot": 1.218,
+    "rust": -2.154,
+    "rosette_virus": -4.101,
+    "nutrition_deficiency": -4.35,
+    "alternaria_leaf_spot": -5.04,
+    "leaf_spot_combined": -6.028
+   },
+   "sharpness": 3.1,
+   "light": 136.6,
+   "old_crop_check": {
+    "cotton_leaf": 0.1903,
+    "groundnut_leaf": 0.7585,
+    "other_crop_leaf": 0.0455,
+    "non_plant": 0.0057
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE",
+     "BLURRY"
+    ],
+    "confidence_margin": 0.1044,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "2df271a815354289baf5fc17ebf6517d",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "healthy",
+    "confidence": 0.5031,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "healthy",
+      "confidence": 0.5031
+     },
+     {
+      "class": "late_leaf_spot",
+      "confidence": 0.3987
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.0836
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 34.68,
+    "raw_confidence": 0.5608,
+    "model_version": "1.0.0",
+    "quality_warnings": [
+     "BLURRY"
+    ],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo is not sharp enough. This result is not reliable. Take another sharp photo of one leaf in daylight, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "11 dark (software-made)",
+   "photo": "ml/datasets/raw/groundnut/mendeley_10361/extracted/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/early_leaf_spot/IMG_0814.JPG",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "early_leaf_spot",
+   "http": 200,
+   "logits": {
+    "rust": 2.327,
+    "nutrition_deficiency": 1.525,
+    "healthy": -0.291,
+    "leaf_spot_combined": -0.408,
+    "early_leaf_spot": -0.428,
+    "alternaria_leaf_spot": -0.956,
+    "rosette_virus": -1.306,
+    "late_leaf_spot": -1.927
+   },
+   "sharpness": 3.4,
+   "light": 15.9,
+   "old_crop_check": {
+    "cotton_leaf": 0.0191,
+    "groundnut_leaf": 0.0082,
+    "other_crop_leaf": 0.4357,
+    "non_plant": 0.537
+   },
+   "answer": {
+    "prediction_status": "LOW_CONFIDENCE",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "BLURRY",
+     "TOO_DARK"
+    ],
+    "confidence_margin": 0.1812,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "e079d32b5cac438e87c93a9c37f4a71e",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "rust",
+    "confidence": 0.4325,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "rust",
+      "confidence": 0.4325
+     },
+     {
+      "class": "nutrition_deficiency",
+      "confidence": 0.2513
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.0735
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 32.96,
+    "raw_confidence": 0.5787,
+    "model_version": "1.0.0",
+    "quality_warnings": [
+     "BLURRY",
+     "TOO_DARK"
+    ],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo is not sharp enough and too dark. This result is not reliable. Take another sharp photo of one leaf in daylight, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "12 overexposed (software-made)",
+   "photo": "ml/datasets/raw/groundnut/mendeley_10361/extracted/Dataset of groundnut plant leaf images for classification and detection/Raw_Data/early_leaf_spot/IMG_0814.JPG",
+   "shown": "groundnut",
+   "chosen": "groundnut",
+   "expected": "early_leaf_spot",
+   "http": 200,
+   "logits": {
+    "nutrition_deficiency": 1.737,
+    "healthy": 1.229,
+    "early_leaf_spot": 0.076,
+    "rust": 0.029,
+    "late_leaf_spot": -0.788,
+    "alternaria_leaf_spot": -1.045,
+    "leaf_spot_combined": -1.399,
+    "rosette_virus": -2.354
+   },
+   "sharpness": 3.6,
+   "light": 253.7,
+   "old_crop_check": {
+    "cotton_leaf": 0.0005,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.199,
+    "non_plant": 0.8005
+   },
+   "answer": {
+    "prediction_status": "LOW_CONFIDENCE",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "BLURRY",
+     "OVEREXPOSED"
+    ],
+    "confidence_margin": 0.1018,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "b535463aee6c464da276d758fc7fc6ce",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "nutrition_deficiency",
+    "confidence": 0.3493,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "nutrition_deficiency",
+      "confidence": 0.3493
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.2475
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.1134
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 32.89,
+    "raw_confidence": 0.4599,
+    "model_version": "1.0.0",
+    "quality_warnings": [
+     "BLURRY",
+     "OVEREXPOSED"
+    ],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo is not sharp enough and too bright. This result is not reliable. Take another sharp photo of one leaf in daylight, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "13 several leaves",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Healthy/Healthy_016.png",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "healthy",
+   "http": 413,
+   "logits": {
+    "healthy": 4.754,
+    "curl_virus": 0.563,
+    "leaf_hopper_jassids": 0.225,
+    "leaf_reddening": -2.38,
+    "leaf_variegation": -2.939,
+    "bacterial_blight": -4.074,
+    "herbicide_growth_damage": -5.853,
+    "alternaria_leaf_spot": -6.503,
+    "verticillium_wilt": -7.089,
+    "fusarium_wilt": -7.461
+   },
+   "sharpness": 149.7,
+   "light": 115.2,
+   "old_crop_check": {
+    "cotton_leaf": 0.3917,
+    "groundnut_leaf": 0.0225,
+    "other_crop_leaf": 0.5802,
+    "non_plant": 0.0056
+   },
+   "answer": {
+    "success": false,
+    "error": "Request body is too large.",
+    "error_code": "FILE_TOO_LARGE"
+   }
+  },
+  {
+   "case": "13 several leaves",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Cercospora/Cercospora_020.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "leaf_reddening": 4.558,
+    "leaf_variegation": -0.788,
+    "bacterial_blight": -2.88,
+    "herbicide_growth_damage": -4.978,
+    "healthy": -5.136,
+    "curl_virus": -5.15,
+    "leaf_hopper_jassids": -5.67,
+    "alternaria_leaf_spot": -6.006,
+    "verticillium_wilt": -6.068,
+    "fusarium_wilt": -6.28
+   },
+   "sharpness": 233.1,
+   "light": 105.7,
+   "old_crop_check": {
+    "cotton_leaf": 0.0022,
+    "groundnut_leaf": 0.1068,
+    "other_crop_leaf": 0.8861,
+    "non_plant": 0.005
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9829,
+    "displayable_class": "leaf_reddening",
+    "crop_identity_checked": false,
+    "prediction_id": "aaf508db67f54db0b0cef804142e0dec",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.9905,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.9905
+     },
+     {
+      "class": "leaf_variegation",
+      "confidence": 0.0076
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.0011
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 187.11,
+    "raw_confidence": 0.9944,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "14 busy background",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Bacterial_Blight/Bacterial_Blight_015.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "bacterial_blight",
+   "http": 200,
+   "logits": {
+    "leaf_reddening": 4.278,
+    "bacterial_blight": 0.201,
+    "leaf_variegation": -0.435,
+    "fusarium_wilt": -1.233,
+    "herbicide_growth_damage": -1.605,
+    "curl_virus": -1.806,
+    "alternaria_leaf_spot": -2.641,
+    "leaf_hopper_jassids": -2.643,
+    "healthy": -3.158,
+    "verticillium_wilt": -3.188
+   },
+   "sharpness": 225.8,
+   "light": 110.1,
+   "old_crop_check": {
+    "cotton_leaf": 0.1698,
+    "groundnut_leaf": 0.0078,
+    "other_crop_leaf": 0.8156,
+    "non_plant": 0.0069
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9208,
+    "displayable_class": "leaf_reddening",
+    "crop_identity_checked": false,
+    "prediction_id": "1d67b54224374021a55cd12eaacad999",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.9439,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.9439
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.0231
+     },
+     {
+      "class": "leaf_variegation",
+      "confidence": 0.0129
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 181.6,
+    "raw_confidence": 0.9632,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "14 busy background",
+   "photo": "ml/datasets/raw/cotton/hf_agml_6hm6pc3y43/extracted/Alternaria/Alternaria_007.jpg",
+   "shown": "cotton",
+   "chosen": "cotton",
+   "expected": "alternaria_leaf_spot",
+   "http": 200,
+   "logits": {
+    "leaf_reddening": 4.118,
+    "curl_virus": -0.669,
+    "bacterial_blight": -2.941,
+    "leaf_variegation": -3.103,
+    "leaf_hopper_jassids": -3.146,
+    "healthy": -3.397,
+    "fusarium_wilt": -4.095,
+    "herbicide_growth_damage": -5.459,
+    "alternaria_leaf_spot": -8.591,
+    "verticillium_wilt": -9.062
+   },
+   "sharpness": 230.7,
+   "light": 94.7,
+   "old_crop_check": {
+    "cotton_leaf": 0.0005,
+    "groundnut_leaf": 0.0033,
+    "other_crop_leaf": 0.9925,
+    "non_plant": 0.0038
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9687,
+    "displayable_class": "leaf_reddening",
+    "crop_identity_checked": false,
+    "prediction_id": "5f11c395c60b416495a71d7b4a25c0ef",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.9813,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.9813
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.0126
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.0016
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 179.16,
+    "raw_confidence": 0.9886,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "14 busy background, tomato",
+   "photo": "ml/datasets/raw/plantdoc/train/Tomato mold leaf/Problem-2a.jpg",
+   "shown": "tomato",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "leaf_reddening": 6.475,
+    "bacterial_blight": 1.015,
+    "curl_virus": -1.615,
+    "leaf_variegation": -2.931,
+    "herbicide_growth_damage": -3.699,
+    "healthy": -4.663,
+    "verticillium_wilt": -5.382,
+    "leaf_hopper_jassids": -5.798,
+    "fusarium_wilt": -5.885,
+    "alternaria_leaf_spot": -6.405
+   },
+   "sharpness": 821.2,
+   "light": 117.3,
+   "old_crop_check": {
+    "cotton_leaf": 0.0099,
+    "groundnut_leaf": 0.0001,
+    "other_crop_leaf": 0.9875,
+    "non_plant": 0.0025
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9852,
+    "displayable_class": "leaf_reddening",
+    "crop_identity_checked": false,
+    "prediction_id": "1998f439c15449118f2eeb4bdee6e83d",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.9921,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.9921
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.0069
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.0006
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 28.69,
+    "raw_confidence": 0.9953,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "15 no crop leaf",
+   "photo": "ml/datasets/raw/non_leaf/wikimedia_commons/np_00231.jpg",
+   "shown": "no crop leaf",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "bacterial_blight": 1.991,
+    "curl_virus": 1.448,
+    "leaf_variegation": -1.765,
+    "herbicide_growth_damage": -2.145,
+    "leaf_reddening": -2.714,
+    "healthy": -2.865,
+    "fusarium_wilt": -3.046,
+    "alternaria_leaf_spot": -3.559,
+    "verticillium_wilt": -3.754,
+    "leaf_hopper_jassids": -4.764
+   },
+   "sharpness": 83.4,
+   "light": 164.4,
+   "old_crop_check": {
+    "cotton_leaf": 0.8819,
+    "groundnut_leaf": 0.0103,
+    "other_crop_leaf": 0.0074,
+    "non_plant": 0.1003
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.2274,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "947954c40f7149359191db44c5d9e80d",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.5828,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.5828
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.3554
+     },
+     {
+      "class": "leaf_variegation",
+      "confidence": 0.0191
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 32.38,
+    "raw_confidence": 0.6055,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "15 no crop leaf",
+   "photo": "ml/datasets/raw/non_leaf/wikimedia_commons/np_00259.jpg",
+   "shown": "no crop leaf",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "bacterial_blight": 2.896,
+    "leaf_reddening": 0.865,
+    "leaf_variegation": 0.846,
+    "alternaria_leaf_spot": 0.12,
+    "fusarium_wilt": -0.458,
+    "verticillium_wilt": -0.514,
+    "curl_virus": -1.141,
+    "herbicide_growth_damage": -1.344,
+    "healthy": -2.76,
+    "leaf_hopper_jassids": -2.954
+   },
+   "sharpness": 503.8,
+   "light": 137.1,
+   "old_crop_check": {
+    "cotton_leaf": 0.0,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.0095,
+    "non_plant": 0.9905
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.5465,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "d5a9f8c33cd340488a38f6424ae85ab9",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.6487,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.6487
+     },
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.1022
+     },
+     {
+      "class": "leaf_variegation",
+      "confidence": 0.1004
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 33.69,
+    "raw_confidence": 0.7,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "15 no crop leaf",
+   "photo": "ml/datasets/raw/non_leaf/wikimedia_commons/np_00577.jpg",
+   "shown": "no crop leaf",
+   "chosen": "groundnut",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "rust": 8.659,
+    "nutrition_deficiency": -0.03,
+    "early_leaf_spot": -0.138,
+    "late_leaf_spot": -4.697,
+    "rosette_virus": -5.269,
+    "alternaria_leaf_spot": -5.41,
+    "leaf_spot_combined": -5.616,
+    "healthy": -6.714
+   },
+   "sharpness": 1265.6,
+   "light": 79.2,
+   "old_crop_check": {
+    "cotton_leaf": 0.0002,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.9382,
+    "non_plant": 0.0616
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9915,
+    "displayable_class": "rust",
+    "crop_identity_checked": false,
+    "prediction_id": "748b6fdaac57451794454b7bf4ef80d3",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "rust",
+    "confidence": 0.9943,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "rust",
+      "confidence": 0.9943
+     },
+     {
+      "class": "nutrition_deficiency",
+      "confidence": 0.0028
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.0026
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 33.27,
+    "raw_confidence": 0.9997,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "15 no crop leaf",
+   "photo": "ml/datasets/raw/non_leaf/wikimedia_commons/np_00629.jpg",
+   "shown": "no crop leaf",
+   "chosen": "groundnut",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "early_leaf_spot": 7.415,
+    "late_leaf_spot": 4.506,
+    "nutrition_deficiency": -0.129,
+    "rust": -1.448,
+    "alternaria_leaf_spot": -5.482,
+    "healthy": -5.665,
+    "leaf_spot_combined": -9.579,
+    "rosette_virus": -11.463
+   },
+   "sharpness": 341.0,
+   "light": 60.2,
+   "old_crop_check": {
+    "cotton_leaf": 0.0001,
+    "groundnut_leaf": 0.0,
+    "other_crop_leaf": 0.019,
+    "non_plant": 0.9809
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.7495,
+    "displayable_class": "early_leaf_spot",
+    "crop_identity_checked": false,
+    "prediction_id": "5b505029207143839c251b5d46136a9d",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "early_leaf_spot",
+    "confidence": 0.8709,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.8709
+     },
+     {
+      "class": "late_leaf_spot",
+      "confidence": 0.1214
+     },
+     {
+      "class": "nutrition_deficiency",
+      "confidence": 0.0053
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 32.75,
+    "raw_confidence": 0.9477,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "reported case 1",
+   "photo": "Alternaria-leaf-spot-disease-cotton-plant-leaf_wide.webp",
+   "shown": "see file name",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "bacterial_blight": 2.101,
+    "healthy": 1.399,
+    "leaf_hopper_jassids": 0.162,
+    "leaf_reddening": -0.515,
+    "verticillium_wilt": -2.372,
+    "leaf_variegation": -3.568,
+    "herbicide_growth_damage": -4.154,
+    "curl_virus": -4.415,
+    "alternaria_leaf_spot": -5.569,
+    "fusarium_wilt": -7.707
+   },
+   "sharpness": 91.4,
+   "light": 77.1,
+   "old_crop_check": {
+    "cotton_leaf": 0.0235,
+    "groundnut_leaf": 0.0001,
+    "other_crop_leaf": 0.9741,
+    "non_plant": 0.0022
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.259,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "9a2b1b0813d6477a9dead3599ef27437",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.5489,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.5489
+     },
+     {
+      "class": "healthy",
+      "confidence": 0.2899
+     },
+     {
+      "class": "leaf_hopper_jassids",
+      "confidence": 0.094
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 39.17,
+    "raw_confidence": 0.5775,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "reported case 2",
+   "photo": "early-blight-of-tomato-6.webp",
+   "shown": "see file name",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "leaf_reddening": 1.724,
+    "curl_virus": -1.016,
+    "leaf_hopper_jassids": -3.358,
+    "leaf_variegation": -3.415,
+    "verticillium_wilt": -3.885,
+    "bacterial_blight": -4.843,
+    "alternaria_leaf_spot": -5.75,
+    "fusarium_wilt": -8.631,
+    "healthy": -8.865,
+    "herbicide_growth_damage": -9.048
+   },
+   "sharpness": 312.8,
+   "light": 116.9,
+   "old_crop_check": {
+    "cotton_leaf": 0.0332,
+    "groundnut_leaf": 0.0001,
+    "other_crop_leaf": 0.9664,
+    "non_plant": 0.0002
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.8253,
+    "displayable_class": "leaf_reddening",
+    "crop_identity_checked": false,
+    "prediction_id": "893b89e3540345a79961646fbded0ec6",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.8996,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.8996
+     },
+     {
+      "class": "curl_virus",
+      "confidence": 0.0743
+     },
+     {
+      "class": "leaf_hopper_jassids",
+      "confidence": 0.0088
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 31.99,
+    "raw_confidence": 0.9239,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "reported case 2, groundnut chosen",
+   "photo": "early-blight-of-tomato-6.webp",
+   "shown": "see file name",
+   "chosen": "groundnut",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "rust": 5.531,
+    "alternaria_leaf_spot": 3.617,
+    "nutrition_deficiency": -1.078,
+    "early_leaf_spot": -2.332,
+    "rosette_virus": -5.807,
+    "healthy": -6.362,
+    "late_leaf_spot": -7.111,
+    "leaf_spot_combined": -9.05
+   },
+   "sharpness": 312.8,
+   "light": 116.9,
+   "old_crop_check": {
+    "cotton_leaf": 0.0332,
+    "groundnut_leaf": 0.0001,
+    "other_crop_leaf": 0.9664,
+    "non_plant": 0.0002
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.5628,
+    "displayable_class": "rust",
+    "crop_identity_checked": false,
+    "prediction_id": "c0494612f7be4515ba53f18b40ca5905",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "rust",
+    "confidence": 0.7747,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "rust",
+      "confidence": 0.7747
+     },
+     {
+      "class": "alternaria_leaf_spot",
+      "confidence": 0.2119
+     },
+     {
+      "class": "nutrition_deficiency",
+      "confidence": 0.0088
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 36.26,
+    "raw_confidence": 0.8702,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "reported case 3",
+   "photo": "Bacterial-Blight-angular-shape-400x347.jpg",
+   "shown": "see file name",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "bacterial_blight": 2.716,
+    "leaf_hopper_jassids": 2.318,
+    "leaf_reddening": 1.75,
+    "curl_virus": -1.363,
+    "verticillium_wilt": -2.957,
+    "fusarium_wilt": -6.329,
+    "herbicide_growth_damage": -7.175,
+    "leaf_variegation": -8.003,
+    "healthy": -8.277,
+    "alternaria_leaf_spot": -11.072
+   },
+   "sharpness": 380.9,
+   "light": 127.6,
+   "old_crop_check": {
+    "cotton_leaf": 0.0088,
+    "groundnut_leaf": 0.0004,
+    "other_crop_leaf": 0.9905,
+    "non_plant": 0.0004
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.1417,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "9967ba2836b748a6a5e35d9e68d6089d",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.4668,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.4668
+     },
+     {
+      "class": "leaf_hopper_jassids",
+      "confidence": 0.3251
+     },
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.1938
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 26.41,
+    "raw_confidence": 0.4824,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "extra photo",
+   "photo": "cotton-leaf-diseases-target-spot.jpg",
+   "shown": "see file name",
+   "chosen": "cotton",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "leaf_reddening": 4.886,
+    "bacterial_blight": -0.515,
+    "leaf_variegation": -1.128,
+    "fusarium_wilt": -2.472,
+    "leaf_hopper_jassids": -2.571,
+    "curl_virus": -3.562,
+    "alternaria_leaf_spot": -4.268,
+    "herbicide_growth_damage": -4.694,
+    "healthy": -5.736,
+    "verticillium_wilt": -6.822
+   },
+   "sharpness": 988.7,
+   "light": 132.4,
+   "old_crop_check": {
+    "cotton_leaf": 0.0219,
+    "groundnut_leaf": 0.1031,
+    "other_crop_leaf": 0.8164,
+    "non_plant": 0.0585
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.9782,
+    "displayable_class": "leaf_reddening",
+    "crop_identity_checked": false,
+    "prediction_id": "87af1c797d5442948d5f44cc8de66dc6",
+    "success": true,
+    "crop": "cotton",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.9854,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "leaf_reddening",
+      "confidence": 0.9854
+     },
+     {
+      "class": "bacterial_blight",
+      "confidence": 0.0072
+     },
+     {
+      "class": "leaf_variegation",
+      "confidence": 0.0041
+     }
+    ],
+    "model_name": "cotton_efficientnet_b0",
+    "inference_time_ms": 38.86,
+    "raw_confidence": 0.9915,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  },
+  {
+   "case": "extra photo",
+   "photo": "Groundnut_Early-leaf-spot_1.jpg",
+   "shown": "see file name",
+   "chosen": "groundnut",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "early_leaf_spot": 1.854,
+    "late_leaf_spot": 1.764,
+    "alternaria_leaf_spot": 1.2,
+    "rust": -2.144,
+    "leaf_spot_combined": -2.166,
+    "healthy": -3.523,
+    "nutrition_deficiency": -4.08,
+    "rosette_virus": -7.518
+   },
+   "sharpness": 290.4,
+   "light": 119.9,
+   "old_crop_check": {
+    "cotton_leaf": 0.0004,
+    "groundnut_leaf": 0.8745,
+    "other_crop_leaf": 0.1244,
+    "non_plant": 0.0007
+   },
+   "answer": {
+    "prediction_status": "AMBIGUOUS",
+    "decision_reasons": [
+     "LOW_CONFIDENCE",
+     "TWO_CLASSES_CLOSE"
+    ],
+    "confidence_margin": 0.0215,
+    "displayable_class": null,
+    "crop_identity_checked": false,
+    "prediction_id": "f70fe1722ffb46a4b8b3474e6d2afbad",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "early_leaf_spot",
+    "confidence": 0.3622,
+    "low_confidence": true,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.3622
+     },
+     {
+      "class": "late_leaf_spot",
+      "confidence": 0.3407
+     },
+     {
+      "class": "alternaria_leaf_spot",
+      "confidence": 0.2325
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 31.56,
+    "raw_confidence": 0.4037,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": true,
+    "diagnosis_status": null,
+    "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+    "do_not_rely_on_prediction": true
+   }
+  },
+  {
+   "case": "extra photo",
+   "photo": "tikka-late-leaf-spot-groundnut-leaf.webp",
+   "shown": "see file name",
+   "chosen": "groundnut",
+   "expected": null,
+   "http": 200,
+   "logits": {
+    "rust": 4.571,
+    "late_leaf_spot": 1.02,
+    "early_leaf_spot": -1.101,
+    "leaf_spot_combined": -1.579,
+    "nutrition_deficiency": -2.432,
+    "alternaria_leaf_spot": -3.377,
+    "healthy": -3.614,
+    "rosette_virus": -4.978
+   },
+   "sharpness": 1149.2,
+   "light": 212.9,
+   "old_crop_check": {
+    "cotton_leaf": 0.2014,
+    "groundnut_leaf": 0.0118,
+    "other_crop_leaf": 0.7231,
+    "non_plant": 0.0638
+   },
+   "answer": {
+    "prediction_status": "ACCEPTED",
+    "decision_reasons": [],
+    "confidence_margin": 0.7938,
+    "displayable_class": "rust",
+    "crop_identity_checked": false,
+    "prediction_id": "8ce05a6b8fd5454ea3c01a7ea036390b",
+    "success": true,
+    "crop": "groundnut",
+    "predicted_class": "rust",
+    "confidence": 0.8726,
+    "low_confidence": false,
+    "confidence_note": "Calibrated model confidence (temperature-scaled); not a guaranteed probability of correctness.",
+    "top_3": [
+     {
+      "class": "rust",
+      "confidence": 0.8726
+     },
+     {
+      "class": "late_leaf_spot",
+      "confidence": 0.0788
+     },
+     {
+      "class": "early_leaf_spot",
+      "confidence": 0.0187
+     }
+    ],
+    "model_name": "groundnut_efficientnet_b0",
+    "inference_time_ms": 31.59,
+    "raw_confidence": 0.9654,
+    "model_version": "1.0.0",
+    "quality_warnings": [],
+    "requires_expert_review": false,
+    "diagnosis_status": null,
+    "advisory_message": null,
+    "do_not_rely_on_prediction": false
+   }
+  }
+ ],
+ "small_changes": {
+  "reported case 1": [
+   {
+    "change": "mirrored",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.595,
+    "prediction_status": "AMBIGUOUS"
+   },
+   {
+    "change": "middle 95%",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.6942,
+    "prediction_status": "AMBIGUOUS"
+   },
+   {
+    "change": "middle 90%",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.6227,
+    "prediction_status": "AMBIGUOUS"
+   },
+   {
+    "change": "middle 80%",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.5912,
+    "prediction_status": "AMBIGUOUS"
+   },
+   {
+    "change": "10 % brighter",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.6532,
+    "prediction_status": "AMBIGUOUS"
+   },
+   {
+    "change": "10 % darker",
+    "predicted_class": "healthy",
+    "confidence": 0.4672,
+    "prediction_status": "AMBIGUOUS"
+   },
+   {
+    "change": "training resize",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.5346,
+    "prediction_status": "AMBIGUOUS"
+   }
+  ],
+  "reported case 2": [
+   {
+    "change": "mirrored",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.7048,
+    "prediction_status": "ACCEPTED"
+   },
+   {
+    "change": "middle 95%",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.75,
+    "prediction_status": "ACCEPTED"
+   },
+   {
+    "change": "middle 90%",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.8628,
+    "prediction_status": "ACCEPTED"
+   },
+   {
+    "change": "middle 80%",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.7133,
+    "prediction_status": "ACCEPTED"
+   },
+   {
+    "change": "10 % brighter",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.8058,
+    "prediction_status": "ACCEPTED"
+   },
+   {
+    "change": "10 % darker",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.955,
+    "prediction_status": "ACCEPTED"
+   },
+   {
+    "change": "training resize",
+    "predicted_class": "leaf_reddening",
+    "confidence": 0.8857,
+    "prediction_status": "ACCEPTED"
+   }
+  ],
+  "reported case 2, groundnut chosen": [
+   {
+    "change": "mirrored",
+    "predicted_class": "rust",
+    "confidence": 0.5078,
+    "prediction_status": "AMBIGUOUS"
+   },
+   {
+    "change": "middle 95%",
+    "predicted_class": "rust",
+    "confidence": 0.8359,
+    "prediction_status": "ACCEPTED"
+   },
+   {
+    "change": "middle 90%",
+    "predicted_class": "rust",
+    "confidence": 0.8249,
+    "prediction_status": "ACCEPTED"
+   },
+   {
+    "change": "middle 80%",
+    "predicted_class": "rust",
+    "confidence": 0.5045,
+    "prediction_status": "AMBIGUOUS"
+   },
+   {
+    "change": "10 % brighter",
+    "predicted_class": "rust",
+    "confidence": 0.7706,
+    "prediction_status": "ACCEPTED"
+   },
+   {
+    "change": "10 % darker",
+    "predicted_class": "rust",
+    "confidence": 0.8795,
+    "prediction_status": "ACCEPTED"
+   },
+   {
+    "change": "training resize",
+    "predicted_class": "rust",
+    "confidence": 0.7154,
+    "prediction_status": "ACCEPTED"
+   }
+  ],
+  "reported case 3": [
+   {
+    "change": "mirrored",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.4002,
+    "prediction_status": "AMBIGUOUS"
+   },
+   {
+    "change": "middle 95%",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.6866,
+    "prediction_status": "AMBIGUOUS"
+   },
+   {
+    "change": "middle 90%",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.7888,
+    "prediction_status": "ACCEPTED"
+   },
+   {
+    "change": "middle 80%",
+    "predicted_class": "leaf_hopper_jassids",
+    "confidence": 0.7244,
+    "prediction_status": "ACCEPTED"
+   },
+   {
+    "change": "10 % brighter",
+    "predicted_class": "leaf_hopper_jassids",
+    "confidence": 0.4053,
+    "prediction_status": "LOW_CONFIDENCE"
+   },
+   {
+    "change": "10 % darker",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.6641,
+    "prediction_status": "AMBIGUOUS"
+   },
+   {
+    "change": "training resize",
+    "predicted_class": "bacterial_blight",
+    "confidence": 0.4814,
+    "prediction_status": "AMBIGUOUS"
+   }
+  ]
+ }
+}

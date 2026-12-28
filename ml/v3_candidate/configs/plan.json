@@ -1,0 +1,18 @@
+{
+ "written": "2026-12-27, before any V3 training or test result existed",
+ "goal": "Fewest wrong disease names on photos from new sources, not the highest score on familiar photos.",
+ "model": "One EfficientNet-B0 for both crops: 10 cotton classes, 7 groundnut classes (without the disputed rosette class), 1 class for leaves of other crops.",
+ "shared": {"architecture": "efficientnet_b0", "init_weights": "imagenet", "input": "whole photo squashed to 224 x 224, as V1", "batch_size": 32,
+            "head_epochs": 3, "fine_tune_epochs": 9, "head_lr": 0.001, "fine_tune_lr": 0.0002, "weight_decay": 0.0001, "patience": 3, "seed": 42,
+            "sampling": "weight = 1/sqrt(photos of the class) x 1/sqrt(photos of the class in this source)", "mixed_precision": false, "mixed_precision_note": "Tried first. The loss was not a number on the GTX 1650, so full precision is used.", "loader_threads": 4},
+ "experiments": {
+  "X0": {"data": "in_x0_x1", "augmentation": "light", "purpose": "V1 recipe in the joint model"},
+  "X1": {"data": "in_x0_x1", "augmentation": "strong", "purpose": "effect of stronger, still natural, picture changes; Kenya and CoSEV stay completely unseen"},
+  "X2": {"data": "in_x2", "augmentation": "strong", "purpose": "effect of two more sources (Kenya groundnut, Pakistan cotton)"}
+ },
+ "augmentation": {"light": "left-right flip, turn up to 15 degrees",
+                  "strong": "cut of 50 to 100 percent of the area, flips, turn up to 30 degrees, brightness and contrast +-30 percent, saturation +-25 percent, hue +-3 percent, light blur in 20 percent"},
+ "candidate_rule": "X2 is the candidate, unless its macro F1 on the tuning photos that all experiments share is more than 0.02 lower than that of X1. Test photos have no part in the choice.",
+ "limits_rule": "Temperature, confidence limit, crop-share limit and energy limit are set on tuning photos only. Crop share and energy: keep 95 percent of the correctly named tuning photos each. Confidence: lowest limit at which at most 5 percent of the accepted tuning photos are wrong, with every source of a crop counted equally, but never below 0.50.",
+ "tests_used_once": ["test_seen_source", "holdout_new_source", "external_test", "unknown_test", "two_condition_test", "other_crop_test", "non_leaf_test"]
+}

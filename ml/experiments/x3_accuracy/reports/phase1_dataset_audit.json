@@ -1,0 +1,181 @@
+{
+  "generated_at_utc": "2026-12-28T07:30:07+00:00",
+  "locked_manifest_hashes_verified": true,
+  "total_photos": 12927,
+  "file_status_counts": {
+    "ok": 12925,
+    "ok, header not readable": 2
+  },
+  "role_counts": {
+    "train": 4320,
+    "val": 964,
+    "familiar_test": 1116,
+    "unknown_test": 340,
+    "unseen_test": 1309,
+    "two_condition_test": 170,
+    "names_only_test": 356,
+    "other_crop_test": 2400,
+    "non_leaf_test": 134,
+    "review_first": 68,
+    "not_used": 1318,
+    "decision_first": 432
+  },
+  "reason_counts": {
+    "disputed_label_familiar_place": 95,
+    "publisher_gives_no_disease": 356,
+    "same_photo_has_two_labels": 67,
+    "gap_between_blocks": 173,
+    "related_to_familiar_test_photo": 529,
+    "related_to_val_photo": 343,
+    "related_to_a_photo_with_two_labels": 1,
+    "left_out_by_earlier_preparation": 241,
+    "related_to_unseen_test_photo": 3,
+    "related_to_names_only_test_photo": 1,
+    "related_to_other_crop_test_photo": 2,
+    "related_to_unknown_test_photo": 24,
+    "class_overlaps_early_and_late_leaf_spot": 432,
+    "exact_copy": 2
+  },
+  "exact_duplicates": {
+    "total_duplicate_sha256_groups": 270,
+    "conflicting_label_groups": 31,
+    "conflicting_label_photos": 62,
+    "same_label_duplicate_groups": 239,
+    "cross_source_duplicate_groups": 1
+  },
+  "turned_mirrored_copies": {
+    "total_pairs": 1007,
+    "exact_likeness_1_0": 333,
+    "mirrored_pairs": 119,
+    "rotated_pairs": 189
+  },
+  "licence_state_counts": {
+    "UNRESOLVED": 3093,
+    "record and article agree": 5195,
+    "as published": 3781,
+    "ORIGIN UNCLEAR, test only": 858
+  },
+  "verification_status_counts": {
+    "PUBLISHER_LABEL_NOT_VERIFIED_BY_PROJECT_EXPERT": 12927
+  },
+  "class_imbalance": {
+    "min_train_count": 74,
+    "max_train_count": 754,
+    "max_to_min_ratio": 10.19,
+    "single_source_train_classes": [
+      "cotton/alternaria_leaf_spot",
+      "cotton/curl_virus",
+      "cotton/fusarium_wilt",
+      "cotton/herbicide_growth_damage",
+      "cotton/leaf_hopper_jassids",
+      "cotton/leaf_reddening",
+      "cotton/leaf_variegation",
+      "cotton/verticillium_wilt",
+      "groundnut/alternaria_leaf_spot",
+      "groundnut/early_leaf_spot",
+      "groundnut/late_leaf_spot",
+      "groundnut/nutrition_deficiency"
+    ],
+    "classes_without_val": [
+      "cotton/herbicide_growth_damage",
+      "cotton/leaf_variegation",
+      "groundnut/alternaria_leaf_spot",
+      "groundnut/rust"
+    ],
+    "classes_without_unseen_test": [
+      "cotton/fusarium_wilt",
+      "cotton/herbicide_growth_damage",
+      "cotton/leaf_hopper_jassids",
+      "cotton/leaf_reddening",
+      "cotton/leaf_variegation",
+      "cotton/verticillium_wilt",
+      "groundnut/alternaria_leaf_spot",
+      "groundnut/nutrition_deficiency"
+    ]
+  },
+  "correlated_collections": [
+    {
+      "pair": [
+        "cotton_agml_6hm6pc3y43",
+        "cotton_zenodo_17011709"
+      ],
+      "shared_exact_files": 1,
+      "similar_pairs_ge_0_85": 20,
+      "note": "Must be counted as ONE independent cotton source, not two."
+    },
+    {
+      "pair": [
+        "groundnut_mendeley_10361",
+        "groundnut_mendeley_1720"
+      ],
+      "shared_exact_files": 0,
+      "similar_pairs_ge_0_85": 710,
+      "note": "High cross-collection similarity; D1/D2 groundnut transfer scores are optimistic."
+    },
+    {
+      "pair": [
+        "mendeley_sar_cld_2024",
+        "mendeley_cotton_ripon"
+      ],
+      "shared_exact_files": 0,
+      "similar_pairs_ge_0_85": 29,
+      "note": "Moderate similarity across the two primary cotton training collections."
+    },
+    {
+      "pair": [
+        "mendeley_sar_cld_2024",
+        "cotton_zenodo_17011709"
+      ],
+      "shared_exact_files": 0,
+      "similar_pairs_ge_0_85": 6,
+      "note": "Minor cross-collection likeness between SAR-CLD and Zenodo test healthy leaves."
+    }
+  ],
+  "gujarat_field_photos": 0,
+  "expert_verified_labels": 0,
+  "prior_split_summary_likeness": {
+    "train and val": {
+      "same_file": 0,
+      "same_recorded_group": 0,
+      "same_shooting_unit": 0,
+      "same_collection": 3,
+      "photos_above_likeness_limit": 0,
+      "median_likeness_of_the_nearest": 0.78
+    },
+    "train and familiar_test": {
+      "same_file": 0,
+      "same_recorded_group": 0,
+      "same_shooting_unit": 0,
+      "same_collection": 3,
+      "photos_above_likeness_limit": 0,
+      "median_likeness_of_the_nearest": 0.755
+    },
+    "train and unseen_test": {
+      "same_file": 0,
+      "same_recorded_group": 0,
+      "same_shooting_unit": 0,
+      "same_collection": 0,
+      "photos_above_likeness_limit": 0,
+      "median_likeness_of_the_nearest": 0.665
+    },
+    "val and familiar_test": {
+      "same_file": 0,
+      "same_recorded_group": 0,
+      "same_shooting_unit": 0,
+      "same_collection": 3,
+      "photos_above_likeness_limit": 0,
+      "median_likeness_of_the_nearest": 0.751
+    },
+    "val and unseen_test": {
+      "same_file": 0,
+      "same_recorded_group": 0,
+      "same_shooting_unit": 0,
+      "same_collection": 0,
+      "photos_above_likeness_limit": 0,
+      "median_likeness_of_the_nearest": 0.614
+    },
+    "for comparison, X2 train and familiar test": {
+      "median_likeness_of_the_nearest": 0.862
+    }
+  }
+}

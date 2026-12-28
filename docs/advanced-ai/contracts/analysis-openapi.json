@@ -1,0 +1,1361 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Smart Crop Health: advanced analysis (research, off by default)",
+    "version": "1.0"
+  },
+  "paths": {
+    "/v1/image-analyses": {
+      "post": {
+        "tags": [
+          "advanced-analysis"
+        ],
+        "summary": "Create Image Analysis",
+        "operationId": "create_image_analysis_v1_image_analyses_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_image_analysis_v1_image_analyses_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageAnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/observation-comparisons": {
+      "post": {
+        "tags": [
+          "advanced-analysis"
+        ],
+        "summary": "Create Observation Comparison",
+        "operationId": "create_observation_comparison_v1_observation_comparisons_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_observation_comparison_v1_observation_comparisons_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationComparisonResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_create_image_analysis_v1_image_analyses_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "crop": {
+            "type": "string",
+            "title": "Crop",
+            "description": "cotton or groundnut, as chosen by the user."
+          },
+          "environmental_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environmental Message",
+            "description": "JSON text, the same message as for /v1/environmental-assessments."
+          },
+          "include_pictures": {
+            "type": "boolean",
+            "title": "Include Pictures",
+            "description": "Adds small pictures of the heat map and of the corrected copy.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "crop"
+        ],
+        "title": "Body_create_image_analysis_v1_image_analyses_post"
+      },
+      "Body_create_observation_comparison_v1_observation_comparisons_post": {
+        "properties": {
+          "current": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "Current"
+          },
+          "current_observation": {
+            "type": "string",
+            "title": "Current Observation",
+            "description": "JSON text."
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "binary",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous"
+          },
+          "previous_observation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Observation",
+            "description": "JSON text."
+          }
+        },
+        "type": "object",
+        "required": [
+          "current",
+          "current_observation"
+        ],
+        "title": "Body_create_observation_comparison_v1_observation_comparisons_post"
+      },
+      "CropIdentification": {
+        "properties": {
+          "crop": {
+            "type": "string",
+            "enum": [
+              "cotton",
+              "groundnut"
+            ],
+            "title": "Crop",
+            "description": "The crop that the user chose. The service does not confirm it."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "NOT_CHECKED",
+              "UNCERTAIN",
+              "SIGNAL_MATCHES",
+              "SIGNAL_OTHER_SUPPORTED_CROP",
+              "SIGNAL_OTHER_CROP",
+              "SIGNAL_NON_PLANT"
+            ],
+            "title": "Status"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "const": false,
+            "title": "Confirmed",
+            "default": false
+          },
+          "signal_confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signal Confidence"
+          },
+          "validation": {
+            "type": "string",
+            "enum": [
+              "NOT_VALIDATED",
+              "REGRESSION_TESTED_ONLY"
+            ],
+            "title": "Validation",
+            "default": "NOT_VALIDATED"
+          }
+        },
+        "type": "object",
+        "required": [
+          "crop",
+          "status"
+        ],
+        "title": "CropIdentification"
+      },
+      "DiseaseAnalysis": {
+        "properties": {
+          "predicted_class": {
+            "type": "string",
+            "title": "Predicted Class"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/DiseaseCandidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "localization": {
+            "items": {
+              "$ref": "#/components/schemas/Localization"
+            },
+            "type": "array",
+            "title": "Localization"
+          },
+          "multi_disease": {
+            "$ref": "#/components/schemas/MultiDisease"
+          },
+          "unknown": {
+            "$ref": "#/components/schemas/UnknownAnalysis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "predicted_class",
+          "candidates",
+          "localization",
+          "multi_disease",
+          "unknown"
+        ],
+        "title": "DiseaseAnalysis"
+      },
+      "DiseaseCandidate": {
+        "properties": {
+          "class": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Class"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "evidence": {
+            "type": "string",
+            "const": "SHARE_OF_ONE_CHOICE",
+            "title": "Evidence",
+            "description": "The model must choose one class. This is no separate probability of each disease.",
+            "default": "SHARE_OF_ONE_CHOICE"
+          }
+        },
+        "type": "object",
+        "required": [
+          "class",
+          "confidence"
+        ],
+        "title": "DiseaseCandidate"
+      },
+      "EnvironmentalContext": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "NOT_PROVIDED",
+              "AVAILABLE",
+              "INVALID",
+              "NOT_AVAILABLE"
+            ],
+            "title": "Status"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "SENSOR",
+                  "SIMULATED",
+                  "MANUAL"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "assessment": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assessment",
+            "description": "Answer of /v1/environmental-assessments, unchanged."
+          },
+          "weather_provider": {
+            "type": "string",
+            "const": "NOT_AVAILABLE",
+            "title": "Weather Provider",
+            "default": "NOT_AVAILABLE"
+          },
+          "rainfall": {
+            "type": "string",
+            "const": "NOT_AVAILABLE",
+            "title": "Rainfall",
+            "default": "NOT_AVAILABLE"
+          },
+          "used_for_diagnosis": {
+            "type": "boolean",
+            "const": false,
+            "title": "Used For Diagnosis",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "EnvironmentalContext"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ImageAnalysis": {
+        "properties": {
+          "image_type": {
+            "type": "string",
+            "enum": [
+              "PLANT",
+              "LEAF",
+              "STEM",
+              "FRUIT",
+              "SOIL",
+              "OTHER_CROP",
+              "HUMAN",
+              "ANIMAL",
+              "VEHICLE",
+              "BUILDING",
+              "NON_PLANT_OBJECT",
+              "UNKNOWN"
+            ],
+            "title": "Image Type",
+            "description": "UNKNOWN unless a step can tell. People, animals and vehicles are not recognised.",
+            "default": "UNKNOWN"
+          },
+          "image_type_validation": {
+            "type": "string",
+            "enum": [
+              "NOT_VALIDATED",
+              "REGRESSION_TESTED_ONLY"
+            ],
+            "title": "Image Type Validation",
+            "default": "NOT_VALIDATED"
+          },
+          "quality_status": {
+            "type": "string",
+            "enum": [
+              "ACCEPTABLE",
+              "RECAPTURE_REQUIRED"
+            ],
+            "title": "Quality Status"
+          },
+          "quality_indicators": {
+            "items": {
+              "$ref": "#/components/schemas/QualityIndicator"
+            },
+            "type": "array",
+            "title": "Quality Indicators"
+          },
+          "enhancement_applied": {
+            "type": "boolean",
+            "title": "Enhancement Applied"
+          },
+          "enhancement_steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Enhancement Steps"
+          },
+          "enhanced_result": {
+            "type": "string",
+            "enum": [
+              "NOT_NEEDED",
+              "SAME_RESULT",
+              "DIFFERENT_RESULT",
+              "NOT_AVAILABLE"
+            ],
+            "title": "Enhanced Result"
+          }
+        },
+        "type": "object",
+        "required": [
+          "quality_status",
+          "quality_indicators",
+          "enhancement_applied",
+          "enhanced_result"
+        ],
+        "title": "ImageAnalysis"
+      },
+      "ImageAnalysisResponse": {
+        "properties": {
+          "prediction_status": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "LOW_CONFIDENCE",
+              "AMBIGUOUS",
+              "REVIEW_REQUIRED",
+              "UNKNOWN"
+            ],
+            "title": "Prediction Status"
+          },
+          "decision_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Decision Reasons"
+          },
+          "confidence_margin": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence Margin",
+            "description": "Best minus second-best calibrated confidence."
+          },
+          "displayable_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Displayable Class",
+            "description": "The class when prediction_status is ACCEPTED, otherwise null."
+          },
+          "crop_identity_checked": {
+            "type": "boolean",
+            "const": false,
+            "title": "Crop Identity Checked",
+            "description": "Always false: the service has not verified that the photo shows the selected crop.",
+            "default": false
+          },
+          "schema_version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Schema Version",
+            "default": "1.0"
+          },
+          "analysis_id": {
+            "type": "string",
+            "title": "Analysis Id"
+          },
+          "prediction_id": {
+            "type": "string",
+            "title": "Prediction Id",
+            "description": "Id of the V1 prediction inside this answer."
+          },
+          "final_status": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "LOW_CONFIDENCE",
+              "AMBIGUOUS",
+              "REVIEW_REQUIRED",
+              "UNKNOWN"
+            ],
+            "title": "Final Status",
+            "description": "Same value as prediction_status."
+          },
+          "requires_expert_review": {
+            "type": "boolean",
+            "title": "Requires Expert Review"
+          },
+          "advisory_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Advisory Message"
+          },
+          "image_analysis": {
+            "$ref": "#/components/schemas/ImageAnalysis"
+          },
+          "crop_identification": {
+            "$ref": "#/components/schemas/CropIdentification"
+          },
+          "disease_analysis": {
+            "$ref": "#/components/schemas/DiseaseAnalysis"
+          },
+          "environmental_context": {
+            "$ref": "#/components/schemas/EnvironmentalContext"
+          },
+          "second_opinion": {
+            "$ref": "#/components/schemas/SecondOpinion"
+          },
+          "research_case": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchCase"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pictures": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Pictures"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Model Versions"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/TraceStep"
+            },
+            "type": "array",
+            "title": "Trace"
+          },
+          "inference_time_ms": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Inference Time Ms"
+          },
+          "diagnosis_confirmed": {
+            "type": "boolean",
+            "const": false,
+            "title": "Diagnosis Confirmed",
+            "default": false
+          },
+          "approved_for_farmer_display": {
+            "type": "boolean",
+            "const": false,
+            "title": "Approved For Farmer Display",
+            "default": false
+          },
+          "do_not_rely_on_prediction": {
+            "type": "boolean",
+            "title": "Do Not Rely On Prediction",
+            "description": "True unless prediction_status is ACCEPTED. False does not mean that the result is correct or that the photo shows the selected crop.",
+            "readOnly": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "prediction_status",
+          "analysis_id",
+          "prediction_id",
+          "final_status",
+          "requires_expert_review",
+          "image_analysis",
+          "crop_identification",
+          "disease_analysis",
+          "environmental_context",
+          "second_opinion",
+          "model_versions",
+          "limitations",
+          "trace",
+          "inference_time_ms",
+          "do_not_rely_on_prediction"
+        ],
+        "title": "ImageAnalysisResponse"
+      },
+      "Localization": {
+        "properties": {
+          "class_name": {
+            "type": "string",
+            "title": "Class Name"
+          },
+          "method": {
+            "type": "string",
+            "const": "GRAD_CAM",
+            "title": "Method",
+            "default": "GRAD_CAM"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "grid": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Grid",
+            "description": "Rows and columns. The map has no finer detail."
+          },
+          "regions": {
+            "items": {
+              "$ref": "#/components/schemas/Region"
+            },
+            "type": "array",
+            "title": "Regions"
+          },
+          "region_meaning": {
+            "type": "string",
+            "const": "AREA_USED_BY_THE_MODEL",
+            "title": "Region Meaning",
+            "default": "AREA_USED_BY_THE_MODEL"
+          },
+          "evidence_quality": {
+            "type": "string",
+            "enum": [
+              "NOT_VALIDATED",
+              "REGRESSION_TESTED_ONLY"
+            ],
+            "title": "Evidence Quality",
+            "default": "NOT_VALIDATED"
+          }
+        },
+        "type": "object",
+        "required": [
+          "class_name",
+          "model_version",
+          "grid",
+          "regions"
+        ],
+        "title": "Localization"
+      },
+      "MultiDisease": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "NOT_SUPPORTED_BY_MODEL",
+            "title": "Status",
+            "default": "NOT_SUPPORTED_BY_MODEL"
+          },
+          "more_than_one_possible": {
+            "type": "boolean",
+            "title": "More Than One Possible",
+            "description": "Two classes are close. This does not mean that both are present."
+          },
+          "same_region": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Same Region",
+            "description": "How far the areas used for the two best classes overlap."
+          },
+          "confirmed_diseases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 0,
+            "title": "Confirmed Diseases",
+            "description": "Always empty."
+          }
+        },
+        "type": "object",
+        "required": [
+          "more_than_one_possible"
+        ],
+        "title": "MultiDisease"
+      },
+      "ObservationComparisonResponse": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Schema Version",
+            "default": "1.0"
+          },
+          "comparison_id": {
+            "type": "string",
+            "title": "Comparison Id"
+          },
+          "current_observation_id": {
+            "type": "string",
+            "title": "Current Observation Id"
+          },
+          "previous_observation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Observation Id"
+          },
+          "comparison_status": {
+            "type": "string",
+            "enum": [
+              "NO_PREVIOUS_OBSERVATION",
+              "COMPARISON_RELIABLE",
+              "COMPARISON_UNRELIABLE"
+            ],
+            "title": "Comparison Status"
+          },
+          "change_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "POSSIBLE_PROGRESSION",
+                  "POSSIBLE_IMPROVEMENT",
+                  "NO_SIGNIFICANT_VISIBLE_CHANGE"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Status",
+            "description": "Null unless comparison_status is COMPARISON_RELIABLE."
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons",
+            "description": "Why the photos cannot be compared, and notes."
+          },
+          "similarity": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": -1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Similarity",
+            "description": "After lining up both photos. 1 is the same picture."
+          },
+          "shared_share": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shared Share",
+            "description": "Share of the current photo that both photos show."
+          },
+          "discoloured_share_before": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Discoloured Share Before",
+            "description": "Share of leaf-coloured pixels that are not green."
+          },
+          "discoloured_share_now": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Discoloured Share Now"
+          },
+          "limit_status": {
+            "type": "string",
+            "const": "NOT_APPROVED",
+            "title": "Limit Status",
+            "default": "NOT_APPROVED"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "confirmed_by_expert": {
+            "type": "boolean",
+            "const": false,
+            "title": "Confirmed By Expert",
+            "default": false
+          },
+          "approved_for_farmer_display": {
+            "type": "boolean",
+            "const": false,
+            "title": "Approved For Farmer Display",
+            "default": false
+          },
+          "duration_ms": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Duration Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "comparison_id",
+          "current_observation_id",
+          "comparison_status",
+          "reasons",
+          "limitations",
+          "duration_ms"
+        ],
+        "title": "ObservationComparisonResponse"
+      },
+      "Pictures": {
+        "properties": {
+          "enhanced": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enhanced"
+          },
+          "heat_map": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heat Map"
+          }
+        },
+        "type": "object",
+        "title": "Pictures",
+        "description": "Small JPEG pictures as base64 text, without camera data. Only if the caller asked for them."
+      },
+      "QualityIndicator": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "WARNING",
+              "NOTE",
+              "NOT_MEASURED"
+            ],
+            "title": "Status"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "limit_status": {
+            "type": "string",
+            "enum": [
+              "IN_USE",
+              "NOT_APPROVED",
+              "NONE"
+            ],
+            "title": "Limit Status",
+            "default": "NONE"
+          },
+          "meaning": {
+            "type": "string",
+            "title": "Meaning"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "status",
+          "meaning"
+        ],
+        "title": "QualityIndicator"
+      },
+      "Region": {
+        "properties": {
+          "left": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Left"
+          },
+          "top": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Top"
+          },
+          "right": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Right"
+          },
+          "bottom": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Bottom"
+          }
+        },
+        "type": "object",
+        "required": [
+          "left",
+          "top",
+          "right",
+          "bottom"
+        ],
+        "title": "Region",
+        "description": "A box as shares of the photo, from the top left corner."
+      },
+      "ResearchCase": {
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "title": "Case Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "cotton",
+              "groundnut"
+            ],
+            "title": "Crop"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "UNRELATED_IMAGE",
+              "NON_PLANT_IMAGE",
+              "OTHER_CROP",
+              "UNSUPPORTED_CROP",
+              "HEALTHY_PLANT",
+              "UNKNOWN_DISEASE",
+              "POOR_QUALITY_IMAGE",
+              "KNOWN_DISEASE",
+              "UNCERTAIN_RESULT"
+            ],
+            "title": "Category"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "crop_status": {
+            "type": "string",
+            "enum": [
+              "NOT_CHECKED",
+              "UNCERTAIN",
+              "SIGNAL_MATCHES",
+              "SIGNAL_OTHER_SUPPORTED_CROP",
+              "SIGNAL_OTHER_CROP",
+              "SIGNAL_NON_PLANT"
+            ],
+            "title": "Crop Status"
+          },
+          "quality_status": {
+            "type": "string",
+            "enum": [
+              "ACCEPTABLE",
+              "RECAPTURE_REQUIRED"
+            ],
+            "title": "Quality Status"
+          },
+          "model_outputs": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Model Outputs"
+          },
+          "consent_status": {
+            "type": "string",
+            "const": "NOT_RECORDED",
+            "title": "Consent Status",
+            "default": "NOT_RECORDED"
+          },
+          "expert_review_status": {
+            "type": "string",
+            "const": "NOT_REVIEWED",
+            "title": "Expert Review Status",
+            "default": "NOT_REVIEWED"
+          },
+          "label_history": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "maxItems": 0,
+            "title": "Label History"
+          },
+          "may_be_used_for_training": {
+            "type": "boolean",
+            "const": false,
+            "title": "May Be Used For Training",
+            "default": false
+          },
+          "is_a_new_disease": {
+            "type": "boolean",
+            "const": false,
+            "title": "Is A New Disease",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "created_at",
+          "crop",
+          "category",
+          "reasons",
+          "crop_status",
+          "quality_status",
+          "model_outputs"
+        ],
+        "title": "ResearchCase",
+        "description": "A record for the backend to store, if the farmer agrees. The AI service stores nothing."
+      },
+      "SecondOpinion": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "AGREES",
+              "DISAGREES",
+              "SECOND_MODEL_UNSURE",
+              "NOT_AVAILABLE"
+            ],
+            "title": "Status"
+          },
+          "predicted_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Predicted Class"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "independence": {
+            "type": "string",
+            "const": "SAME_TRAINING_SOURCES",
+            "title": "Independence",
+            "default": "SAME_TRAINING_SOURCES"
+          },
+          "can_confirm": {
+            "type": "boolean",
+            "const": false,
+            "title": "Can Confirm",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "SecondOpinion"
+      },
+      "TraceStep": {
+        "properties": {
+          "step": {
+            "type": "string",
+            "title": "Step"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETED",
+              "SKIPPED",
+              "NOT_AVAILABLE",
+              "FAILED"
+            ],
+            "title": "Status"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons",
+            "description": "Reasons that this step gave for holding the result back."
+          },
+          "duration_ms": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Duration Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "step",
+          "status",
+          "duration_ms"
+        ],
+        "title": "TraceStep"
+      },
+      "UnknownAnalysis": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "UNRELATED_IMAGE",
+              "NON_PLANT_IMAGE",
+              "OTHER_CROP",
+              "UNSUPPORTED_CROP",
+              "HEALTHY_PLANT",
+              "UNKNOWN_DISEASE",
+              "POOR_QUALITY_IMAGE",
+              "KNOWN_DISEASE",
+              "UNCERTAIN_RESULT"
+            ],
+            "title": "Category"
+          },
+          "familiarity": {
+            "type": "string",
+            "enum": [
+              "LIKE_TRAINING_PHOTOS",
+              "UNLIKE_TRAINING_PHOTOS",
+              "NOT_AVAILABLE"
+            ],
+            "title": "Familiarity"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "limit_status": {
+            "type": "string",
+            "const": "NOT_APPROVED",
+            "title": "Limit Status",
+            "default": "NOT_APPROVED"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "familiarity"
+        ],
+        "title": "UnknownAnalysis"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"threads": 8, "cache_gb": 3, "device": "cuda", "mlflow": true, "restarts": 2, "min_free_gb": 5}
