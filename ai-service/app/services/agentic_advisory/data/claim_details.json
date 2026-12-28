@@ -1,0 +1,40 @@
+{
+ "about": "For each usable claim: when it can be done, which measured soil values it needs, and a DRAFT Gujarati text. Sorted and translated by the AI team from the wording of the claim. Neither an agriculture expert nor a native reader has checked it. The key holds a hash of the claim, so a changed claim is held back until it is sorted again.",
+ "kb_version": "1.3.0",
+ "weather_statements_about": "The favourable-conditions claims that speak about weather. Others, such as damage by nematodes, are not shown beside the weather.",
+ "weather_statements": [
+  "COTTON_BACTERIAL_BLIGHT/favourable_conditions/1db9910b", "COTTON_ALTERNARIA_LEAF_SPOT/favourable_conditions/cfe2786a",
+  "COTTON_LEAF_CURL_DISEASE/favourable_conditions/90e0ac36", "COTTON_LEAFHOPPER_INJURY/favourable_conditions/3e678c68",
+  "GROUNDNUT_EARLY_LEAF_SPOT/favourable_conditions/0c76f52c", "GROUNDNUT_LATE_LEAF_SPOT/favourable_conditions/dbbad5de",
+  "GROUNDNUT_RUST/favourable_conditions/e6959cc9", "GROUNDNUT_ALTERNARIA_LEAF_DISEASE/favourable_conditions/9ab14e7a"
+ ],
+ "held_back_about": "Claims that say something else than their source. Found on 2026-12-27 by reading the source again. The knowledge base itself still has to be corrected.",
+ "held_back": {
+  "COTTON_LEAFHOPPER_INJURY/cultural/0759f1c5": {"reason": "DIFFERS_FROM_SOURCE", "note": "The claim says every week. SRC_CICR, page 29, says field surveys every 3 to 5 days."}
+ },
+ "claims": {
+  "COTTON_BACTERIAL_BLIGHT/prevention/1a1d8bbc": {"when": ["BEFORE_SOWING"], "soil": [], "gu": "તંદુરસ્ત અને એસિડથી રૂંવાટી દૂર કરેલું બિયારણ વાપરો"},
+  "COTTON_BACTERIAL_BLIGHT/cultural/1be19acb": {"when": ["GROWING"], "soil": ["nitrogen", "potassium"], "gu": "વધુ પડતો નાઇટ્રોજન ટાળો; પોટાશનું પ્રમાણ સમતોલ રાખો"},
+  "COTTON_ALTERNARIA_LEAF_SPOT/prevention/9a4f977b": {"when": ["AFTER_HARVEST"], "soil": [], "gu": "રોગવાળા પાકના અવશેષોનો નાશ કરો અને ઉનાળામાં ઊંડી ખેડ કરો"},
+  "COTTON_ALTERNARIA_LEAF_SPOT/prevention/886ddacb": {"when": ["BEFORE_SOWING"], "soil": [], "gu": "તમારા વિસ્તાર માટે રોગ સહન કરતી જાતો પસંદ કરો"},
+  "COTTON_ALTERNARIA_LEAF_SPOT/cultural/ad955bef": {"when": ["BEFORE_SOWING", "GROWING"], "soil": ["nitrogen", "potassium"], "gu": "ભલામણ કરેલું અંતર જાળવો અને પૂરતા પોટાશ સાથે સમતોલ ખાતર આપો"},
+  "COTTON_LEAF_CURL_DISEASE/prevention/5dedd068": {"when": ["BEFORE_SOWING"], "soil": [], "gu": "રોગ સહન કરતી જાતો વાવો અને તમારા વિસ્તાર પ્રમાણે સમયસર વાવણી કરો"},
+  "COTTON_LEAF_CURL_DISEASE/prevention/bfeb3745": {"when": ["GROWING", "AFTER_HARVEST"], "soil": [], "gu": "નીંદણ, આપમેળે ઊગેલો કપાસ અને બડઘાનો કપાસ દૂર કરો"},
+  "COTTON_LEAF_CURL_DISEASE/cultural/4a471187": {"when": ["BEFORE_SOWING"], "soil": [], "gu": "કપાસની બાજુમાં ભીંડા, વેલાવાળા શાકભાજી અને ટામેટાં વાવવાનું ટાળો"},
+  "COTTON_LEAF_CURL_DISEASE/cultural/263c0419": {"when": ["GROWING"], "soil": [], "gu": "સફેદ માખી પર નજર રાખવા પીળા ચીકણા ટ્રેપ વાપરો"},
+  "COTTON_FUSARIUM_WILT/prevention/211da8a1": {"when": ["BEFORE_SOWING"], "soil": [], "gu": "2 થી 3 ઋતુ સુધી મકાઈ, જુવાર અથવા ડાંગર સાથે પાકની ફેરબદલી કરો"},
+  "COTTON_FUSARIUM_WILT/prevention/b5dc3de1": {"when": ["BEFORE_SOWING", "GROWING", "AFTER_HARVEST"], "soil": [], "gu": "એક ખેતરમાંથી બીજા ખેતરમાં જતાં પહેલાં ઓજારો અને મશીનો સાફ કરો"},
+  "COTTON_FUSARIUM_WILT/cultural/c1959675": {"when": ["GROWING"], "soil": ["nitrogen"], "gu": "પાણીનો નિકાલ સુધારો અને વધુ પડતો નાઇટ્રોજન ટાળો"},
+  "COTTON_FUSARIUM_WILT/cultural/0752f113": {"when": ["GROWING"], "soil": [], "gu": "ખૂબ સુકાઈ ગયેલા છોડ ઉખેડીને નાશ કરો"},
+  "COTTON_LEAFHOPPER_INJURY/prevention/6f6c476a": {"when": ["BEFORE_SOWING", "GROWING"], "soil": ["nitrogen"], "gu": "જીવાત સહન કરતી જાતો પસંદ કરો અને વધુ પડતો નાઇટ્રોજન ટાળો"},
+  "COTTON_LEAFHOPPER_INJURY/cultural/7abe0a1c": {"when": ["GROWING"], "soil": [], "gu": "યજમાન નીંદણ દૂર કરો અને પીળા ચીકણા ટ્રેપ વાપરો"},
+  "GROUNDNUT_EARLY_LEAF_SPOT/prevention/4401e65b": {"when": ["AFTER_HARVEST"], "soil": [], "gu": "રોગવાળા પાકના અવશેષો દાટી દો અથવા તેનો નાશ કરો"},
+  "GROUNDNUT_EARLY_LEAF_SPOT/prevention/c465b2fa": {"when": ["BEFORE_SOWING", "GROWING", "AFTER_HARVEST"], "soil": [], "gu": "આપમેળે ઊગેલી મગફળી દૂર કરો"},
+  "GROUNDNUT_LATE_LEAF_SPOT/prevention/c465b2fa": {"when": ["BEFORE_SOWING", "GROWING", "AFTER_HARVEST"], "soil": [], "gu": "આપમેળે ઊગેલી મગફળી દૂર કરો"},
+  "GROUNDNUT_LATE_LEAF_SPOT/prevention/2aa837cc": {"when": ["AFTER_HARVEST"], "soil": [], "gu": "પાકના અવશેષો ઊંડે દાટી દો"},
+  "GROUNDNUT_RUST/prevention/c465b2fa": {"when": ["BEFORE_SOWING", "GROWING", "AFTER_HARVEST"], "soil": [], "gu": "આપમેળે ઊગેલી મગફળી દૂર કરો"},
+  "GROUNDNUT_ALTERNARIA_LEAF_DISEASE/prevention/0064eeb8": {"when": ["BEFORE_SOWING", "GROWING", "AFTER_HARVEST"], "soil": [], "gu": "પાકની ફેરબદલી કરો, અવશેષો દૂર કરો અને છોડને તંદુરસ્ત રાખો"},
+  "GROUNDNUT_ALTERNARIA_LEAF_DISEASE/prevention/c465b2fa": {"when": ["BEFORE_SOWING", "GROWING", "AFTER_HARVEST"], "soil": [], "gu": "આપમેળે ઊગેલી મગફળી દૂર કરો"},
+  "GROUNDNUT_ALTERNARIA_LEAF_DISEASE/cultural/6644f63c": {"when": ["BEFORE_SOWING"], "soil": [], "gu": "TG 37A અને TPG 41 જેવી, રોગનો ભોગ બનતી જાણીતી જાતો ટાળો"}
+ }
+}

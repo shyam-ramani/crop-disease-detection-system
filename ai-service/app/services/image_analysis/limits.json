@@ -1,0 +1,40 @@
+{
+  "status": "NOT_APPROVED",
+  "about": "Made by ml/experiments/e8_advanced_analysis/set_limits.py from 603 tuning photos of V1. Notes: lowest or highest 1 percent. Familiarity: lowest 5 percent of the energy score. Resolution: the input size of the model.",
+  "notes": {
+    "resolution": {
+      "min": 224
+    },
+    "blur_whole_photo": {
+      "min": 23.28
+    },
+    "contrast": {
+      "min": 22.59
+    },
+    "noise": {
+      "max": 3.243
+    },
+    "lost_shadows": {
+      "max": 0.0003389
+    },
+    "lost_highlights": {
+      "max": 0.03166
+    },
+    "leaf_coloured_share": {
+      "min": 0.132
+    }
+  },
+  "familiarity": {
+    "score": "energy",
+    "min": {
+      "cotton": 5.0123,
+      "groundnut": 4.468
+    }
+  },
+  "comparison": {
+    "similarity_min": 0.83,
+    "shared_share_min": 0.5,
+    "leaf_share_min": 0.2,
+    "change_noise": 0.015
+  }
+}

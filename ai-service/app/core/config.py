@@ -45,6 +45,12 @@ class Settings:
         self.enable_v2_reliability_pipeline: bool = (
             os.getenv("ENABLE_V2_RELIABILITY_PIPELINE", "false").strip().lower() == "true"
         )
+        # Research only: a second look at V1's photos, kept in memory. It cannot change an answer of V1.
+        self.enable_crop_identity_shadow: bool = os.getenv("ENABLE_CROP_IDENTITY_SHADOW", "false").strip().lower() == "true"
+        # Research only: extra addresses around V1. Not approved for farmers (docs/advanced-ai/).
+        self.enable_advanced_analysis: bool = os.getenv("ENABLE_ADVANCED_ANALYSIS", "false").strip().lower() == "true"
+        # Research only: advisories built from sourced claims. Its other settings: services/agentic_advisory/configuration.py.
+        self.enable_agentic_advisory: bool = os.getenv("AGENTIC_ADVISORY_ENABLED", "false").strip().lower() == "true"
         self.sensor_max_age_seconds: Dict[str, float] = {
             name: 60 * _positive_float(f"SENSOR_MAX_AGE_MINUTES_{name.upper()}", default) for name, default in _MAX_AGE_MINUTES.items()
         }

@@ -1,0 +1,15 @@
+{
+  "about": "Files that only the advanced analysis may load. They are not V1 or V2 and are not approved for farmers.",
+  "second_opinion": {
+    "cotton": {
+      "version": "cotton_resnet18@baseline",
+      "checkpoint": "cotton_resnet18_best.pt",
+      "sha256": "625094fadc0f072f79f4ced8f2f92177882425743e36a97c4fe2d0a11116f845"
+    },
+    "groundnut": {
+      "version": "groundnut_resnet18@baseline",
+      "checkpoint": "groundnut_resnet18_best.pt",
+      "sha256": "ce993c7fd28f53841f77aff226030fef8ee26399786f00d1710e1bf6590efc50"
+    }
+  }
+}
