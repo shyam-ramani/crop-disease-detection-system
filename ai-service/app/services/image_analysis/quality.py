@@ -5,15 +5,20 @@ what is unusual among V1's tuning photos, and nobody has compared them with what
 """
 
 import json
+import logging
 import os
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 import numpy as np
 from PIL import Image
 
+from app.core.config import settings
 from app.schemas.image_analysis import QualityIndicator
+from app.services.image_analysis.leaf_region import assess_leaf_visibility
 from app.services.image_analysis.pixels import leaf_colours, small
 from app.services.quality import compute_224_quality_metrics_numpy
+
+logger = logging.getLogger("ai_service.analysis")
 
 with open(os.path.join(os.path.dirname(__file__), "limits.json"), encoding="utf-8") as _f:
     LIMITS: Dict[str, Any] = json.load(_f)
@@ -63,7 +68,20 @@ _NOT_MEASURED = {
 }
 
 
-def assess(rgb: Image.Image, crop: str, cfg: Dict[str, Any]) -> List[QualityIndicator]:
+def _not_measured_indicators() -> List[QualityIndicator]:
+    return [QualityIndicator(name=n, status="NOT_MEASURED", meaning=m) for n, m in _NOT_MEASURED.items()]
+
+
+def assess_with_reasons(rgb: Image.Image, crop: str, cfg: Dict[str, Any]) -> Tuple[List[QualityIndicator], List[str]]:
+    """Compute quality indicators and optional hold-back reasons in a single pass.
+
+    When ENABLE_LEAF_VISIBILITY_CHECK is false, behavior matches the original V1/analysis
+    check exactly and assess_leaf_visibility() is never invoked.
+
+    When enabled, assess_leaf_visibility() runs at most once. Unexpected heuristic errors
+    are logged without sensitive details and degrade safely to the base quality indicators
+    with leaf_visibility marked NOT_MEASURED.
+    """
     used = compute_224_quality_metrics_numpy(rgb)
     blur, low, high = float(cfg["blur_min_by_crop"][crop]), float(cfg["luma_min"]), float(cfg["luma_max"])
     out = [
@@ -82,7 +100,76 @@ def assess(rgb: Image.Image, crop: str, cfg: Dict[str, Any]) -> List[QualityIndi
         out.append(QualityIndicator(
             name=name, value=round(values[name], 4), status="NOTE" if unusual else "OK", limit_status="NOT_APPROVED",
             limit=text if len(limit) == 2 else f"{'>=' if 'min' in limit else '<='} {text}", meaning=meaning))
-    return out + [QualityIndicator(name=n, status="NOT_MEASURED", meaning=m) for n, m in _NOT_MEASURED.items()]
+    if not settings.enable_leaf_visibility_check:
+        return out + _not_measured_indicators(), []
+
+    try:
+        vis = assess_leaf_visibility(rgb, blur_min=blur)
+    except Exception as exc:
+        logger.warning("leaf_visibility_check_failed crop=%s error_type=%s", crop, type(exc).__name__)
+        fallback = out + _not_measured_indicators() + [
+            QualityIndicator(
+                name="leaf_visibility",
+                status="NOT_MEASURED",
+                limit_status="NOT_APPROVED",
+                meaning="Heuristic leaf visibility check was unavailable.",
+            )
+        ]
+        return fallback, []
+
+    vis_status = "NOTE" if vis.status != "OK" else "OK"
+    occ_status = "NOTE" if "HEAVY_OCCLUSION" in vis.warnings else "OK"
+    skin_status = "NOTE" if "HAND_OR_SKIN_VISIBLE" in vis.notes else "OK"
+    blur_status = "NOTE" if "LEAF_BLURRY" in vis.warnings else "OK"
+    out.extend([
+        QualityIndicator(
+            name="leaf_visibility",
+            value=vis.center_leaf_share,
+            status=vis_status,
+            limit_status="NOT_APPROVED",
+            meaning=f"Heuristic share of visible leaf area in the centre ({vis.status}).",
+        ),
+        QualityIndicator(
+            name="skin_share",
+            value=vis.skin_share,
+            status=skin_status,
+            limit_status="NOT_APPROVED",
+            meaning="Heuristic share of skin-toned pixels; moderate skin from holding a leaf is allowed.",
+        ),
+        QualityIndicator(
+            name="leaf_region_blur",
+            value=vis.leaf_blur_score if vis.leaf_blur_score is not None else vis.whole_blur_score,
+            status=blur_status,
+            limit=f">= {blur:.2f}",
+            limit_status="NOT_APPROVED",
+            meaning="Sharpness measured inside the heuristic leaf region.",
+        ),
+        QualityIndicator(
+            name="occlusion",
+            value=vis.occlusion_score,
+            status=occ_status,
+            limit_status="NOT_APPROVED",
+            meaning="Heuristic estimate of how much of the centre view is not visible leaf.",
+        ),
+    ])
+    remaining = [
+        QualityIndicator(name=n, status="NOT_MEASURED", meaning=m)
+        for n, m in _NOT_MEASURED.items()
+        if n != "occlusion"
+    ]
+    reasons = ["INSUFFICIENT_LEAF_VISIBILITY"] if not vis.sufficient_visibility else []
+    return out + remaining, reasons
+
+
+def assess(rgb: Image.Image, crop: str, cfg: Dict[str, Any]) -> List[QualityIndicator]:
+    return assess_with_reasons(rgb, crop, cfg)[0]
+
+
+def leaf_visibility_reasons(rgb: Image.Image, crop: str, cfg: Dict[str, Any]) -> List[str]:
+    """Return hold-back reasons when the opt-in leaf visibility check is enabled."""
+    if not settings.enable_leaf_visibility_check:
+        return []
+    return assess_with_reasons(rgb, crop, cfg)[1]
 
 
 def needs_recapture(indicators: List[QualityIndicator]) -> bool:

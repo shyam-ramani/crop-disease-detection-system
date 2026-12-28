@@ -128,7 +128,11 @@ def analyse(predictor, v1_version: str, models: AnalysisModels, quality_cfg: Dic
     start = time.perf_counter()
     steps = _Steps(deadline)
 
-    indicators = steps.run("image_quality", lambda: (quality.assess(rgb, crop, quality_cfg), []), required=True)
+    indicators = steps.run(
+        "image_quality",
+        lambda: quality.assess_with_reasons(rgb, crop, quality_cfg),
+        required=True,
+    )
     warnings = quality_warnings(rgb, crop, quality_cfg)  # the reasons themselves come from V1's own rule below
 
     def primary():
