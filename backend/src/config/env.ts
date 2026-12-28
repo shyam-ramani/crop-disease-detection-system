@@ -153,6 +153,26 @@ export const envSchema = z
     AI_FALLBACK_TO_MOCK: booleanOrStringSchema.default(false),
     ENABLE_AI_RELIABILITY_V2: booleanOrStringSchema.default(false),
     AI_CIRCUIT_BREAKER_THRESHOLD: z.coerce.number().int().min(1).max(50).default(5),
+
+    // Phase 7 — MQTT Telemetry Broker & Ingestion Worker
+    MQTT_ENABLED: booleanOrStringSchema.default(false),
+    MQTT_BROKER_URL: optionalNonEmptyString.refine(
+      (value) => {
+        if (value === undefined) return true;
+        try {
+          const parsed = new URL(value);
+          return ["mqtt:", "mqtts:", "ws:", "wss:"].includes(parsed.protocol);
+        } catch {
+          return false;
+        }
+      },
+      { message: "Must be a valid mqtt(s):// or ws(s):// broker URL" },
+    ),
+    MQTT_USERNAME: optionalNonEmptyString,
+    MQTT_PASSWORD: optionalNonEmptyString,
+    MQTT_CLIENT_ID: z.string().trim().min(1).default("smart-crop-health-backend"),
+    MQTT_MAX_QUEUED_MESSAGES: z.coerce.number().int().min(10).max(10000).default(500),
+    SENSOR_CLOCK_TOLERANCE_SECONDS: z.coerce.number().int().min(0).max(3600).default(120),
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === "production") {
@@ -227,6 +247,14 @@ export const envSchema = z
           message: "Must be provided when STORAGE_PROVIDER is set to 's3'",
         });
       }
+    }
+
+    if (data.MQTT_ENABLED && !data.MQTT_BROKER_URL) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["MQTT_BROKER_URL"],
+        message: "Must be provided when MQTT_ENABLED is true",
+      });
     }
   });
 

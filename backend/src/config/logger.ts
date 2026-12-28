@@ -23,6 +23,8 @@ const REDACTED_FIELDS = [
   "*.jwtSecret",
   "*.databaseUrl",
   "*.DATABASE_URL",
+  "*.mqttPassword",
+  "*.MQTT_PASSWORD",
 ];
 
 function sanitizePath(url: string | undefined): string {
