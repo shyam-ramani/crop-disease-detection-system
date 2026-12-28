@@ -1,0 +1,30 @@
+{
+ "status": "CONDITIONALLY_APPROVED_RESEARCH_ONLY",
+ "written": "2026-12-27, before any X3 training",
+ "goal": "Right disease names on photos of collections that the model never saw. Not the highest score on familiar photos.",
+ "model": "One EfficientNet-B0 with one output layer of 16 classes: 10 cotton, 6 groundnut (data/class_map.json)",
+ "shared": {"architecture": "efficientnet_b0", "init_weights": "imagenet, already on this computer", "batch_size": 32, "head_epochs": 3, "fine_tune_epochs": 9,
+            "head_lr": 0.001, "fine_tune_lr": 0.0002, "schedule": "cosine", "optimizer": "AdamW", "weight_decay": 0.0001, "early_stop": false, "seed": 42,
+            "sampling": "every photo once per epoch", "augmentation": "light: left-right flip, turn up to 15 degrees", "trainable": "all blocks after the first 3 epochs", "mixed_precision": false},
+ "preprocessing": {"id": "x3_pre_1", "steps": ["turn upright by the EXIF orientation", "RGB", "shorter side to 256, bilinear", "JPEG quality 92 and back", "squash to 224 x 224, bilinear, aspect ratio not kept",
+                   "divide by 255", "subtract mean 0.485 0.456 0.406, divide by std 0.229 0.224 0.225", "NCHW, float32"],
+                   "rule": "One function for training, evaluation and any later service. A test must show equal numbers for the same photo before the first evaluation. The settings are stored in the checkpoint."},
+ "experiments": {
+  "X3-A": {"changes": {}, "question": "How good is the plain shared model?"},
+  "X3-F": {"changes": {"seed": [43, 44]}, "question": "How much do results move by chance? Runs right after A, because every other result is judged by it."},
+  "X3-B": {"changes": {"sampling": "weight = 1/sqrt(photos of the class) x 1/sqrt(photos of the class in this source)"}, "question": "Does balance between classes and sources help?"},
+  "X3-C": {"changes": {"augmentation": "strong, as in X1"}, "question": "Do stronger, still natural, picture changes help on new collections?"},
+  "X3-D": {"changes": {"fine_tune_lr": 0.00005}, "question": "Does slower learning keep more of the general ImageNet knowledge?"},
+  "X3-E": {"changes": {"trainable": "only the last three blocks after the first 3 epochs"}, "question": "Does a mostly frozen network learn less of the shooting place?"}
+ },
+ "each_experiment": "Three trainings: fold D1, fold D2 and the full training list. Folds show results on a collection that was left out of training.",
+ "score": "New-collection score = average recall over the classes in dev_test, averaged over D1 and D2 (cotton blight, cotton healthy, groundnut healthy, groundnut rust).",
+ "choice_rule": "X3-A stays the choice unless another experiment beats the average of the three A runs on the new-collection score by more than the spread of these runs and by at least 0.03, and its val macro F1 (full training list, the 12 classes with val photos) is not more than 0.02 lower. If several do, the highest wins. The winner is then trained with two more seeds. Two changes are never combined without a new approval.",
+ "checkpoint_rule": "Always the last epoch of the fixed schedule. No epoch is picked, because four classes, and all groundnut in fold D2, have no val photos. Never a test result.",
+ "limits_rule": "Temperature and rejection limits are set on val photos only. They are never lowered to accept more photos.",
+ "tests_opened": "Once, for the chosen model and X3-A, after configs/final_choice.json is written",
+ "stop_rules": ["loss is not a number", "less than 6 GB free disk space", "target file exists", "a manifest hash differs"],
+ "record": ["seed", "manifest hashes", "plan hash", "model and preprocessing settings", "optimizer", "learning rate", "batch size", "epochs", "minutes", "peak graphics memory", "val metrics", "checkpoint hash"],
+ "output_names": "ml/experiments/v3_shared_x3/checkpoints/v3_shared_x3_<experiment>_<fold>_seed<seed>.pt",
+ "targets": {"unseen_macro_f1": 0.85, "wrong_crop_accepted_at_most": 0.02, "unknown_accepted_at_most": 0.05, "high_confidence_precision": 0.95}
+}

@@ -1,0 +1,18 @@
+{
+ "candidate_id": "v3-shared-x3",
+ "version": "x3-a-d1-42",
+ "started_by": "",
+ "dataset": {
+  "id": "x3-d1",
+  "version": "1"
+ },
+ "recipe": {
+  "plan": "v3_shared_x3",
+  "experiment": "X3-A",
+  "seed": 42
+ },
+ "gates": {
+  "note": "Put the agreed content of gates.json here",
+  "gates": []
+ }
+}

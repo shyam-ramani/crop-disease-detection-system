@@ -1,0 +1,440 @@
+{
+ "what": "Share of photos for which the model gives the true crop the highest share. No limits, no 'uncertain'.",
+ "groups": {
+  "familiar: cotton": {
+   "true_crop": "cotton",
+   "v3_models_that_learned_from_this_collection": [
+    "X0",
+    "X1",
+    "X2"
+   ],
+   "models": {
+    "V2 crop check": {
+     "right": {
+      "photos": 82,
+      "count": 82,
+      "percent": 100.0,
+      "from": 95.5,
+      "to": 100.0
+     },
+     "answers": {
+      "cotton": 82
+     }
+    },
+    "V3 X0": {
+     "right": {
+      "photos": 82,
+      "count": 81,
+      "percent": 98.8,
+      "from": 93.4,
+      "to": 99.8
+     },
+     "answers": {
+      "cotton": 81,
+      "other": 1
+     }
+    },
+    "V3 X1": {
+     "right": {
+      "photos": 82,
+      "count": 80,
+      "percent": 97.6,
+      "from": 91.5,
+      "to": 99.3
+     },
+     "answers": {
+      "cotton": 80,
+      "other": 2
+     }
+    },
+    "V3 X2": {
+     "right": {
+      "photos": 82,
+      "count": 81,
+      "percent": 98.8,
+      "from": 93.4,
+      "to": 99.8
+     },
+     "answers": {
+      "cotton": 81,
+      "other": 1
+     }
+    }
+   }
+  },
+  "familiar: groundnut": {
+   "true_crop": "groundnut",
+   "v3_models_that_learned_from_this_collection": [
+    "X0",
+    "X1",
+    "X2"
+   ],
+   "models": {
+    "V2 crop check": {
+     "right": {
+      "photos": 93,
+      "count": 93,
+      "percent": 100.0,
+      "from": 96.0,
+      "to": 100.0
+     },
+     "answers": {
+      "groundnut": 93
+     }
+    },
+    "V3 X0": {
+     "right": {
+      "photos": 93,
+      "count": 93,
+      "percent": 100.0,
+      "from": 96.0,
+      "to": 100.0
+     },
+     "answers": {
+      "groundnut": 93
+     }
+    },
+    "V3 X1": {
+     "right": {
+      "photos": 93,
+      "count": 93,
+      "percent": 100.0,
+      "from": 96.0,
+      "to": 100.0
+     },
+     "answers": {
+      "groundnut": 93
+     }
+    },
+    "V3 X2": {
+     "right": {
+      "photos": 93,
+      "count": 93,
+      "percent": 100.0,
+      "from": 96.0,
+      "to": 100.0
+     },
+     "answers": {
+      "groundnut": 93
+     }
+    }
+   }
+  },
+  "familiar: other crops": {
+   "true_crop": "other",
+   "v3_models_that_learned_from_this_collection": [
+    "X0",
+    "X1",
+    "X2"
+   ],
+   "models": {
+    "V2 crop check": {
+     "right": {
+      "photos": 150,
+      "count": 148,
+      "percent": 98.7,
+      "from": 95.3,
+      "to": 99.6
+     },
+     "answers": {
+      "other": 148,
+      "groundnut": 1,
+      "cotton": 1
+     }
+    },
+    "V3 X0": {
+     "right": {
+      "photos": 150,
+      "count": 149,
+      "percent": 99.3,
+      "from": 96.3,
+      "to": 99.9
+     },
+     "answers": {
+      "other": 149,
+      "cotton": 1
+     }
+    },
+    "V3 X1": {
+     "right": {
+      "photos": 150,
+      "count": 148,
+      "percent": 98.7,
+      "from": 95.3,
+      "to": 99.6
+     },
+     "answers": {
+      "other": 148,
+      "groundnut": 2
+     }
+    },
+    "V3 X2": {
+     "right": {
+      "photos": 150,
+      "count": 148,
+      "percent": 98.7,
+      "from": 95.3,
+      "to": 99.6
+     },
+     "answers": {
+      "other": 148,
+      "cotton": 1,
+      "groundnut": 1
+     }
+    }
+   }
+  },
+  "Kenya: groundnut": {
+   "true_crop": "groundnut",
+   "v3_models_that_learned_from_this_collection": [
+    "X2"
+   ],
+   "models": {
+    "V2 crop check": {
+     "right": {
+      "photos": 249,
+      "count": 0,
+      "percent": 0.0,
+      "from": 0.0,
+      "to": 1.5
+     },
+     "answers": {
+      "other": 232,
+      "cotton": 15,
+      "no plant": 2
+     }
+    },
+    "V3 X0": {
+     "right": {
+      "photos": 249,
+      "count": 6,
+      "percent": 2.4,
+      "from": 1.1,
+      "to": 5.2
+     },
+     "answers": {
+      "other": 231,
+      "cotton": 12,
+      "groundnut": 6
+     }
+    },
+    "V3 X1": {
+     "right": {
+      "photos": 249,
+      "count": 11,
+      "percent": 4.4,
+      "from": 2.5,
+      "to": 7.7
+     },
+     "answers": {
+      "other": 230,
+      "groundnut": 11,
+      "cotton": 8
+     }
+    },
+    "V3 X2": {
+     "right": {
+      "photos": 249,
+      "count": 238,
+      "percent": 95.6,
+      "from": 92.3,
+      "to": 97.5
+     },
+     "answers": {
+      "groundnut": 238,
+      "other": 6,
+      "cotton": 5
+     }
+    }
+   }
+  },
+  "Pakistan: cotton": {
+   "true_crop": "cotton",
+   "v3_models_that_learned_from_this_collection": [
+    "X2"
+   ],
+   "models": {
+    "V2 crop check": {
+     "right": {
+      "photos": 268,
+      "count": 43,
+      "percent": 16.0,
+      "from": 12.1,
+      "to": 20.9
+     },
+     "answers": {
+      "other": 220,
+      "cotton": 43,
+      "no plant": 5
+     }
+    },
+    "V3 X0": {
+     "right": {
+      "photos": 268,
+      "count": 37,
+      "percent": 13.8,
+      "from": 10.2,
+      "to": 18.4
+     },
+     "answers": {
+      "other": 226,
+      "cotton": 37,
+      "groundnut": 5
+     }
+    },
+    "V3 X1": {
+     "right": {
+      "photos": 268,
+      "count": 65,
+      "percent": 24.3,
+      "from": 19.5,
+      "to": 29.7
+     },
+     "answers": {
+      "other": 201,
+      "cotton": 65,
+      "groundnut": 2
+     }
+    },
+    "V3 X2": {
+     "right": {
+      "photos": 268,
+      "count": 259,
+      "percent": 96.6,
+      "from": 93.7,
+      "to": 98.2
+     },
+     "answers": {
+      "cotton": 259,
+      "other": 9
+     }
+    }
+   }
+  },
+  "6hm6pc3y43: cotton": {
+   "true_crop": "cotton",
+   "v3_models_that_learned_from_this_collection": [],
+   "models": {
+    "V2 crop check": {
+     "right": {
+      "photos": 125,
+      "count": 38,
+      "percent": 30.4,
+      "from": 23.0,
+      "to": 38.9
+     },
+     "answers": {
+      "other": 70,
+      "cotton": 38,
+      "groundnut": 17
+     }
+    },
+    "V3 X0": {
+     "right": {
+      "photos": 125,
+      "count": 14,
+      "percent": 11.2,
+      "from": 6.8,
+      "to": 17.9
+     },
+     "answers": {
+      "other": 72,
+      "groundnut": 39,
+      "cotton": 14
+     }
+    },
+    "V3 X1": {
+     "right": {
+      "photos": 125,
+      "count": 19,
+      "percent": 15.2,
+      "from": 10.0,
+      "to": 22.5
+     },
+     "answers": {
+      "other": 72,
+      "groundnut": 34,
+      "cotton": 19
+     }
+    },
+    "V3 X2": {
+     "right": {
+      "photos": 125,
+      "count": 27,
+      "percent": 21.6,
+      "from": 15.3,
+      "to": 29.6
+     },
+     "answers": {
+      "other": 61,
+      "groundnut": 37,
+      "cotton": 27
+     }
+    }
+   }
+  },
+  "17011709, origin unclear: cotton": {
+   "true_crop": "cotton",
+   "v3_models_that_learned_from_this_collection": [],
+   "models": {
+    "V2 crop check": {
+     "right": {
+      "photos": 300,
+      "count": 224,
+      "percent": 74.7,
+      "from": 69.5,
+      "to": 79.3
+     },
+     "answers": {
+      "cotton": 224,
+      "other": 63,
+      "groundnut": 11,
+      "no plant": 2
+     }
+    },
+    "V3 X0": {
+     "right": {
+      "photos": 300,
+      "count": 174,
+      "percent": 58.0,
+      "from": 52.3,
+      "to": 63.4
+     },
+     "answers": {
+      "cotton": 174,
+      "other": 118,
+      "groundnut": 8
+     }
+    },
+    "V3 X1": {
+     "right": {
+      "photos": 300,
+      "count": 151,
+      "percent": 50.3,
+      "from": 44.7,
+      "to": 56.0
+     },
+     "answers": {
+      "cotton": 151,
+      "other": 141,
+      "groundnut": 8
+     }
+    },
+    "V3 X2": {
+     "right": {
+      "photos": 300,
+      "count": 175,
+      "percent": 58.3,
+      "from": 52.7,
+      "to": 63.8
+     },
+     "answers": {
+      "cotton": 175,
+      "other": 117,
+      "groundnut": 8
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "dataset_id": "my-dataset", "version": "1", "name": "What it is", "purpose": "training", "submitted_by": "",
+ "connection": {"provider": "s3", "bucket": "my-private-bucket", "prefix": "photos", "endpoint": "https://...", "region": "auto"},
+ "classes": ["cotton/healthy", "groundnut/healthy"],
+ "sources": [{"source_id": "my-source", "synthetic": false, "licence_statements": [{"where": "dataset page", "licence": "CC BY 4.0"}],
+              "origin": {"title": "", "authors": "", "url": "", "note": ""}, "collection": {}}]
+}

@@ -1,0 +1,156 @@
+{
+ "record": "Decisions on X3, written 2026-12-28. Explanation: docs/mlops/X3_TRAINING_GOVERNANCE.md",
+ "training": "CONDITIONALLY_APPROVED_RESEARCH_ONLY",
+ "production": "BLOCKED",
+ "infrastructure": "local GTX 1650; no cloud, no upload",
+ "gates": [
+  {
+   "gate": 1,
+   "name": "Dataset provenance and licence clearance",
+   "checked_by": "dataset check and data review, before training",
+   "status": "PENDING"
+  },
+  {
+   "gate": 2,
+   "name": "Leakage prevention",
+   "checked_by": "dataset check before training, and again before the evaluation",
+   "status": "PENDING_FINAL_CHECK"
+  },
+  {
+   "gate": 3,
+   "name": "Overall performance against frozen V1",
+   "checked_by": "measured limits",
+   "status": "PENDING"
+  },
+  {
+   "gate": 4,
+   "name": "Performance of each class",
+   "checked_by": "measured limits",
+   "status": "PENDING"
+  },
+  {
+   "gate": 5,
+   "name": "Results on unseen sources",
+   "checked_by": "the limits of gates 3, 4 and calibration are all measured on collections that were not in training",
+   "status": "PENDING"
+  },
+  {
+   "gate": 6,
+   "name": "Calibration and unknown rejection",
+   "checked_by": "measured limits",
+   "status": "PENDING"
+  },
+  {
+   "gate": 7,
+   "name": "Inference compatibility",
+   "checked_by": "registry.service_compatibility, at the approval",
+   "status": "BLOCKED"
+  }
+ ],
+ "v1_baseline": {
+  "source": "docs/ai-audit/model-improvement/metrics/predictions.csv",
+  "rule": "V1 as released, accepted from confidence 0.70, sure from 0.90; for each value the weaker crop counts",
+  "note": "Photos of the same four new collections as the locked X3 test (846 cotton, 456 groundnut). The locked test was not opened. Labels are those of the publishers"
+ },
+ "limits": [
+  {
+   "id": "overall-against-v1",
+   "gate": 3,
+   "metric": "baselines.V1.unseen_macro_f1_difference",
+   "rule": "at_least",
+   "v1_measured": null,
+   "proposed": 0.03,
+   "target_in_x3_plan": null,
+   "status": "PENDING_PROJECT_LEAD",
+   "basis": "The smallest difference that the X3 plan accepts as real"
+  },
+  {
+   "id": "overall-new-collections",
+   "gate": 3,
+   "metric": "summary.unseen_macro_f1",
+   "rule": "at_least",
+   "v1_measured": 0.2731,
+   "proposed": 0.2731,
+   "target_in_x3_plan": 0.85,
+   "status": "PENDING_PROJECT_LEAD",
+   "basis": "Not below V1. Cotton 0.2731 (846 photos), groundnut 0.3912 (456)"
+  },
+  {
+   "id": "overall-wrong-names",
+   "gate": 3,
+   "metric": "baselines.V1.more_wrong_names_at_most",
+   "rule": "at_most",
+   "v1_measured": null,
+   "proposed": 0.0,
+   "target_in_x3_plan": null,
+   "status": "PENDING_PROJECT_LEAD",
+   "basis": "Not more wrong accepted names than V1, also at the upper end of the interval. V1: cotton 21.0 percent, groundnut 16.5 percent of the photos"
+  },
+  {
+   "id": "class-against-v1",
+   "gate": 4,
+   "metric": "baselines.V1.lowest_class_recall_difference",
+   "rule": "at_least",
+   "v1_measured": null,
+   "proposed": 0.0,
+   "target_in_x3_plan": null,
+   "status": "PENDING_PROJECT_LEAD",
+   "basis": "No class may have a lower recall than V1 has on the same photos"
+  },
+  {
+   "id": "class-weakest",
+   "gate": 4,
+   "metric": "summary.unseen_lowest_class_recall",
+   "rule": "at_least",
+   "v1_measured": 0.0,
+   "proposed": null,
+   "target_in_x3_plan": null,
+   "status": "PENDING_PROJECT_LEAD",
+   "basis": "No proposal: V1 finds 0 of 18 alternaria and 0 of 22 blight photos, so its result gives no useful limit"
+  },
+  {
+   "id": "calibration",
+   "gate": 6,
+   "metric": "summary.unseen_ece",
+   "rule": "at_most",
+   "v1_measured": 0.2081,
+   "proposed": 0.2081,
+   "target_in_x3_plan": null,
+   "status": "PENDING_PROJECT_LEAD",
+   "basis": "Not worse than V1. Cotton 0.1914, groundnut 0.2081"
+  },
+  {
+   "id": "sure-names",
+   "gate": 6,
+   "metric": "summary.high_confidence_precision",
+   "rule": "at_least",
+   "v1_measured": 0.7627,
+   "proposed": 0.7627,
+   "target_in_x3_plan": 0.95,
+   "status": "PENDING_PROJECT_LEAD",
+   "basis": "Not worse than V1: 421 of 552 names with a confidence of 0.90 or more were right"
+  },
+  {
+   "id": "unknown-diseases",
+   "gate": 6,
+   "metric": "summary.unknown_accepted",
+   "rule": "at_most",
+   "v1_measured": 0.8308,
+   "proposed": 0.8308,
+   "target_in_x3_plan": 0.05,
+   "status": "PENDING_PROJECT_LEAD",
+   "basis": "Not worse than V1. Cotton 0.8308 (65 photos), groundnut 0.5086 (116)"
+  },
+  {
+   "id": "wrong-crop",
+   "gate": 6,
+   "metric": "summary.wrong_crop_accepted",
+   "rule": "at_most",
+   "v1_measured": 0.592,
+   "proposed": 0.592,
+   "target_in_x3_plan": 0.02,
+   "status": "PENDING_PROJECT_LEAD",
+   "basis": "Not worse than V1. Asked as cotton 0.5920 (946 photos), as groundnut 0.3782 (706)"
+  }
+ ]
+}

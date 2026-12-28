@@ -1,0 +1,17 @@
+{
+ "status": "READY_NOT_REVIEWED",
+ "built": "2026-12-27",
+ "place": "outside Git, on the computer of the Project Lead",
+ "photos": 96,
+ "by_reason": {
+  "same_photo_published_with_two_labels": 33,
+  "two_models_agree_on_another_answer": 34,
+  "early_leaf_spot_called_healthy_by_a_model": 12,
+  "random_comparison": 17
+ },
+ "by_crop": {
+  "cotton": 60,
+  "groundnut": 36
+ },
+ "key_sha256": "9a93c162ffb22343c237ceb181624b68a0c3d29bf7ad415fc956e2b20538cd4b"
+}

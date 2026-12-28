@@ -1,0 +1,98 @@
+{
+  "note": "Each tool runs at most once for an advisory. A language model can only name the optional ones.",
+  "limits": {
+    "tool_calls": 5,
+    "seconds_for_all": 9.0,
+    "seconds_for_a_tool": 4.0,
+    "llm_calls": 1,
+    "llm_output_tokens": 4000
+  },
+  "tools": [
+    {
+      "name": "soil",
+      "optional": false,
+      "internet": false,
+      "input": [
+        "soil_measurements"
+      ],
+      "output": "SoilReport"
+    },
+    {
+      "name": "knowledge_base",
+      "optional": false,
+      "internet": false,
+      "input": [
+        "crop",
+        "disease"
+      ],
+      "output": "Sourced claims"
+    },
+    {
+      "name": "weather",
+      "optional": true,
+      "internet": true,
+      "hosts": [
+        "api.open-meteo.com"
+      ],
+      "input": [
+        "district"
+      ],
+      "output": "WeatherReport"
+    },
+    {
+      "name": "research",
+      "optional": true,
+      "internet": true,
+      "hosts": [
+        "www.ebi.ac.uk"
+      ],
+      "input": [
+        "crop",
+        "disease"
+      ],
+      "output": "ResearchCandidate list, never advice"
+    },
+    {
+      "name": "source_check",
+      "optional": true,
+      "internet": true,
+      "hosts": [
+        "Hosts in the source register only"
+      ],
+      "input": [
+        "source ids"
+      ],
+      "output": "OPENS, NOT_FOUND or NOT_REACHED"
+    }
+  ],
+  "answer_of_the_language_model": {
+    "type": "object",
+    "properties": {
+      "tools": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "weather",
+            "research",
+            "source_check"
+          ]
+        }
+      },
+      "claim_order": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "<claim id>"
+          ]
+        }
+      }
+    },
+    "required": [
+      "tools",
+      "claim_order"
+    ],
+    "additionalProperties": false
+  }
+}

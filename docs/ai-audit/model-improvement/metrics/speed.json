@@ -1,0 +1,46 @@
+{
+ "what": "Only the calculation of the model, one photo at a time. Reading and resizing the photo is not included.",
+ "threads": 6,
+ "models": {
+  "V1 cotton": {
+   "megabytes": 16.4,
+   "cpu_ms_median": 19.5,
+   "cpu_ms_p95": 22.6,
+   "cuda_ms_median": 11.1,
+   "cuda_ms_p95": 22.9,
+   "graphics_memory_peak_mb": 60.9
+  },
+  "V1 groundnut": {
+   "megabytes": 16.4,
+   "cpu_ms_median": 19.7,
+   "cpu_ms_p95": 22.2,
+   "cuda_ms_median": 11.0,
+   "cuda_ms_p95": 22.4,
+   "graphics_memory_peak_mb": 60.9
+  },
+  "V3 X2 (one model for both crops)": {
+   "megabytes": 16.4,
+   "cpu_ms_median": 21.0,
+   "cpu_ms_p95": 23.9,
+   "cuda_ms_median": 11.3,
+   "cuda_ms_p95": 23.0,
+   "graphics_memory_peak_mb": 61.0
+  },
+  "ResNet18 cotton (unused)": {
+   "megabytes": 44.8,
+   "cpu_ms_median": 22.0,
+   "cpu_ms_p95": 29.6,
+   "cuda_ms_median": 4.3,
+   "cuda_ms_p95": 16.3,
+   "graphics_memory_peak_mb": 106.7
+  },
+  "V2 crop check": {
+   "megabytes": 6.2,
+   "cpu_ms_median": 6.4,
+   "cpu_ms_p95": 7.0,
+   "cuda_ms_median": 7.4,
+   "cuda_ms_p95": 9.7,
+   "graphics_memory_peak_mb": 42.4
+  }
+ }
+}

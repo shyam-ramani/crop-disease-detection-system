@@ -1,0 +1,286 @@
+{
+ "V1 test photos against V1 training photos": {
+  "groundnut_mendeley_10361": {
+   "test_photos": 460,
+   "with_camera_time": 0,
+   "training_photo_within_10_s": 0,
+   "within_60_s": 0,
+   "within_10_min": 0,
+   "median_gap_s": null,
+   "same_name_pattern_in_training": 460,
+   "neighbouring_number_in_training": 408,
+   "number_within_3": 459
+  },
+  "groundnut_mendeley_1720": {
+   "test_photos": 252,
+   "with_camera_time": 0,
+   "training_photo_within_10_s": 0,
+   "within_60_s": 0,
+   "within_10_min": 0,
+   "median_gap_s": null,
+   "same_name_pattern_in_training": 252,
+   "neighbouring_number_in_training": 225,
+   "number_within_3": 252
+  },
+  "mendeley_cotton_ripon": {
+   "test_photos": 173,
+   "with_camera_time": 0,
+   "training_photo_within_10_s": 0,
+   "within_60_s": 0,
+   "within_10_min": 0,
+   "median_gap_s": null,
+   "same_name_pattern_in_training": 173,
+   "neighbouring_number_in_training": 141,
+   "number_within_3": 172
+  },
+  "mendeley_sar_cld_2024": {
+   "test_photos": 319,
+   "with_camera_time": 319,
+   "training_photo_within_10_s": 313,
+   "within_60_s": 319,
+   "within_10_min": 319,
+   "median_gap_s": 1.0,
+   "same_name_pattern_in_training": 319,
+   "neighbouring_number_in_training": 292,
+   "number_within_3": 319
+  }
+ },
+ "V3 X2 test photos against X2 training photos": {
+  "cotton_cosev": {
+   "test_photos": 98,
+   "with_camera_time": 0,
+   "training_photo_within_10_s": 0,
+   "within_60_s": 0,
+   "within_10_min": 0,
+   "median_gap_s": null,
+   "same_name_pattern_in_training": 98,
+   "neighbouring_number_in_training": 75,
+   "number_within_3": 97
+  },
+  "groundnut_mendeley_10361": {
+   "test_photos": 460,
+   "with_camera_time": 0,
+   "training_photo_within_10_s": 0,
+   "within_60_s": 0,
+   "within_10_min": 0,
+   "median_gap_s": null,
+   "same_name_pattern_in_training": 460,
+   "neighbouring_number_in_training": 408,
+   "number_within_3": 459
+  },
+  "groundnut_mendeley_1720": {
+   "test_photos": 237,
+   "with_camera_time": 0,
+   "training_photo_within_10_s": 0,
+   "within_60_s": 0,
+   "within_10_min": 0,
+   "median_gap_s": null,
+   "same_name_pattern_in_training": 237,
+   "neighbouring_number_in_training": 212,
+   "number_within_3": 237
+  },
+  "groundnut_zenodo_17053222": {
+   "test_photos": 92,
+   "with_camera_time": 0,
+   "training_photo_within_10_s": 0,
+   "within_60_s": 0,
+   "within_10_min": 0,
+   "median_gap_s": null,
+   "same_name_pattern_in_training": 92,
+   "neighbouring_number_in_training": 83,
+   "number_within_3": 92
+  },
+  "mendeley_cotton_ripon": {
+   "test_photos": 166,
+   "with_camera_time": 0,
+   "training_photo_within_10_s": 0,
+   "within_60_s": 0,
+   "within_10_min": 0,
+   "median_gap_s": null,
+   "same_name_pattern_in_training": 166,
+   "neighbouring_number_in_training": 134,
+   "number_within_3": 165
+  },
+  "mendeley_sar_cld_2024": {
+   "test_photos": 319,
+   "with_camera_time": 319,
+   "training_photo_within_10_s": 313,
+   "within_60_s": 319,
+   "within_10_min": 319,
+   "median_gap_s": 1.0,
+   "same_name_pattern_in_training": 319,
+   "neighbouring_number_in_training": 292,
+   "number_within_3": 319
+  }
+ },
+ "shooting series": {
+  "cotton_agml_6hm6pc3y43": {
+   "photos_with_time": 128,
+   "of": 132,
+   "days": 7,
+   "cameras": 3,
+   "series": 14,
+   "median_seconds_between_photos": 24.0,
+   "series_per_label": {
+    "alternaria_leaf_spot": 3,
+    "bacterial_blight": 1,
+    "cercospora_leaf_spot": 1,
+    "grey_mildew": 4,
+    "healthy": 9
+   },
+   "series_with_training_and_test_photos": 0
+  },
+  "groundnut_zenodo_17053222": {
+   "photos_with_time": 5,
+   "of": 630,
+   "days": 1,
+   "cameras": 1,
+   "series": 1,
+   "median_seconds_between_photos": 0.0,
+   "series_per_label": {
+    "late_leaf_spot": 1,
+    "rosette_virus": 1
+   },
+   "series_with_training_and_test_photos": 0
+  },
+  "mendeley_sar_cld_2024": {
+   "photos_with_time": 2137,
+   "of": 2137,
+   "days": 4,
+   "cameras": 1,
+   "series": 6,
+   "median_seconds_between_photos": 2.0,
+   "series_per_label": {
+    "bacterial_blight": 3,
+    "curl_virus": 5,
+    "healthy": 3,
+    "herbicide_growth_damage": 1,
+    "leaf_hopper_jassids": 3,
+    "leaf_reddening": 5,
+    "leaf_variegation": 2
+   },
+   "series_with_training_and_test_photos": 6
+  }
+ },
+ "camera groups per source": {
+  "mendeley_cotton_ripon": {
+   "not stored": 1373
+  },
+  "mendeley_sar_cld_2024": {
+   "camera A": 2137
+  },
+  "groundnut_mendeley_10361": {
+   "not stored": 3058
+  },
+  "groundnut_mendeley_1720": {
+   "not stored": 1720
+  },
+  "groundnut_zenodo_17053222": {
+   "not stored": 630
+  },
+  "cotton_agml_6hm6pc3y43": {
+   "camera C": 124,
+   "not stored": 4,
+   "camera B": 3,
+   "camera D": 1
+  },
+  "cotton_cosev": {
+   "not stored": 485
+  },
+  "cotton_zenodo_17011709": {
+   "not stored": 858
+  }
+ },
+ "sources per class in V1 training": {
+  "cotton": {
+   "alternaria_leaf_spot": [
+    "mendeley_cotton_ripon"
+   ],
+   "bacterial_blight": [
+    "mendeley_cotton_ripon",
+    "mendeley_sar_cld_2024"
+   ],
+   "curl_virus": [
+    "mendeley_sar_cld_2024"
+   ],
+   "fusarium_wilt": [
+    "mendeley_cotton_ripon"
+   ],
+   "healthy": [
+    "mendeley_cotton_ripon",
+    "mendeley_sar_cld_2024"
+   ],
+   "herbicide_growth_damage": [
+    "mendeley_sar_cld_2024"
+   ],
+   "leaf_hopper_jassids": [
+    "mendeley_sar_cld_2024"
+   ],
+   "leaf_reddening": [
+    "mendeley_sar_cld_2024"
+   ],
+   "leaf_variegation": [
+    "mendeley_sar_cld_2024"
+   ],
+   "verticillium_wilt": [
+    "mendeley_cotton_ripon"
+   ]
+  },
+  "groundnut": {
+   "alternaria_leaf_spot": [
+    "groundnut_mendeley_1720"
+   ],
+   "early_leaf_spot": [
+    "groundnut_mendeley_10361"
+   ],
+   "healthy": [
+    "groundnut_mendeley_10361",
+    "groundnut_mendeley_1720"
+   ],
+   "late_leaf_spot": [
+    "groundnut_mendeley_10361"
+   ],
+   "leaf_spot_combined": [
+    "groundnut_mendeley_1720"
+   ],
+   "nutrition_deficiency": [
+    "groundnut_mendeley_10361"
+   ],
+   "rosette_virus": [
+    "groundnut_mendeley_1720"
+   ],
+   "rust": [
+    "groundnut_mendeley_10361",
+    "groundnut_mendeley_1720"
+   ]
+  }
+ },
+ "picture fingerprints, V1": {
+  "cotton": {
+   "test_photos": 492,
+   "training_photos": 2296,
+   "same_file_in_two_splits": 0,
+   "recorded_group_in_two_splits": 0,
+   "test_photos_with_training_photo_at_distance": {
+    "<= 0": 0,
+    "<= 2": 2,
+    "<= 4": 33,
+    "<= 6": 86,
+    "<= 8": 157
+   }
+  },
+  "groundnut": {
+   "test_photos": 712,
+   "training_photos": 3328,
+   "same_file_in_two_splits": 0,
+   "recorded_group_in_two_splits": 0,
+   "test_photos_with_training_photo_at_distance": {
+    "<= 0": 0,
+    "<= 2": 3,
+    "<= 4": 10,
+    "<= 6": 18,
+    "<= 8": 33
+   }
+  }
+ }
+}

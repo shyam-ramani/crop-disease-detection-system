@@ -1,0 +1,869 @@
+diff --git a/backend/.env.example b/backend/.env.example
+index e5c6126..155d28f 100644
+--- a/backend/.env.example
++++ b/backend/.env.example
+@@ -42,6 +42,11 @@ AI_SERVICE_URL=http://127.0.0.1:8000
+ AI_SERVICE_TIMEOUT_MS=15000
+ AI_FALLBACK_TO_MOCK=false
+ ENABLE_AI_RELIABILITY_V2=false
++
++# Agricultural advisory. Keep it off: no agriculture expert has approved a step yet.
++# The key is the same as in the AI service. It never belongs into the frontend, a VITE_ variable, a log or Git.
++AGENTIC_ADVISORY_ENABLED=false
++# AGENTIC_ADVISORY_SHARED_KEY=
+ # Keep false until the project lead has decided and an expert has approved the texts.
+ ENABLE_BACKEND_DISEASE_ADVICE=false
+ 
+diff --git a/backend/src/config/env.ts b/backend/src/config/env.ts
+index 342b0ab..310b052 100644
+--- a/backend/src/config/env.ts
++++ b/backend/src/config/env.ts
+@@ -140,6 +140,10 @@ export const envSchema = z
+     // Advice from the backend's own disease table. No agriculture expert has approved these texts.
+     ENABLE_BACKEND_DISEASE_ADVICE: booleanOrStringSchema.default(false),
+     AI_CIRCUIT_BREAKER_THRESHOLD: z.coerce.number().int().min(1).max(50).default(5),
++
++    // Agricultural advisory: off until the project lead and an agriculture expert approve it.
++    AGENTIC_ADVISORY_ENABLED: booleanOrStringSchema.default(false),
++    AGENTIC_ADVISORY_SHARED_KEY: optionalNonEmptyString,
+   })
+   .superRefine((data, ctx) => {
+     if (data.NODE_ENV === "production") {
+@@ -184,6 +188,24 @@ export const envSchema = z
+       });
+     }
+ 
++    if (data.AGENTIC_ADVISORY_ENABLED) {
++      const key = data.AGENTIC_ADVISORY_SHARED_KEY;
++      if (!key || key.length < 32 || [access, refresh, data.AI_SERVICE_API_KEY].includes(key)) {
++        ctx.addIssue({
++          code: z.ZodIssueCode.custom,
++          path: ["AGENTIC_ADVISORY_SHARED_KEY"],
++          message: "Must be its own secret with at least 32 characters when the advisory is on",
++        });
++      }
++      if (!data.AI_SERVICE_URL) {
++        ctx.addIssue({
++          code: z.ZodIssueCode.custom,
++          path: ["AI_SERVICE_URL"],
++          message: "Must be provided when the advisory is on",
++        });
++      }
++    }
++
+     if (data.AI_PROVIDER === "fastapi" && !data.AI_SERVICE_URL) {
+       ctx.addIssue({
+         code: z.ZodIssueCode.custom,
+diff --git a/backend/src/config/logger.ts b/backend/src/config/logger.ts
+index 731738d..72e6311 100644
+--- a/backend/src/config/logger.ts
++++ b/backend/src/config/logger.ts
+@@ -8,6 +8,7 @@ const REDACTED_FIELDS = [
+   "req.headers.authorization",
+   "req.headers.cookie",
+   'req.headers["x-api-key"]',
++  "*.AGENTIC_ADVISORY_SHARED_KEY",
+   'res.headers["set-cookie"]',
+   "*.password",
+   "*.token",
+diff --git a/backend/src/controllers/advisory.controller.ts b/backend/src/controllers/advisory.controller.ts
+new file mode 100644
+index 0000000..d5f3be1
+--- /dev/null
++++ b/backend/src/controllers/advisory.controller.ts
+@@ -0,0 +1,20 @@
++import type { Request, Response } from "express";
++import { HTTP_STATUS } from "../constants/index.js";
++import { AppError } from "../errors/AppError.js";
++import { getValidated } from "../middlewares/validate.middleware.js";
++import { getAdvisoryForPrediction } from "../services/advisory.service.js";
++import { sendSuccess } from "../utils/api-response.js";
++import type { PredictionIdParams } from "../validators/prediction.validator.js";
++
++/** Reads nothing but the ID from the browser. A body is ignored. */
++export async function createAdvisory(req: Request, res: Response): Promise<void> {
++  if (!req.user) {
++    throw AppError.unauthorized("Authentication required");
++  }
++  const { params } = getValidated<unknown, unknown, PredictionIdParams>(req);
++  if (!params) {
++    throw AppError.badRequest("Prediction ID parameter is required");
++  }
++  const advisory = await getAdvisoryForPrediction(params.id, req.user, req.requestId ?? "unknown");
++  sendSuccess(res, HTTP_STATUS.OK, "Advisory checked", { advisory });
++}
+diff --git a/backend/src/integrations/advisory/advisory.client.ts b/backend/src/integrations/advisory/advisory.client.ts
+new file mode 100644
+index 0000000..a506508
+--- /dev/null
++++ b/backend/src/integrations/advisory/advisory.client.ts
+@@ -0,0 +1,87 @@
++import { createHmac, randomUUID } from "node:crypto";
++import { env } from "../../config/env.js";
++import { logger } from "../../config/logger.js";
++import { AppError } from "../../errors/AppError.js";
++import {
++  type AdvisoryAnswer,
++  type AdvisoryPayload,
++  advisoryResponseSchema,
++} from "./advisory.types.js";
++
++/** The advisory stops its own tools after 9 s. */
++const TIMEOUT_MS = 12_000;
++
++export function signAdvisory(key: string, timestamp: string, nonce: string, body: string): string {
++  return createHmac("sha256", key).update(`${timestamp}.${nonce}.${body}`).digest("hex");
++}
++
++async function send(body: string, requestId: string, signal: AbortSignal): Promise<Response> {
++  const timestamp = String(Math.floor(Date.now() / 1000));
++  const nonce = randomUUID(); // a new one for each call, because the AI service accepts each value once
++  return fetch(`${env.AI_SERVICE_URL?.replace(/\/+$/, "")}/v1/agricultural-advisories`, {
++    method: "POST",
++    headers: {
++      "Content-Type": "application/json",
++      "X-Request-ID": requestId,
++      ...(env.AI_SERVICE_API_KEY ? { "X-API-Key": env.AI_SERVICE_API_KEY } : {}),
++      "X-Advisory-Timestamp": timestamp,
++      "X-Advisory-Nonce": nonce,
++      "X-Advisory-Signature": signAdvisory(
++        env.AGENTIC_ADVISORY_SHARED_KEY ?? "",
++        timestamp,
++        nonce,
++        body,
++      ),
++    },
++    body,
++    redirect: "error", // a signed request never goes to another address
++    signal,
++  });
++}
++
++/** Asks for an advisory. Every failure is an error without details. There is no replacement advice. */
++export async function requestAdvisory(
++  payload: AdvisoryPayload,
++  requestId: string,
++): Promise<AdvisoryAnswer> {
++  const predictionId = payload.prediction.prediction_id;
++  const body = JSON.stringify(payload); // exactly this text is signed and sent
++  const signal = AbortSignal.timeout(TIMEOUT_MS); // for both tries together
++  let answer: unknown;
++  try {
++    let response = await send(body, requestId, signal);
++    if (response.status === 409) {
++      response = await send(body, requestId, signal);
++    }
++    if (!response.ok) {
++      // Only the number: the answer can repeat values of the farm.
++      logger.warn({ requestId, predictionId, upstreamStatus: response.status }, "Advisory refused");
++      throw response.status === 429
++        ? AppError.tooManyRequests()
++        : AppError.aiServiceUnavailable("The advisory is not available.");
++    }
++    answer = await response.json();
++  } catch (error) {
++    if (error instanceof AppError) {
++      throw error;
++    }
++    const errorName = error instanceof Error ? error.name : "UnknownError";
++    logger.warn({ requestId, predictionId, errorName }, "Advisory failed");
++    throw errorName === "TimeoutError"
++      ? AppError.gatewayTimeout("The advisory did not answer in time.")
++      : AppError.aiServiceUnavailable("The advisory is not available.");
++  }
++
++  const parsed = advisoryResponseSchema.safeParse(answer);
++  const sent = payload.prediction;
++  if (
++    !parsed.success ||
++    parsed.data.prediction_id !== sent.prediction_id ||
++    parsed.data.crop !== sent.crop ||
++    parsed.data.model_version !== sent.model_version
++  ) {
++    logger.error({ requestId, predictionId }, "Advisory answer does not follow contract 2.0");
++    throw AppError.externalService("The advisory gave an unusable answer.");
++  }
++  return parsed.data;
++}
+diff --git a/backend/src/integrations/advisory/advisory.types.ts b/backend/src/integrations/advisory/advisory.types.ts
+new file mode 100644
+index 0000000..b38c021
+--- /dev/null
++++ b/backend/src/integrations/advisory/advisory.types.ts
+@@ -0,0 +1,48 @@
++import { z } from "zod";
++
++/** What the backend needs of contract 2.0. Fields that are not named here are dropped, among them every step. */
++export const advisoryResponseSchema = z.object({
++  schema_version: z.literal("2.0"),
++  advisory_id: z.string().min(1).max(100),
++  prediction_id: z.string(),
++  status: z.enum([
++    "AVAILABLE",
++    "DRAFT_FOR_EXPERT_REVIEW",
++    "INSUFFICIENT_EVIDENCE",
++    "EXPERT_REVIEW_REQUIRED",
++    "NOT_ELIGIBLE",
++  ]),
++  message: z.string().min(1).max(2000),
++  crop: z.enum(["cotton", "groundnut"]),
++  model_version: z.string().nullable(),
++  // Contract 2.0 knows only these values. An answer that claims more is refused, not shown.
++  farmer_release_approved: z.literal(false),
++  diagnosis_confirmed: z.literal(false),
++  model_prediction_unchanged: z.literal(true),
++});
++
++export type AdvisoryAnswer = z.infer<typeof advisoryResponseSchema>;
++export type AdvisoryStatus = AdvisoryAnswer["status"];
++
++export interface AdvisoryPayload {
++  prediction: {
++    prediction_id: string;
++    farmer_id: string;
++    farm_id: string;
++    predicted_at: string;
++    crop: string;
++    disease: string;
++    confidence: number;
++    status: "ACCEPTED";
++    gate_status: string | null;
++    low_confidence: false;
++    requires_expert_review: boolean;
++    invalidated: false;
++    inference_source: "FASTAPI";
++    model_version: string;
++  };
++  requester: { farmer_id: string };
++  farm_context: { farm_id: string; farmer_id: string; soil_type?: string };
++  preferences: { language: "en"; include_chemical_information: false };
++  consent: { district_weather: false };
++}
+diff --git a/backend/src/routes/prediction.routes.ts b/backend/src/routes/prediction.routes.ts
+index 5cef731..c9c9c02 100644
+--- a/backend/src/routes/prediction.routes.ts
++++ b/backend/src/routes/prediction.routes.ts
+@@ -1,4 +1,7 @@
+-import { Router } from "express";
++import { type NextFunction, type Request, type Response, Router } from "express";
++import { rateLimit } from "express-rate-limit";
++import { env } from "../config/env.js";
++import { createAdvisory } from "../controllers/advisory.controller.js";
+ import {
+   createPrediction,
+   deletePrediction,
+@@ -7,6 +10,7 @@ import {
+   getSummary,
+   listPredictions,
+ } from "../controllers/prediction.controller.js";
++import { AppError } from "../errors/AppError.js";
+ import { authenticate } from "../middlewares/auth.middleware.js";
+ import { validateRequest } from "../middlewares/validate.middleware.js";
+ import {
+@@ -28,6 +32,21 @@ predictionRouter.get(
+   validateRequest({ params: predictionIdParamsSchema }),
+   getPredictionById,
+ );
++predictionRouter.post(
++  "/:id/advisory",
++  // Switched off: the address does not exist, and nothing is counted or read.
++  (_req: Request, _res: Response, next: NextFunction) =>
++    next(env.AGENTIC_ADVISORY_ENABLED ? undefined : AppError.notFound("Resource not found")),
++  rateLimit({
++    windowMs: 60_000,
++    limit: 6, // for each farmer, the same as in the AI service
++    legacyHeaders: false,
++    keyGenerator: (req) => req.user?.id ?? "",
++    handler: (_req, _res, next) => next(AppError.tooManyRequests()),
++  }),
++  validateRequest({ params: predictionIdParamsSchema }),
++  createAdvisory,
++);
+ predictionRouter.delete(
+   "/:id",
+   validateRequest({ params: predictionIdParamsSchema }),
+diff --git a/backend/src/services/advisory.service.ts b/backend/src/services/advisory.service.ts
+new file mode 100644
+index 0000000..8671752
+--- /dev/null
++++ b/backend/src/services/advisory.service.ts
+@@ -0,0 +1,156 @@
++import type { Farm } from "@prisma/client";
++import { env } from "../config/env.js";
++import { AppError } from "../errors/AppError.js";
++import { requestAdvisory } from "../integrations/advisory/advisory.client.js";
++import type { AdvisoryPayload, AdvisoryStatus } from "../integrations/advisory/advisory.types.js";
++import { HELD_BACK_MESSAGE, isAcceptedResult } from "../integrations/ai/prediction-decision.js";
++import { findCropWithFarmById } from "../repositories/crop.repository.js";
++import { findFarmById } from "../repositories/farm.repository.js";
++import {
++  findPredictionById,
++  type PredictionWithRelations,
++} from "../repositories/prediction.repository.js";
++import type { AuthenticatedUser } from "../types/express.d.js";
++
++export interface AdvisoryView {
++  status: AdvisoryStatus;
++  message: string;
++  /** Always false in contract 2.0. As long as it is false, the answer holds no step. */
++  farmerReleaseApproved: false;
++}
++
++const NO_STEPS_YET =
++  "There is no approved advice for this result yet. Please ask a local agriculture expert.";
++const UNCERTAIN_STATUSES = ["LOW_CONFIDENCE", "AMBIGUOUS", "REVIEW_REQUIRED"];
++// Limits of contract 2.0. A free text that does not fit is left out, because it is shown only.
++const SOIL_TYPE = /^\p{L}[\p{L}\p{M}\p{N} .'()/&-]{0,63}$/u;
++const MODEL_VERSION = /^[A-Za-z0-9._@+-]{1,64}$/;
++
++type Json = Record<string, unknown>;
++
++function record(value: unknown): Json {
++  return value && typeof value === "object" && !Array.isArray(value) ? (value as Json) : {};
++}
++
++function without(status: AdvisoryStatus, message: string): AdvisoryView {
++  return { status, message, farmerReleaseApproved: false };
++}
++
++/** Values of the stored rows only. Null if the stored answer of the model is incomplete. */
++export function buildAdvisoryPayload(
++  userId: string,
++  prediction: PredictionWithRelations,
++  farm: Farm,
++): AdvisoryPayload | null {
++  const raw = record(prediction.rawResponse);
++  const nested = record(raw.disease_prediction); // V2 keeps class and confidence one level deeper
++  const disease = raw.predicted_class ?? nested.predicted_class;
++  const confidence = raw.confidence ?? nested.confidence;
++  // Not prediction.modelVersion: older V2 rows hold a fixed text there.
++  const modelVersion = raw.model_version ?? record(raw.model_versions).disease;
++  const soilType = farm.soilType?.trim();
++  if (
++    typeof raw.crop !== "string" ||
++    typeof disease !== "string" ||
++    typeof confidence !== "number" ||
++    typeof modelVersion !== "string" ||
++    !MODEL_VERSION.test(modelVersion)
++  ) {
++    return null;
++  }
++  return {
++    prediction: {
++      prediction_id: prediction.id,
++      farmer_id: prediction.farmerId,
++      farm_id: farm.id,
++      predicted_at: (prediction.predictedAt ?? prediction.createdAt).toISOString(),
++      crop: raw.crop,
++      disease,
++      confidence,
++      status: "ACCEPTED",
++      gate_status: typeof raw.gate_status === "string" ? raw.gate_status : null,
++      low_confidence: false,
++      requires_expert_review: raw.requires_expert_review !== false,
++      invalidated: false,
++      inference_source: "FASTAPI",
++      model_version: modelVersion,
++    },
++    requester: { farmer_id: userId },
++    // State, district, crop stage and soil test are not stored today. They are left out, never guessed.
++    farm_context: {
++      farm_id: farm.id,
++      farmer_id: farm.ownerId,
++      ...(soilType && SOIL_TYPE.test(soilType) ? { soil_type: soilType } : {}),
++    },
++    preferences: { language: "en", include_chemical_information: false },
++    consent: { district_weather: false },
++  };
++}
++
++/**
++ * The browser sends only the ID of a prediction. Who owns it, what the model said and which farm it belongs to
++ * come from the database, and all of it is checked before anything is signed.
++ */
++export async function getAdvisoryForPrediction(
++  predictionId: string,
++  requester: AuthenticatedUser,
++  requestId: string,
++): Promise<AdvisoryView> {
++  if (!env.AGENTIC_ADVISORY_ENABLED) {
++    throw AppError.notFound("Resource not found");
++  }
++  const prediction = await findPredictionById(predictionId);
++  if (!prediction) {
++    throw AppError.notFound("Prediction not found");
++  }
++  // Only the farmer. Agronomists and administrators may read a prediction, but not sign in the name of its owner.
++  if (prediction.farmerId !== requester.id) {
++    throw AppError.forbidden("You do not have permission to access this prediction");
++  }
++
++  if (prediction.status !== "COMPLETED" || prediction.inferenceSource !== "FASTAPI") {
++    return without("NOT_ELIGIBLE", NO_STEPS_YET);
++  }
++  if (!isAcceptedResult(prediction.rawResponse)) {
++    const raw = record(prediction.rawResponse);
++    return without(
++      UNCERTAIN_STATUSES.includes(raw.prediction_status as string)
++        ? "EXPERT_REVIEW_REQUIRED"
++        : "NOT_ELIGIBLE",
++      typeof raw.advisory_message === "string" ? raw.advisory_message : HELD_BACK_MESSAGE,
++    );
++  }
++
++  const farm = prediction.farmId ? await findFarmById(prediction.farmId) : null;
++  if (!farm) {
++    return without(
++      "NOT_ELIGIBLE",
++      "This photo is not linked to a farm, so there is no advice for it.",
++    );
++  }
++  if (farm.ownerId !== requester.id) {
++    throw AppError.forbidden("You do not have permission to access this farm");
++  }
++  const payload = buildAdvisoryPayload(requester.id, prediction, farm);
++  if (!payload) {
++    return without("NOT_ELIGIBLE", NO_STEPS_YET);
++  }
++  if (prediction.cropId) {
++    const crop = await findCropWithFarmById(prediction.cropId);
++    // The photo was checked with the model of another crop than the one on the field.
++    if (
++      crop?.farmId !== farm.id ||
++      crop.cropName.trim().toLowerCase() !== payload.prediction.crop
++    ) {
++      return without(
++        "NOT_ELIGIBLE",
++        "The crop of this photo could not be matched with the crop of the field.",
++      );
++    }
++  }
++
++  const answer = await requestAdvisory(payload, requestId);
++  // The text of a draft is written for the expert. The steps were already dropped with the schema.
++  const forExpert = answer.status === "AVAILABLE" || answer.status === "DRAFT_FOR_EXPERT_REVIEW";
++  return without(answer.status, forExpert ? NO_STEPS_YET : answer.message);
++}
+diff --git a/backend/tests/integration/advisory.test.ts b/backend/tests/integration/advisory.test.ts
+new file mode 100644
+index 0000000..8730dea
+--- /dev/null
++++ b/backend/tests/integration/advisory.test.ts
+@@ -0,0 +1,417 @@
++import { createHmac } from "node:crypto";
++import { readFileSync } from "node:fs";
++import type { Farm } from "@prisma/client";
++import request from "supertest";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { app } from "../../src/app.js";
++import { env, parseEnv } from "../../src/config/env.js";
++import { logger } from "../../src/config/logger.js";
++import { signAdvisory } from "../../src/integrations/advisory/advisory.client.js";
++import * as cropRepository from "../../src/repositories/crop.repository.js";
++import * as farmRepository from "../../src/repositories/farm.repository.js";
++import * as predictionRepository from "../../src/repositories/prediction.repository.js";
++import { signAccessToken } from "../../src/utils/token.js";
++
++type Role = "FARMER" | "AGRONOMIST" | "ADMIN";
++type Json = Record<string, unknown>;
++
++const contracts = "../../../docs/agentic-advisory/contracts/advisory-examples.json";
++const example = JSON.parse(readFileSync(new URL(contracts, import.meta.url), "utf8")) as {
++  signature_check: Record<"key" | "timestamp" | "nonce" | "body" | "signature", string>;
++  examples: { name: string; request: { prediction: Json }; response: Json }[];
++};
++
++const KEY = "synthetic-key-only-for-this-test-0000000";
++const FARM_ID = "770e8400-e29b-41d4-a716-446655440002";
++const CROP_ID = "880e8400-e29b-41d4-a716-446655440003";
++const PREDICTION_ID = "aa0e8400-e29b-41d4-a716-446655440005";
++const PATH = `/api/v1/predictions/${PREDICTION_ID}/advisory`;
++const PREDICTED_AT = "2026-12-26T09:00:00.000Z";
++
++let farmer = 0;
++let ownerId = "";
++const config = env as { -readonly [K in keyof typeof env]: (typeof env)[K] };
++const before = { ...env };
++
++const V1 = {
++  crop: "cotton",
++  predicted_class: "bacterial_blight",
++  displayable_class: "bacterial_blight",
++  prediction_status: "ACCEPTED",
++  confidence: 0.93,
++  low_confidence: false,
++  requires_expert_review: false,
++  model_version: "1.0.0",
++};
++
++function answer(overrides: Json = {}): Json {
++  return {
++    ...example.examples[0]?.response,
++    prediction_id: PREDICTION_ID,
++    crop: "cotton",
++    model_version: "1.0.0",
++    ...overrides,
++  };
++}
++
++function stored(raw: Json | null = {}, row: Json = {}): void {
++  vi.spyOn(predictionRepository, "findPredictionById").mockResolvedValue({
++    id: PREDICTION_ID,
++    farmerId: ownerId,
++    farmId: FARM_ID,
++    cropId: CROP_ID,
++    status: "COMPLETED",
++    inferenceSource: "FASTAPI",
++    predictedDisease: "Cotton - Bacterial Blight",
++    modelVersion: "2.0.0",
++    predictedAt: new Date(PREDICTED_AT),
++    createdAt: new Date(PREDICTED_AT),
++    rawResponse: raw && { ...V1, ...raw },
++    images: [],
++    recommendations: [],
++    ...row,
++  } as never);
++}
++
++function farm(row: Partial<Farm> | null = {}): void {
++  const value = row && {
++    id: FARM_ID,
++    ownerId,
++    locationName: "Secret village",
++    latitude: 21.5222,
++    longitude: 70.4579,
++    soilType: "Black soil",
++    ...row,
++  };
++  vi.spyOn(farmRepository, "findFarmById").mockResolvedValue(value as never);
++}
++
++function crop(cropName = "Cotton", farmId = FARM_ID): void {
++  vi.spyOn(cropRepository, "findCropWithFarmById").mockResolvedValue({ cropName, farmId } as never);
++}
++
++function aiService(...answers: (Response | Error)[]) {
++  const mock = vi.spyOn(globalThis, "fetch");
++  for (const a of answers) {
++    if (a instanceof Error) mock.mockRejectedValueOnce(a);
++    else mock.mockResolvedValueOnce(a);
++  }
++  return mock;
++}
++
++const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
++
++function post(role: Role = "FARMER", userId = ownerId, body: Json = {}) {
++  const token = signAccessToken({ id: userId, email: "x@example.invalid", role });
++  return request(app).post(PATH).set("Authorization", `Bearer ${token}`).send(body);
++}
++
++describe("POST /predictions/:id/advisory", () => {
++  beforeEach(() => {
++    farmer += 1; // the limit counts each farmer alone
++    ownerId = `550e8400-e29b-41d4-a716-${String(farmer).padStart(12, "0")}`;
++    config.AGENTIC_ADVISORY_ENABLED = true;
++    config.AGENTIC_ADVISORY_SHARED_KEY = KEY;
++    config.AI_SERVICE_URL = "http://ai.local/";
++    stored();
++    farm();
++    crop();
++  });
++
++  afterEach(() => {
++    vi.restoreAllMocks();
++    Object.assign(config, before);
++  });
++
++  it("is off by default and then reads nothing", async () => {
++    expect(before.AGENTIC_ADVISORY_ENABLED).toBe(false);
++    expect(parseEnv({}).AGENTIC_ADVISORY_ENABLED).toBe(false);
++    config.AGENTIC_ADVISORY_ENABLED = false;
++    const ai = aiService();
++    const res = await post();
++    expect(res.status).toBe(404);
++    expect(predictionRepository.findPredictionById).not.toHaveBeenCalled();
++    expect(ai).not.toHaveBeenCalled();
++  });
++
++  it("does not start without a key of its own", () => {
++    const on = { AGENTIC_ADVISORY_ENABLED: "true", AI_SERVICE_URL: "http://ai.local" };
++    expect(parseEnv({ ...on, AGENTIC_ADVISORY_SHARED_KEY: KEY }).AGENTIC_ADVISORY_ENABLED).toBe(
++      true,
++    );
++    expect(() => parseEnv(on)).toThrow(/AGENTIC_ADVISORY_SHARED_KEY/);
++    for (const [name, value] of [
++      ["", "short-secret-value"],
++      ["AI_SERVICE_API_KEY", KEY],
++      ["JWT_ACCESS_SECRET", KEY],
++    ]) {
++      const bad = { ...on, AGENTIC_ADVISORY_SHARED_KEY: value, ...(name ? { [name]: value } : {}) };
++      expect(() => parseEnv(bad)).toThrow(/AGENTIC_ADVISORY_SHARED_KEY/);
++      expect(() => parseEnv(bad)).not.toThrow(value);
++    }
++    expect(() => parseEnv({ ...on, AI_SERVICE_URL: "", AGENTIC_ADVISORY_SHARED_KEY: KEY })).toThrow(
++      /AI_SERVICE_URL/,
++    );
++  });
++
++  it("gives the signature of the contract", () => {
++    const { key, timestamp, nonce, body, signature } = example.signature_check;
++    expect(signAdvisory(key, timestamp, nonce, body)).toBe(signature);
++  });
++
++  it("signs the stored values and ignores everything the browser sends", async () => {
++    const ai = aiService(json(answer()));
++    const res = await post("FARMER", ownerId, {
++      prediction: { disease: "rust", status: "ACCEPTED", confidence: 1 },
++      disease: "rust",
++      farm_id: "other",
++      farmer_id: "other",
++    });
++    expect(res.status).toBe(200);
++    const [url, init] = ai.mock.calls[0] as [string, RequestInit];
++    const headers = init.headers as Record<string, string>;
++    const text = init.body as string;
++    expect(url).toBe("http://ai.local/v1/agricultural-advisories");
++    expect(init.redirect).toBe("error");
++    expect(headers["X-Advisory-Signature"]).toBe(
++      createHmac("sha256", KEY)
++        .update(`${headers["X-Advisory-Timestamp"]}.${headers["X-Advisory-Nonce"]}.${text}`)
++        .digest("hex"),
++    );
++    expect(JSON.parse(text)).toEqual({
++      prediction: {
++        prediction_id: PREDICTION_ID,
++        farmer_id: ownerId,
++        farm_id: FARM_ID,
++        predicted_at: PREDICTED_AT,
++        crop: "cotton",
++        disease: "bacterial_blight",
++        confidence: 0.93,
++        status: "ACCEPTED",
++        gate_status: null,
++        low_confidence: false,
++        requires_expert_review: false,
++        invalidated: false,
++        inference_source: "FASTAPI",
++        model_version: "1.0.0",
++      },
++      requester: { farmer_id: ownerId },
++      // No village and no coordinates.
++      farm_context: { farm_id: FARM_ID, farmer_id: ownerId, soil_type: "Black soil" },
++      preferences: { language: "en", include_chemical_information: false },
++      consent: { district_weather: false },
++    });
++  });
++
++  it("takes class, confidence and version of a V2 row from the AI answer", async () => {
++    stored(null, {
++      rawResponse: {
++        crop: "cotton",
++        gate_status: "ACCEPTED",
++        prediction_status: "ACCEPTED",
++        displayable_class: "bacterial_blight",
++        requires_expert_review: false,
++        disease_prediction: {
++          predicted_class: "bacterial_blight",
++          confidence: 0.9,
++          low_confidence: false,
++        },
++        model_versions: { disease: "cotton_e3a" },
++      },
++    });
++    const ai = aiService(json(answer({ model_version: "cotton_e3a" })));
++    expect((await post()).status).toBe(200);
++    const sent = JSON.parse(ai.mock.calls[0]?.[1]?.body as string).prediction;
++    expect(sent).toMatchObject({
++      disease: "bacterial_blight",
++      confidence: 0.9,
++      gate_status: "ACCEPTED",
++      model_version: "cotton_e3a",
++    });
++  });
++
++  it("passes no step, no name and no source on, because nothing is approved", async () => {
++    const draft = answer();
++    expect(draft.status).toBe("DRAFT_FOR_EXPERT_REVIEW");
++    expect(JSON.stringify(draft)).toMatch(/claim_id/);
++    aiService(json(draft));
++    const res = await post();
++    expect(res.body.data.advisory).toEqual({
++      status: "DRAFT_FOR_EXPERT_REVIEW",
++      message:
++        "There is no approved advice for this result yet. Please ask a local agriculture expert.",
++      farmerReleaseApproved: false,
++    });
++    expect(JSON.stringify(res.body)).not.toMatch(/blight|seed|claim|synthetic-key/i);
++  });
++
++  it("refuses an unknown prediction, a wrong ID and a missing login", async () => {
++    const ai = aiService();
++    vi.spyOn(predictionRepository, "findPredictionById").mockResolvedValue(null);
++    expect((await post()).status).toBe(404);
++    expect((await request(app).post(PATH)).status).toBe(401);
++    const token = signAccessToken({ id: ownerId, email: "x@example.invalid", role: "FARMER" });
++    const res = await request(app)
++      .post("/api/v1/predictions/not-an-id/advisory")
++      .set("Authorization", `Bearer ${token}`);
++    expect(res.status).toBe(400);
++    expect(ai).not.toHaveBeenCalled();
++  });
++
++  it("refuses the prediction of somebody else, also for agronomists and administrators", async () => {
++    const ai = aiService();
++    for (const role of ["FARMER", "AGRONOMIST", "ADMIN"] as const) {
++      expect((await post(role, "660e8400-e29b-41d4-a716-446655440001")).status).toBe(403);
++    }
++    expect(ai).not.toHaveBeenCalled();
++  });
++
++  it("refuses the farm of somebody else", async () => {
++    const ai = aiService();
++    farm({ ownerId: "660e8400-e29b-41d4-a716-446655440001" });
++    expect((await post()).status).toBe(403);
++    expect(ai).not.toHaveBeenCalled();
++  });
++
++  for (const [status, expected] of [
++    ["LOW_CONFIDENCE", "EXPERT_REVIEW_REQUIRED"],
++    ["AMBIGUOUS", "EXPERT_REVIEW_REQUIRED"],
++    ["REVIEW_REQUIRED", "EXPERT_REVIEW_REQUIRED"],
++    ["UNKNOWN", "NOT_ELIGIBLE"],
++    ["NEW", "NOT_ELIGIBLE"],
++    [undefined, "NOT_ELIGIBLE"],
++  ]) {
++    it(`asks nobody for advice if the status is ${status}`, async () => {
++      const ai = aiService();
++      stored({ prediction_status: status, low_confidence: true, displayable_class: null });
++      const res = await post();
++      expect(res.body.data.advisory.status).toBe(expected);
++      expect(res.body.data.advisory.message).toMatch(/expert/);
++      expect(JSON.stringify(res.body)).not.toMatch(/blight|0\.93/i);
++      expect(ai).not.toHaveBeenCalled();
++    });
++  }
++
++  it("asks nobody for rows without a usable result, without a farm or with another crop", async () => {
++    const ai = aiService();
++    const prepare = [
++      () => stored({}, { status: "FAILED" }),
++      () => stored({}, { inferenceSource: "MOCK" }),
++      () => stored({ model_version: null }),
++      () => stored({}, { farmId: null }),
++      () => crop("Groundnut"),
++    ];
++    for (const change of prepare) {
++      stored();
++      crop();
++      change();
++      const res = await post();
++      expect(res.status).toBe(200);
++      expect(res.body.data.advisory.status).toBe("NOT_ELIGIBLE");
++    }
++    expect(ai).not.toHaveBeenCalled();
++  });
++
++  it("leaves out missing farm data and a soil type that does not fit", async () => {
++    for (const soilType of [null, "  ", "see note, call me: 12345"]) {
++      farm({ soilType });
++      const ai = aiService(json(answer()));
++      expect((await post()).status).toBe(200);
++      const sent = JSON.parse(ai.mock.lastCall?.[1]?.body as string);
++      expect(sent.farm_context).toEqual({ farm_id: FARM_ID, farmer_id: ownerId });
++    }
++  });
++
++  it("repeats once after 409, with a new one-time value and the same body", async () => {
++    const ai = aiService(json({}, 409), json(answer()));
++    expect((await post()).status).toBe(200);
++    const [first, second] = ai.mock.calls.map(([, init]) => init as RequestInit);
++    const nonce = (init?: RequestInit) =>
++      (init?.headers as Record<string, string>)["X-Advisory-Nonce"];
++    expect(nonce(first)).toMatch(/^[A-Za-z0-9_-]{16,64}$/);
++    expect(nonce(second)).not.toBe(nonce(first));
++    expect(second?.body).toBe(first?.body);
++
++    ai.mockClear();
++    aiService(json({}, 409), json({}, 409));
++    expect((await post()).status).toBe(503);
++    expect(ai).toHaveBeenCalledTimes(2);
++  });
++
++  it("gives an error and no advice if the AI service fails", async () => {
++    const timeout = Object.assign(new Error("secret detail"), { name: "TimeoutError" });
++    for (const [failure, status] of [
++      [timeout, 504],
++      [new TypeError("connect ECONNREFUSED 10.0.0.1"), 503],
++      [new Response("no json"), 503],
++    ] as const) {
++      aiService(failure);
++      const res = await post();
++      expect(res.status).toBe(status);
++      expect(res.body.data).toBeUndefined();
++      expect(JSON.stringify(res.body)).not.toMatch(/secret|ECONN|10\.0/);
++    }
++  });
++
++  it("does not repeat other refusals and passes no detail on", async () => {
++    for (const [upstream, status] of [
++      [401, 503],
++      [403, 503],
++      [422, 503],
++      [429, 429],
++      [500, 503],
++    ]) {
++      ownerId = ownerId.replace(/.$/, "f"); // another farmer, so that the own limit is not reached
++      ownerId = `${ownerId.slice(0, 24)}${String(upstream).padStart(12, "0")}`;
++      stored();
++      farm();
++      const ai = aiService(json({ detail: "farm value 210" }, upstream));
++      ai.mockClear();
++      const res = await post();
++      expect(res.status).toBe(status);
++      expect(ai).toHaveBeenCalledTimes(1);
++      expect(JSON.stringify(res.body)).not.toContain("210");
++    }
++  });
++
++  it("refuses an answer that does not follow the contract", async () => {
++    for (const wrong of [
++      { schema_version: "3.0" },
++      { prediction_id: "other" },
++      { crop: "groundnut" },
++      { model_version: "9" },
++      { farmer_release_approved: true },
++    ]) {
++      aiService(json(answer(wrong)));
++      const res = await post();
++      expect(res.status).toBe(502);
++      expect(res.body.data).toBeUndefined();
++    }
++  });
++
++  it("limits the calls of one farmer", async () => {
++    stored({ prediction_status: "UNKNOWN" });
++    const seen: number[] = [];
++    for (let i = 0; i < 7; i += 1) {
++      seen.push((await post()).status);
++    }
++    expect(seen).toEqual([200, 200, 200, 200, 200, 200, 429]);
++  });
++
++  it("writes neither the body nor the key into the log", async () => {
++    const lines: unknown[] = [];
++    for (const level of ["info", "warn", "error"] as const) {
++      vi.spyOn(logger, level).mockImplementation((...args: unknown[]) => {
++        if (String(args[1]).startsWith("Advisory")) lines.push(args);
++      });
++    }
++    aiService(json({ detail: "x" }, 422));
++    await post();
++    aiService(json(answer({ crop: "groundnut" })));
++    await post();
++    expect(lines).toHaveLength(2);
++    expect(JSON.stringify(lines)).not.toMatch(
++      new RegExp(`${KEY}|blight|Black soil|Secret village|${ownerId}|21\\.52`),
++    );
++  });
++});

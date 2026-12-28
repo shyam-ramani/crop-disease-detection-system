@@ -1,0 +1,16 @@
+source,total_photos,crop_set,licence_state,formats,width_min_med_max,height_min_med_max,min_side_lt_224,blur_p10,blur_median,blur_p90,blur_lt_50_suspicious,train,val,familiar_test,unseen_test,unknown_test,other_crop_test,non_leaf_test,review_first,decision_first,not_used
+chilli_mendeley_resized_raw,700,chilli,as published,JPEG:700,256/256/256,256/256/256,0,328.1,723.5,1938.7,0,0,0,0,0,0,700,0,0,0,0
+cotton_agml_6hm6pc3y43,132,cotton,as published,JPEG:4;MPO:124;PNG:4,691/6000/6000,691/4000/6000,0,171.8,282.7,411.6,0,0,0,0,58,65,0,0,2,0,7
+cotton_cosev,485,cotton,as published,PNG:485,432/496/4000,419/506/3105,0,447.5,640.1,873.4,0,0,0,0,292,23,0,0,0,0,0
+cotton_zenodo_17011709,858,cotton,"ORIGIN UNCLEAR, test only",JPEG:858,691/694/4080,691/694/4080,0,175.4,482.3,1078.6,0,0,0,0,500,0,0,0,0,0,2
+groundnut_mendeley_10361,3058,groundnut,record and article agree,JPEG:3058,1200/1200/1200,800/800/800,0,163.7,274.15,724.9,1,1855,393,441,0,0,0,0,0,0,369
+groundnut_mendeley_1720,1720,groundnut,UNRESOLVED,JPEG:1720,4624/4624/4624,3472/3472/3472,0,258.2,356.9,542.3,0,888,0,0,0,95,0,0,0,432,305
+groundnut_zenodo_17053222,630,groundnut,as published,JPEG:629;PNG:1,351/959/960,609/1280/1600,0,174.1,484.7,1150.4,0,0,0,0,459,157,0,0,4,0,10
+mendeley_cotton_ripon,1373,cotton,UNRESOLVED,JPEG:1373,700/700/700,700/700/700,0,189.9,244.3,404.6,0,495,95,121,0,0,0,0,52,0,610
+mendeley_sar_cld_2024,2137,cotton,record and article agree,JPEG:2137,800/800/800,800/800/800,0,152.1,296.2,553.3,1,1082,476,554,0,0,0,0,10,0,15
+plantdoc,700,mixed,as published,JPEG:698;PNG:2,115/800/5456,85/682/6000,30,311.5,671.15,1503.9,0,0,0,0,0,0,700,0,0,0,0
+tomato_mendeley_khan,63,tomato,as published,JPEG:63,3024/3120/4608,3024/4032/4608,0,176.6,361.9,628.4,0,0,0,0,0,0,63,0,0,0,0
+tomato_mendeley_real_world,637,tomato,as published,JPEG:637,3096/3472/4640,3096/4640/4640,0,233.2,458.0,899.1,0,0,0,0,0,0,637,0,0,0,0
+wheat_mendeley_leaf,17,wheat,as published,JPEG:17,1640/3533/6000,3118/4000/6000,0,97.2,150.9,981.7,0,0,0,0,0,0,17,0,0,0,0
+wheat_mendeley_nitrogen_leaf_rust,283,wheat,as published,JPEG:283,3024/3024/3024,2016/2016/4032,0,319.3,331.7,356.3,0,0,0,0,0,0,283,0,0,0,0
+wikimedia_commons,134,none,as published,JPEG:105;MPO:4;PNG:21;WEBP:4,768/1280/1280,487/853/3173,0,122.4,592.1,1337.5,2,0,0,0,0,0,0,134,0,0,0

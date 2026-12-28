@@ -1,0 +1,248 @@
+diff --git a/ai-service/tests/e2e/run_iot_e2e.py b/ai-service/tests/e2e/run_iot_e2e.py
+new file mode 100644
+index 0000000..79d502c
+--- /dev/null
++++ b/ai-service/tests/e2e/run_iot_e2e.py
+@@ -0,0 +1,229 @@
++"""IoT devices, repeated requests and the two new migrations, with the real backend and PostgreSQL.
++
++    venv/Scripts/python.exe tests/e2e/run_iot_e2e.py --backend <folder> --frontend <folder> --out <file>
++
++It needs what run_e2e.py needs: own temporary databases, made-up users, farms and devices, no .env file and no hardware.
++"""
++import argparse
++import json
++import os
++import shutil
++import subprocess
++import sys
++import tempfile
++import threading
++import time
++
++import httpx
++import run_e2e as e2e
++
++OLD = ("20261214000000_init", "20261222000000_agricultural_intelligence")
++NEW = ("20261227000000_security_audit_and_storage_reliability", "20261227010000_ai_idempotency_and_iot_device_management")
++M1, M2, BOTH = e2e.M1, e2e.M2, e2e.BOTH
++check = e2e.check
++
++
++def migrations(folder, backend):
++    """The two new migrations on a database that already holds rows."""
++    db = e2e.Database(folder)
++    node, env = e2e.program("node"), {**os.environ, "DATABASE_URL": db.url, "CHECKPOINT_DISABLE": "1"}
++
++    def prisma(*args):
++        done = subprocess.run([node, os.path.join(backend, "node_modules", "prisma", "build", "index.js"), *args, "--config", os.path.join(backend, "prisma.config.ts")],
++                              env=env, cwd=folder, capture_output=True, text=True, encoding="utf-8", stdin=subprocess.DEVNULL)
++        return done.returncode, done.stdout + done.stderr
++
++    try:
++        for name in OLD:
++            db.sql("", file=os.path.join(backend, "prisma", "migrations", name, "migration.sql"))
++            code, text = prisma("migrate", "resolve", "--applied", name)
++            assert code == 0, text[-600:]
++        user, farm, image, one, two, device, sensor = (f"00000000-0000-4000-8000-00000000000{n}" for n in range(1, 8))
++        db.sql(f"""
++            INSERT INTO users (id, email, password_hash, updated_at) VALUES ('{user}', 'old@example.invalid', 'x', now());
++            INSERT INTO farms (id, owner_id, name, updated_at) VALUES ('{farm}', '{user}', 'Synthetic old farm', now());
++            INSERT INTO predictions (id, farmer_id, farm_id, status, predicted_disease, is_healthy, confidence, inference_source, raw_response, updated_at) VALUES
++              ('{one}', '{user}', '{farm}', 'COMPLETED', 'Cotton - Healthy', true, 0.9, 'FASTAPI', '{{"prediction_status": "ACCEPTED"}}', now()),
++              ('{two}', '{user}', NULL, 'COMPLETED', 'Cotton - Curl Virus', false, 0.4, 'FASTAPI', NULL, now());
++            INSERT INTO iot_devices (id, farm_id, device_key, name, updated_at) VALUES ('{device}', '{farm}', 'old-device', 'Synthetic old device', now());
++            INSERT INTO sensors (id, device_id, sensor_type, unit, updated_at) VALUES ('{sensor}', '{device}', 'SOIL_PH', 'pH', now());""")
++        tables = ("users", "farms", "predictions", "iot_devices", "sensors")
++        columns = {t: db.sql(f"SELECT string_agg(format('%I', column_name), ',' ORDER BY ordinal_position) FROM information_schema.columns WHERE table_name = '{t}'") for t in tables}
++
++        def rows():
++            return [db.sql(f"SELECT md5(string_agg(t::text, '|' ORDER BY t::text)) FROM (SELECT {columns[t]} FROM {t}) t") for t in tables]
++        before = rows()
++        code, text = prisma("migrate", "deploy")
++        check("migration", M2, "Both migrations run on a database that already holds rows", code == 0 and all(n in text for n in NEW), "applied" if code == 0 else text[-300:])
++        check("migration", M2, "No old row or value changes", rows() == before, "users, farms, predictions, devices, sensors: same")
++        seen = db.sql("SELECT device_type, is_active, registered_by_id IS NULL FROM iot_devices") + "; " + db.sql("SELECT count(*) FROM predictions WHERE idempotency_key IS NULL")
++        check("migration", M2, "Old devices and predictions get harmless start values", seen == "VIRTUAL|t|t; 2", seen)
++        code, text = prisma("migrate", "deploy")
++        check("migration", M2, "A second start changes nothing", code == 0 and "No pending" in text, "nothing pending" if code == 0 else text[-300:])
++        code, text = prisma("migrate", "diff", "--from-config-datasource", "--to-schema", os.path.join(backend, "prisma", "schema.prisma"), "--exit-code")
++        check("migration", M2, "Database and schema.prisma agree afterwards", code == 0, "no difference" if code == 0 else " ".join(text.split())[-400:])
++        check("migration", M2, "An old device gets no secret by itself and cannot sign in before one is made",
++              db.sql("SELECT count(*) FROM device_credentials") == "0", "no secret")
++    finally:
++        db.stop()
++
++
++def devices(s):
++    a, b, agronomist, admin = e2e.User(s, "device-a"), e2e.User(s, "device-b"), e2e.User(s, "device-agro", "AGRONOMIST"), e2e.User(s, "device-admin", "ADMIN")
++    farm = e2e.User.data(a.http.post("/farms", json={"name": "Synthetic device farm"}))["farm"]["id"]
++    body = {"farmId": farm, "name": "Synthetic node", "deviceType": "VIRTUAL", "sensors": [{"sensorType": "SOIL_PH"}, {"sensorType": "TEMPERATURE", "minThreshold": 10, "maxThreshold": 45}]}
++    made = a.http.post("/devices", json=body)
++    data = made.json().get("data", {})
++    device, secret, key = data["device"]["id"], data["credential"]["secret"], data["credential"]["deviceKey"]
++    check("device", M2, "A farmer registers a device for the own farm", made.status_code == 201, made.status_code)
++    refused = [u.http.post("/devices", json=body).status_code for u in (b, agronomist, admin)]
++    check("device", M2, "Nobody else registers a device for this farm", refused == [403] * 3, refused)
++    seen = {}
++    for name, u in (("other farmer", b), ("agronomist", agronomist), ("administrator", admin)):
++        seen[name] = [u.http.get(f"/devices/{device}").status_code, u.http.patch(f"/devices/{device}", json={"name": "Changed"}).status_code,
++                      u.http.put(f"/devices/{device}/sensors", json={"sensors": [{"sensorType": "HUMIDITY"}]}).status_code,
++                      u.http.post(f"/devices/{device}/credentials/rotate", json={}).status_code, u.http.post(f"/devices/{device}/deactivate").status_code]
++    check("device", M2, "Other farmers and agronomists: no reading, changing, new secret or switching off", seen["other farmer"] == seen["agronomist"] == [403] * 5, seen["other farmer"])
++    check("device", M2, "An administrator reads a device, but changes nothing", seen["administrator"] == [200] + [403] * 4, seen["administrator"])
++    check("device", M2, "Without a login nothing opens", httpx.get(f"{s.url}/api/v1/devices/{device}").status_code == 401, "401")
++    listed = b.http.get("/devices").json()["data"]
++    listed = listed if isinstance(listed, list) else listed.get("items")
++    check("device", M2, "The list of another farmer does not hold the device", device not in json.dumps(listed), f"{len(listed)} devices")
++    text = a.http.get(f"/devices/{device}").text + a.http.get("/devices").text
++    stored = s.db.sql("SELECT secret_hash FROM device_credentials")
++    check("device", M2, "The secret is shown once and stored only as a hash", secret not in text and stored not in text and stored != secret, "not shown again")
++    wrong = a.http.put(f"/devices/{device}/sensors", json={"sensors": [{"sensorType": "HUMIDITY", "minThreshold": 9, "maxThreshold": 1}]}).status_code
++    check("device", M2, "Wrong limits of a sensor are refused", wrong == 400, wrong)
++
++    def beat(secret, key=key, **more):
++        return httpx.post(f"{s.url}/api/v1/devices/heartbeat", headers={"X-Device-Key": key, "X-Device-Secret": secret, **more}, json={}).status_code
++    first = beat(secret)
++    state = s.db.sql(f"SELECT status, last_seen_at IS NOT NULL FROM iot_devices WHERE id = '{device}'")
++    check("device", M2, "A device signs in with its own secret and is shown as online", (first, state) == (200, "ONLINE|t"), f"{first}, {state}")
++    bad = [beat("wrong"), beat("", key), beat(secret, "dev_unknown"), httpx.post(f"{s.url}/api/v1/devices/heartbeat", headers={"Authorization": f"Bearer {a.token}"}, json={}).status_code]
++    check("device", M2, "Wrong or missing secret, unknown device, or the login of a farmer: refused", bad == [401] * 4, bad)
++    head = {"X-Device-Key": key, "X-Device-Secret": secret}
++    closed = [httpx.request(m, f"{s.url}/api/v1{p}", headers=head).status_code for m, p in (("GET", "/predictions"), ("GET", "/farms"), ("GET", "/devices"), ("POST", f"/predictions/{device}/advisory"))]
++    check("device", BOTH, "The secret of a device opens no farm, prediction or advisory", all(c in (401, 404) for c in closed), closed)
++    new = e2e.User.data(a.http.post(f"/devices/{device}/credentials/rotate", json={"expiresInDays": 1}))
++    new = new.get("credential", new)
++    after = [beat(secret), beat(new["secret"])]
++    check("device", M2, "After a new secret the old one is refused", after == [401, 200], after)
++    s.db.sql(f"UPDATE device_credentials SET expires_at = now() - interval '1 day' WHERE id = '{new['credentialId']}'")
++    late = beat(new["secret"])
++    check("device", M2, "An expired secret is refused", late == 401, late)
++    third = e2e.User.data(a.http.post(f"/devices/{device}/credentials/rotate", json={}))
++    third = third.get("credential", third)
++    removed = a.http.delete(f"/devices/{device}/credentials/{third['credentialId']}").status_code
++    check("device", M2, "A withdrawn secret is refused", (removed, beat(third["secret"])) == (200, 401), f"{removed}, then 401")
++    last = e2e.User.data(a.http.post(f"/devices/{device}/credentials/rotate", json={}))
++    last = last.get("credential", last)
++    off = [beat(last["secret"]), a.http.post(f"/devices/{device}/deactivate").status_code, beat(last["secret"]), a.http.patch(f"/devices/{device}", json={"name": "Again"}).status_code]
++    check("device", M2, "A device that is switched off cannot sign in or be changed", off == [200, 200, 401, 400], off)
++    log = s.db.sql("SELECT string_agg(audit_logs::text, ' ') FROM audit_logs")
++    with open(s.logs["backend"], encoding="utf-8", errors="replace") as f:
++        lines = f.read()
++    secrets_ = [secret, new["secret"], third["secret"], last["secret"], stored, e2e.PASSWORD]
++    check("device", M2, "No secret of a device or user is in the audit table or the log", not any(x in log or x in lines for x in secrets_), "not found")
++    kinds = s.db.sql("SELECT string_agg(DISTINCT action, ' ' ORDER BY action) FROM audit_logs WHERE resource_type IN ('IOT_DEVICE', 'DEVICE_CREDENTIAL')")
++    check("device", M2, "Changes to devices and refused secrets are written down", all(k in kinds for k in ("DEVICE_REGISTERED", "ROTATED", "REVOKED", "DEACTIVATED", "AUTH_FAILED")), kinds)
++
++
++def repeats(s, leaf):
++    """What the new Idempotency-Key does together with the rule for shown results and the crop check."""
++    farmer, other = e2e.User(s, "repeat-a"), e2e.User(s, "repeat-b")
++    farm = e2e.User.data(farmer.http.post("/farms", json={"name": "Synthetic farm"}))["farm"]["id"]
++    field = e2e.User.data(farmer.http.post("/crops", json={"farmId": farm, "cropName": "Cotton"}))["crop"]["id"]
++    cases = {c["name"]: c for c in e2e.display_cases.cases()}
++    calls, lock = [0], threading.Lock()
++
++    def say(case, wait=0.0):
++        s.middle.say(case)
++        ready = s.middle.answer
++
++        def answer():
++            with lock:
++                calls[0] += 1
++            time.sleep(wait)
++            return ready()
++        s.middle.answer, calls[0] = answer, 0
++
++    def ask(user, image, key, crop="cotton", **more):
++        return user.http.post("/predictions", json={"imageId": image, "cropName": crop, **more}, headers={"Idempotency-Key": key})
++
++    def prediction(r):
++        return e2e.User.data(r)["prediction"]
++    say(cases["accepted"])
++    photo, second_photo = farmer.upload(leaf)["id"], farmer.upload(leaf)["id"]
++    one, two = (prediction(ask(farmer, photo, "synthetic-key-1")) for _ in range(2))
++    check("repeat", M2, "The same request twice gives one prediction and one call of the AI", one["id"] == two["id"] and calls[0] == 1, f"{calls[0]} call")
++    check("repeat", M2, "It keeps its photo", len(two["images"]) == 1, f"{len(two['images'])} photo")
++    mine = ask(other, other.upload(leaf)["id"], "synthetic-key-1")
++    check("repeat", M2, "The same key of another farmer opens nothing of this farmer", prediction(mine)["id"] != one["id"], "own new prediction")
++    say(cases["low_confidence"])
++    unclear = farmer.upload(leaf)["id"]
++    held = [prediction(ask(farmer, unclear, "synthetic-key-2")) for _ in range(2)][1]
++    label = cases["low_confidence"]["body"]["predicted_class"]
++    check("repeat", BOTH, "A repeated held-back result still shows no name, percentage or advice", not e2e.shown(held, label) and held["confidence"] is None, "nothing shown")
++    say(cases["accepted"])
++    r = ask(farmer, second_photo, "synthetic-key-1")
++    same = r.status_code < 400 and prediction(r)["id"] == one["id"]
++    check("repeat", BOTH, "Same key with another photo is not answered with the result of the first photo", not same, "result of the first photo comes back" if same else r.status_code)
++    r = ask(farmer, photo, "synthetic-key-1", crop="groundnut", cropId=field)
++    check("repeat", BOTH, "Same key with a crop that contradicts the field is refused", r.status_code in (400, 409, 422), f"{r.status_code}, crop check skipped" if r.status_code < 400 else r.status_code)
++    r = ask(farmer, photo, "short")
++    check("repeat", M2, "A key that is too short is refused", r.status_code == 400, r.status_code)
++    say(cases["accepted"], wait=0.7)
++    image, got = farmer.upload(leaf)["id"], []
++    threads = [threading.Thread(target=lambda: got.append(ask(farmer, image, "synthetic-key-3").status_code)) for _ in range(3)]
++    [t.start() for t in threads]
++    [t.join() for t in threads]
++    stored = s.db.sql("SELECT count(*) FROM predictions WHERE idempotency_key = 'synthetic-key-3'")
++    check("repeat", M2, "Three at the same time store one prediction and give no server error", stored == "1" and max(got) < 500, f"{sorted(got)}, {stored} stored, {calls[0]} AI calls")
++    down = {"name": "x", "status": 503, "body": {}}
++    say(down)
++    before = s.db.sql("SELECT count(*) FROM predictions")
++    status = ask(farmer, farmer.upload(leaf)["id"], "synthetic-key-4").status_code
++    check("repeat", M2, "AI service not available: tried again at most twice, then an error, nothing stored",
++          (status, calls[0], s.db.sql("SELECT count(*) FROM predictions")) == (503, 3, before), f"{status}, {calls[0]} calls")
++    log = s.db.sql("SELECT string_agg(audit_logs::text, ' ') FROM audit_logs WHERE action LIKE 'PREDICTION%'").lower()
++    check("repeat", BOTH, "The audit table holds no disease name", "blight" not in log and "curl" not in log and "spot" not in log, "not found")
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
++    parser.add_argument("--backend", default=os.path.join(e2e._ROOT, "backend"))
++    parser.add_argument("--frontend", default=os.path.join(e2e._ROOT, "frontend"))
++    parser.add_argument("--out", help="file for the results")
++    args = parser.parse_args()
++    backend, start = os.path.abspath(args.backend), time.perf_counter()
++    folder, stack = tempfile.mkdtemp(prefix="sch-iot-"), None
++    try:
++        os.makedirs(os.path.join(folder, "m"))
++        migrations(os.path.join(folder, "m"), backend)
++        os.makedirs(os.path.join(folder, "s"))
++        stack = e2e.Stack(os.path.join(folder, "s"), backend, os.path.abspath(args.frontend))
++        stack.end(stack.ai)  # all answers here are prepared ones
++        repeats(stack, e2e.photos.small_photo("cotton"))
++        devices(stack)
++    finally:
++        if stack:
++            stack.close()
++        for _ in range(20):
++            shutil.rmtree(folder, ignore_errors=True)
++            if not os.path.exists(folder):
++                break
++            time.sleep(0.25)
++    count = {r: sum(c["result"] == r for c in e2e.checks) for r in ("OK", "GAP", "NOT_RUN")}
++    for c in e2e.checks:
++        print(f"{c['result']:7} {c['topic']:10} {c['must']}  [{c['seen']}]")
++    print(count, f"{time.perf_counter() - start:.0f} seconds")
++    if args.out:
++        with open(args.out, "w", encoding="utf-8", newline="\n") as f:
++            json.dump({"note": "Made-up users, farms, devices and AI answers. No hardware.", "count": count, "checks": e2e.checks}, f, indent=2, ensure_ascii=False)
++            f.write("\n")
++    return 1 if count["GAP"] or count["NOT_RUN"] else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/ai-service/tests/test_backend_contract.py b/ai-service/tests/test_backend_contract.py
+index f0a21e3..a241d02 100644
+--- a/ai-service/tests/test_backend_contract.py
++++ b/ai-service/tests/test_backend_contract.py
+@@ -239,7 +239,7 @@ def test_rejections_do_not_open_the_v2_circuit_but_outages_do(leaf):
+     rejected = _run_stub({"ood": _json(_v2_rejected("REJECTED_OOD"))}, "v2", leaf, repeat=6, circuitBreakerThreshold=2)
+     assert [r["statusCode"] for r in rejected] == [422] * 6
+     down = _run_stub({"down": _json({}, 503)}, "v2", leaf, repeat=3, circuitBreakerThreshold=2)
+-    assert "circuit breaker is open" not in down[1]["message"] and "circuit breaker is open" in down[2]["message"]
++    assert "circuit breaker" not in down[1]["message"] and "circuit breaker" in down[2]["message"]
+ 
+ 
+ def _live(cases, leaf):

@@ -1,0 +1,336 @@
+{
+ "kept_percent_of_tuning_photos": 95,
+ "limit_status": "NOT_APPROVED",
+ "results": [
+  {
+   "crop": "cotton",
+   "score": "closeness to class centre",
+   "limit": 0.26547056972010813,
+   "rejected": {
+    "same sources (V1 test photos)": [
+     16,
+     492
+    ],
+    "new source, known disease": [
+     41,
+     58
+    ],
+    "new source, unknown disease": [
+     45,
+     65
+    ],
+    "new source, wrong crop chosen": [
+     536,
+     616
+    ],
+    "other crops": [
+     133,
+     150
+    ]
+   },
+   "auroc_against_same_sources": {
+    "new source, known disease": 0.963,
+    "new source, unknown disease": 0.967,
+    "new source, wrong crop chosen": 0.982,
+    "other crops": 0.986
+   }
+  },
+  {
+   "crop": "cotton",
+   "score": "distance with spread (Mahalanobis)",
+   "limit": -2310.083476441581,
+   "rejected": {
+    "same sources (V1 test photos)": [
+     22,
+     492
+    ],
+    "new source, known disease": [
+     32,
+     58
+    ],
+    "new source, unknown disease": [
+     26,
+     65
+    ],
+    "new source, wrong crop chosen": [
+     495,
+     616
+    ],
+    "other crops": [
+     69,
+     150
+    ]
+   },
+   "auroc_against_same_sources": {
+    "new source, known disease": 0.94,
+    "new source, unknown disease": 0.896,
+    "new source, wrong crop chosen": 0.974,
+    "other crops": 0.904
+   }
+  },
+  {
+   "crop": "cotton",
+   "score": "energy (used)",
+   "limit": 5.012345763022303,
+   "rejected": {
+    "same sources (V1 test photos)": [
+     25,
+     492
+    ],
+    "new source, known disease": [
+     32,
+     58
+    ],
+    "new source, unknown disease": [
+     48,
+     65
+    ],
+    "new source, wrong crop chosen": [
+     520,
+     616
+    ],
+    "other crops": [
+     142,
+     150
+    ]
+   },
+   "auroc_against_same_sources": {
+    "new source, known disease": 0.905,
+    "new source, unknown disease": 0.956,
+    "new source, wrong crop chosen": 0.966,
+    "other crops": 0.983
+   }
+  },
+  {
+   "crop": "cotton",
+   "score": "V1's own confidence",
+   "limit": 0.9667524695396423,
+   "rejected": {
+    "same sources (V1 test photos)": [
+     35,
+     492
+    ],
+    "new source, known disease": [
+     27,
+     58
+    ],
+    "new source, unknown disease": [
+     36,
+     65
+    ],
+    "new source, wrong crop chosen": [
+     499,
+     616
+    ],
+    "other crops": [
+     136,
+     150
+    ]
+   },
+   "auroc_against_same_sources": {
+    "new source, known disease": 0.881,
+    "new source, unknown disease": 0.909,
+    "new source, wrong crop chosen": 0.954,
+    "other crops": 0.977
+   }
+  },
+  {
+   "crop": "cotton",
+   "score": "tenth nearest training photo",
+   "limit": 0.38001447916030884,
+   "rejected": {
+    "same sources (V1 test photos)": [
+     31,
+     492
+    ],
+    "new source, known disease": [
+     38,
+     58
+    ],
+    "new source, unknown disease": [
+     60,
+     65
+    ],
+    "new source, wrong crop chosen": [
+     601,
+     616
+    ],
+    "other crops": [
+     144,
+     150
+    ]
+   },
+   "auroc_against_same_sources": {
+    "new source, known disease": 0.947,
+    "new source, unknown disease": 0.983,
+    "new source, wrong crop chosen": 0.995,
+    "other crops": 0.989
+   }
+  },
+  {
+   "crop": "groundnut",
+   "score": "closeness to class centre",
+   "limit": 0.18204152349791325,
+   "rejected": {
+    "same sources (V1 test photos)": [
+     44,
+     712
+    ],
+    "new source, known disease": [
+     267,
+     500
+    ],
+    "new source, unknown disease": [
+     28,
+     116
+    ],
+    "new source, wrong crop chosen": [
+     20,
+     123
+    ],
+    "other crops": [
+     99,
+     150
+    ]
+   },
+   "auroc_against_same_sources": {
+    "new source, known disease": 0.899,
+    "new source, unknown disease": 0.821,
+    "new source, wrong crop chosen": 0.818,
+    "other crops": 0.92
+   }
+  },
+  {
+   "crop": "groundnut",
+   "score": "distance with spread (Mahalanobis)",
+   "limit": -2073.2775102767264,
+   "rejected": {
+    "same sources (V1 test photos)": [
+     52,
+     712
+    ],
+    "new source, known disease": [
+     269,
+     500
+    ],
+    "new source, unknown disease": [
+     74,
+     116
+    ],
+    "new source, wrong crop chosen": [
+     72,
+     123
+    ],
+    "other crops": [
+     73,
+     150
+    ]
+   },
+   "auroc_against_same_sources": {
+    "new source, known disease": 0.904,
+    "new source, unknown disease": 0.911,
+    "new source, wrong crop chosen": 0.91,
+    "other crops": 0.891
+   }
+  },
+  {
+   "crop": "groundnut",
+   "score": "energy (used)",
+   "limit": 4.468031147320875,
+   "rejected": {
+    "same sources (V1 test photos)": [
+     31,
+     712
+    ],
+    "new source, known disease": [
+     413,
+     500
+    ],
+    "new source, unknown disease": [
+     74,
+     116
+    ],
+    "new source, wrong crop chosen": [
+     78,
+     123
+    ],
+    "other crops": [
+     120,
+     150
+    ]
+   },
+   "auroc_against_same_sources": {
+    "new source, known disease": 0.973,
+    "new source, unknown disease": 0.946,
+    "new source, wrong crop chosen": 0.938,
+    "other crops": 0.959
+   }
+  },
+  {
+   "crop": "groundnut",
+   "score": "V1's own confidence",
+   "limit": 0.7218984365463257,
+   "rejected": {
+    "same sources (V1 test photos)": [
+     42,
+     712
+    ],
+    "new source, known disease": [
+     259,
+     500
+    ],
+    "new source, unknown disease": [
+     43,
+     116
+    ],
+    "new source, wrong crop chosen": [
+     38,
+     123
+    ],
+    "other crops": [
+     95,
+     150
+    ]
+   },
+   "auroc_against_same_sources": {
+    "new source, known disease": 0.932,
+    "new source, unknown disease": 0.88,
+    "new source, wrong crop chosen": 0.89,
+    "other crops": 0.926
+   }
+  },
+  {
+   "crop": "groundnut",
+   "score": "tenth nearest training photo",
+   "limit": 0.303464412689209,
+   "rejected": {
+    "same sources (V1 test photos)": [
+     42,
+     712
+    ],
+    "new source, known disease": [
+     294,
+     500
+    ],
+    "new source, unknown disease": [
+     67,
+     116
+    ],
+    "new source, wrong crop chosen": [
+     50,
+     123
+    ],
+    "other crops": [
+     61,
+     150
+    ]
+   },
+   "auroc_against_same_sources": {
+    "new source, known disease": 0.93,
+    "new source, unknown disease": 0.908,
+    "new source, wrong crop chosen": 0.886,
+    "other crops": 0.921
+   }
+  }
+ ]
+}

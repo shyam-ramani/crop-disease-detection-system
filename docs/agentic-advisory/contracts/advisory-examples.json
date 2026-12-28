@@ -1,0 +1,1902 @@
+{
+  "note": "MADE-UP farms and soil values, one recorded weather answer. Drafts, not approved for farmers.",
+  "signature_check": {
+    "key": "example-key-only-for-this-document-000",
+    "timestamp": "1800000000",
+    "nonce": "example-nonce-0001",
+    "body": "{\"example\":true}",
+    "signature": "4fec1863a1827957eb238f5d1e7e21822234a29676ca0b01f2f3b05ecdf75721"
+  },
+  "examples": [
+    {
+      "name": "draft_with_weather_and_soil_test",
+      "request": {
+        "prediction": {
+          "prediction_id": "example-prediction-1",
+          "farmer_id": "example-farmer-1",
+          "farm_id": "example-farm-1",
+          "predicted_at": "2026-12-26T09:00:00Z",
+          "crop": "cotton",
+          "disease": "bacterial_blight",
+          "confidence": 0.93,
+          "status": "ACCEPTED",
+          "gate_status": null,
+          "low_confidence": false,
+          "requires_expert_review": false,
+          "invalidated": false,
+          "inference_source": "FASTAPI",
+          "model_version": "1.0.0"
+        },
+        "requester": {
+          "farmer_id": "example-farmer-1"
+        },
+        "farm_context": {
+          "farm_id": "example-farm-1",
+          "farmer_id": "example-farmer-1",
+          "state": "Gujarat",
+          "district": "Junagadh",
+          "crop_stage": "VEGETATIVE",
+          "soil_measurements": [
+            {
+              "parameter": "ph",
+              "value": 7.6,
+              "unit": "ph",
+              "source": "SOIL_HEALTH_CARD",
+              "measured_on": "2026-05-10"
+            },
+            {
+              "parameter": "nitrogen",
+              "value": 210.0,
+              "unit": "kg_per_ha",
+              "source": "SOIL_HEALTH_CARD",
+              "measured_on": "2026-05-10"
+            },
+            {
+              "parameter": "phosphorus",
+              "value": 22.0,
+              "unit": "kg_per_ha",
+              "source": "SOIL_HEALTH_CARD",
+              "measured_on": "2026-05-10"
+            },
+            {
+              "parameter": "potassium",
+              "value": 280.0,
+              "unit": "kg_per_ha",
+              "source": "SOIL_HEALTH_CARD",
+              "measured_on": "2026-05-10"
+            }
+          ]
+        },
+        "preferences": {
+          "language": "en",
+          "include_prevention": true,
+          "include_monitoring": true,
+          "include_chemical_information": true
+        },
+        "consent": {
+          "district_weather": true
+        }
+      },
+      "status": 200,
+      "response": {
+        "schema_version": "2.0",
+        "advisory_id": "00000000000000000000000000000001",
+        "prediction_id": "example-prediction-1",
+        "status": "DRAFT_FOR_EXPERT_REVIEW",
+        "reasons": [
+          "NO_EXPERT_APPROVAL"
+        ],
+        "message": "Draft for an agriculture expert. No expert has approved these steps yet. Do not show them to farmers.",
+        "crop": "cotton",
+        "disease": "bacterial_blight",
+        "model_version": "1.0.0",
+        "disease_name": "Bacterial blight",
+        "language": "en",
+        "regional_context": {
+          "state": "Gujarat",
+          "district": "Junagadh",
+          "district_evidence": "NOT_AVAILABLE"
+        },
+        "context_quality": {
+          "weather": "GOOD",
+          "soil": "GOOD",
+          "regional_evidence": "PARTIAL",
+          "missing": [
+            "sowing_date",
+            "variety",
+            "irrigation_method",
+            "soil_type",
+            "soil_organic_carbon",
+            "soil_moisture"
+          ]
+        },
+        "immediate_actions": [],
+        "prevention_steps": [
+          {
+            "claim_id": "COTTON_BACTERIAL_BLIGHT/prevention/1a1d8bbc",
+            "action": "Use healthy, acid-delinted seed",
+            "original_text": "Use healthy, acid-delinted seed",
+            "translation": "ORIGINAL",
+            "category": "CULTURAL_PRACTICE",
+            "why_it_matters": "Named sources list this as a prevention step for this problem.",
+            "applicability": "INDIA_INCLUDING_GUJARAT",
+            "evidence_state": "VERIFIED_OFFICIAL",
+            "source_ids": [
+              "SRC_CICR",
+              "SRC_T_BLB"
+            ],
+            "conditions": [
+              {
+                "code": "NOT_APPROVED",
+                "message": "No agriculture expert has approved this step."
+              },
+              {
+                "code": "NOT_DISTRICT_SPECIFIC",
+                "message": "The sources cover India or Gujarat as a whole, not this district."
+              }
+            ],
+            "time_relevance": "ANOTHER_STAGE",
+            "requires_expert_review": true
+          }
+        ],
+        "soil_management": [
+          {
+            "claim_id": "COTTON_BACTERIAL_BLIGHT/cultural/1be19acb",
+            "action": "Avoid too much nitrogen; keep potash balanced",
+            "original_text": "Avoid too much nitrogen; keep potash balanced",
+            "translation": "ORIGINAL",
+            "category": "NUTRITION",
+            "why_it_matters": "Named sources list this as a field care step for this problem.",
+            "applicability": "INDIA_INCLUDING_GUJARAT",
+            "evidence_state": "VERIFIED_OFFICIAL",
+            "source_ids": [
+              "SRC_CICR"
+            ],
+            "conditions": [
+              {
+                "code": "NOT_APPROVED",
+                "message": "No agriculture expert has approved this step."
+              },
+              {
+                "code": "NOT_DISTRICT_SPECIFIC",
+                "message": "The sources cover India or Gujarat as a whole, not this district."
+              },
+              {
+                "code": "NO_AMOUNT",
+                "message": "No amount is given. Ask the soil laboratory or the agriculture office for the amount."
+              }
+            ],
+            "time_relevance": "NOW",
+            "requires_expert_review": true
+          }
+        ],
+        "soil": {
+          "soil_type": null,
+          "values": [
+            {
+              "parameter": "ph",
+              "data_class": "MEASURED_FARM_DATA",
+              "value": 7.6,
+              "unit": "ph",
+              "source": "SOIL_HEALTH_CARD",
+              "measured_on": "2026-05-10",
+              "usable": true,
+              "problems": []
+            },
+            {
+              "parameter": "organic_carbon",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "moisture",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "nitrogen",
+              "data_class": "MEASURED_FARM_DATA",
+              "value": 210.0,
+              "unit": "kg_per_ha",
+              "source": "SOIL_HEALTH_CARD",
+              "measured_on": "2026-05-10",
+              "usable": true,
+              "problems": []
+            },
+            {
+              "parameter": "phosphorus",
+              "data_class": "MEASURED_FARM_DATA",
+              "value": 22.0,
+              "unit": "kg_per_ha",
+              "source": "SOIL_HEALTH_CARD",
+              "measured_on": "2026-05-10",
+              "usable": true,
+              "problems": []
+            },
+            {
+              "parameter": "potassium",
+              "data_class": "MEASURED_FARM_DATA",
+              "value": 280.0,
+              "unit": "kg_per_ha",
+              "source": "SOIL_HEALTH_CARD",
+              "measured_on": "2026-05-10",
+              "usable": true,
+              "problems": []
+            }
+          ]
+        },
+        "weather_precautions": {
+          "status": "AVAILABLE",
+          "reason": null,
+          "report": {
+            "provider": "recorded_fixture",
+            "kind": "WEATHER_MODEL",
+            "data_origin": "LIVE",
+            "district": "Junagadh",
+            "location_precision": "DISTRICT_TOWN",
+            "valid_at": "2026-12-27T08:30:00Z",
+            "retrieved_at": "2026-12-27T09:00:00Z",
+            "forecast_until": "2026-12-30",
+            "values": [
+              {
+                "name": "air_temperature",
+                "value": 20.5,
+                "unit": "celsius"
+              },
+              {
+                "name": "relative_humidity",
+                "value": 33.0,
+                "unit": "percent"
+              },
+              {
+                "name": "rain_now",
+                "value": 0.0,
+                "unit": "mm"
+              },
+              {
+                "name": "wind_speed",
+                "value": 8.0,
+                "unit": "km_per_h"
+              },
+              {
+                "name": "cloud_cover",
+                "value": 0.0,
+                "unit": "percent"
+              },
+              {
+                "name": "rain_last_7_days",
+                "value": 0.0,
+                "unit": "mm"
+              },
+              {
+                "name": "rain_next_3_days",
+                "value": 0.0,
+                "unit": "mm"
+              }
+            ],
+            "missing": [],
+            "official_warnings": "NOT_AVAILABLE",
+            "attribution": "Weather data by Open-Meteo.com, CC BY 4.0, recorded on 2026-12-27"
+          },
+          "documented_conditions": [
+            {
+              "claim_id": "COTTON_BACTERIAL_BLIGHT/favourable_conditions/1db9910b",
+              "text": "Warm, humid weather: relative humidity near or above 85 percent",
+              "applicability": "INDIA_INCLUDING_GUJARAT",
+              "evidence_state": "VERIFIED_OFFICIAL",
+              "source_ids": [
+                "SRC_CICR",
+                "SRC_T_BLB"
+              ]
+            }
+          ]
+        },
+        "monitoring_plan": {
+          "signs_to_look_for": [
+            {
+              "claim_id": "COTTON_BACTERIAL_BLIGHT/early_symptoms/46fba86e",
+              "text": "Small water-soaked spots on seed leaves or under lower leaves",
+              "applicability": "INDIA_INCLUDING_GUJARAT",
+              "evidence_state": "VERIFIED_OFFICIAL",
+              "source_ids": [
+                "SRC_CICR",
+                "SRC_T_BLB"
+              ]
+            }
+          ],
+          "documented_stage": [
+            {
+              "claim_id": "COTTON_BACTERIAL_BLIGHT/growth_stage_relevance/91c53b8e",
+              "text": "Seedling stage, and squaring to boll formation",
+              "applicability": "INDIA_INCLUDING_GUJARAT",
+              "evidence_state": "VERIFIED_OFFICIAL",
+              "source_ids": [
+                "SRC_CICR"
+              ]
+            }
+          ],
+          "how_often": "NOT_ESTABLISHED",
+          "get_help_when": [
+            "The signs spread to more plants, or plants wilt or die.",
+            "The signs on the plant do not match the ones listed here.",
+            "Before you use any product on the crop."
+          ]
+        },
+        "treatment_information": {
+          "status": "CHEMICAL_VERIFICATION_REQUIRED",
+          "items": [],
+          "message": "No product and no dose is given. Use on this crop and this problem has not been checked against the official Indian register and approved by an expert. Ask your local agriculture office."
+        },
+        "warnings": [
+          {
+            "code": "NOT_A_DIAGNOSIS",
+            "message": "A photo cannot confirm a disease."
+          },
+          {
+            "code": "CROP_NOT_CHECKED",
+            "message": "The tool has not checked that the photo shows the selected crop."
+          },
+          {
+            "code": "WEATHER_IS_NO_PROOF",
+            "message": "The weather is a model value for a town in the district, not for the field. It does not show that the disease is present."
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "SRC_CICR",
+            "title": "Illustrative guide for integrated management for Cotton Pests, Diseases and Nematodes",
+            "organisation": "ICAR-Central Institute for Cotton Research (CICR), Nagpur",
+            "url": "https://cicr.org.in/wp-content/uploads/2026/08/CICR_Illustrative-guide-for-integrated-management-for-Cotton-Pests-Diseases-and-Nematodes.pdf",
+            "published": "2026",
+            "read_on": "2026-12-26",
+            "source_class": "A_OFFICIAL",
+            "crop": "cotton",
+            "region": "India, by cotton zone; Gujarat is in the Central zone",
+            "limitations": "National guide. Zone-level, not district-level. Some fungicide advice is not on the label list we checked",
+            "link_now": "NOT_CHECKED"
+          },
+          {
+            "source_id": "SRC_T_BLB",
+            "title": "Cotton: Bacterial blight",
+            "organisation": "Tamil Nadu Agricultural University (TNAU) Agritech Portal",
+            "url": "https://agritech.tnau.ac.in/crop_protection/cotton_diseases/cotton_d9.html",
+            "published": "Updated April 2023",
+            "read_on": "2026-12-26",
+            "source_class": "D_EXTENSION",
+            "crop": "cotton",
+            "region": "Tamil Nadu, India",
+            "limitations": "Undated extension summary without per-claim references; written for Tamil Nadu",
+            "link_now": "NOT_CHECKED"
+          }
+        ],
+        "research_candidates": [],
+        "withheld_claims": [
+          {
+            "claim_id": "COTTON_BACTERIAL_BLIGHT/prevention/09ae091d",
+            "reason": "GUJARAT_UNCLEAR"
+          },
+          {
+            "claim_id": "COTTON_BACTERIAL_BLIGHT/cultural/825860be",
+            "reason": "GUJARAT_UNCLEAR"
+          }
+        ],
+        "expert_review_required": true,
+        "farmer_release_approved": false,
+        "diagnosis_confirmed": false,
+        "model_prediction_unchanged": true,
+        "planner": "RULES",
+        "tool_steps": [
+          {
+            "tool": "soil",
+            "status": "DONE",
+            "reason": null,
+            "duration_ms": 0.0
+          },
+          {
+            "tool": "knowledge_base",
+            "status": "DONE",
+            "reason": null,
+            "duration_ms": 0.0
+          },
+          {
+            "tool": "weather",
+            "status": "DONE",
+            "reason": null,
+            "duration_ms": 0.0
+          },
+          {
+            "tool": "research",
+            "status": "SKIPPED",
+            "reason": "SEARCH_TURNED_OFF",
+            "duration_ms": 0.0
+          },
+          {
+            "tool": "source_check",
+            "status": "SKIPPED",
+            "reason": "SOURCE_CHECK_TURNED_OFF",
+            "duration_ms": 0.0
+          }
+        ],
+        "knowledge_base_version": "1.3.0",
+        "engine_version": "1.1.0",
+        "generated_at": "2026-12-27T09:00:00Z"
+      }
+    },
+    {
+      "name": "draft_without_soil_test_in_gujarati",
+      "request": {
+        "prediction": {
+          "prediction_id": "example-prediction-1",
+          "farmer_id": "example-farmer-1",
+          "farm_id": "example-farm-1",
+          "predicted_at": "2026-12-26T09:00:00Z",
+          "crop": "cotton",
+          "disease": "bacterial_blight",
+          "confidence": 0.93,
+          "status": "ACCEPTED",
+          "gate_status": null,
+          "low_confidence": false,
+          "requires_expert_review": false,
+          "invalidated": false,
+          "inference_source": "FASTAPI",
+          "model_version": "1.0.0"
+        },
+        "requester": {
+          "farmer_id": "example-farmer-1"
+        },
+        "farm_context": {
+          "farm_id": "example-farm-1",
+          "farmer_id": "example-farmer-1",
+          "state": "Gujarat",
+          "district": "Junagadh",
+          "crop_stage": "VEGETATIVE"
+        },
+        "preferences": {
+          "language": "gu",
+          "include_prevention": true,
+          "include_monitoring": true,
+          "include_chemical_information": false
+        },
+        "consent": {
+          "district_weather": true
+        }
+      },
+      "status": 200,
+      "response": {
+        "schema_version": "2.0",
+        "advisory_id": "00000000000000000000000000000002",
+        "prediction_id": "example-prediction-1",
+        "status": "DRAFT_FOR_EXPERT_REVIEW",
+        "reasons": [
+          "NO_EXPERT_APPROVAL"
+        ],
+        "message": "કૃષિ નિષ્ણાત માટેનો મુસદ્દો. કોઈ નિષ્ણાતે હજી આ પગલાં મંજૂર કર્યાં નથી. ખેડૂતોને બતાવશો નહીં.",
+        "crop": "cotton",
+        "disease": "bacterial_blight",
+        "model_version": "1.0.0",
+        "disease_name": "Bacterial blight",
+        "language": "gu",
+        "regional_context": {
+          "state": "Gujarat",
+          "district": "Junagadh",
+          "district_evidence": "NOT_AVAILABLE"
+        },
+        "context_quality": {
+          "weather": "GOOD",
+          "soil": "MISSING",
+          "regional_evidence": "PARTIAL",
+          "missing": [
+            "sowing_date",
+            "variety",
+            "irrigation_method",
+            "soil_type",
+            "soil_ph",
+            "soil_organic_carbon",
+            "soil_moisture",
+            "soil_nitrogen",
+            "soil_phosphorus",
+            "soil_potassium"
+          ]
+        },
+        "immediate_actions": [],
+        "prevention_steps": [
+          {
+            "claim_id": "COTTON_BACTERIAL_BLIGHT/prevention/1a1d8bbc",
+            "action": "તંદુરસ્ત અને એસિડથી રૂંવાટી દૂર કરેલું બિયારણ વાપરો",
+            "original_text": "Use healthy, acid-delinted seed",
+            "translation": "DRAFT_NOT_REVIEWED",
+            "category": "CULTURAL_PRACTICE",
+            "why_it_matters": "નામ આપેલા સ્ત્રોતો આ સમસ્યા અટકાવવા આ પગલું જણાવે છે.",
+            "applicability": "INDIA_INCLUDING_GUJARAT",
+            "evidence_state": "VERIFIED_OFFICIAL",
+            "source_ids": [
+              "SRC_CICR",
+              "SRC_T_BLB"
+            ],
+            "conditions": [
+              {
+                "code": "NOT_APPROVED",
+                "message": "કોઈ કૃષિ નિષ્ણાતે આ પગલું મંજૂર કર્યું નથી."
+              },
+              {
+                "code": "NOT_DISTRICT_SPECIFIC",
+                "message": "સ્ત્રોતો સમગ્ર ભારત અથવા ગુજરાત માટે છે, આ જિલ્લા માટે નહીં."
+              }
+            ],
+            "time_relevance": "ANOTHER_STAGE",
+            "requires_expert_review": true
+          }
+        ],
+        "soil_management": [],
+        "soil": {
+          "soil_type": null,
+          "values": [
+            {
+              "parameter": "ph",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "organic_carbon",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "moisture",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "nitrogen",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "phosphorus",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "potassium",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            }
+          ]
+        },
+        "weather_precautions": {
+          "status": "AVAILABLE",
+          "reason": null,
+          "report": {
+            "provider": "recorded_fixture",
+            "kind": "WEATHER_MODEL",
+            "data_origin": "CACHED",
+            "district": "Junagadh",
+            "location_precision": "DISTRICT_TOWN",
+            "valid_at": "2026-12-27T08:30:00Z",
+            "retrieved_at": "2026-12-27T09:00:00Z",
+            "forecast_until": "2026-12-30",
+            "values": [
+              {
+                "name": "air_temperature",
+                "value": 20.5,
+                "unit": "celsius"
+              },
+              {
+                "name": "relative_humidity",
+                "value": 33.0,
+                "unit": "percent"
+              },
+              {
+                "name": "rain_now",
+                "value": 0.0,
+                "unit": "mm"
+              },
+              {
+                "name": "wind_speed",
+                "value": 8.0,
+                "unit": "km_per_h"
+              },
+              {
+                "name": "cloud_cover",
+                "value": 0.0,
+                "unit": "percent"
+              },
+              {
+                "name": "rain_last_7_days",
+                "value": 0.0,
+                "unit": "mm"
+              },
+              {
+                "name": "rain_next_3_days",
+                "value": 0.0,
+                "unit": "mm"
+              }
+            ],
+            "missing": [],
+            "official_warnings": "NOT_AVAILABLE",
+            "attribution": "Weather data by Open-Meteo.com, CC BY 4.0, recorded on 2026-12-27"
+          },
+          "documented_conditions": [
+            {
+              "claim_id": "COTTON_BACTERIAL_BLIGHT/favourable_conditions/1db9910b",
+              "text": "Warm, humid weather: relative humidity near or above 85 percent",
+              "applicability": "INDIA_INCLUDING_GUJARAT",
+              "evidence_state": "VERIFIED_OFFICIAL",
+              "source_ids": [
+                "SRC_CICR",
+                "SRC_T_BLB"
+              ]
+            }
+          ]
+        },
+        "monitoring_plan": {
+          "signs_to_look_for": [
+            {
+              "claim_id": "COTTON_BACTERIAL_BLIGHT/early_symptoms/46fba86e",
+              "text": "Small water-soaked spots on seed leaves or under lower leaves",
+              "applicability": "INDIA_INCLUDING_GUJARAT",
+              "evidence_state": "VERIFIED_OFFICIAL",
+              "source_ids": [
+                "SRC_CICR",
+                "SRC_T_BLB"
+              ]
+            }
+          ],
+          "documented_stage": [
+            {
+              "claim_id": "COTTON_BACTERIAL_BLIGHT/growth_stage_relevance/91c53b8e",
+              "text": "Seedling stage, and squaring to boll formation",
+              "applicability": "INDIA_INCLUDING_GUJARAT",
+              "evidence_state": "VERIFIED_OFFICIAL",
+              "source_ids": [
+                "SRC_CICR"
+              ]
+            }
+          ],
+          "how_often": "NOT_ESTABLISHED",
+          "get_help_when": [
+            "લક્ષણો વધુ છોડમાં ફેલાય, અથવા છોડ સુકાય કે મરી જાય.",
+            "છોડ પરનાં લક્ષણો અહીં જણાવેલાં લક્ષણો સાથે મળતાં ન આવે.",
+            "પાક પર કોઈ પણ દવા વાપરતાં પહેલાં."
+          ]
+        },
+        "treatment_information": {
+          "status": "NOT_REQUESTED",
+          "items": [],
+          "message": "માત્ર આ માહિતીના આધારે કોઈ દવા વાપરશો નહીં."
+        },
+        "warnings": [
+          {
+            "code": "NOT_A_DIAGNOSIS",
+            "message": "ફોટાથી રોગની ખાતરી થઈ શકતી નથી."
+          },
+          {
+            "code": "CROP_NOT_CHECKED",
+            "message": "ફોટામાં પસંદ કરેલો પાક જ છે કે નહીં તે સાધને તપાસ્યું નથી."
+          },
+          {
+            "code": "SOIL_TEST_MISSING",
+            "message": "આ ખેતરની જમીનનો તાજેતરનો ચકાસણી અહેવાલ નથી, તેથી ખાતર વિશેનાં પગલાં છોડી દીધાં છે. સોઇલ હેલ્થ કાર્ડ અથવા પ્રયોગશાળાનો અહેવાલ જરૂરી છે."
+          },
+          {
+            "code": "WEATHER_IS_NO_PROOF",
+            "message": "હવામાનની માહિતી જિલ્લાના એક શહેર માટેનો અંદાજ છે, ખેતર માટે નહીં. તે રોગ હાજર છે એવું બતાવતી નથી."
+          },
+          {
+            "code": "DRAFT_LANGUAGE",
+            "message": "ગુજરાતી લખાણ મુસદ્દો છે. તેની ચકાસણી બાકી છે. કેટલીક વિગતો માત્ર અંગ્રેજીમાં છે."
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "SRC_CICR",
+            "title": "Illustrative guide for integrated management for Cotton Pests, Diseases and Nematodes",
+            "organisation": "ICAR-Central Institute for Cotton Research (CICR), Nagpur",
+            "url": "https://cicr.org.in/wp-content/uploads/2026/08/CICR_Illustrative-guide-for-integrated-management-for-Cotton-Pests-Diseases-and-Nematodes.pdf",
+            "published": "2026",
+            "read_on": "2026-12-26",
+            "source_class": "A_OFFICIAL",
+            "crop": "cotton",
+            "region": "India, by cotton zone; Gujarat is in the Central zone",
+            "limitations": "National guide. Zone-level, not district-level. Some fungicide advice is not on the label list we checked",
+            "link_now": "NOT_CHECKED"
+          },
+          {
+            "source_id": "SRC_T_BLB",
+            "title": "Cotton: Bacterial blight",
+            "organisation": "Tamil Nadu Agricultural University (TNAU) Agritech Portal",
+            "url": "https://agritech.tnau.ac.in/crop_protection/cotton_diseases/cotton_d9.html",
+            "published": "Updated April 2023",
+            "read_on": "2026-12-26",
+            "source_class": "D_EXTENSION",
+            "crop": "cotton",
+            "region": "Tamil Nadu, India",
+            "limitations": "Undated extension summary without per-claim references; written for Tamil Nadu",
+            "link_now": "NOT_CHECKED"
+          }
+        ],
+        "research_candidates": [],
+        "withheld_claims": [
+          {
+            "claim_id": "COTTON_BACTERIAL_BLIGHT/prevention/09ae091d",
+            "reason": "GUJARAT_UNCLEAR"
+          },
+          {
+            "claim_id": "COTTON_BACTERIAL_BLIGHT/cultural/825860be",
+            "reason": "GUJARAT_UNCLEAR"
+          },
+          {
+            "claim_id": "COTTON_BACTERIAL_BLIGHT/cultural/1be19acb",
+            "reason": "SOIL_TEST_MISSING"
+          }
+        ],
+        "expert_review_required": true,
+        "farmer_release_approved": false,
+        "diagnosis_confirmed": false,
+        "model_prediction_unchanged": true,
+        "planner": "RULES",
+        "tool_steps": [
+          {
+            "tool": "soil",
+            "status": "DONE",
+            "reason": null,
+            "duration_ms": 0.0
+          },
+          {
+            "tool": "knowledge_base",
+            "status": "DONE",
+            "reason": null,
+            "duration_ms": 0.0
+          },
+          {
+            "tool": "weather",
+            "status": "DONE",
+            "reason": null,
+            "duration_ms": 0.0
+          },
+          {
+            "tool": "research",
+            "status": "SKIPPED",
+            "reason": "SEARCH_TURNED_OFF",
+            "duration_ms": 0.0
+          },
+          {
+            "tool": "source_check",
+            "status": "SKIPPED",
+            "reason": "SOURCE_CHECK_TURNED_OFF",
+            "duration_ms": 0.0
+          }
+        ],
+        "knowledge_base_version": "1.3.0",
+        "engine_version": "1.1.0",
+        "generated_at": "2026-12-27T09:00:00Z"
+      }
+    },
+    {
+      "name": "uncertain_photo",
+      "request": {
+        "prediction": {
+          "prediction_id": "example-prediction-1",
+          "farmer_id": "example-farmer-1",
+          "farm_id": "example-farm-1",
+          "predicted_at": "2026-12-26T09:00:00Z",
+          "crop": "cotton",
+          "disease": "bacterial_blight",
+          "confidence": 0.41,
+          "status": "LOW_CONFIDENCE",
+          "gate_status": null,
+          "low_confidence": true,
+          "requires_expert_review": true,
+          "invalidated": false,
+          "inference_source": "FASTAPI",
+          "model_version": "1.0.0"
+        },
+        "requester": {
+          "farmer_id": "example-farmer-1"
+        },
+        "farm_context": {
+          "farm_id": "example-farm-1",
+          "farmer_id": "example-farmer-1",
+          "state": "Gujarat",
+          "district": "Junagadh",
+          "crop_stage": "VEGETATIVE"
+        },
+        "preferences": {
+          "language": "en",
+          "include_prevention": true,
+          "include_monitoring": true,
+          "include_chemical_information": false
+        },
+        "consent": {
+          "district_weather": true
+        }
+      },
+      "status": 200,
+      "response": {
+        "schema_version": "2.0",
+        "advisory_id": "00000000000000000000000000000003",
+        "prediction_id": "example-prediction-1",
+        "status": "EXPERT_REVIEW_REQUIRED",
+        "reasons": [
+          "PREDICTION_LOW_CONFIDENCE"
+        ],
+        "message": "The photo result is not certain enough, so no steps for a disease are given. Take another sharp photo of one leaf in daylight, or ask a local agriculture expert. Do not spray based only on this result.",
+        "crop": "cotton",
+        "disease": null,
+        "model_version": "1.0.0",
+        "disease_name": null,
+        "language": "en",
+        "regional_context": {
+          "state": "Gujarat",
+          "district": "Junagadh",
+          "district_evidence": "NOT_AVAILABLE"
+        },
+        "context_quality": {
+          "weather": "MISSING",
+          "soil": "MISSING",
+          "regional_evidence": "MISSING",
+          "missing": [
+            "sowing_date",
+            "variety",
+            "irrigation_method",
+            "soil_type",
+            "soil_ph",
+            "soil_organic_carbon",
+            "soil_moisture",
+            "soil_nitrogen",
+            "soil_phosphorus",
+            "soil_potassium"
+          ]
+        },
+        "immediate_actions": [],
+        "prevention_steps": [],
+        "soil_management": [],
+        "soil": {
+          "soil_type": null,
+          "values": [
+            {
+              "parameter": "ph",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "organic_carbon",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "moisture",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "nitrogen",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "phosphorus",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "potassium",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            }
+          ]
+        },
+        "weather_precautions": {
+          "status": "NOT_AVAILABLE",
+          "reason": "NO_STEPS_GIVEN",
+          "report": null,
+          "documented_conditions": []
+        },
+        "monitoring_plan": null,
+        "treatment_information": {
+          "status": "NOT_REQUESTED",
+          "items": [],
+          "message": "Do not use any product based only on this advisory."
+        },
+        "warnings": [
+          {
+            "code": "NOT_A_DIAGNOSIS",
+            "message": "A photo cannot confirm a disease."
+          },
+          {
+            "code": "CROP_NOT_CHECKED",
+            "message": "The tool has not checked that the photo shows the selected crop."
+          }
+        ],
+        "sources": [],
+        "research_candidates": [],
+        "withheld_claims": [],
+        "expert_review_required": true,
+        "farmer_release_approved": false,
+        "diagnosis_confirmed": false,
+        "model_prediction_unchanged": true,
+        "planner": "RULES",
+        "tool_steps": [
+          {
+            "tool": "soil",
+            "status": "DONE",
+            "reason": null,
+            "duration_ms": 0.0
+          }
+        ],
+        "knowledge_base_version": "1.3.0",
+        "engine_version": "1.1.0",
+        "generated_at": "2026-12-27T09:00:00Z"
+      }
+    },
+    {
+      "name": "photo_not_recognised",
+      "request": {
+        "prediction": {
+          "prediction_id": "example-prediction-1",
+          "farmer_id": "example-farmer-1",
+          "farm_id": "example-farm-1",
+          "predicted_at": "2026-12-26T09:00:00Z",
+          "crop": "cotton",
+          "disease": null,
+          "confidence": 0.0,
+          "status": "UNKNOWN",
+          "gate_status": null,
+          "low_confidence": true,
+          "requires_expert_review": true,
+          "invalidated": false,
+          "inference_source": "FASTAPI",
+          "model_version": "1.0.0"
+        },
+        "requester": {
+          "farmer_id": "example-farmer-1"
+        },
+        "farm_context": {
+          "farm_id": "example-farm-1",
+          "farmer_id": "example-farmer-1",
+          "state": "Gujarat",
+          "district": "Junagadh",
+          "crop_stage": "VEGETATIVE"
+        },
+        "preferences": {
+          "language": "en",
+          "include_prevention": true,
+          "include_monitoring": true,
+          "include_chemical_information": false
+        },
+        "consent": {
+          "district_weather": true
+        }
+      },
+      "status": 200,
+      "response": {
+        "schema_version": "2.0",
+        "advisory_id": "00000000000000000000000000000004",
+        "prediction_id": "example-prediction-1",
+        "status": "NOT_ELIGIBLE",
+        "reasons": [
+          "PHOTO_NOT_RECOGNISED"
+        ],
+        "message": "No steps can be given for this photo result. Take another sharp photo of one cotton or groundnut leaf in daylight, or ask a local agriculture expert.",
+        "crop": "cotton",
+        "disease": null,
+        "model_version": "1.0.0",
+        "disease_name": null,
+        "language": "en",
+        "regional_context": {
+          "state": "Gujarat",
+          "district": "Junagadh",
+          "district_evidence": "NOT_AVAILABLE"
+        },
+        "context_quality": {
+          "weather": "MISSING",
+          "soil": "MISSING",
+          "regional_evidence": "MISSING",
+          "missing": [
+            "sowing_date",
+            "variety",
+            "irrigation_method",
+            "soil_type",
+            "soil_ph",
+            "soil_organic_carbon",
+            "soil_moisture",
+            "soil_nitrogen",
+            "soil_phosphorus",
+            "soil_potassium"
+          ]
+        },
+        "immediate_actions": [],
+        "prevention_steps": [],
+        "soil_management": [],
+        "soil": {
+          "soil_type": null,
+          "values": [
+            {
+              "parameter": "ph",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "organic_carbon",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "moisture",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "nitrogen",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "phosphorus",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "potassium",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            }
+          ]
+        },
+        "weather_precautions": {
+          "status": "NOT_AVAILABLE",
+          "reason": "NO_STEPS_GIVEN",
+          "report": null,
+          "documented_conditions": []
+        },
+        "monitoring_plan": null,
+        "treatment_information": {
+          "status": "NOT_REQUESTED",
+          "items": [],
+          "message": "Do not use any product based only on this advisory."
+        },
+        "warnings": [],
+        "sources": [],
+        "research_candidates": [],
+        "withheld_claims": [],
+        "expert_review_required": false,
+        "farmer_release_approved": false,
+        "diagnosis_confirmed": false,
+        "model_prediction_unchanged": true,
+        "planner": "RULES",
+        "tool_steps": [
+          {
+            "tool": "soil",
+            "status": "DONE",
+            "reason": null,
+            "duration_ms": 0.0
+          }
+        ],
+        "knowledge_base_version": "1.3.0",
+        "engine_version": "1.1.0",
+        "generated_at": "2026-12-27T09:00:00Z"
+      }
+    },
+    {
+      "name": "prediction_too_old",
+      "request": {
+        "prediction": {
+          "prediction_id": "example-prediction-1",
+          "farmer_id": "example-farmer-1",
+          "farm_id": "example-farm-1",
+          "predicted_at": "2026-11-01T09:00:00Z",
+          "crop": "cotton",
+          "disease": "bacterial_blight",
+          "confidence": 0.93,
+          "status": "ACCEPTED",
+          "gate_status": null,
+          "low_confidence": false,
+          "requires_expert_review": false,
+          "invalidated": false,
+          "inference_source": "FASTAPI",
+          "model_version": "1.0.0"
+        },
+        "requester": {
+          "farmer_id": "example-farmer-1"
+        },
+        "farm_context": {
+          "farm_id": "example-farm-1",
+          "farmer_id": "example-farmer-1",
+          "state": "Gujarat",
+          "district": "Junagadh",
+          "crop_stage": "VEGETATIVE"
+        },
+        "preferences": {
+          "language": "en",
+          "include_prevention": true,
+          "include_monitoring": true,
+          "include_chemical_information": false
+        },
+        "consent": {
+          "district_weather": true
+        }
+      },
+      "status": 200,
+      "response": {
+        "schema_version": "2.0",
+        "advisory_id": "00000000000000000000000000000005",
+        "prediction_id": "example-prediction-1",
+        "status": "NOT_ELIGIBLE",
+        "reasons": [
+          "PREDICTION_TOO_OLD"
+        ],
+        "message": "No steps can be given for this photo result. Take another sharp photo of one cotton or groundnut leaf in daylight, or ask a local agriculture expert.",
+        "crop": "cotton",
+        "disease": null,
+        "model_version": "1.0.0",
+        "disease_name": null,
+        "language": "en",
+        "regional_context": {
+          "state": "Gujarat",
+          "district": "Junagadh",
+          "district_evidence": "NOT_AVAILABLE"
+        },
+        "context_quality": {
+          "weather": "MISSING",
+          "soil": "MISSING",
+          "regional_evidence": "MISSING",
+          "missing": [
+            "sowing_date",
+            "variety",
+            "irrigation_method",
+            "soil_type",
+            "soil_ph",
+            "soil_organic_carbon",
+            "soil_moisture",
+            "soil_nitrogen",
+            "soil_phosphorus",
+            "soil_potassium"
+          ]
+        },
+        "immediate_actions": [],
+        "prevention_steps": [],
+        "soil_management": [],
+        "soil": {
+          "soil_type": null,
+          "values": [
+            {
+              "parameter": "ph",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "organic_carbon",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "moisture",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "nitrogen",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "phosphorus",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "potassium",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            }
+          ]
+        },
+        "weather_precautions": {
+          "status": "NOT_AVAILABLE",
+          "reason": "NO_STEPS_GIVEN",
+          "report": null,
+          "documented_conditions": []
+        },
+        "monitoring_plan": null,
+        "treatment_information": {
+          "status": "NOT_REQUESTED",
+          "items": [],
+          "message": "Do not use any product based only on this advisory."
+        },
+        "warnings": [],
+        "sources": [],
+        "research_candidates": [],
+        "withheld_claims": [],
+        "expert_review_required": false,
+        "farmer_release_approved": false,
+        "diagnosis_confirmed": false,
+        "model_prediction_unchanged": true,
+        "planner": "RULES",
+        "tool_steps": [
+          {
+            "tool": "soil",
+            "status": "DONE",
+            "reason": null,
+            "duration_ms": 0.0
+          }
+        ],
+        "knowledge_base_version": "1.3.0",
+        "engine_version": "1.1.0",
+        "generated_at": "2026-12-27T09:00:00Z"
+      }
+    },
+    {
+      "name": "no_checked_evidence",
+      "request": {
+        "prediction": {
+          "prediction_id": "example-prediction-1",
+          "farmer_id": "example-farmer-1",
+          "farm_id": "example-farm-1",
+          "predicted_at": "2026-12-26T09:00:00Z",
+          "crop": "cotton",
+          "disease": "verticillium_wilt",
+          "confidence": 0.93,
+          "status": "ACCEPTED",
+          "gate_status": null,
+          "low_confidence": false,
+          "requires_expert_review": false,
+          "invalidated": false,
+          "inference_source": "FASTAPI",
+          "model_version": "1.0.0"
+        },
+        "requester": {
+          "farmer_id": "example-farmer-1"
+        },
+        "farm_context": {
+          "farm_id": "example-farm-1",
+          "farmer_id": "example-farmer-1",
+          "state": "Gujarat",
+          "district": "Junagadh",
+          "crop_stage": "VEGETATIVE"
+        },
+        "preferences": {
+          "language": "en",
+          "include_prevention": true,
+          "include_monitoring": true,
+          "include_chemical_information": false
+        },
+        "consent": {
+          "district_weather": true
+        }
+      },
+      "status": 200,
+      "response": {
+        "schema_version": "2.0",
+        "advisory_id": "00000000000000000000000000000006",
+        "prediction_id": "example-prediction-1",
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "NO_EXPERT_APPROVAL",
+          "GUJARAT_NOT_ESTABLISHED",
+          "GUJARAT_EVIDENCE_CONFLICTS",
+          "NO_USABLE_STEP"
+        ],
+        "message": "There is not enough checked evidence for this result, so no steps are given. Ask your local agriculture office before treating the crop.",
+        "crop": "cotton",
+        "disease": "verticillium_wilt",
+        "model_version": "1.0.0",
+        "disease_name": null,
+        "language": "en",
+        "regional_context": {
+          "state": "Gujarat",
+          "district": "Junagadh",
+          "district_evidence": "NOT_AVAILABLE"
+        },
+        "context_quality": {
+          "weather": "MISSING",
+          "soil": "MISSING",
+          "regional_evidence": "MISSING",
+          "missing": [
+            "sowing_date",
+            "variety",
+            "irrigation_method",
+            "soil_type",
+            "soil_ph",
+            "soil_organic_carbon",
+            "soil_moisture",
+            "soil_nitrogen",
+            "soil_phosphorus",
+            "soil_potassium"
+          ]
+        },
+        "immediate_actions": [],
+        "prevention_steps": [],
+        "soil_management": [],
+        "soil": {
+          "soil_type": null,
+          "values": [
+            {
+              "parameter": "ph",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "organic_carbon",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "moisture",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "nitrogen",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "phosphorus",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "potassium",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            }
+          ]
+        },
+        "weather_precautions": {
+          "status": "NOT_AVAILABLE",
+          "reason": "NO_STEPS_GIVEN",
+          "report": null,
+          "documented_conditions": []
+        },
+        "monitoring_plan": null,
+        "treatment_information": {
+          "status": "NOT_REQUESTED",
+          "items": [],
+          "message": "Do not use any product based only on this advisory."
+        },
+        "warnings": [
+          {
+            "code": "NOT_A_DIAGNOSIS",
+            "message": "A photo cannot confirm a disease."
+          },
+          {
+            "code": "CROP_NOT_CHECKED",
+            "message": "The tool has not checked that the photo shows the selected crop."
+          },
+          {
+            "code": "GUJARAT_NOT_ESTABLISHED",
+            "message": "We have no clear record of this problem in Gujarat. That does not mean it is absent."
+          }
+        ],
+        "sources": [],
+        "research_candidates": [],
+        "withheld_claims": [
+          {
+            "claim_id": "COTTON_VERTICILLIUM_WILT/prevention/7a67df08",
+            "reason": "GUJARAT_UNCLEAR"
+          },
+          {
+            "claim_id": "COTTON_VERTICILLIUM_WILT/cultural/9e4aa598",
+            "reason": "GUJARAT_UNCLEAR"
+          },
+          {
+            "claim_id": "COTTON_VERTICILLIUM_WILT/early_symptoms/af7d6fef",
+            "reason": "GUJARAT_UNCLEAR"
+          },
+          {
+            "claim_id": "COTTON_VERTICILLIUM_WILT/favourable_conditions/5697d536",
+            "reason": "GUJARAT_UNCLEAR"
+          },
+          {
+            "claim_id": "COTTON_VERTICILLIUM_WILT/growth_stage_relevance/10992c9c",
+            "reason": "GUJARAT_UNCLEAR"
+          }
+        ],
+        "expert_review_required": true,
+        "farmer_release_approved": false,
+        "diagnosis_confirmed": false,
+        "model_prediction_unchanged": true,
+        "planner": "RULES",
+        "tool_steps": [
+          {
+            "tool": "soil",
+            "status": "DONE",
+            "reason": null,
+            "duration_ms": 0.0
+          },
+          {
+            "tool": "knowledge_base",
+            "status": "DONE",
+            "reason": null,
+            "duration_ms": 0.0
+          },
+          {
+            "tool": "research",
+            "status": "SKIPPED",
+            "reason": "SEARCH_TURNED_OFF",
+            "duration_ms": 0.0
+          }
+        ],
+        "knowledge_base_version": "1.3.0",
+        "engine_version": "1.1.0",
+        "generated_at": "2026-12-27T09:00:00Z"
+      }
+    },
+    {
+      "name": "other_state",
+      "request": {
+        "prediction": {
+          "prediction_id": "example-prediction-1",
+          "farmer_id": "example-farmer-1",
+          "farm_id": "example-farm-1",
+          "predicted_at": "2026-12-26T09:00:00Z",
+          "crop": "cotton",
+          "disease": "bacterial_blight",
+          "confidence": 0.93,
+          "status": "ACCEPTED",
+          "gate_status": null,
+          "low_confidence": false,
+          "requires_expert_review": false,
+          "invalidated": false,
+          "inference_source": "FASTAPI",
+          "model_version": "1.0.0"
+        },
+        "requester": {
+          "farmer_id": "example-farmer-1"
+        },
+        "farm_context": {
+          "farm_id": "example-farm-1",
+          "farmer_id": "example-farmer-1",
+          "state": "Punjab",
+          "district": "Ludhiana",
+          "crop_stage": "VEGETATIVE"
+        },
+        "preferences": {
+          "language": "en",
+          "include_prevention": true,
+          "include_monitoring": true,
+          "include_chemical_information": false
+        },
+        "consent": {
+          "district_weather": true
+        }
+      },
+      "status": 200,
+      "response": {
+        "schema_version": "2.0",
+        "advisory_id": "00000000000000000000000000000007",
+        "prediction_id": "example-prediction-1",
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "NO_EXPERT_APPROVAL",
+          "STATE_NOT_COVERED"
+        ],
+        "message": "We have information for Gujarat only, so no steps are given. Ask your local agriculture office before treating the crop.",
+        "crop": "cotton",
+        "disease": "bacterial_blight",
+        "model_version": "1.0.0",
+        "disease_name": null,
+        "language": "en",
+        "regional_context": {
+          "state": "Punjab",
+          "district": "Ludhiana",
+          "district_evidence": "NOT_AVAILABLE"
+        },
+        "context_quality": {
+          "weather": "MISSING",
+          "soil": "MISSING",
+          "regional_evidence": "MISSING",
+          "missing": [
+            "sowing_date",
+            "variety",
+            "irrigation_method",
+            "soil_type",
+            "soil_ph",
+            "soil_organic_carbon",
+            "soil_moisture",
+            "soil_nitrogen",
+            "soil_phosphorus",
+            "soil_potassium"
+          ]
+        },
+        "immediate_actions": [],
+        "prevention_steps": [],
+        "soil_management": [],
+        "soil": {
+          "soil_type": null,
+          "values": [
+            {
+              "parameter": "ph",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "organic_carbon",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "moisture",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "nitrogen",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "phosphorus",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            },
+            {
+              "parameter": "potassium",
+              "data_class": "MISSING",
+              "value": null,
+              "unit": null,
+              "source": null,
+              "measured_on": null,
+              "usable": false,
+              "problems": [
+                "MISSING"
+              ]
+            }
+          ]
+        },
+        "weather_precautions": {
+          "status": "NOT_AVAILABLE",
+          "reason": "NO_STEPS_GIVEN",
+          "report": null,
+          "documented_conditions": []
+        },
+        "monitoring_plan": null,
+        "treatment_information": {
+          "status": "NOT_REQUESTED",
+          "items": [],
+          "message": "Do not use any product based only on this advisory."
+        },
+        "warnings": [
+          {
+            "code": "NOT_A_DIAGNOSIS",
+            "message": "A photo cannot confirm a disease."
+          },
+          {
+            "code": "CROP_NOT_CHECKED",
+            "message": "The tool has not checked that the photo shows the selected crop."
+          }
+        ],
+        "sources": [],
+        "research_candidates": [],
+        "withheld_claims": [],
+        "expert_review_required": true,
+        "farmer_release_approved": false,
+        "diagnosis_confirmed": false,
+        "model_prediction_unchanged": true,
+        "planner": "RULES",
+        "tool_steps": [
+          {
+            "tool": "soil",
+            "status": "DONE",
+            "reason": null,
+            "duration_ms": 0.0
+          }
+        ],
+        "knowledge_base_version": "1.3.0",
+        "engine_version": "1.1.0",
+        "generated_at": "2026-12-27T09:00:00Z"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "status": 404,
+      "error_code": "NOT_FOUND",
+      "meaning": "Switched off."
+    },
+    {
+      "status": 503,
+      "error_code": "ADVISORY_NOT_CONFIGURED",
+      "meaning": "No shared key."
+    },
+    {
+      "status": 401,
+      "error_code": "NOT_AUTHENTICATED",
+      "meaning": "Signature missing, wrong or more than 5 minutes off."
+    },
+    {
+      "status": 409,
+      "error_code": "REQUEST_REPLAYED",
+      "meaning": "This nonce was already used. Sign again with a new one."
+    },
+    {
+      "status": 403,
+      "error_code": "ADVISORY_NOT_ALLOWED",
+      "meaning": "Prediction or farm belongs to someone else."
+    },
+    {
+      "status": 413,
+      "error_code": "REQUEST_TOO_LARGE",
+      "meaning": "More than 64 KB."
+    },
+    {
+      "status": 422,
+      "error_code": "INVALID_REQUEST",
+      "meaning": "A field is wrong. See detail."
+    },
+    {
+      "status": 429,
+      "error_code": "RATE_LIMITED",
+      "meaning": "Too many requests in a minute. See Retry-After."
+    },
+    {
+      "status": 500,
+      "error_code": "INTERNAL_ERROR",
+      "meaning": "Unexpected error. The prediction page must work without the advisory."
+    },
+    {
+      "status": 503,
+      "error_code": "KNOWLEDGE_UNAVAILABLE",
+      "meaning": "The knowledge base could not be loaded."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+source,crop,photos,formats,most_common_size,different_sizes,exact_copies,same_photo_two_labels,version,licence,licence_state
+chilli_mendeley_resized_raw,chilli,700,JPEG:700,256x256,1,0,0,see gate_manifest.csv,CC BY 4.0,as published
+cotton_agml_6hm6pc3y43,cotton,132,MPO:124 PNG:4 JPEG:4,6000x4000,5,8,2,10.17632/6hm6pc3y43,CC BY 4.0,as published
+cotton_cosev,cotton,485,PNG:485,433x577,183,0,0,10.17632/y7544ghy3y.1,CC BY 4.0,as published
+cotton_zenodo_17011709,cotton,858,JPEG:858,694x694,4,1,0,10.5281/zenodo.17011709,CC BY 4.0,"ORIGIN UNCLEAR, test only"
+groundnut_mendeley_10361,groundnut,3058,JPEG:3058,1200x800,1,0,0,10.17632/22p2vcbxfk.3,CC BY 4.0,record and article agree
+groundnut_mendeley_1720,groundnut,1720,JPEG:1720,4624x3472,1,25,0,10.17632/x6x5jkk873.1,"CC BY 4.0 (record), CC BY-NC-ND (article)",UNRESOLVED
+groundnut_zenodo_17053222,groundnut,630,JPEG:629 PNG:1,959x1280,11,10,4,10.5281/zenodo.17053222,CC BY 4.0,as published
+mendeley_cotton_ripon,cotton,1373,JPEG:1373,700x700,1,224,51,10.17632/t9hgvk2h9p.1,"CC BY 4.0 (record), CC BY-NC (article)",UNRESOLVED
+mendeley_sar_cld_2024,cotton,2137,JPEG:2137,800x800,1,5,10,10.17632/b3jy2p6k8w.2,CC BY 4.0,record and article agree
+plantdoc,mixed,700,JPEG:698 PNG:2,1024x768,515,0,0,see gate_manifest.csv,CC BY 4.0,as published
+tomato_mendeley_khan,tomato,63,JPEG:63,3024x4032,6,0,0,see gate_manifest.csv,CC BY 4.0,as published
+tomato_mendeley_real_world,tomato,637,JPEG:637,3472x4640,4,0,0,see gate_manifest.csv,CC BY 4.0,as published
+wheat_mendeley_leaf,wheat,17,JPEG:17,6000x4000,12,0,0,see gate_manifest.csv,CC BY 4.0,as published
+wheat_mendeley_nitrogen_leaf_rust,wheat,283,JPEG:283,3024x2016,2,0,0,see gate_manifest.csv,CC BY 4.0,as published
+wikimedia_commons,none,134,JPEG:105 PNG:21 WEBP:4 MPO:4,1280x853,36,0,0,see gate_manifest.csv,CC BY 4.0 | CC0,as published

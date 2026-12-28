@@ -1,0 +1,17 @@
+class_id,train,val,familiar_test,unseen_test,review_first,not_used,train_sources,unseen_sources,single_source_train,has_unseen_test,has_val
+cotton/alternaria_leaf_spot,87,12,12,18,17,52,mendeley_cotton_ripon:87,cotton_agml_6hm6pc3y43:18,YES,YES,YES
+cotton/bacterial_blight,309,17,62,22,11,70,mendeley_cotton_ripon:108;mendeley_sar_cld_2024:201,cotton_agml_6hm6pc3y43:22,NO,YES,YES
+cotton/curl_virus,156,26,243,150,5,1,mendeley_sar_cld_2024:156,cotton_cosev:150,YES,YES,YES
+cotton/fusarium_wilt,174,37,32,0,6,88,mendeley_cotton_ripon:174,,YES,NO,YES
+cotton/healthy,122,127,38,660,5,300,mendeley_cotton_ripon:11;mendeley_sar_cld_2024:111,cotton_agml_6hm6pc3y43:18;cotton_cosev:142;cotton_zenodo_17011709:500,NO,YES,YES
+cotton/herbicide_growth_damage,280,0,0,0,0,0,mendeley_sar_cld_2024:280,,YES,NO,NO
+cotton/leaf_hopper_jassids,74,148,0,0,0,3,mendeley_sar_cld_2024:74,,YES,NO,YES
+cotton/leaf_reddening,163,184,230,0,0,1,mendeley_sar_cld_2024:163,,YES,NO,YES
+cotton/leaf_variegation,97,0,18,0,0,1,mendeley_sar_cld_2024:97,,YES,NO,NO
+cotton/verticillium_wilt,115,20,40,0,20,117,mendeley_cotton_ripon:115,,YES,NO,YES
+groundnut/alternaria_leaf_spot,436,0,0,0,0,14,groundnut_mendeley_1720:436,,YES,NO,NO
+groundnut/early_leaf_spot,530,117,115,116,1,124,groundnut_mendeley_10361:530,groundnut_zenodo_17053222:116,YES,YES,YES
+groundnut/healthy,754,151,133,165,0,498,groundnut_mendeley_10361:422;groundnut_mendeley_1720:332,groundnut_zenodo_17053222:165,NO,YES,YES
+groundnut/late_leaf_spot,484,97,94,88,2,14,groundnut_mendeley_10361:484,groundnut_zenodo_17053222:88,YES,YES,YES
+groundnut/nutrition_deficiency,193,28,99,0,0,9,groundnut_mendeley_10361:193,,YES,NO,YES
+groundnut/rust,346,0,0,90,0,1,groundnut_mendeley_10361:226;groundnut_mendeley_1720:120,groundnut_zenodo_17053222:90,NO,YES,NO

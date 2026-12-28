@@ -1,0 +1,2662 @@
+{
+ "status": "MEASUREMENT_ONLY_NOTHING_CHANGED",
+ "photos": {
+  "val": 1206,
+  "test": 1204,
+  "new": 739,
+  "strange": 654,
+  "train": 5624
+ },
+ "preprocessing": [
+  {
+   "photos_of": "cotton, known sources",
+   "photos": 492,
+   "live": {
+    "right_class": 480,
+    "named_right": 462,
+    "named_wrong": 7,
+    "held_back": 23,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": 482,
+    "named_right": 463,
+    "named_wrong": 7,
+    "held_back": 22,
+    "other_top_class_than_live": 8
+   },
+   "centre crop": {
+    "right_class": 481,
+    "named_right": 462,
+    "named_wrong": 6,
+    "held_back": 24,
+    "other_top_class_than_live": 10
+   }
+  },
+  {
+   "photos_of": "cotton, new source, known disease",
+   "photos": 58,
+   "live": {
+    "right_class": 17,
+    "named_right": 14,
+    "named_wrong": 37,
+    "held_back": 7,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": 16,
+    "named_right": 14,
+    "named_wrong": 39,
+    "held_back": 5,
+    "other_top_class_than_live": 1
+   },
+   "centre crop": {
+    "right_class": 13,
+    "named_right": 10,
+    "named_wrong": 38,
+    "held_back": 10,
+    "other_top_class_than_live": 6
+   }
+  },
+  {
+   "photos_of": "cotton, new source, unknown disease",
+   "photos": 65,
+   "live": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 53,
+    "held_back": 12,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 52,
+    "held_back": 13,
+    "other_top_class_than_live": 6
+   },
+   "centre crop": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 48,
+    "held_back": 17,
+    "other_top_class_than_live": 8
+   }
+  },
+  {
+   "photos_of": "groundnut leaf chosen as cotton, known sources",
+   "photos": 712,
+   "live": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 406,
+    "held_back": 306,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 393,
+    "held_back": 319,
+    "other_top_class_than_live": 100
+   },
+   "centre crop": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 407,
+    "held_back": 305,
+    "other_top_class_than_live": 249
+   }
+  },
+  {
+   "photos_of": "groundnut leaf chosen as cotton, new source",
+   "photos": 616,
+   "live": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 320,
+    "held_back": 296,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 321,
+    "held_back": 295,
+    "other_top_class_than_live": 90
+   },
+   "centre crop": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 336,
+    "held_back": 280,
+    "other_top_class_than_live": 184
+   }
+  },
+  {
+   "photos_of": "tomato chosen as cotton",
+   "photos": 274,
+   "live": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 157,
+    "held_back": 117,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 165,
+    "held_back": 109,
+    "other_top_class_than_live": 37
+   },
+   "centre crop": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 172,
+    "held_back": 102,
+    "other_top_class_than_live": 77
+   }
+  },
+  {
+   "photos_of": "other crops chosen as cotton",
+   "photos": 246,
+   "live": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 46,
+    "held_back": 200,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 46,
+    "held_back": 200,
+    "other_top_class_than_live": 31
+   },
+   "centre crop": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 46,
+    "held_back": 200,
+    "other_top_class_than_live": 70
+   }
+  },
+  {
+   "photos_of": "no crop leaf chosen as cotton",
+   "photos": 134,
+   "live": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 33,
+    "held_back": 101,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 42,
+    "held_back": 92,
+    "other_top_class_than_live": 26
+   },
+   "centre crop": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 32,
+    "held_back": 102,
+    "other_top_class_than_live": 55
+   }
+  },
+  {
+   "photos_of": "groundnut, known sources",
+   "photos": 712,
+   "live": {
+    "right_class": 653,
+    "named_right": 601,
+    "named_wrong": 39,
+    "held_back": 72,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": 661,
+    "named_right": 617,
+    "named_wrong": 25,
+    "held_back": 70,
+    "other_top_class_than_live": 33
+   },
+   "centre crop": {
+    "right_class": 632,
+    "named_right": 567,
+    "named_wrong": 49,
+    "held_back": 96,
+    "other_top_class_than_live": 82
+   }
+  },
+  {
+   "photos_of": "groundnut, new source, known disease",
+   "photos": 500,
+   "live": {
+    "right_class": 185,
+    "named_right": 45,
+    "named_wrong": 78,
+    "held_back": 377,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": 196,
+    "named_right": 61,
+    "named_wrong": 85,
+    "held_back": 354,
+    "other_top_class_than_live": 83
+   },
+   "centre crop": {
+    "right_class": 203,
+    "named_right": 36,
+    "named_wrong": 56,
+    "held_back": 408,
+    "other_top_class_than_live": 194
+   }
+  },
+  {
+   "photos_of": "groundnut, new source, unknown disease",
+   "photos": 116,
+   "live": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 58,
+    "held_back": 58,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 60,
+    "held_back": 56,
+    "other_top_class_than_live": 21
+   },
+   "centre crop": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 42,
+    "held_back": 74,
+    "other_top_class_than_live": 37
+   }
+  },
+  {
+   "photos_of": "cotton leaf chosen as groundnut, known sources",
+   "photos": 492,
+   "live": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 190,
+    "held_back": 302,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 188,
+    "held_back": 304,
+    "other_top_class_than_live": 106
+   },
+   "centre crop": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 184,
+    "held_back": 308,
+    "other_top_class_than_live": 130
+   }
+  },
+  {
+   "photos_of": "cotton leaf chosen as groundnut, new source",
+   "photos": 123,
+   "live": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 55,
+    "held_back": 68,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 66,
+    "held_back": 57,
+    "other_top_class_than_live": 30
+   },
+   "centre crop": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 47,
+    "held_back": 76,
+    "other_top_class_than_live": 52
+   }
+  },
+  {
+   "photos_of": "tomato chosen as groundnut",
+   "photos": 274,
+   "live": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 121,
+    "held_back": 153,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 118,
+    "held_back": 156,
+    "other_top_class_than_live": 39
+   },
+   "centre crop": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 101,
+    "held_back": 173,
+    "other_top_class_than_live": 99
+   }
+  },
+  {
+   "photos_of": "other crops chosen as groundnut",
+   "photos": 246,
+   "live": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 58,
+    "held_back": 188,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 61,
+    "held_back": 185,
+    "other_top_class_than_live": 45
+   },
+   "centre crop": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 55,
+    "held_back": 191,
+    "other_top_class_than_live": 70
+   }
+  },
+  {
+   "photos_of": "no crop leaf chosen as groundnut",
+   "photos": 134,
+   "live": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 34,
+    "held_back": 100,
+    "other_top_class_than_live": 0
+   },
+   "as in training": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 43,
+    "held_back": 91,
+    "other_top_class_than_live": 23
+   },
+   "centre crop": {
+    "right_class": null,
+    "named_right": 0,
+    "named_wrong": 34,
+    "held_back": 100,
+    "other_top_class_than_live": 52
+   }
+  }
+ ],
+ "held_back_reasons": [
+  {
+   "photos_of": "cotton, known sources",
+   "named": {
+    "photos": 469,
+    "top_class_right": 462
+   },
+   "two classes share": {
+    "photos": 10,
+    "top_class_right": 5
+   },
+   "nothing clear": {
+    "photos": 0,
+    "top_class_right": 0
+   },
+   "photo quality": {
+    "photos": 13,
+    "top_class_right": 13
+   },
+   "unverified class": {
+    "photos": 0,
+    "top_class_right": 0
+   }
+  },
+  {
+   "photos_of": "cotton, new source, known disease",
+   "named": {
+    "photos": 51,
+    "top_class_right": 14
+   },
+   "two classes share": {
+    "photos": 7,
+    "top_class_right": 3
+   },
+   "nothing clear": {
+    "photos": 0,
+    "top_class_right": 0
+   },
+   "photo quality": {
+    "photos": 0,
+    "top_class_right": 0
+   },
+   "unverified class": {
+    "photos": 0,
+    "top_class_right": 0
+   }
+  },
+  {
+   "photos_of": "cotton, new source, unknown disease",
+   "named": {
+    "photos": 53,
+    "top_class_right": null
+   },
+   "two classes share": {
+    "photos": 7,
+    "top_class_right": null
+   },
+   "nothing clear": {
+    "photos": 4,
+    "top_class_right": null
+   },
+   "photo quality": {
+    "photos": 1,
+    "top_class_right": null
+   },
+   "unverified class": {
+    "photos": 0,
+    "top_class_right": null
+   }
+  },
+  {
+   "photos_of": "groundnut leaf chosen as cotton, known sources",
+   "named": {
+    "photos": 406,
+    "top_class_right": null
+   },
+   "two classes share": {
+    "photos": 250,
+    "top_class_right": null
+   },
+   "nothing clear": {
+    "photos": 30,
+    "top_class_right": null
+   },
+   "photo quality": {
+    "photos": 26,
+    "top_class_right": null
+   },
+   "unverified class": {
+    "photos": 0,
+    "top_class_right": null
+   }
+  },
+  {
+   "photos_of": "groundnut leaf chosen as cotton, new source",
+   "named": {
+    "photos": 320,
+    "top_class_right": null
+   },
+   "two classes share": {
+    "photos": 222,
+    "top_class_right": null
+   },
+   "nothing clear": {
+    "photos": 50,
+    "top_class_right": null
+   },
+   "photo quality": {
+    "photos": 24,
+    "top_class_right": null
+   },
+   "unverified class": {
+    "photos": 0,
+    "top_class_right": null
+   }
+  },
+  {
+   "photos_of": "tomato chosen as cotton",
+   "named": {
+    "photos": 157,
+    "top_class_right": null
+   },
+   "two classes share": {
+    "photos": 85,
+    "top_class_right": null
+   },
+   "nothing clear": {
+    "photos": 31,
+    "top_class_right": null
+   },
+   "photo quality": {
+    "photos": 1,
+    "top_class_right": null
+   },
+   "unverified class": {
+    "photos": 0,
+    "top_class_right": null
+   }
+  },
+  {
+   "photos_of": "other crops chosen as cotton",
+   "named": {
+    "photos": 46,
+    "top_class_right": null
+   },
+   "two classes share": {
+    "photos": 87,
+    "top_class_right": null
+   },
+   "nothing clear": {
+    "photos": 106,
+    "top_class_right": null
+   },
+   "photo quality": {
+    "photos": 7,
+    "top_class_right": null
+   },
+   "unverified class": {
+    "photos": 0,
+    "top_class_right": null
+   }
+  },
+  {
+   "photos_of": "no crop leaf chosen as cotton",
+   "named": {
+    "photos": 33,
+    "top_class_right": null
+   },
+   "two classes share": {
+    "photos": 43,
+    "top_class_right": null
+   },
+   "nothing clear": {
+    "photos": 58,
+    "top_class_right": null
+   },
+   "photo quality": {
+    "photos": 0,
+    "top_class_right": null
+   },
+   "unverified class": {
+    "photos": 0,
+    "top_class_right": null
+   }
+  },
+  {
+   "photos_of": "groundnut, known sources",
+   "named": {
+    "photos": 640,
+    "top_class_right": 601
+   },
+   "two classes share": {
+    "photos": 48,
+    "top_class_right": 30
+   },
+   "nothing clear": {
+    "photos": 0,
+    "top_class_right": 0
+   },
+   "photo quality": {
+    "photos": 10,
+    "top_class_right": 8
+   },
+   "unverified class": {
+    "photos": 14,
+    "top_class_right": 14
+   }
+  },
+  {
+   "photos_of": "groundnut, new source, known disease",
+   "named": {
+    "photos": 123,
+    "top_class_right": 45
+   },
+   "two classes share": {
+    "photos": 233,
+    "top_class_right": 88
+   },
+   "nothing clear": {
+    "photos": 115,
+    "top_class_right": 37
+   },
+   "photo quality": {
+    "photos": 3,
+    "top_class_right": 1
+   },
+   "unverified class": {
+    "photos": 26,
+    "top_class_right": 14
+   }
+  },
+  {
+   "photos_of": "groundnut, new source, unknown disease",
+   "named": {
+    "photos": 58,
+    "top_class_right": null
+   },
+   "two classes share": {
+    "photos": 37,
+    "top_class_right": null
+   },
+   "nothing clear": {
+    "photos": 18,
+    "top_class_right": null
+   },
+   "photo quality": {
+    "photos": 1,
+    "top_class_right": null
+   },
+   "unverified class": {
+    "photos": 2,
+    "top_class_right": null
+   }
+  },
+  {
+   "photos_of": "cotton leaf chosen as groundnut, known sources",
+   "named": {
+    "photos": 190,
+    "top_class_right": null
+   },
+   "two classes share": {
+    "photos": 205,
+    "top_class_right": null
+   },
+   "nothing clear": {
+    "photos": 68,
+    "top_class_right": null
+   },
+   "photo quality": {
+    "photos": 3,
+    "top_class_right": null
+   },
+   "unverified class": {
+    "photos": 26,
+    "top_class_right": null
+   }
+  },
+  {
+   "photos_of": "cotton leaf chosen as groundnut, new source",
+   "named": {
+    "photos": 55,
+    "top_class_right": null
+   },
+   "two classes share": {
+    "photos": 64,
+    "top_class_right": null
+   },
+   "nothing clear": {
+    "photos": 3,
+    "top_class_right": null
+   },
+   "photo quality": {
+    "photos": 0,
+    "top_class_right": null
+   },
+   "unverified class": {
+    "photos": 1,
+    "top_class_right": null
+   }
+  },
+  {
+   "photos_of": "tomato chosen as groundnut",
+   "named": {
+    "photos": 121,
+    "top_class_right": null
+   },
+   "two classes share": {
+    "photos": 112,
+    "top_class_right": null
+   },
+   "nothing clear": {
+    "photos": 33,
+    "top_class_right": null
+   },
+   "photo quality": {
+    "photos": 1,
+    "top_class_right": null
+   },
+   "unverified class": {
+    "photos": 7,
+    "top_class_right": null
+   }
+  },
+  {
+   "photos_of": "other crops chosen as groundnut",
+   "named": {
+    "photos": 58,
+    "top_class_right": null
+   },
+   "two classes share": {
+    "photos": 33,
+    "top_class_right": null
+   },
+   "nothing clear": {
+    "photos": 154,
+    "top_class_right": null
+   },
+   "photo quality": {
+    "photos": 1,
+    "top_class_right": null
+   },
+   "unverified class": {
+    "photos": 0,
+    "top_class_right": null
+   }
+  },
+  {
+   "photos_of": "no crop leaf chosen as groundnut",
+   "named": {
+    "photos": 34,
+    "top_class_right": null
+   },
+   "two classes share": {
+    "photos": 68,
+    "top_class_right": null
+   },
+   "nothing clear": {
+    "photos": 32,
+    "top_class_right": null
+   },
+   "photo quality": {
+    "photos": 0,
+    "top_class_right": null
+   },
+   "unverified class": {
+    "photos": 0,
+    "top_class_right": null
+   }
+  }
+ ],
+ "calibration": [
+  {
+   "photos_of": "cotton, known sources",
+   "photos": 492,
+   "right_percent": 97.6,
+   "mean_confidence": 98.1,
+   "error_with_temperature": 1.2,
+   "error_without_temperature": 1.1,
+   "named_90_or_more": 468,
+   "of_these_right": 463
+  },
+  {
+   "photos_of": "cotton, new source, known disease",
+   "photos": 58,
+   "right_percent": 29.3,
+   "mean_confidence": 90.4,
+   "error_with_temperature": 62.8,
+   "error_without_temperature": 65.9,
+   "named_90_or_more": 39,
+   "of_these_right": 8
+  },
+  {
+   "photos_of": "groundnut, known sources",
+   "photos": 712,
+   "right_percent": 91.7,
+   "mean_confidence": 93.8,
+   "error_with_temperature": 3.2,
+   "error_without_temperature": 5.3,
+   "named_90_or_more": 577,
+   "of_these_right": 563
+  },
+  {
+   "photos_of": "groundnut, new source, known disease",
+   "photos": 500,
+   "right_percent": 37.0,
+   "mean_confidence": 57.8,
+   "error_with_temperature": 20.8,
+   "error_without_temperature": 32.3,
+   "named_90_or_more": 26,
+   "of_these_right": 7
+  }
+ ],
+ "preprocessing_paired": [
+  {
+   "photos_of": "cotton, val, cotton/mendeley_cotton_ripon",
+   "photos": 172,
+   "right_live": 170,
+   "right_as_in_training": 170,
+   "gained": 0,
+   "lost": 0,
+   "p_value": 1.0,
+   "named_wrong_live": 2,
+   "named_wrong_as_in_training": 2
+  },
+  {
+   "photos_of": "cotton, val, cotton/mendeley_sar_cld_2024",
+   "photos": 321,
+   "right_live": 319,
+   "right_as_in_training": 319,
+   "gained": 1,
+   "lost": 1,
+   "p_value": 1.0,
+   "named_wrong_live": 1,
+   "named_wrong_as_in_training": 1
+  },
+  {
+   "photos_of": "groundnut, val, groundnut/mendeley_10361",
+   "photos": 458,
+   "right_live": 413,
+   "right_as_in_training": 427,
+   "gained": 19,
+   "lost": 5,
+   "p_value": 0.0066,
+   "named_wrong_live": 20,
+   "named_wrong_as_in_training": 17
+  },
+  {
+   "photos_of": "groundnut, val, groundnut/mendeley_1720",
+   "photos": 255,
+   "right_live": 247,
+   "right_as_in_training": 251,
+   "gained": 4,
+   "lost": 0,
+   "p_value": 0.125,
+   "named_wrong_live": 3,
+   "named_wrong_as_in_training": 1
+  },
+  {
+   "photos_of": "cotton, test, cotton/mendeley_cotton_ripon",
+   "photos": 173,
+   "right_live": 165,
+   "right_as_in_training": 168,
+   "gained": 4,
+   "lost": 1,
+   "p_value": 0.375,
+   "named_wrong_live": 4,
+   "named_wrong_as_in_training": 4
+  },
+  {
+   "photos_of": "cotton, test, cotton/mendeley_sar_cld_2024",
+   "photos": 319,
+   "right_live": 315,
+   "right_as_in_training": 314,
+   "gained": 1,
+   "lost": 2,
+   "p_value": 1.0,
+   "named_wrong_live": 3,
+   "named_wrong_as_in_training": 3
+  },
+  {
+   "photos_of": "groundnut, test, groundnut/mendeley_10361",
+   "photos": 460,
+   "right_live": 407,
+   "right_as_in_training": 416,
+   "gained": 19,
+   "lost": 10,
+   "p_value": 0.136,
+   "named_wrong_live": 34,
+   "named_wrong_as_in_training": 24
+  },
+  {
+   "photos_of": "groundnut, test, groundnut/mendeley_1720",
+   "photos": 252,
+   "right_live": 246,
+   "right_as_in_training": 245,
+   "gained": 1,
+   "lost": 2,
+   "p_value": 1.0,
+   "named_wrong_live": 5,
+   "named_wrong_as_in_training": 1
+  },
+  {
+   "photos_of": "cotton, new, cotton/hf_agml_6hm6pc3y43",
+   "photos": 58,
+   "right_live": 17,
+   "right_as_in_training": 16,
+   "gained": 0,
+   "lost": 1,
+   "p_value": 1.0,
+   "named_wrong_live": 37,
+   "named_wrong_as_in_training": 39
+  },
+  {
+   "photos_of": "groundnut, new, groundnut/zenodo_17053222",
+   "photos": 500,
+   "right_live": 185,
+   "right_as_in_training": 196,
+   "gained": 28,
+   "lost": 17,
+   "p_value": 0.1352,
+   "named_wrong_live": 78,
+   "named_wrong_as_in_training": 85
+  }
+ ],
+ "limits": [
+  {
+   "limit": 0.5,
+   "cotton, known sources": [
+    465,
+    10,
+    492
+   ],
+   "cotton, new source, known disease": [
+    16,
+    41,
+    58
+   ],
+   "cotton, new source, unknown disease": [
+    0,
+    60,
+    65
+   ],
+   "groundnut leaf chosen as cotton, known sources": [
+    0,
+    597,
+    712
+   ],
+   "groundnut leaf chosen as cotton, new source": [
+    0,
+    485,
+    616
+   ],
+   "tomato chosen as cotton": [
+    0,
+    224,
+    274
+   ],
+   "other crops chosen as cotton": [
+    0,
+    72,
+    246
+   ],
+   "no crop leaf chosen as cotton": [
+    0,
+    62,
+    134
+   ],
+   "groundnut, known sources": [
+    626,
+    50,
+    712
+   ],
+   "groundnut, new source, known disease": [
+    111,
+    181,
+    500
+   ],
+   "groundnut, new source, unknown disease": [
+    0,
+    84,
+    116
+   ],
+   "cotton leaf chosen as groundnut, known sources": [
+    0,
+    350,
+    492
+   ],
+   "cotton leaf chosen as groundnut, new source": [
+    0,
+    107,
+    123
+   ],
+   "tomato chosen as groundnut": [
+    0,
+    204,
+    274
+   ],
+   "other crops chosen as groundnut": [
+    0,
+    81,
+    246
+   ],
+   "no crop leaf chosen as groundnut": [
+    0,
+    77,
+    134
+   ]
+  },
+  {
+   "limit": 0.6,
+   "cotton, known sources": [
+    463,
+    9,
+    492
+   ],
+   "cotton, new source, known disease": [
+    15,
+    40,
+    58
+   ],
+   "cotton, new source, unknown disease": [
+    0,
+    58,
+    65
+   ],
+   "groundnut leaf chosen as cotton, known sources": [
+    0,
+    498,
+    712
+   ],
+   "groundnut leaf chosen as cotton, new source": [
+    0,
+    408,
+    616
+   ],
+   "tomato chosen as cotton": [
+    0,
+    192,
+    274
+   ],
+   "other crops chosen as cotton": [
+    0,
+    58,
+    246
+   ],
+   "no crop leaf chosen as cotton": [
+    0,
+    47,
+    134
+   ],
+   "groundnut, known sources": [
+    612,
+    43,
+    712
+   ],
+   "groundnut, new source, known disease": [
+    78,
+    129,
+    500
+   ],
+   "groundnut, new source, unknown disease": [
+    0,
+    69,
+    116
+   ],
+   "cotton leaf chosen as groundnut, known sources": [
+    0,
+    259,
+    492
+   ],
+   "cotton leaf chosen as groundnut, new source": [
+    0,
+    86,
+    123
+   ],
+   "tomato chosen as groundnut": [
+    0,
+    165,
+    274
+   ],
+   "other crops chosen as groundnut": [
+    0,
+    72,
+    246
+   ],
+   "no crop leaf chosen as groundnut": [
+    0,
+    55,
+    134
+   ]
+  },
+  {
+   "limit": 0.7,
+   "cotton, known sources": [
+    462,
+    7,
+    492
+   ],
+   "cotton, new source, known disease": [
+    14,
+    37,
+    58
+   ],
+   "cotton, new source, unknown disease": [
+    0,
+    53,
+    65
+   ],
+   "groundnut leaf chosen as cotton, known sources": [
+    0,
+    406,
+    712
+   ],
+   "groundnut leaf chosen as cotton, new source": [
+    0,
+    320,
+    616
+   ],
+   "tomato chosen as cotton": [
+    0,
+    157,
+    274
+   ],
+   "other crops chosen as cotton": [
+    0,
+    46,
+    246
+   ],
+   "no crop leaf chosen as cotton": [
+    0,
+    33,
+    134
+   ],
+   "groundnut, known sources": [
+    601,
+    39,
+    712
+   ],
+   "groundnut, new source, known disease": [
+    45,
+    78,
+    500
+   ],
+   "groundnut, new source, unknown disease": [
+    0,
+    58,
+    116
+   ],
+   "cotton leaf chosen as groundnut, known sources": [
+    0,
+    190,
+    492
+   ],
+   "cotton leaf chosen as groundnut, new source": [
+    0,
+    55,
+    123
+   ],
+   "tomato chosen as groundnut": [
+    0,
+    121,
+    274
+   ],
+   "other crops chosen as groundnut": [
+    0,
+    58,
+    246
+   ],
+   "no crop leaf chosen as groundnut": [
+    0,
+    34,
+    134
+   ]
+  },
+  {
+   "limit": 0.8,
+   "cotton, known sources": [
+    456,
+    5,
+    492
+   ],
+   "cotton, new source, known disease": [
+    12,
+    36,
+    58
+   ],
+   "cotton, new source, unknown disease": [
+    0,
+    50,
+    65
+   ],
+   "groundnut leaf chosen as cotton, known sources": [
+    0,
+    302,
+    712
+   ],
+   "groundnut leaf chosen as cotton, new source": [
+    0,
+    239,
+    616
+   ],
+   "tomato chosen as cotton": [
+    0,
+    128,
+    274
+   ],
+   "other crops chosen as cotton": [
+    0,
+    36,
+    246
+   ],
+   "no crop leaf chosen as cotton": [
+    0,
+    21,
+    134
+   ],
+   "groundnut, known sources": [
+    584,
+    29,
+    712
+   ],
+   "groundnut, new source, known disease": [
+    20,
+    46,
+    500
+   ],
+   "groundnut, new source, unknown disease": [
+    0,
+    43,
+    116
+   ],
+   "cotton leaf chosen as groundnut, known sources": [
+    0,
+    128,
+    492
+   ],
+   "cotton leaf chosen as groundnut, new source": [
+    0,
+    41,
+    123
+   ],
+   "tomato chosen as groundnut": [
+    0,
+    82,
+    274
+   ],
+   "other crops chosen as groundnut": [
+    0,
+    49,
+    246
+   ],
+   "no crop leaf chosen as groundnut": [
+    0,
+    22,
+    134
+   ]
+  },
+  {
+   "limit": 0.9,
+   "cotton, known sources": [
+    450,
+    5,
+    492
+   ],
+   "cotton, new source, known disease": [
+    8,
+    31,
+    58
+   ],
+   "cotton, new source, unknown disease": [
+    0,
+    41,
+    65
+   ],
+   "groundnut leaf chosen as cotton, known sources": [
+    0,
+    198,
+    712
+   ],
+   "groundnut leaf chosen as cotton, new source": [
+    0,
+    154,
+    616
+   ],
+   "tomato chosen as cotton": [
+    0,
+    83,
+    274
+   ],
+   "other crops chosen as cotton": [
+    0,
+    22,
+    246
+   ],
+   "no crop leaf chosen as cotton": [
+    0,
+    12,
+    134
+   ],
+   "groundnut, known sources": [
+    543,
+    14,
+    712
+   ],
+   "groundnut, new source, known disease": [
+    6,
+    18,
+    500
+   ],
+   "groundnut, new source, unknown disease": [
+    0,
+    22,
+    116
+   ],
+   "cotton leaf chosen as groundnut, known sources": [
+    0,
+    60,
+    492
+   ],
+   "cotton leaf chosen as groundnut, new source": [
+    0,
+    19,
+    123
+   ],
+   "tomato chosen as groundnut": [
+    0,
+    37,
+    274
+   ],
+   "other crops chosen as groundnut": [
+    0,
+    29,
+    246
+   ],
+   "no crop leaf chosen as groundnut": [
+    0,
+    14,
+    134
+   ]
+  },
+  {
+   "limit": 0.95,
+   "cotton, known sources": [
+    441,
+    4,
+    492
+   ],
+   "cotton, new source, known disease": [
+    8,
+    23,
+    58
+   ],
+   "cotton, new source, unknown disease": [
+    0,
+    30,
+    65
+   ],
+   "groundnut leaf chosen as cotton, known sources": [
+    0,
+    125,
+    712
+   ],
+   "groundnut leaf chosen as cotton, new source": [
+    0,
+    110,
+    616
+   ],
+   "tomato chosen as cotton": [
+    0,
+    62,
+    274
+   ],
+   "other crops chosen as cotton": [
+    0,
+    13,
+    246
+   ],
+   "no crop leaf chosen as cotton": [
+    0,
+    6,
+    134
+   ],
+   "groundnut, known sources": [
+    513,
+    6,
+    712
+   ],
+   "groundnut, new source, known disease": [
+    4,
+    8,
+    500
+   ],
+   "groundnut, new source, unknown disease": [
+    0,
+    11,
+    116
+   ],
+   "cotton leaf chosen as groundnut, known sources": [
+    0,
+    37,
+    492
+   ],
+   "cotton leaf chosen as groundnut, new source": [
+    0,
+    8,
+    123
+   ],
+   "tomato chosen as groundnut": [
+    0,
+    16,
+    274
+   ],
+   "other crops chosen as groundnut": [
+    0,
+    18,
+    246
+   ],
+   "no crop leaf chosen as groundnut": [
+    0,
+    10,
+    134
+   ]
+  },
+  {
+   "limit": 0.99,
+   "cotton, known sources": [
+    409,
+    4,
+    492
+   ],
+   "cotton, new source, known disease": [
+    7,
+    9,
+    58
+   ],
+   "cotton, new source, unknown disease": [
+    0,
+    12,
+    65
+   ],
+   "groundnut leaf chosen as cotton, known sources": [
+    0,
+    41,
+    712
+   ],
+   "groundnut leaf chosen as cotton, new source": [
+    0,
+    32,
+    616
+   ],
+   "tomato chosen as cotton": [
+    0,
+    28,
+    274
+   ],
+   "other crops chosen as cotton": [
+    0,
+    3,
+    246
+   ],
+   "no crop leaf chosen as cotton": [
+    0,
+    3,
+    134
+   ],
+   "groundnut, known sources": [
+    384,
+    2,
+    712
+   ],
+   "groundnut, new source, known disease": [
+    0,
+    1,
+    500
+   ],
+   "groundnut, new source, unknown disease": [
+    0,
+    4,
+    116
+   ],
+   "cotton leaf chosen as groundnut, known sources": [
+    0,
+    6,
+    492
+   ],
+   "cotton leaf chosen as groundnut, new source": [
+    0,
+    1,
+    123
+   ],
+   "tomato chosen as groundnut": [
+    0,
+    9,
+    274
+   ],
+   "other crops chosen as groundnut": [
+    0,
+    4,
+    246
+   ],
+   "no crop leaf chosen as groundnut": [
+    0,
+    3,
+    134
+   ]
+  }
+ ],
+ "crop_options": [
+  {
+   "rule": "today",
+   "cotton, known sources": {
+    "photos": 492,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     0.8
+    ],
+    "named_right": 462,
+    "named_wrong": 7
+   },
+   "cotton, new source, known disease": {
+    "photos": 58,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     6.2
+    ],
+    "named_right": 14,
+    "named_wrong": 37
+   },
+   "cotton, new source, unknown disease": {
+    "photos": 65,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     5.6
+    ],
+    "named_right": 0,
+    "named_wrong": 53
+   },
+   "groundnut leaf chosen as cotton, known sources": {
+    "photos": 712,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     0.5
+    ],
+    "named_right": 0,
+    "named_wrong": 406
+   },
+   "groundnut leaf chosen as cotton, new source": {
+    "photos": 616,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     0.6
+    ],
+    "named_right": 0,
+    "named_wrong": 320
+   },
+   "tomato chosen as cotton": {
+    "photos": 274,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     1.4
+    ],
+    "named_right": 0,
+    "named_wrong": 157
+   },
+   "other crops chosen as cotton": {
+    "photos": 246,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     1.5
+    ],
+    "named_right": 0,
+    "named_wrong": 46
+   },
+   "no crop leaf chosen as cotton": {
+    "photos": 134,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     2.8
+    ],
+    "named_right": 0,
+    "named_wrong": 33
+   },
+   "groundnut, known sources": {
+    "photos": 712,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     0.5
+    ],
+    "named_right": 601,
+    "named_wrong": 39
+   },
+   "groundnut, new source, known disease": {
+    "photos": 500,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     0.8
+    ],
+    "named_right": 45,
+    "named_wrong": 78
+   },
+   "groundnut, new source, unknown disease": {
+    "photos": 116,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     3.2
+    ],
+    "named_right": 0,
+    "named_wrong": 58
+   },
+   "cotton leaf chosen as groundnut, known sources": {
+    "photos": 492,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     0.8
+    ],
+    "named_right": 0,
+    "named_wrong": 190
+   },
+   "cotton leaf chosen as groundnut, new source": {
+    "photos": 123,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     3.0
+    ],
+    "named_right": 0,
+    "named_wrong": 55
+   },
+   "tomato chosen as groundnut": {
+    "photos": 274,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     1.4
+    ],
+    "named_right": 0,
+    "named_wrong": 121
+   },
+   "other crops chosen as groundnut": {
+    "photos": 246,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     1.5
+    ],
+    "named_right": 0,
+    "named_wrong": 58
+   },
+   "no crop leaf chosen as groundnut": {
+    "photos": 134,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     2.8
+    ],
+    "named_right": 0,
+    "named_wrong": 34
+   }
+  },
+  {
+   "rule": "old crop check must confirm the crop",
+   "cotton, known sources": {
+    "photos": 492,
+    "crop_refused": 1,
+    "refused_interval": [
+     0.0,
+     1.1
+    ],
+    "named_right": 461,
+    "named_wrong": 7
+   },
+   "cotton, new source, known disease": {
+    "photos": 58,
+    "crop_refused": 45,
+    "refused_interval": [
+     65.3,
+     86.4
+    ],
+    "named_right": 7,
+    "named_wrong": 4
+   },
+   "cotton, new source, unknown disease": {
+    "photos": 65,
+    "crop_refused": 49,
+    "refused_interval": [
+     63.7,
+     84.2
+    ],
+    "named_right": 0,
+    "named_wrong": 11
+   },
+   "groundnut leaf chosen as cotton, known sources": {
+    "photos": 712,
+    "crop_refused": 712,
+    "refused_interval": [
+     99.5,
+     100.0
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   },
+   "groundnut leaf chosen as cotton, new source": {
+    "photos": 616,
+    "crop_refused": 545,
+    "refused_interval": [
+     85.7,
+     90.8
+    ],
+    "named_right": 0,
+    "named_wrong": 54
+   },
+   "tomato chosen as cotton": {
+    "photos": 274,
+    "crop_refused": 274,
+    "refused_interval": [
+     98.6,
+     100.0
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   },
+   "other crops chosen as cotton": {
+    "photos": 246,
+    "crop_refused": 246,
+    "refused_interval": [
+     98.5,
+     100.0
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   },
+   "no crop leaf chosen as cotton": {
+    "photos": 134,
+    "crop_refused": 132,
+    "refused_interval": [
+     94.7,
+     99.6
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   },
+   "groundnut, known sources": {
+    "photos": 712,
+    "crop_refused": 2,
+    "refused_interval": [
+     0.1,
+     1.0
+    ],
+    "named_right": 600,
+    "named_wrong": 38
+   },
+   "groundnut, new source, known disease": {
+    "photos": 500,
+    "crop_refused": 500,
+    "refused_interval": [
+     99.2,
+     100.0
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   },
+   "groundnut, new source, unknown disease": {
+    "photos": 116,
+    "crop_refused": 116,
+    "refused_interval": [
+     96.8,
+     100.0
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   },
+   "cotton leaf chosen as groundnut, known sources": {
+    "photos": 492,
+    "crop_refused": 492,
+    "refused_interval": [
+     99.2,
+     100.0
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   },
+   "cotton leaf chosen as groundnut, new source": {
+    "photos": 123,
+    "crop_refused": 113,
+    "refused_interval": [
+     85.7,
+     95.5
+    ],
+    "named_right": 0,
+    "named_wrong": 6
+   },
+   "tomato chosen as groundnut": {
+    "photos": 274,
+    "crop_refused": 274,
+    "refused_interval": [
+     98.6,
+     100.0
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   },
+   "other crops chosen as groundnut": {
+    "photos": 246,
+    "crop_refused": 246,
+    "refused_interval": [
+     98.5,
+     100.0
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   },
+   "no crop leaf chosen as groundnut": {
+    "photos": 134,
+    "crop_refused": 134,
+    "refused_interval": [
+     97.2,
+     100.0
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   }
+  },
+  {
+   "rule": "old crop check may only object",
+   "cotton, known sources": {
+    "photos": 492,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     0.8
+    ],
+    "named_right": 462,
+    "named_wrong": 7
+   },
+   "cotton, new source, known disease": {
+    "photos": 58,
+    "crop_refused": 32,
+    "refused_interval": [
+     42.5,
+     67.3
+    ],
+    "named_right": 10,
+    "named_wrong": 12
+   },
+   "cotton, new source, unknown disease": {
+    "photos": 65,
+    "crop_refused": 34,
+    "refused_interval": [
+     40.4,
+     64.0
+    ],
+    "named_right": 0,
+    "named_wrong": 23
+   },
+   "groundnut leaf chosen as cotton, known sources": {
+    "photos": 712,
+    "crop_refused": 711,
+    "refused_interval": [
+     99.2,
+     100.0
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   },
+   "groundnut leaf chosen as cotton, new source": {
+    "photos": 616,
+    "crop_refused": 506,
+    "refused_interval": [
+     78.9,
+     85.0
+    ],
+    "named_right": 0,
+    "named_wrong": 78
+   },
+   "tomato chosen as cotton": {
+    "photos": 274,
+    "crop_refused": 267,
+    "refused_interval": [
+     94.8,
+     98.8
+    ],
+    "named_right": 0,
+    "named_wrong": 3
+   },
+   "other crops chosen as cotton": {
+    "photos": 246,
+    "crop_refused": 245,
+    "refused_interval": [
+     97.7,
+     99.9
+    ],
+    "named_right": 0,
+    "named_wrong": 1
+   },
+   "no crop leaf chosen as cotton": {
+    "photos": 134,
+    "crop_refused": 132,
+    "refused_interval": [
+     94.7,
+     99.6
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   },
+   "groundnut, known sources": {
+    "photos": 712,
+    "crop_refused": 1,
+    "refused_interval": [
+     0.0,
+     0.8
+    ],
+    "named_right": 600,
+    "named_wrong": 39
+   },
+   "groundnut, new source, known disease": {
+    "photos": 500,
+    "crop_refused": 471,
+    "refused_interval": [
+     91.8,
+     95.9
+    ],
+    "named_right": 2,
+    "named_wrong": 4
+   },
+   "groundnut, new source, unknown disease": {
+    "photos": 116,
+    "crop_refused": 106,
+    "refused_interval": [
+     84.9,
+     95.3
+    ],
+    "named_right": 0,
+    "named_wrong": 3
+   },
+   "cotton leaf chosen as groundnut, known sources": {
+    "photos": 492,
+    "crop_refused": 491,
+    "refused_interval": [
+     98.9,
+     100.0
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   },
+   "cotton leaf chosen as groundnut, new source": {
+    "photos": 123,
+    "crop_refused": 85,
+    "refused_interval": [
+     60.5,
+     76.6
+    ],
+    "named_right": 0,
+    "named_wrong": 17
+   },
+   "tomato chosen as groundnut": {
+    "photos": 274,
+    "crop_refused": 267,
+    "refused_interval": [
+     94.8,
+     98.8
+    ],
+    "named_right": 0,
+    "named_wrong": 4
+   },
+   "other crops chosen as groundnut": {
+    "photos": 246,
+    "crop_refused": 245,
+    "refused_interval": [
+     97.7,
+     99.9
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   },
+   "no crop leaf chosen as groundnut": {
+    "photos": 134,
+    "crop_refused": 134,
+    "refused_interval": [
+     97.2,
+     100.0
+    ],
+    "named_right": 0,
+    "named_wrong": 0
+   }
+  },
+  {
+   "rule": "old crop check may object at 0.99",
+   "cotton, known sources": {
+    "photos": 492,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     0.8
+    ],
+    "named_right": 462,
+    "named_wrong": 7
+   },
+   "cotton, new source, known disease": {
+    "photos": 58,
+    "crop_refused": 5,
+    "refused_interval": [
+     3.7,
+     18.6
+    ],
+    "named_right": 13,
+    "named_wrong": 33
+   },
+   "cotton, new source, unknown disease": {
+    "photos": 65,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     5.6
+    ],
+    "named_right": 0,
+    "named_wrong": 53
+   },
+   "groundnut leaf chosen as cotton, known sources": {
+    "photos": 712,
+    "crop_refused": 622,
+    "refused_interval": [
+     84.7,
+     89.6
+    ],
+    "named_right": 0,
+    "named_wrong": 50
+   },
+   "groundnut leaf chosen as cotton, new source": {
+    "photos": 616,
+    "crop_refused": 72,
+    "refused_interval": [
+     9.4,
+     14.5
+    ],
+    "named_right": 0,
+    "named_wrong": 293
+   },
+   "tomato chosen as cotton": {
+    "photos": 274,
+    "crop_refused": 216,
+    "refused_interval": [
+     73.6,
+     83.3
+    ],
+    "named_right": 0,
+    "named_wrong": 30
+   },
+   "other crops chosen as cotton": {
+    "photos": 246,
+    "crop_refused": 222,
+    "refused_interval": [
+     85.9,
+     93.4
+    ],
+    "named_right": 0,
+    "named_wrong": 13
+   },
+   "no crop leaf chosen as cotton": {
+    "photos": 134,
+    "crop_refused": 78,
+    "refused_interval": [
+     49.7,
+     66.2
+    ],
+    "named_right": 0,
+    "named_wrong": 13
+   },
+   "groundnut, known sources": {
+    "photos": 712,
+    "crop_refused": 0,
+    "refused_interval": [
+     0.0,
+     0.5
+    ],
+    "named_right": 601,
+    "named_wrong": 39
+   },
+   "groundnut, new source, known disease": {
+    "photos": 500,
+    "crop_refused": 86,
+    "refused_interval": [
+     14.1,
+     20.8
+    ],
+    "named_right": 28,
+    "named_wrong": 63
+   },
+   "groundnut, new source, unknown disease": {
+    "photos": 116,
+    "crop_refused": 9,
+    "refused_interval": [
+     4.1,
+     14.1
+    ],
+    "named_right": 0,
+    "named_wrong": 53
+   },
+   "cotton leaf chosen as groundnut, known sources": {
+    "photos": 492,
+    "crop_refused": 473,
+    "refused_interval": [
+     94.0,
+     97.5
+    ],
+    "named_right": 0,
+    "named_wrong": 8
+   },
+   "cotton leaf chosen as groundnut, new source": {
+    "photos": 123,
+    "crop_refused": 7,
+    "refused_interval": [
+     2.8,
+     11.3
+    ],
+    "named_right": 0,
+    "named_wrong": 53
+   },
+   "tomato chosen as groundnut": {
+    "photos": 274,
+    "crop_refused": 216,
+    "refused_interval": [
+     73.6,
+     83.3
+    ],
+    "named_right": 0,
+    "named_wrong": 33
+   },
+   "other crops chosen as groundnut": {
+    "photos": 246,
+    "crop_refused": 222,
+    "refused_interval": [
+     85.9,
+     93.4
+    ],
+    "named_right": 0,
+    "named_wrong": 11
+   },
+   "no crop leaf chosen as groundnut": {
+    "photos": 134,
+    "crop_refused": 78,
+    "refused_interval": [
+     49.7,
+     66.2
+    ],
+    "named_right": 0,
+    "named_wrong": 15
+   }
+  },
+  {
+   "rule": "like the training photos, 1 % lost",
+   "cotton, known sources": {
+    "photos": 492,
+    "crop_refused": 7,
+    "refused_interval": [
+     0.7,
+     2.9
+    ],
+    "named_right": 458,
+    "named_wrong": 7
+   },
+   "cotton, new source, known disease": {
+    "photos": 58,
+    "crop_refused": 29,
+    "refused_interval": [
+     37.5,
+     62.5
+    ],
+    "named_right": 9,
+    "named_wrong": 19
+   },
+   "cotton, new source, unknown disease": {
+    "photos": 65,
+    "crop_refused": 48,
+    "refused_interval": [
+     62.0,
+     83.0
+    ],
+    "named_right": 0,
+    "named_wrong": 17
+   },
+   "groundnut leaf chosen as cotton, known sources": {
+    "photos": 712,
+    "crop_refused": 681,
+    "refused_interval": [
+     93.9,
+     96.9
+    ],
+    "named_right": 0,
+    "named_wrong": 28
+   },
+   "groundnut leaf chosen as cotton, new source": {
+    "photos": 616,
+    "crop_refused": 600,
+    "refused_interval": [
+     95.8,
+     98.4
+    ],
+    "named_right": 0,
+    "named_wrong": 16
+   },
+   "tomato chosen as cotton": {
+    "photos": 274,
+    "crop_refused": 237,
+    "refused_interval": [
+     81.9,
+     90.0
+    ],
+    "named_right": 0,
+    "named_wrong": 34
+   },
+   "other crops chosen as cotton": {
+    "photos": 246,
+    "crop_refused": 243,
+    "refused_interval": [
+     96.5,
+     99.6
+    ],
+    "named_right": 0,
+    "named_wrong": 3
+   },
+   "no crop leaf chosen as cotton": {
+    "photos": 134,
+    "crop_refused": 132,
+    "refused_interval": [
+     94.7,
+     99.6
+    ],
+    "named_right": 0,
+    "named_wrong": 2
+   },
+   "groundnut, known sources": {
+    "photos": 712,
+    "crop_refused": 13,
+    "refused_interval": [
+     1.1,
+     3.1
+    ],
+    "named_right": 600,
+    "named_wrong": 35
+   },
+   "groundnut, new source, known disease": {
+    "photos": 500,
+    "crop_refused": 471,
+    "refused_interval": [
+     91.8,
+     95.9
+    ],
+    "named_right": 4,
+    "named_wrong": 20
+   },
+   "groundnut, new source, unknown disease": {
+    "photos": 116,
+    "crop_refused": 83,
+    "refused_interval": [
+     62.8,
+     79.0
+    ],
+    "named_right": 0,
+    "named_wrong": 29
+   },
+   "cotton leaf chosen as groundnut, known sources": {
+    "photos": 492,
+    "crop_refused": 421,
+    "refused_interval": [
+     82.2,
+     88.4
+    ],
+    "named_right": 0,
+    "named_wrong": 40
+   },
+   "cotton leaf chosen as groundnut, new source": {
+    "photos": 123,
+    "crop_refused": 39,
+    "refused_interval": [
+     24.1,
+     40.4
+    ],
+    "named_right": 0,
+    "named_wrong": 41
+   },
+   "tomato chosen as groundnut": {
+    "photos": 274,
+    "crop_refused": 141,
+    "refused_interval": [
+     45.6,
+     57.3
+    ],
+    "named_right": 0,
+    "named_wrong": 76
+   },
+   "other crops chosen as groundnut": {
+    "photos": 246,
+    "crop_refused": 205,
+    "refused_interval": [
+     78.2,
+     87.5
+    ],
+    "named_right": 0,
+    "named_wrong": 36
+   },
+   "no crop leaf chosen as groundnut": {
+    "photos": 134,
+    "crop_refused": 114,
+    "refused_interval": [
+     78.1,
+     90.1
+    ],
+    "named_right": 0,
+    "named_wrong": 11
+   }
+  },
+  {
+   "rule": "like the training photos, 5 % lost",
+   "cotton, known sources": {
+    "photos": 492,
+    "crop_refused": 27,
+    "refused_interval": [
+     3.8,
+     7.9
+    ],
+    "named_right": 446,
+    "named_wrong": 6
+   },
+   "cotton, new source, known disease": {
+    "photos": 58,
+    "crop_refused": 46,
+    "refused_interval": [
+     67.2,
+     87.7
+    ],
+    "named_right": 5,
+    "named_wrong": 7
+   },
+   "cotton, new source, unknown disease": {
+    "photos": 65,
+    "crop_refused": 58,
+    "refused_interval": [
+     79.4,
+     94.7
+    ],
+    "named_right": 0,
+    "named_wrong": 7
+   },
+   "groundnut leaf chosen as cotton, known sources": {
+    "photos": 712,
+    "crop_refused": 706,
+    "refused_interval": [
+     98.2,
+     99.6
+    ],
+    "named_right": 0,
+    "named_wrong": 6
+   },
+   "groundnut leaf chosen as cotton, new source": {
+    "photos": 616,
+    "crop_refused": 613,
+    "refused_interval": [
+     98.6,
+     99.8
+    ],
+    "named_right": 0,
+    "named_wrong": 3
+   },
+   "tomato chosen as cotton": {
+    "photos": 274,
+    "crop_refused": 271,
+    "refused_interval": [
+     96.8,
+     99.6
+    ],
+    "named_right": 0,
+    "named_wrong": 3
+   },
+   "other crops chosen as cotton": {
+    "photos": 246,
+    "crop_refused": 244,
+    "refused_interval": [
+     97.1,
+     99.8
+    ],
+    "named_right": 0,
+    "named_wrong": 2
+   },
+   "no crop leaf chosen as cotton": {
+    "photos": 134,
+    "crop_refused": 132,
+    "refused_interval": [
+     94.7,
+     99.6
+    ],
+    "named_right": 0,
+    "named_wrong": 2
+   },
+   "groundnut, known sources": {
+    "photos": 712,
+    "crop_refused": 36,
+    "refused_interval": [
+     3.7,
+     6.9
+    ],
+    "named_right": 589,
+    "named_wrong": 32
+   },
+   "groundnut, new source, known disease": {
+    "photos": 500,
+    "crop_refused": 493,
+    "refused_interval": [
+     97.1,
+     99.3
+    ],
+    "named_right": 1,
+    "named_wrong": 4
+   },
+   "groundnut, new source, unknown disease": {
+    "photos": 116,
+    "crop_refused": 108,
+    "refused_interval": [
+     87.0,
+     96.5
+    ],
+    "named_right": 0,
+    "named_wrong": 8
+   },
+   "cotton leaf chosen as groundnut, known sources": {
+    "photos": 492,
+    "crop_refused": 473,
+    "refused_interval": [
+     94.0,
+     97.5
+    ],
+    "named_right": 0,
+    "named_wrong": 10
+   },
+   "cotton leaf chosen as groundnut, new source": {
+    "photos": 123,
+    "crop_refused": 75,
+    "refused_interval": [
+     52.1,
+     69.1
+    ],
+    "named_right": 0,
+    "named_wrong": 25
+   },
+   "tomato chosen as groundnut": {
+    "photos": 274,
+    "crop_refused": 203,
+    "refused_interval": [
+     68.6,
+     78.9
+    ],
+    "named_right": 0,
+    "named_wrong": 44
+   },
+   "other crops chosen as groundnut": {
+    "photos": 246,
+    "crop_refused": 223,
+    "refused_interval": [
+     86.4,
+     93.7
+    ],
+    "named_right": 0,
+    "named_wrong": 20
+   },
+   "no crop leaf chosen as groundnut": {
+    "photos": 134,
+    "crop_refused": 131,
+    "refused_interval": [
+     93.6,
+     99.2
+    ],
+    "named_right": 0,
+    "named_wrong": 3
+   }
+  },
+  {
+   "rule": "other model must be less sure",
+   "cotton, known sources": {
+    "photos": 492,
+    "crop_refused": 16,
+    "refused_interval": [
+     2.0,
+     5.2
+    ],
+    "named_right": 457,
+    "named_wrong": 5
+   },
+   "cotton, new source, known disease": {
+    "photos": 58,
+    "crop_refused": 12,
+    "refused_interval": [
+     12.3,
+     32.8
+    ],
+    "named_right": 12,
+    "named_wrong": 33
+   },
+   "cotton, new source, unknown disease": {
+    "photos": 65,
+    "crop_refused": 14,
+    "refused_interval": [
+     13.3,
+     33.0
+    ],
+    "named_right": 0,
+    "named_wrong": 48
+   },
+   "groundnut leaf chosen as cotton, known sources": {
+    "photos": 712,
+    "crop_refused": 617,
+    "refused_interval": [
+     84.0,
+     89.0
+    ],
+    "named_right": 0,
+    "named_wrong": 80
+   },
+   "groundnut leaf chosen as cotton, new source": {
+    "photos": 616,
+    "crop_refused": 177,
+    "refused_interval": [
+     25.3,
+     32.4
+    ],
+    "named_right": 0,
+    "named_wrong": 283
+   },
+   "tomato chosen as cotton": {
+    "photos": 274,
+    "crop_refused": 105,
+    "refused_interval": [
+     32.8,
+     44.2
+    ],
+    "named_right": 0,
+    "named_wrong": 133
+   },
+   "other crops chosen as cotton": {
+    "photos": 246,
+    "crop_refused": 84,
+    "refused_interval": [
+     28.5,
+     40.3
+    ],
+    "named_right": 0,
+    "named_wrong": 35
+   },
+   "no crop leaf chosen as cotton": {
+    "photos": 134,
+    "crop_refused": 74,
+    "refused_interval": [
+     46.8,
+     63.4
+    ],
+    "named_right": 0,
+    "named_wrong": 28
+   },
+   "groundnut, known sources": {
+    "photos": 712,
+    "crop_refused": 96,
+    "refused_interval": [
+     11.2,
+     16.2
+    ],
+    "named_right": 557,
+    "named_wrong": 24
+   },
+   "groundnut, new source, known disease": {
+    "photos": 500,
+    "crop_refused": 365,
+    "refused_interval": [
+     68.9,
+     76.7
+    ],
+    "named_right": 23,
+    "named_wrong": 48
+   },
+   "groundnut, new source, unknown disease": {
+    "photos": 116,
+    "crop_refused": 74,
+    "refused_interval": [
+     54.7,
+     72.0
+    ],
+    "named_right": 0,
+    "named_wrong": 34
+   },
+   "cotton leaf chosen as groundnut, known sources": {
+    "photos": 492,
+    "crop_refused": 476,
+    "refused_interval": [
+     94.8,
+     98.0
+    ],
+    "named_right": 0,
+    "named_wrong": 11
+   },
+   "cotton leaf chosen as groundnut, new source": {
+    "photos": 123,
+    "crop_refused": 97,
+    "refused_interval": [
+     70.8,
+     85.1
+    ],
+    "named_right": 0,
+    "named_wrong": 21
+   },
+   "tomato chosen as groundnut": {
+    "photos": 274,
+    "crop_refused": 169,
+    "refused_interval": [
+     55.8,
+     67.2
+    ],
+    "named_right": 0,
+    "named_wrong": 69
+   },
+   "other crops chosen as groundnut": {
+    "photos": 246,
+    "crop_refused": 162,
+    "refused_interval": [
+     59.7,
+     71.5
+    ],
+    "named_right": 0,
+    "named_wrong": 43
+   },
+   "no crop leaf chosen as groundnut": {
+    "photos": 134,
+    "crop_refused": 60,
+    "refused_interval": [
+     36.6,
+     53.2
+    ],
+    "named_right": 0,
+    "named_wrong": 27
+   }
+  }
+ ]
+}

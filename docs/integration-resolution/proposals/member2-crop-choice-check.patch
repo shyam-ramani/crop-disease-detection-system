@@ -1,0 +1,136 @@
+diff --git a/backend/src/services/prediction.service.ts b/backend/src/services/prediction.service.ts
+index f508d6d..3df9b9e 100644
+--- a/backend/src/services/prediction.service.ts
++++ b/backend/src/services/prediction.service.ts
+@@ -1,5 +1,6 @@
+ import type { CropImage, Prisma } from "@prisma/client";
+ import { AppError } from "../errors/AppError.js";
++import { normalizeSupportedCrop } from "../integrations/ai/index.js";
+ import { getStorageAdapter, type StorageAdapter } from "../integrations/storage/index.js";
+ import { findCropWithFarmById } from "../repositories/crop.repository.js";
+ import { findFarmById } from "../repositories/farm.repository.js";
+@@ -97,6 +98,13 @@ async function resolvePredictionContext(
+     if (farmId && crop.farmId !== farmId) {
+       throw AppError.badRequest("Crop does not belong to the specified farm");
+     }
++    const recorded = normalizeSupportedCrop(crop.cropName);
++    if (cropName && recorded && normalizeSupportedCrop(cropName) !== recorded) {
++      // The chosen name decides which model runs, and no model notices the wrong crop.
++      throw AppError.badRequest(
++        `This field is recorded as ${recorded}, but the chosen crop is another one. Please check which crop is on the photo.`,
++      );
++    }
+     farmId = crop.farmId;
+     cropName = cropName ?? crop.cropName;
+   }
+diff --git a/backend/tests/integration/predictions.test.ts b/backend/tests/integration/predictions.test.ts
+index 6950706..ad06973 100644
+--- a/backend/tests/integration/predictions.test.ts
++++ b/backend/tests/integration/predictions.test.ts
+@@ -175,6 +175,45 @@ describe("Prediction & history endpoints integration (mocked repositories/storag
+     );
+   });
+ 
++  it("POST /api/v1/predictions refuses a crop that contradicts the field, before the model runs", async () => {
++    const run = vi.spyOn(aiService, "runDiseaseInference");
++    const create = vi.spyOn(predictionRepository, "createPrediction");
++    const send = async (recorded: string, cropName: string) => {
++      vi.spyOn(predictionRepository, "findCropImageById").mockResolvedValueOnce(SAMPLE_IMAGE);
++      vi.spyOn(farmRepository, "findFarmById").mockResolvedValueOnce(SAMPLE_FARM);
++      vi.spyOn(cropRepository, "findCropWithFarmById").mockResolvedValueOnce({
++        id: CROP_ID,
++        farmId: FARM_ID,
++        cropName: recorded,
++        farm: { id: FARM_ID, ownerId: OWNER_ID },
++      } as never);
++      vi.spyOn(storageModule, "getStorageAdapter").mockReturnValueOnce({
++        provider: "LOCAL",
++        save: vi.fn(),
++        read: vi.fn().mockRejectedValueOnce(new Error("reached the photo")),
++        delete: vi.fn(),
++      });
++      return request(app)
++        .post("/api/v1/predictions")
++        .set("Authorization", `Bearer ${makeToken()}`)
++        .send({ imageId: IMAGE_ID, cropName });
++    };
++    for (const [recorded, chosen] of [
++      ["Groundnut", "cotton"],
++      ["cotton", " GROUNDNUT "],
++    ] as const) {
++      const res = await send(recorded, chosen);
++      expect(res.status).toBe(400);
++      expect(res.body.message).toMatch(/check which crop/);
++    }
++    // The same crop goes on. So does a record with a name that this rule does not know.
++    for (const recorded of ["Cotton", "Bt cotton"]) {
++      expect((await send(recorded, "cotton")).status).toBe(500);
++    }
++    expect(run).not.toHaveBeenCalled();
++    expect(create).not.toHaveBeenCalled();
++  });
++
+   it("POST /api/v1/predictions accepts optional fieldEvidence without coupling severity to confidence", async () => {
+     vi.spyOn(predictionRepository, "findCropImageById").mockResolvedValueOnce(SAMPLE_IMAGE);
+     vi.spyOn(farmRepository, "findFarmById").mockResolvedValueOnce(SAMPLE_FARM);
+diff --git a/frontend/src/pages/DiagnosePage.jsx b/frontend/src/pages/DiagnosePage.jsx
+index cccd538..d123bcd 100644
+--- a/frontend/src/pages/DiagnosePage.jsx
++++ b/frontend/src/pages/DiagnosePage.jsx
+@@ -5,6 +5,7 @@ import { PredictionIntelligencePanel } from "../components/PredictionIntelligenc
+ import { StatusBadge } from "../components/StatusBadge.jsx";
+ import { ApiError } from "../services/api.js";
+ import { cropService } from "../services/crop.service.js";
++import { cropNameAfterChoice } from "../services/cropChoice.js";
+ import { farmService } from "../services/farm.service.js";
+ import { buildFieldEvidencePayload } from "../services/intelligence.service.js";
+ import { describePrediction } from "../services/predictionDisplay.js";
+@@ -165,12 +166,7 @@ export function DiagnosePage() {
+       if (!farmId && matched.farmId) {
+         setFarmId(matched.farmId);
+       }
+-      if (!cropName.trim()) {
+-        const rawCrop = (matched.cropName || matched.name || "").trim().toLowerCase();
+-        if (rawCrop === "cotton" || rawCrop === "groundnut") {
+-          setCropName(rawCrop);
+-        }
+-      }
++      setCropName(cropNameAfterChoice(matched, cropName));
+     }
+   };
+ 
+diff --git a/frontend/src/services/cropChoice.js b/frontend/src/services/cropChoice.js
+new file mode 100644
+index 0000000..9eb294e
+--- /dev/null
++++ b/frontend/src/services/cropChoice.js
+@@ -0,0 +1,10 @@
++const CROPS_WITH_MODEL = ["cotton", "groundnut"];
++
++/**
++ * The crop name for the model after another field was chosen. The field wins over a name from an earlier choice:
++ * the name decides which model runs, and no model notices the wrong crop.
++ */
++export function cropNameAfterChoice(crop, currentName) {
++  const recorded = (crop?.cropName || crop?.name || "").trim().toLowerCase();
++  return CROPS_WITH_MODEL.includes(recorded) ? recorded : currentName;
++}
+diff --git a/frontend/tests/crop-choice.test.js b/frontend/tests/crop-choice.test.js
+new file mode 100644
+index 0000000..d519872
+--- /dev/null
++++ b/frontend/tests/crop-choice.test.js
+@@ -0,0 +1,13 @@
++import assert from "node:assert/strict";
++import { it } from "node:test";
++import { cropNameAfterChoice } from "../src/services/cropChoice.js";
++
++it("a new field replaces the crop name of the earlier one", () => {
++  assert.equal(cropNameAfterChoice({ cropName: "Groundnut" }, "cotton"), "groundnut");
++  assert.equal(cropNameAfterChoice({ cropName: " Cotton " }, ""), "cotton");
++});
++
++it("a field without a model keeps the name, and the backend decides", () => {
++  assert.equal(cropNameAfterChoice({ cropName: "Tomato" }, "cotton"), "cotton");
++  assert.equal(cropNameAfterChoice(undefined, "cotton"), "cotton");
++});

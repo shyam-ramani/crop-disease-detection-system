@@ -1,0 +1,779 @@
+diff --git a/backend/src/middlewares/request-id.middleware.ts b/backend/src/middlewares/request-id.middleware.ts
+index e30ee06..fff27eb 100644
+--- a/backend/src/middlewares/request-id.middleware.ts
++++ b/backend/src/middlewares/request-id.middleware.ts
+@@ -1,6 +1,7 @@
+ import { randomUUID } from "node:crypto";
+ import type { NextFunction, Request, Response } from "express";
+ import { REQUEST_ID_HEADER } from "../constants/index.js";
++import { runWithRequestId } from "../utils/request-context.js";
+ 
+ const SAFE_REQUEST_ID_PATTERN = /^[a-zA-Z0-9._-]{1,128}$/;
+ 
+@@ -12,5 +13,5 @@ export function requestIdMiddleware(req: Request, res: Response, next: NextFunct
+   req.requestId = requestId;
+   res.setHeader(REQUEST_ID_HEADER, requestId);
+ 
+-  next();
++  runWithRequestId(requestId, next);
+ }
+diff --git a/backend/src/services/crop.service.ts b/backend/src/services/crop.service.ts
+index 2968202..38b328e 100644
+--- a/backend/src/services/crop.service.ts
++++ b/backend/src/services/crop.service.ts
+@@ -14,6 +14,7 @@ import {
+ } from "../repositories/crop.repository.js";
+ import { findFarmById } from "../repositories/farm.repository.js";
+ import type { AuthenticatedUser } from "../types/express.d.js";
++import { type ProtectedObject, logForeignAccess } from "../utils/access-log.js";
+ import type { PaginationMeta } from "../utils/api-response.js";
+ import { buildPaginationMeta, parsePaginationParams } from "../utils/pagination.js";
+ import type {
+@@ -25,13 +26,17 @@ import type {
+ function assertFarmAccess(
+   ownerId: string,
+   requester: AuthenticatedUser,
+-  allowAgronomistRead = false,
++  allowAgronomistRead: boolean,
++  objectType: ProtectedObject,
++  objectId: string,
+ ): void {
+   const isOwner = ownerId === requester.id;
+   const isAdmin = requester.role === "ADMIN";
+   const isAgronomist = allowAgronomistRead && requester.role === "AGRONOMIST";
+ 
+-  if (!isOwner && !isAdmin && !isAgronomist) {
++  const allowed = isOwner || isAdmin || isAgronomist;
++  logForeignAccess(requester, objectType, objectId, ownerId, allowed);
++  if (!allowed) {
+     throw AppError.forbidden("You do not have permission to access crops for this farm");
+   }
+ }
+@@ -90,7 +95,7 @@ export async function createCropForUser(
+   if (!farm) {
+     throw AppError.notFound("Farm not found");
+   }
+-  assertFarmAccess(farm.ownerId, requester, false);
++  assertFarmAccess(farm.ownerId, requester, false, "farm", farm.id);
+ 
+   if (input.varietyId) {
+     const variety = await findCropVarietyById(input.varietyId);
+@@ -123,7 +128,7 @@ export async function listCropsForUser(
+     if (!farm) {
+       throw AppError.notFound("Farm not found");
+     }
+-    assertFarmAccess(farm.ownerId, requester, true);
++    assertFarmAccess(farm.ownerId, requester, true, "farm", farm.id);
+ 
+     const { items, total } = await listCropsByFarm(query.farmId, {
+       skip,
+@@ -152,7 +157,7 @@ export async function getCropByIdForUser(
+   requester: AuthenticatedUser,
+ ): Promise<CropWithFarm> {
+   const crop = await getCropOrThrow(cropId);
+-  assertFarmAccess(crop.farm.ownerId, requester, true);
++  assertFarmAccess(crop.farm.ownerId, requester, true, "crop", crop.id);
+   return crop;
+ }
+ 
+@@ -162,7 +167,7 @@ export async function updateCropForUser(
+   input: UpdateCropInput,
+ ): Promise<Crop> {
+   const existingCrop = await getCropOrThrow(cropId);
+-  assertFarmAccess(existingCrop.farm.ownerId, requester, false);
++  assertFarmAccess(existingCrop.farm.ownerId, requester, false, "crop", existingCrop.id);
+ 
+   if (input.varietyId) {
+     const variety = await findCropVarietyById(input.varietyId);
+@@ -204,7 +209,7 @@ export async function deleteCropForUser(
+   requester: AuthenticatedUser,
+ ): Promise<void> {
+   const existingCrop = await getCropOrThrow(cropId);
+-  assertFarmAccess(existingCrop.farm.ownerId, requester, false);
++  assertFarmAccess(existingCrop.farm.ownerId, requester, false, "crop", existingCrop.id);
+ 
+   await deleteCropRecord(cropId);
+ }
+diff --git a/backend/src/services/farm.service.ts b/backend/src/services/farm.service.ts
+index 838b76c..51dcde4 100644
+--- a/backend/src/services/farm.service.ts
++++ b/backend/src/services/farm.service.ts
+@@ -9,6 +9,7 @@ import {
+   updateFarm as updateFarmRecord,
+ } from "../repositories/farm.repository.js";
+ import type { AuthenticatedUser } from "../types/express.d.js";
++import { logForeignAccess } from "../utils/access-log.js";
+ import type { PaginationMeta } from "../utils/api-response.js";
+ import { buildPaginationMeta, parsePaginationParams } from "../utils/pagination.js";
+ import type {
+@@ -66,7 +67,9 @@ function assertFarmAccess(
+   const isAdmin = requester.role === "ADMIN";
+   const isAgronomist = allowAgronomistRead && requester.role === "AGRONOMIST";
+ 
+-  if (!isOwner && !isAdmin && !isAgronomist) {
++  const allowed = isOwner || isAdmin || isAgronomist;
++  logForeignAccess(requester, "farm", farm.id, farm.ownerId, allowed);
++  if (!allowed) {
+     throw AppError.forbidden("You do not have permission to access this farm");
+   }
+ }
+diff --git a/backend/src/services/prediction.service.ts b/backend/src/services/prediction.service.ts
+index 292fce5..ce6aa38 100644
+--- a/backend/src/services/prediction.service.ts
++++ b/backend/src/services/prediction.service.ts
+@@ -16,6 +16,7 @@ import {
+   type PredictionWithRelations,
+ } from "../repositories/prediction.repository.js";
+ import type { AuthenticatedUser } from "../types/express.d.js";
++import { type ProtectedObject, logForeignAccess } from "../utils/access-log.js";
+ import type { PaginationMeta } from "../utils/api-response.js";
+ import { buildPaginationMeta, parsePaginationParams } from "../utils/pagination.js";
+ import type {
+@@ -30,13 +31,17 @@ import { toPrismaRecommendationCreateInput } from "./recommendation-engine.servi
+ function assertPredictionAccess(
+   farmerId: string,
+   requester: AuthenticatedUser,
+-  allowAgronomistRead = false,
++  allowAgronomistRead: boolean,
++  objectType: ProtectedObject,
++  objectId: string,
+ ): void {
+   const isOwner = farmerId === requester.id;
+   const isAdmin = requester.role === "ADMIN";
+   const isAgronomist = allowAgronomistRead && requester.role === "AGRONOMIST";
+ 
+-  if (!isOwner && !isAdmin && !isAgronomist) {
++  const allowed = isOwner || isAdmin || isAgronomist;
++  logForeignAccess(requester, objectType, objectId, farmerId, allowed);
++  if (!allowed) {
+     throw AppError.forbidden("You do not have permission to access this prediction");
+   }
+ }
+@@ -251,7 +256,7 @@ export async function listPredictionHistory(
+     if (!farm) {
+       throw AppError.notFound("Farm not found");
+     }
+-    assertPredictionAccess(farm.ownerId, requester, true);
++    assertPredictionAccess(farm.ownerId, requester, true, "farm", farm.id);
+   }
+ 
+   const { page, limit, skip, take } = parsePaginationParams(query);
+@@ -285,7 +290,7 @@ export async function getPredictionByIdForUser(
+   if (!prediction) {
+     throw AppError.notFound("Prediction not found");
+   }
+-  assertPredictionAccess(prediction.farmerId, requester, true);
++  assertPredictionAccess(prediction.farmerId, requester, true, "prediction", prediction.id);
+   return prediction;
+ }
+ 
+@@ -297,7 +302,7 @@ export async function deletePredictionForUser(
+   if (!prediction) {
+     throw AppError.notFound("Prediction not found");
+   }
+-  assertPredictionAccess(prediction.farmerId, requester, false);
++  assertPredictionAccess(prediction.farmerId, requester, false, "prediction", prediction.id);
+   await deletePredictionRecord(predictionId);
+   await recordAuditEvent({
+     actorId: requester.id,
+diff --git a/backend/src/services/storage.service.ts b/backend/src/services/storage.service.ts
+index 4a6d3da..65d042b 100644
+--- a/backend/src/services/storage.service.ts
++++ b/backend/src/services/storage.service.ts
+@@ -14,6 +14,8 @@ import {
+   listCropImagesByUploader,
+ } from "../repositories/prediction.repository.js";
+ import type { AuthenticatedUser } from "../types/express.d.js";
++import { logForeignAccess } from "../utils/access-log.js";
++import { removePrivateImageData } from "../utils/image-privacy.js";
+ import type { PaginationMeta } from "../utils/api-response.js";
+ import {
+   computeBufferSha256,
+@@ -46,7 +48,9 @@ function assertImageAccess(
+   const isAdmin = requester.role === "ADMIN";
+   const isAgronomist = allowAgronomistRead && requester.role === "AGRONOMIST";
+ 
+-  if (!isOwner && !isAdmin && !isAgronomist) {
++  const allowed = isOwner || isAdmin || isAgronomist;
++  logForeignAccess(requester, "image", image.id, image.uploadedById, allowed);
++  if (!allowed) {
+     throw AppError.forbidden("You do not have permission to access this image");
+   }
+ }
+@@ -113,12 +117,13 @@ export async function uploadCropImage(
+   const extension = getExtensionForMimeType(detectedMime);
+   const imageId = randomUUID();
+   const storageKey = `crops/${requester.id}/${imageId}${extension}`;
+-  const checksum = computeBufferSha256(file.buffer);
++  const cleaned = removePrivateImageData(file.buffer);
++  const checksum = computeBufferSha256(cleaned);
+   const safeOriginalFilename = sanitizeOriginalFilename(file.originalname);
+ 
+   const stored = await storage.save({
+     storageKey,
+-    buffer: file.buffer,
++    buffer: cleaned,
+     mimeType: detectedMime,
+   });
+ 
+@@ -132,7 +137,7 @@ export async function uploadCropImage(
+       publicUrl: `${env.API_PREFIX}/uploads/${imageId}/file`,
+       originalFilename: safeOriginalFilename,
+       mimeType: detectedMime,
+-      sizeBytes: file.size,
++      sizeBytes: cleaned.length,
+       width: dimensions?.width ?? null,
+       height: dimensions?.height ?? null,
+       checksum,
+@@ -148,7 +153,7 @@ export async function uploadCropImage(
+         farmId: farmId ?? null,
+         cropId: cropId ?? null,
+         mimeType: detectedMime,
+-        sizeBytes: file.size,
++        sizeBytes: cleaned.length,
+         storageProvider: stored.provider,
+       },
+     });
+@@ -196,7 +201,8 @@ export async function getUploadedImageFile(
+   storage: StorageAdapter = getStorageAdapter(),
+ ): Promise<{ image: CropImage; buffer: Buffer }> {
+   const image = await getUploadedImageById(imageId, requester);
+-  const buffer = await storage.read(image.storageKey);
++  // Also for photos stored earlier. The stored file is not changed.
++  const buffer = removePrivateImageData(await storage.read(image.storageKey));
+   return { image, buffer };
+ }
+ 
+diff --git a/backend/src/services/user.service.ts b/backend/src/services/user.service.ts
+index 87cc7f7..a29bb94 100644
+--- a/backend/src/services/user.service.ts
++++ b/backend/src/services/user.service.ts
+@@ -11,6 +11,7 @@ import {
+   upsertFarmerProfile,
+ } from "../repositories/user.repository.js";
+ import type { AuthenticatedUser } from "../types/express.d.js";
++import { logForeignAccess } from "../utils/access-log.js";
+ import type { ChangePasswordInput, UpdateProfileInput } from "../validators/user.validator.js";
+ import { recordAuditEvent } from "./audit-log.service.js";
+ 
+@@ -123,6 +124,7 @@ export async function getUserProfileById(
+   const isOwner = requester.id === targetUserId;
+   const isPrivileged = requester.role === "ADMIN" || requester.role === "AGRONOMIST";
+ 
++  logForeignAccess(requester, "profile", targetUserId, targetUserId, isOwner || isPrivileged);
+   if (!isOwner && !isPrivileged) {
+     throw AppError.forbidden("You do not have permission to view this profile");
+   }
+diff --git a/backend/src/utils/access-log.ts b/backend/src/utils/access-log.ts
+new file mode 100644
+index 0000000..891a9ba
+--- /dev/null
++++ b/backend/src/utils/access-log.ts
+@@ -0,0 +1,44 @@
++import { logger } from "../config/logger.js";
++import { recordAuditEvent } from "../services/audit-log.service.js";
++import type { AuthenticatedUser } from "../types/express.d.js";
++import { currentRequestId } from "./request-context.js";
++
++export type ProtectedObject = "farm" | "crop" | "image" | "prediction" | "profile";
++
++/**
++ * Writes down when somebody other than the owner opens a record, or tries to. IDs only: no name,
++ * phone number, place or content. It goes into the log and into the audit table.
++ */
++export function logForeignAccess(
++  requester: AuthenticatedUser,
++  objectType: ProtectedObject,
++  objectId: string,
++  ownerId: string,
++  allowed: boolean,
++): void {
++  if (requester.id === ownerId) {
++    return;
++  }
++  logger[allowed ? "info" : "warn"](
++    {
++      event: "foreign_access",
++      allowed,
++      userId: requester.id,
++      role: requester.role,
++      objectType,
++      objectId,
++      requestId: currentRequestId(),
++    },
++    allowed ? "Record of another user opened" : "Access to a record of another user refused",
++  );
++  // Never throws, so a full or missing audit table does not stop the request.
++  void recordAuditEvent({
++    actorId: requester.id,
++    actorRole: requester.role,
++    action: allowed ? "FOREIGN_RECORD_OPENED" : "FOREIGN_RECORD_REFUSED",
++    resourceType: objectType.toUpperCase(),
++    resourceId: objectId,
++    status: allowed ? "SUCCESS" : "FAILURE",
++    requestId: currentRequestId(),
++  });
++}
+diff --git a/backend/src/utils/image-privacy.ts b/backend/src/utils/image-privacy.ts
+new file mode 100644
+index 0000000..b93e52e
+--- /dev/null
++++ b/backend/src/utils/image-privacy.ts
+@@ -0,0 +1,222 @@
++import { crc32 } from "node:zlib";
++import { AppError } from "../errors/AppError.js";
++import { detectImageMimeType } from "./image-validation.js";
++
++/**
++ * Removes place, time, camera name, comments and hidden previews from a photo. The picture itself is copied byte by
++ * byte, so the AI service sees exactly the same picture. Only the rotation stays, because the AI service uses it.
++ */
++export function removePrivateImageData(image: Buffer): Buffer {
++  try {
++    switch (detectImageMimeType(image)) {
++      case "image/jpeg":
++        return cleanJpeg(image);
++      case "image/png":
++        return cleanPng(image);
++      case "image/webp":
++        return cleanWebp(image);
++      default:
++        return image;
++    }
++  } catch {
++    // Not readable as a photo. It may pass only if it certainly holds no such data.
++    if (/Exif|xmp|http:\/\/ns\.adobe\.com|iTXt|tEXt|zTXt/i.test(image.toString("latin1"))) {
++      throw AppError.badRequest("Invalid or corrupted image file");
++    }
++    return image;
++  }
++}
++
++/** The smallest possible EXIF block: one entry, the rotation. */
++function rotationBlock(rotation: number): Buffer {
++  const block = Buffer.alloc(26);
++  block.write("II*\0", "latin1");
++  block.writeUInt32LE(8, 4);
++  block.writeUInt16LE(1, 8);
++  block.writeUInt16LE(0x0112, 10);
++  block.writeUInt16LE(3, 12);
++  block.writeUInt32LE(1, 14);
++  block.writeUInt16LE(rotation, 18);
++  return block;
++}
++
++function readRotation(exif: Buffer | null, xmp: Buffer | null): number {
++  const fromExif = exif ? readExifRotation(exif) : null;
++  const fromXmp = xmp?.toString("latin1").match(/tiff:Orientation(?:="|>)([1-8])/)?.[1];
++  const rotation = fromExif ?? Number(fromXmp ?? 1);
++  return rotation >= 2 && rotation <= 8 ? rotation : 1;
++}
++
++function readExifRotation(exif: Buffer): number | null {
++  const tiff = exif.toString("latin1", 0, 6) === "Exif\0\0" ? exif.subarray(6) : exif;
++  if (tiff.length < 14) {
++    return null;
++  }
++  const little = tiff.toString("latin1", 0, 2) === "II";
++  const u16 = (at: number) => (little ? tiff.readUInt16LE(at) : tiff.readUInt16BE(at));
++  const first = little ? tiff.readUInt32LE(4) : tiff.readUInt32BE(4);
++  if (first + 2 > tiff.length) {
++    return null;
++  }
++  for (let i = 0, at = first + 2; i < u16(first) && at + 12 <= tiff.length; i += 1, at += 12) {
++    if (u16(at) === 0x0112) {
++      return u16(at + 8);
++    }
++  }
++  return null;
++}
++
++function cleanJpeg(image: Buffer): Buffer {
++  const kept: Buffer[] = [];
++  let exif: Buffer | null = null;
++  let xmp: Buffer | null = null;
++  let at = 2;
++
++  while (at < image.length) {
++    if (image[at] !== 0xff) {
++      throw new Error("marker expected");
++    }
++    while (image[at + 1] === 0xff) {
++      at += 1;
++    }
++    const marker = image[at + 1];
++    if (marker === undefined) {
++      break;
++    }
++    if (marker === 0xd9) {
++      // Whatever follows the end of the picture (second pictures, previews) is dropped.
++      kept.push(image.subarray(at, at + 2));
++      break;
++    }
++    const end = at + 2 + image.readUInt16BE(at + 2);
++    const content = image.subarray(at + 4, end);
++    const name = content.toString("latin1", 0, 29);
++
++    if (marker === 0xe1 && name.startsWith("Exif\0\0")) {
++      exif ??= content;
++    } else if (marker === 0xe1 && name.startsWith("http://ns.adobe.com/xap/1.0/")) {
++      xmp ??= content;
++    } else if (marker === 0xe0 && name.startsWith("JFIF\0") && content.length >= 14) {
++      // Without the small preview that this block may hold.
++      const header = Buffer.from([0xff, 0xe0, 0, 16, ...content.subarray(0, 12), 0, 0]);
++      kept.push(header);
++    } else if (
++      (marker === 0xe2 && name.startsWith("ICC_PROFILE\0")) ||
++      (marker === 0xee && name.startsWith("Adobe")) ||
++      !((marker >= 0xe0 && marker <= 0xef) || marker === 0xfe)
++    ) {
++      // Colours and the picture itself.
++      kept.push(image.subarray(at, end));
++    }
++    at = end;
++
++    if (marker === 0xda) {
++      const start = at;
++      while (at < image.length && !isMarker(image, at)) {
++        at += 1;
++      }
++      kept.push(image.subarray(start, at));
++    }
++  }
++
++  const rotation = readRotation(exif, xmp);
++  if (rotation !== 1) {
++    const content = Buffer.concat([Buffer.from("Exif\0\0", "latin1"), rotationBlock(rotation)]);
++    const header = Buffer.from([0xff, 0xe1, 0, content.length + 2]);
++    kept.unshift(header, content);
++  }
++  return Buffer.concat([image.subarray(0, 2), ...kept]);
++}
++
++/** Inside the picture data, FF 00 and FF D0 to FF D7 belong to the picture. */
++function isMarker(image: Buffer, at: number): boolean {
++  const next = image[at + 1] ?? 0;
++  return image[at] === 0xff && next !== 0 && !(next >= 0xd0 && next <= 0xd7);
++}
++
++const PNG_KEPT = new Set(
++  "IHDR PLTE IDAT IEND tRNS cHRM gAMA iCCP sBIT sRGB cICP bKGD pHYs".split(" "),
++);
++
++function cleanPng(image: Buffer): Buffer {
++  const kept: Buffer[] = [];
++  let exif: Buffer | null = null;
++  let xmp: Buffer | null = null;
++  let picture = -1;
++
++  for (let at = 8, type = ""; type !== "IEND";) {
++    const end = at + 12 + image.readUInt32BE(at);
++    type = image.toString("latin1", at + 4, at + 8);
++    if (end > image.length) {
++      throw new Error("cut off");
++    }
++    const content = image.subarray(at + 8, end - 4);
++    if (type === "eXIf") {
++      exif = content;
++    } else if (type === "iTXt" && content.toString("latin1", 0, 17) === "XML:com.adobe.xmp") {
++      xmp = content;
++    } else if (PNG_KEPT.has(type)) {
++      if (type === "IDAT" && picture < 0) {
++        picture = kept.length;
++      }
++      kept.push(image.subarray(at, end));
++    }
++    at = end;
++  }
++
++  const rotation = readRotation(exif, xmp);
++  if (rotation !== 1 && picture >= 0) {
++    const body = Buffer.concat([Buffer.from("eXIf", "latin1"), rotationBlock(rotation)]);
++    const chunk = Buffer.alloc(body.length + 8);
++    chunk.writeUInt32BE(body.length - 4, 0);
++    body.copy(chunk, 4);
++    chunk.writeUInt32BE(crc32(body), body.length + 4);
++    kept.splice(picture, 0, chunk);
++  }
++  return Buffer.concat([image.subarray(0, 8), ...kept]);
++}
++
++const WEBP_KEPT = new Set(["VP8 ", "VP8L", "VP8X", "ICCP", "ALPH", "ANIM", "ANMF"]);
++
++function cleanWebp(image: Buffer): Buffer {
++  const kept: Buffer[] = [];
++  let exif: Buffer | null = null;
++  let xmp: Buffer | null = null;
++  let flags: Buffer | null = null;
++
++  for (let at = 12; at + 8 <= image.length;) {
++    const type = image.toString("latin1", at, at + 4);
++    const size = image.readUInt32LE(at + 4);
++    const end = at + 8 + size + (size % 2);
++    const content = image.subarray(at + 8, at + 8 + size);
++    if (type === "EXIF") {
++      exif = content;
++    } else if (type === "XMP ") {
++      xmp = content;
++    } else if (WEBP_KEPT.has(type)) {
++      const chunk = Buffer.from(image.subarray(at, end));
++      flags = type === "VP8X" ? chunk : flags;
++      kept.push(chunk);
++    }
++    at = end;
++  }
++
++  if (kept.length === 0) {
++    throw new Error("no picture");
++  }
++  const rotation = readRotation(exif, xmp);
++  if (flags) {
++    // Bits 4 and 8 announce the two removed blocks.
++    flags[8] = ((flags[8] ?? 0) & ~0x0c) | (rotation === 1 ? 0 : 0x08);
++    if (rotation !== 1) {
++      const block = rotationBlock(rotation);
++      const header = Buffer.from("EXIF\0\0\0\0", "latin1");
++      header.writeUInt32LE(block.length, 4);
++      kept.push(header, block);
++    }
++  }
++  const body = Buffer.concat([Buffer.from("WEBP", "latin1"), ...kept]);
++  const header = Buffer.from("RIFF\0\0\0\0", "latin1");
++  header.writeUInt32LE(body.length, 4);
++  return Buffer.concat([header, body]);
++}
+diff --git a/backend/src/utils/request-context.ts b/backend/src/utils/request-context.ts
+new file mode 100644
+index 0000000..034f007
+--- /dev/null
++++ b/backend/src/utils/request-context.ts
+@@ -0,0 +1,12 @@
++import { AsyncLocalStorage } from "node:async_hooks";
++
++/** The ID of the request that is being answered. For logs only: it never proves who somebody is. */
++const requestIds = new AsyncLocalStorage<string>();
++
++export function runWithRequestId(requestId: string, next: () => void): void {
++  requestIds.run(requestId, next);
++}
++
++export function currentRequestId(): string | undefined {
++  return requestIds.getStore();
++}
+diff --git a/backend/tests/unit/trace-and-privacy.test.ts b/backend/tests/unit/trace-and-privacy.test.ts
+new file mode 100644
+index 0000000..a87d61e
+--- /dev/null
++++ b/backend/tests/unit/trace-and-privacy.test.ts
+@@ -0,0 +1,211 @@
++import { readFileSync } from "node:fs";
++import { deflateSync } from "node:zlib";
++import express from "express";
++import request from "supertest";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { logger } from "../../src/config/logger.js";
++import * as audit from "../../src/repositories/audit-log.repository.js";
++import { FastApiAiClient } from "../../src/integrations/ai/index.js";
++import { requestIdMiddleware } from "../../src/middlewares/request-id.middleware.js";
++import { logForeignAccess } from "../../src/utils/access-log.js";
++import { removePrivateImageData } from "../../src/utils/image-privacy.js";
++
++afterEach(() => {
++  vi.restoreAllMocks();
++});
++
++const SECRET = "SYNTHETIC-PLACE";
++const leaf = readFileSync(
++  new URL("../../../ai-service/tests/fixtures/cotton_leaf.jpg", import.meta.url),
++);
++
++function tiff(rotation: number, big = false): Buffer {
++  const out = Buffer.alloc(26);
++  out.write(big ? "MM" : "II", "latin1");
++  const u16 = (v: number, at: number) =>
++    big ? out.writeUInt16BE(v, at) : out.writeUInt16LE(v, at);
++  const u32 = (v: number, at: number) =>
++    big ? out.writeUInt32BE(v, at) : out.writeUInt32LE(v, at);
++  u16(42, 2);
++  u32(8, 4);
++  u16(1, 8);
++  u16(0x0112, 10);
++  u16(3, 12);
++  u32(1, 14);
++  u16(rotation, 18);
++  return Buffer.concat([out, Buffer.from(SECRET)]);
++}
++
++function segment(marker: number, ...content: (string | Buffer)[]): Buffer {
++  const body = Buffer.concat(
++    content.map((c) => (typeof c === "string" ? Buffer.from(c, "latin1") : c)),
++  );
++  const head = Buffer.from([0xff, marker, 0, 0]);
++  head.writeUInt16BE(body.length + 2, 2);
++  return Buffer.concat([head, body]);
++}
++
++const jpegWith = (...segments: Buffer[]) =>
++  Buffer.concat([leaf.subarray(0, 2), ...segments, leaf.subarray(2)]);
++const clean = removePrivateImageData(leaf);
++
++describe("private data in photos", () => {
++  it("removes place, comment, description and hidden second pictures from a JPEG", () => {
++    const photo = Buffer.concat([
++      jpegWith(
++        segment(0xe1, "Exif\0\0", tiff(1)),
++        segment(0xe1, "http://ns.adobe.com/xap/1.0/\0", SECRET),
++        segment(0xe2, "MPF\0", SECRET),
++        segment(0xed, SECRET),
++        segment(0xfe, SECRET),
++      ),
++      jpegWith(segment(0xe1, "Exif\0\0", tiff(1))),
++    ]);
++    const out = removePrivateImageData(photo);
++    expect(out.includes(SECRET)).toBe(false);
++    expect(out.equals(clean)).toBe(true);
++    expect(removePrivateImageData(out).equals(out)).toBe(true);
++  });
++
++  it("keeps the picture and its colours byte by byte", () => {
++    const scan = leaf.indexOf(Buffer.from([0xff, 0xda]));
++    expect(
++      clean.subarray(clean.indexOf(Buffer.from([0xff, 0xda]))).equals(leaf.subarray(scan)),
++    ).toBe(true);
++    const colours = [segment(0xe2, "ICC_PROFILE\0", "colours"), segment(0xee, "Adobe", "mode")];
++    const out = removePrivateImageData(jpegWith(...colours));
++    for (const block of colours) {
++      expect(out.includes(block)).toBe(true);
++    }
++  });
++
++  it("keeps only the rotation, from EXIF in both byte orders and from XMP", () => {
++    for (const source of [
++      segment(0xe1, "Exif\0\0", tiff(6)),
++      segment(0xe1, "Exif\0\0", tiff(6, true)),
++      segment(0xe1, "http://ns.adobe.com/xap/1.0/\0", `tiff:Orientation="6" ${SECRET}`),
++    ]) {
++      const out = removePrivateImageData(jpegWith(source));
++      expect(out.includes(SECRET)).toBe(false);
++      expect(out.length).toBe(clean.length + 36);
++      expect(out.readUInt16LE(2 + 4 + 6 + 18)).toBe(6);
++    }
++  });
++
++  it("cleans PNG and WebP", () => {
++    const chunk = (type: string, body: Buffer) => {
++      const out = Buffer.alloc(body.length + 12);
++      out.writeUInt32BE(body.length, 0);
++      out.write(type, 4, "latin1");
++      body.copy(out, 8);
++      return out;
++    };
++    const start = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
++    const header = chunk("IHDR", Buffer.from([0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0, 0, 0]));
++    const pixels = chunk("IDAT", deflateSync(Buffer.from([0, 9])));
++    const end = chunk("IEND", Buffer.alloc(0));
++    const text = chunk("tEXt", Buffer.from(SECRET));
++    const png = removePrivateImageData(
++      Buffer.concat([
++        start,
++        header,
++        text,
++        pixels,
++        chunk("eXIf", tiff(1)),
++        end,
++        Buffer.from(SECRET),
++      ]),
++    );
++    expect(png.equals(Buffer.concat([start, header, pixels, end]))).toBe(true);
++    const turned = removePrivateImageData(
++      Buffer.concat([start, header, chunk("eXIf", tiff(8)), pixels, end]),
++    );
++    expect(turned.includes(SECRET)).toBe(false);
++    expect(turned.includes("eXIf")).toBe(true);
++
++    const part = (type: string, body: Buffer) => {
++      const out = Buffer.alloc(8 + body.length + (body.length % 2));
++      out.write(type, "latin1");
++      out.writeUInt32LE(body.length, 4);
++      body.copy(out, 8);
++      return out;
++    };
++    const flags = part("VP8X", Buffer.from([0x0c, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
++    const webp = removePrivateImageData(
++      Buffer.concat([
++        Buffer.from("RIFF\0\0\0\0WEBP", "latin1"),
++        flags,
++        part("VP8 ", Buffer.from("picture")),
++        part("EXIF", tiff(1)),
++        part("XMP ", Buffer.from(SECRET)),
++      ]),
++    );
++    expect(webp.includes(SECRET)).toBe(false);
++    expect(webp.includes("picture")).toBe(true);
++    expect(webp.readUInt32LE(4)).toBe(webp.length - 8);
++    expect(webp[20]).toBe(0);
++  });
++
++  it("refuses a broken photo that still holds such data", () => {
++    const broken = Buffer.concat([
++      Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 1]),
++      Buffer.from(`Exif ${SECRET}`),
++    ]);
++    expect(() => removePrivateImageData(broken)).toThrow(/corrupted/);
++  });
++});
++
++describe("one request ID in both services", () => {
++  it("reaches the AI service, separately for requests at the same time", async () => {
++    const seen: string[] = [];
++    vi.spyOn(globalThis, "fetch").mockImplementation(async (_url, init) => {
++      await new Promise((resolve) => setTimeout(resolve, 5));
++      seen.push((init?.headers as Record<string, string>)["X-Request-ID"] ?? "none");
++      return new Response("{}", { status: 503 });
++    });
++    const app = express();
++    app.use(requestIdMiddleware, express.json());
++    app.post("/", async (req, res) => {
++      const client = new FastApiAiClient({ baseUrl: "http://ai.local", timeoutMs: 1000 });
++      const input = {
++        imageBuffer: leaf,
++        filename: "l.jpg",
++        mimeType: "image/jpeg",
++        cropName: "cotton",
++        requestId: req.requestId,
++      };
++      await client.predictDisease(input).catch(() => undefined);
++      res.end();
++    });
++    await Promise.all(
++      ["a-1", "b-2"].map((id) => request(app).post("/").set("X-Request-ID", id).send({})),
++    );
++    expect(seen.sort()).toEqual(["a-1", "b-2"]);
++  });
++});
++
++describe("access to records of other users", () => {
++  const user = { id: "u1", role: "ADMIN", email: "secret@example.invalid" } as never;
++
++  it("is written down with IDs only, but not for the owner", () => {
++    const info = vi.spyOn(logger, "info").mockImplementation(() => undefined);
++    const warn = vi.spyOn(logger, "warn").mockImplementation(() => undefined);
++    const row = vi.spyOn(audit, "createAuditLog").mockResolvedValue({} as never);
++    logForeignAccess(user, "farm", "f1", "u1", true);
++    expect(row).not.toHaveBeenCalled();
++    expect(info).not.toHaveBeenCalled();
++    logForeignAccess(user, "farm", "f1", "u2", true);
++    logForeignAccess(user, "image", "i1", "u2", false);
++    expect(info.mock.calls[0]?.[0]).toMatchObject({
++      event: "foreign_access",
++      objectId: "f1",
++      allowed: true,
++    });
++    expect(warn.mock.calls[0]?.[0]).toMatchObject({ objectId: "i1", allowed: false });
++    expect(row.mock.calls.map(([r]) => [r.action, r.resourceId, r.status])).toEqual([
++      ["FOREIGN_RECORD_OPENED", "f1", "SUCCESS"],
++      ["FOREIGN_RECORD_REFUSED", "i1", "FAILURE"],
++    ]);
++    expect(JSON.stringify([info.mock.calls, warn.mock.calls, row.mock.calls])).not.toContain("example.invalid");
++  });
++});

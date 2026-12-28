@@ -1,0 +1,245 @@
+{
+ "what": "The real service with the real V1 weights, on the processor. The same photos with the shadow off and on.",
+ "software": {
+  "python": "3.15.2",
+  "fastapi": "0.168.0",
+  "starlette": "1.10.0",
+  "torch": "2.15.0",
+  "pillow": "13.0.0"
+ },
+ "pairs_of_requests": 640,
+ "v1_answer_identical": 640,
+ "shadow_errors": {
+  "photos": 640,
+  "count": 0,
+  "percent": 0.0,
+  "from": 0.0,
+  "to": 0.6
+ },
+ "next_to_accepted_answers_of_v1": {
+  "chilli, unseen | cotton selected": {
+   "right_crop_selected": false,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 16,
+   "shadow_for_these": {
+    "same crop": 0,
+    "other content": 15,
+    "no statement": 1
+   }
+  },
+  "chilli, unseen | groundnut selected": {
+   "right_crop_selected": false,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 25,
+   "shadow_for_these": {
+    "same crop": 0,
+    "other content": 22,
+    "no statement": 3
+   }
+  },
+  "cotton, familiar | cotton selected": {
+   "right_crop_selected": true,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 40,
+   "shadow_for_these": {
+    "same crop": 40,
+    "other content": 0,
+    "no statement": 0
+   }
+  },
+  "cotton, familiar | groundnut selected": {
+   "right_crop_selected": false,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 18,
+   "shadow_for_these": {
+    "same crop": 0,
+    "other content": 18,
+    "no statement": 0
+   }
+  },
+  "cotton, unseen | cotton selected": {
+   "right_crop_selected": true,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 22,
+   "shadow_for_these": {
+    "same crop": 6,
+    "other content": 10,
+    "no statement": 6
+   }
+  },
+  "cotton, unseen | groundnut selected": {
+   "right_crop_selected": false,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 6,
+   "shadow_for_these": {
+    "same crop": 0,
+    "other content": 1,
+    "no statement": 5
+   }
+  },
+  "groundnut, familiar | cotton selected": {
+   "right_crop_selected": false,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 23,
+   "shadow_for_these": {
+    "same crop": 0,
+    "other content": 23,
+    "no statement": 0
+   }
+  },
+  "groundnut, familiar | groundnut selected": {
+   "right_crop_selected": true,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 38,
+   "shadow_for_these": {
+    "same crop": 38,
+    "other content": 0,
+    "no statement": 0
+   }
+  },
+  "groundnut, unseen | cotton selected": {
+   "right_crop_selected": false,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 23,
+   "shadow_for_these": {
+    "same crop": 5,
+    "other content": 15,
+    "no statement": 3
+   }
+  },
+  "groundnut, unseen | groundnut selected": {
+   "right_crop_selected": true,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 17,
+   "shadow_for_these": {
+    "same crop": 0,
+    "other content": 17,
+    "no statement": 0
+   }
+  },
+  "no leaf, familiar | cotton selected": {
+   "right_crop_selected": false,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 5,
+   "shadow_for_these": {
+    "same crop": 0,
+    "other content": 5,
+    "no statement": 0
+   }
+  },
+  "no leaf, familiar | groundnut selected": {
+   "right_crop_selected": false,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 8,
+   "shadow_for_these": {
+    "same crop": 0,
+    "other content": 8,
+    "no statement": 0
+   }
+  },
+  "other plants, familiar | cotton selected": {
+   "right_crop_selected": false,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 21,
+   "shadow_for_these": {
+    "same crop": 2,
+    "other content": 19,
+    "no statement": 0
+   }
+  },
+  "other plants, familiar | groundnut selected": {
+   "right_crop_selected": false,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 15,
+   "shadow_for_these": {
+    "same crop": 0,
+    "other content": 15,
+    "no statement": 0
+   }
+  },
+  "tomato, familiar | cotton selected": {
+   "right_crop_selected": false,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 20,
+   "shadow_for_these": {
+    "same crop": 0,
+    "other content": 19,
+    "no statement": 1
+   }
+  },
+  "tomato, familiar | groundnut selected": {
+   "right_crop_selected": false,
+   "photos": 40,
+   "v1_shows_a_disease_name_or_healthy": 20,
+   "shadow_for_these": {
+    "same crop": 0,
+    "other content": 20,
+    "no statement": 0
+   }
+  }
+ },
+ "cost": {
+  "model": {
+   "parameters": 1521956,
+   "file_bytes": 6229018
+  },
+  "request_time": {
+   "one at a time | shadow off": {
+    "requests": 160,
+    "median_ms": 46.7,
+    "p95_ms": 284.0
+   },
+   "one at a time | shadow on": {
+    "requests": 160,
+    "median_ms": 55.4,
+    "p95_ms": 324.8
+   },
+   "back to back | shadow off": {
+    "requests": 160,
+    "median_ms": 47.0,
+    "p95_ms": 293.9
+   },
+   "back to back | shadow on": {
+    "requests": 160,
+    "median_ms": 57.1,
+    "p95_ms": 329.2
+   },
+   "four at once | shadow off": {
+    "requests": 160,
+    "median_ms": 180.9,
+    "p95_ms": 780.0
+   },
+   "four at once | shadow on": {
+    "requests": 160,
+    "median_ms": 201.2,
+    "p95_ms": 785.9
+   }
+  },
+  "background_time_of_the_shadow": {
+   "requests": 160,
+   "median_ms": 11.3,
+   "p95_ms": 13.3
+  },
+  "photos_skipped_because_too_many_waited": 0,
+  "copy_time_by_photo_size": {
+   "1024 x 768": 2.9,
+   "2048 x 1536": 9.1,
+   "4000 x 3000": 30.1,
+   "8000 x 6000": 112.3
+  },
+  "memory": {
+   "shadow off": {
+    "after_start_mb": 404.6,
+    "after_requests_mb": 438.5,
+    "highest_mb": 663.5,
+    "requests": 160
+   },
+   "shadow on": {
+    "after_start_mb": 402.8,
+    "after_requests_mb": 452.8,
+    "highest_mb": 677.8,
+    "requests": 160
+   }
+  }
+ }
+}

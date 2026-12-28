@@ -1,0 +1,5 @@
+# For ml/cloud: the normal training environment plus MLflow and S3 access. Python 3.12.
+# Pillow and NumPy must be the same versions here and on the training machine; otherwise the photo preparation can differ and the model is refused.
+-r requirements.txt
+mlflow==3.19.0
+boto3==1.45.8

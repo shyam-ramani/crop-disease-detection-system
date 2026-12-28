@@ -1,0 +1,645 @@
+{
+ "status": "PROPOSED_NOT_APPROVED",
+ "photos": 12927,
+ "roles": {
+  "review_first": 68,
+  "train": 4320,
+  "not_used": 1318,
+  "val": 964,
+  "familiar_test": 1116,
+  "decision_first": 432,
+  "unknown_test": 340,
+  "unseen_test": 1309,
+  "two_condition_test": 170,
+  "names_only_test": 356,
+  "other_crop_test": 2400,
+  "non_leaf_test": 134
+ },
+ "reasons": {
+  "same_photo_has_two_labels": 67,
+  "gap_between_blocks": 173,
+  "related_to_familiar_test_photo": 529,
+  "related_to_val_photo": 343,
+  "related_to_a_photo_with_two_labels": 1,
+  "left_out_by_earlier_preparation": 241,
+  "related_to_unseen_test_photo": 3,
+  "related_to_names_only_test_photo": 1,
+  "related_to_other_crop_test_photo": 2,
+  "related_to_unknown_test_photo": 24,
+  "class_overlaps_early_and_late_leaf_spot": 432,
+  "disputed_label_familiar_place": 95,
+  "publisher_gives_no_disease": 356,
+  "exact_copy": 2
+ },
+ "by_role_and_source": {
+  "decision_first | groundnut_mendeley_1720": 432,
+  "familiar_test | groundnut_mendeley_10361": 441,
+  "familiar_test | mendeley_cotton_ripon": 121,
+  "familiar_test | mendeley_sar_cld_2024": 554,
+  "names_only_test | cotton_zenodo_17011709": 356,
+  "non_leaf_test | wikimedia_commons": 134,
+  "not_used | cotton_agml_6hm6pc3y43": 7,
+  "not_used | cotton_zenodo_17011709": 2,
+  "not_used | groundnut_mendeley_10361": 369,
+  "not_used | groundnut_mendeley_1720": 305,
+  "not_used | groundnut_zenodo_17053222": 10,
+  "not_used | mendeley_cotton_ripon": 610,
+  "not_used | mendeley_sar_cld_2024": 15,
+  "other_crop_test | chilli_mendeley_resized_raw": 700,
+  "other_crop_test | plantdoc": 700,
+  "other_crop_test | tomato_mendeley_khan": 63,
+  "other_crop_test | tomato_mendeley_real_world": 637,
+  "other_crop_test | wheat_mendeley_leaf": 17,
+  "other_crop_test | wheat_mendeley_nitrogen_leaf_rust": 283,
+  "review_first | cotton_agml_6hm6pc3y43": 2,
+  "review_first | groundnut_zenodo_17053222": 4,
+  "review_first | mendeley_cotton_ripon": 52,
+  "review_first | mendeley_sar_cld_2024": 10,
+  "train | groundnut_mendeley_10361": 1855,
+  "train | groundnut_mendeley_1720": 888,
+  "train | mendeley_cotton_ripon": 495,
+  "train | mendeley_sar_cld_2024": 1082,
+  "two_condition_test | cotton_cosev": 170,
+  "unknown_test | cotton_agml_6hm6pc3y43": 65,
+  "unknown_test | cotton_cosev": 23,
+  "unknown_test | groundnut_mendeley_1720": 95,
+  "unknown_test | groundnut_zenodo_17053222": 157,
+  "unseen_test | cotton_agml_6hm6pc3y43": 58,
+  "unseen_test | cotton_cosev": 292,
+  "unseen_test | cotton_zenodo_17011709": 500,
+  "unseen_test | groundnut_zenodo_17053222": 459,
+  "val | groundnut_mendeley_10361": 393,
+  "val | mendeley_cotton_ripon": 95,
+  "val | mendeley_sar_cld_2024": 476
+ },
+ "separated_by": {
+  "familiar_test | camera day": 554,
+  "familiar_test | file number block, weak": 121,
+  "familiar_test | file number run": 441,
+  "train | camera day": 1082,
+  "train | cannot be separated, training only": 888,
+  "train | file number block, weak": 495,
+  "train | file number run": 1855,
+  "unseen_test | whole collection": 1309,
+  "val | camera day": 476,
+  "val | file number block, weak": 95,
+  "val | file number run": 393
+ },
+ "moved": {
+  "train photo related to val, recorded group": 1,
+  "train photo related to familiar_test, recorded group": 3,
+  "val photo related to familiar_test, recorded group": 1,
+  "train photo related to val, picture likeness": 342,
+  "train photo related to familiar_test, picture likeness": 395,
+  "val photo related to familiar_test, picture likeness": 130,
+  "train photo related to unknown_test, picture likeness": 24,
+  "val photo related to unseen_test, picture likeness": 3,
+  "val photo related to names_only_test, picture likeness": 1,
+  "train photo related to other_crop_test, picture likeness": 1,
+  "val photo related to other_crop_test, picture likeness": 1,
+  "D1: train photo left out of this fold, like a dev_test photo": 5,
+  "D2: train photo left out of this fold, like a dev_test photo": 1
+ },
+ "links": {
+  "train and val": {
+   "same_file": 0,
+   "same_recorded_group": 0,
+   "same_shooting_unit": 0,
+   "same_collection": 3,
+   "photos_above_likeness_limit": 0,
+   "median_likeness_of_the_nearest": 0.78
+  },
+  "train and familiar_test": {
+   "same_file": 0,
+   "same_recorded_group": 0,
+   "same_shooting_unit": 0,
+   "same_collection": 3,
+   "photos_above_likeness_limit": 0,
+   "median_likeness_of_the_nearest": 0.755
+  },
+  "train and unseen_test": {
+   "same_file": 0,
+   "same_recorded_group": 0,
+   "same_shooting_unit": 0,
+   "same_collection": 0,
+   "photos_above_likeness_limit": 0,
+   "median_likeness_of_the_nearest": 0.665
+  },
+  "val and familiar_test": {
+   "same_file": 0,
+   "same_recorded_group": 0,
+   "same_shooting_unit": 0,
+   "same_collection": 3,
+   "photos_above_likeness_limit": 0,
+   "median_likeness_of_the_nearest": 0.751
+  },
+  "val and unseen_test": {
+   "same_file": 0,
+   "same_recorded_group": 0,
+   "same_shooting_unit": 0,
+   "same_collection": 0,
+   "photos_above_likeness_limit": 0,
+   "median_likeness_of_the_nearest": 0.614
+  },
+  "for comparison, X2 train and familiar test": {
+   "median_likeness_of_the_nearest": 0.862
+  }
+ },
+ "likeness_between_collections": {
+  "mendeley_sar_cld_2024 and mendeley_cotton_ripon": {
+   "highest": 0.882,
+   "pairs_above_limit": 29
+  },
+  "mendeley_sar_cld_2024 and cotton_cosev": {
+   "highest": 0.798,
+   "pairs_above_limit": 0
+  },
+  "mendeley_cotton_ripon and cotton_cosev": {
+   "highest": 0.818,
+   "pairs_above_limit": 0
+  },
+  "mendeley_sar_cld_2024 and cotton_agml_6hm6pc3y43": {
+   "highest": 0.845,
+   "pairs_above_limit": 0
+  },
+  "mendeley_cotton_ripon and cotton_agml_6hm6pc3y43": {
+   "highest": 0.678,
+   "pairs_above_limit": 0
+  },
+  "cotton_cosev and cotton_agml_6hm6pc3y43": {
+   "highest": 0.739,
+   "pairs_above_limit": 0
+  },
+  "mendeley_sar_cld_2024 and cotton_zenodo_17011709": {
+   "highest": 0.865,
+   "pairs_above_limit": 6
+  },
+  "mendeley_cotton_ripon and cotton_zenodo_17011709": {
+   "highest": 0.702,
+   "pairs_above_limit": 0
+  },
+  "cotton_cosev and cotton_zenodo_17011709": {
+   "highest": 0.727,
+   "pairs_above_limit": 0
+  },
+  "cotton_agml_6hm6pc3y43 and cotton_zenodo_17011709": {
+   "highest": 1.0,
+   "pairs_above_limit": 20
+  },
+  "groundnut_mendeley_10361 and groundnut_mendeley_1720": {
+   "highest": 0.919,
+   "pairs_above_limit": 710
+  },
+  "groundnut_mendeley_10361 and groundnut_zenodo_17053222": {
+   "highest": 0.726,
+   "pairs_above_limit": 0
+  },
+  "groundnut_mendeley_1720 and groundnut_zenodo_17053222": {
+   "highest": 0.678,
+   "pairs_above_limit": 0
+  }
+ },
+ "folds": {
+  "D1": {
+   "train": 2345,
+   "val": 488,
+   "dev_test": 882,
+   "left_out": 1569
+  },
+  "D2": {
+   "left_out": 1895,
+   "dev_test": 944,
+   "train": 1969,
+   "val": 476
+  }
+ },
+ "per_class": {
+  "cotton/alternaria_leaf_spot": {
+   "train": {
+    "mendeley_cotton_ripon": 87
+   },
+   "val": {
+    "mendeley_cotton_ripon": 12
+   },
+   "familiar_test": {
+    "mendeley_cotton_ripon": 12
+   },
+   "unseen_test": {
+    "cotton_agml_6hm6pc3y43": 18
+   },
+   "D1": 0,
+   "D2": 0,
+   "shooting_units_in_training": {
+    "mendeley_cotton_ripon": "unknown"
+   }
+  },
+  "cotton/bacterial_blight": {
+   "train": {
+    "mendeley_cotton_ripon": 108,
+    "mendeley_sar_cld_2024": 201
+   },
+   "val": {
+    "mendeley_cotton_ripon": 17
+   },
+   "familiar_test": {
+    "mendeley_cotton_ripon": 13,
+    "mendeley_sar_cld_2024": 49
+   },
+   "unseen_test": {
+    "cotton_agml_6hm6pc3y43": 22
+   },
+   "D1": 201,
+   "D2": 125,
+   "shooting_units_in_training": {
+    "mendeley_cotton_ripon": "unknown",
+    "mendeley_sar_cld_2024": 2
+   }
+  },
+  "cotton/curl_virus": {
+   "train": {
+    "mendeley_sar_cld_2024": 156
+   },
+   "val": {
+    "mendeley_sar_cld_2024": 26
+   },
+   "familiar_test": {
+    "mendeley_sar_cld_2024": 243
+   },
+   "unseen_test": {
+    "cotton_cosev": 150
+   },
+   "D1": 0,
+   "D2": 0,
+   "shooting_units_in_training": {
+    "mendeley_sar_cld_2024": 2
+   }
+  },
+  "cotton/fusarium_wilt": {
+   "train": {
+    "mendeley_cotton_ripon": 174
+   },
+   "val": {
+    "mendeley_cotton_ripon": 37
+   },
+   "familiar_test": {
+    "mendeley_cotton_ripon": 32
+   },
+   "unseen_test": {},
+   "D1": 0,
+   "D2": 0,
+   "shooting_units_in_training": {
+    "mendeley_cotton_ripon": "unknown"
+   }
+  },
+  "cotton/healthy": {
+   "train": {
+    "mendeley_cotton_ripon": 11,
+    "mendeley_sar_cld_2024": 111
+   },
+   "val": {
+    "mendeley_cotton_ripon": 9,
+    "mendeley_sar_cld_2024": 118
+   },
+   "familiar_test": {
+    "mendeley_cotton_ripon": 24,
+    "mendeley_sar_cld_2024": 14
+   },
+   "unseen_test": {
+    "cotton_agml_6hm6pc3y43": 18,
+    "cotton_cosev": 142,
+    "cotton_zenodo_17011709": 500
+   },
+   "D1": 229,
+   "D2": 20,
+   "shooting_units_in_training": {
+    "mendeley_cotton_ripon": "unknown",
+    "mendeley_sar_cld_2024": 1
+   }
+  },
+  "cotton/herbicide_growth_damage": {
+   "train": {
+    "mendeley_sar_cld_2024": 280
+   },
+   "val": {},
+   "familiar_test": {},
+   "unseen_test": {},
+   "D1": 0,
+   "D2": 0,
+   "shooting_units_in_training": {
+    "mendeley_sar_cld_2024": 1
+   }
+  },
+  "cotton/leaf_hopper_jassids": {
+   "train": {
+    "mendeley_sar_cld_2024": 74
+   },
+   "val": {
+    "mendeley_sar_cld_2024": 148
+   },
+   "familiar_test": {},
+   "unseen_test": {},
+   "D1": 0,
+   "D2": 0,
+   "shooting_units_in_training": {
+    "mendeley_sar_cld_2024": 2
+   }
+  },
+  "cotton/leaf_reddening": {
+   "train": {
+    "mendeley_sar_cld_2024": 163
+   },
+   "val": {
+    "mendeley_sar_cld_2024": 184
+   },
+   "familiar_test": {
+    "mendeley_sar_cld_2024": 230
+   },
+   "unseen_test": {},
+   "D1": 0,
+   "D2": 0,
+   "shooting_units_in_training": {
+    "mendeley_sar_cld_2024": 2
+   }
+  },
+  "cotton/leaf_variegation": {
+   "train": {
+    "mendeley_sar_cld_2024": 97
+   },
+   "val": {},
+   "familiar_test": {
+    "mendeley_sar_cld_2024": 18
+   },
+   "unseen_test": {},
+   "D1": 0,
+   "D2": 0,
+   "shooting_units_in_training": {
+    "mendeley_sar_cld_2024": 1
+   }
+  },
+  "cotton/verticillium_wilt": {
+   "train": {
+    "mendeley_cotton_ripon": 115
+   },
+   "val": {
+    "mendeley_cotton_ripon": 20
+   },
+   "familiar_test": {
+    "mendeley_cotton_ripon": 40
+   },
+   "unseen_test": {},
+   "D1": 0,
+   "D2": 0,
+   "shooting_units_in_training": {
+    "mendeley_cotton_ripon": "unknown"
+   }
+  },
+  "groundnut/alternaria_leaf_spot": {
+   "train": {
+    "groundnut_mendeley_1720": 436
+   },
+   "val": {},
+   "familiar_test": {},
+   "unseen_test": {},
+   "D1": 0,
+   "D2": 0,
+   "shooting_units_in_training": {
+    "groundnut_mendeley_1720": "unknown"
+   }
+  },
+  "groundnut/early_leaf_spot": {
+   "train": {
+    "groundnut_mendeley_10361": 530
+   },
+   "val": {
+    "groundnut_mendeley_10361": 117
+   },
+   "familiar_test": {
+    "groundnut_mendeley_10361": 115
+   },
+   "unseen_test": {
+    "groundnut_zenodo_17053222": 116
+   },
+   "D1": 0,
+   "D2": 0,
+   "shooting_units_in_training": {
+    "groundnut_mendeley_10361": 10
+   }
+  },
+  "groundnut/healthy": {
+   "train": {
+    "groundnut_mendeley_10361": 422,
+    "groundnut_mendeley_1720": 332
+   },
+   "val": {
+    "groundnut_mendeley_10361": 151
+   },
+   "familiar_test": {
+    "groundnut_mendeley_10361": 133
+   },
+   "unseen_test": {
+    "groundnut_zenodo_17053222": 165
+   },
+   "D1": 332,
+   "D2": 573,
+   "shooting_units_in_training": {
+    "groundnut_mendeley_10361": 10,
+    "groundnut_mendeley_1720": "unknown"
+   }
+  },
+  "groundnut/late_leaf_spot": {
+   "train": {
+    "groundnut_mendeley_10361": 484
+   },
+   "val": {
+    "groundnut_mendeley_10361": 97
+   },
+   "familiar_test": {
+    "groundnut_mendeley_10361": 94
+   },
+   "unseen_test": {
+    "groundnut_zenodo_17053222": 88
+   },
+   "D1": 0,
+   "D2": 0,
+   "shooting_units_in_training": {
+    "groundnut_mendeley_10361": 2
+   }
+  },
+  "groundnut/nutrition_deficiency": {
+   "train": {
+    "groundnut_mendeley_10361": 193
+   },
+   "val": {
+    "groundnut_mendeley_10361": 28
+   },
+   "familiar_test": {
+    "groundnut_mendeley_10361": 99
+   },
+   "unseen_test": {},
+   "D1": 0,
+   "D2": 0,
+   "shooting_units_in_training": {
+    "groundnut_mendeley_10361": 4
+   }
+  },
+  "groundnut/rust": {
+   "train": {
+    "groundnut_mendeley_10361": 226,
+    "groundnut_mendeley_1720": 120
+   },
+   "val": {},
+   "familiar_test": {},
+   "unseen_test": {
+    "groundnut_zenodo_17053222": 90
+   },
+   "D1": 120,
+   "D2": 226,
+   "shooting_units_in_training": {
+    "groundnut_mendeley_10361": 2,
+    "groundnut_mendeley_1720": "unknown"
+   }
+  }
+ },
+ "test_photos_that_v1_learned": {
+  "familiar_test": 948,
+  "unknown_test": 80
+ },
+ "runs_of_10361": {
+  "run01": {
+   "role": "val",
+   "early_leaf_spot": 9,
+   "healthy": 16
+  },
+  "run02": {
+   "role": "familiar_test",
+   "early_leaf_spot": 6,
+   "healthy": 4
+  },
+  "run03": {
+   "role": "train",
+   "healthy": 47
+  },
+  "run04": {
+   "role": "familiar_test",
+   "healthy": 46
+  },
+  "run05": {
+   "role": "train",
+   "early_leaf_spot": 25,
+   "healthy": 40
+  },
+  "run06": {
+   "role": "train",
+   "early_leaf_spot": 7,
+   "healthy": 12
+  },
+  "run07": {
+   "role": "train",
+   "early_leaf_spot": 34,
+   "healthy": 5
+  },
+  "run08": {
+   "role": "val",
+   "early_leaf_spot": 9,
+   "healthy": 98
+  },
+  "run09": {
+   "role": "train",
+   "early_leaf_spot": 27,
+   "healthy": 268
+  },
+  "run10": {
+   "role": "train",
+   "early_leaf_spot": 36,
+   "healthy": 116
+  },
+  "run11": {
+   "role": "familiar_test",
+   "early_leaf_spot": 109,
+   "healthy": 83
+  },
+  "run12": {
+   "role": "train",
+   "early_leaf_spot": 39,
+   "healthy": 50
+  },
+  "run13": {
+   "role": "val",
+   "early_leaf_spot": 141,
+   "healthy": 83
+  },
+  "run14": {
+   "role": "val",
+   "early_leaf_spot": 3,
+   "healthy": 6,
+   "late_leaf_spot": 4,
+   "nutrition_deficiency": 37
+  },
+  "run15": {
+   "role": "train",
+   "early_leaf_spot": 38,
+   "healthy": 7,
+   "nutrition_deficiency": 33
+  },
+  "run16": {
+   "role": "train",
+   "early_leaf_spot": 109,
+   "healthy": 23,
+   "nutrition_deficiency": 45
+  },
+  "run17": {
+   "role": "train",
+   "early_leaf_spot": 33
+  },
+  "run18": {
+   "role": "train",
+   "early_leaf_spot": 260,
+   "healthy": 25
+  },
+  "run19": {
+   "role": "train",
+   "nutrition_deficiency": 33
+  },
+  "run20": {
+   "role": "val",
+   "late_leaf_spot": 94
+  },
+  "run21": {
+   "role": "familiar_test",
+   "late_leaf_spot": 77,
+   "nutrition_deficiency": 99
+  },
+  "run22": {
+   "role": "familiar_test",
+   "late_leaf_spot": 17
+  },
+  "run23": {
+   "role": "train",
+   "late_leaf_spot": 283
+  },
+  "run24": {
+   "role": "train",
+   "late_leaf_spot": 214
+  },
+  "run25": {
+   "role": "train",
+   "rust": 224
+  },
+  "run_plain_numbers": {
+   "role": "train",
+   "nutrition_deficiency": 82
+  },
+  "run_without_number": {
+   "role": "train",
+   "rust": 2
+  }
+ },
+ "unknown_test": {
+  "groundnut_mendeley_1720 | rosette_virus": 95,
+  "groundnut_zenodo_17053222 | rosette_virus": 41,
+  "groundnut_zenodo_17053222 | web_blotch": 116,
+  "cotton_agml_6hm6pc3y43 | cercospora_leaf_spot": 40,
+  "cotton_agml_6hm6pc3y43 | grey_mildew": 25,
+  "cotton_cosev | leaf_enation": 23
+ }
+}

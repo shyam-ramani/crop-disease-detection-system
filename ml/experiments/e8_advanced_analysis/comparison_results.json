@@ -1,0 +1,84 @@
+{
+  "photos": 160,
+  "limit_status": "NOT_APPROVED",
+  "limits": {
+    "similarity_min": 0.83,
+    "shared_share_min": 0.5,
+    "leaf_share_min": 0.2,
+    "change_noise": 0.015
+  },
+  "same_leaf": {
+    "turned 10 degrees": {
+      "accepted": 153,
+      "median_similarity": 0.999,
+      "wrongly_called_a_change": 0
+    },
+    "turned 30 degrees": {
+      "accepted": 154,
+      "median_similarity": 0.999,
+      "wrongly_called_a_change": 0
+    },
+    "closer, 80 percent visible": {
+      "accepted": 158,
+      "median_similarity": 0.998,
+      "wrongly_called_a_change": 1
+    },
+    "darker": {
+      "accepted": 152,
+      "median_similarity": 1.0,
+      "wrongly_called_a_change": 0
+    },
+    "brighter": {
+      "accepted": 153,
+      "median_similarity": 0.997,
+      "wrongly_called_a_change": 0
+    },
+    "slightly warmer light": {
+      "accepted": 154,
+      "median_similarity": 1.0,
+      "wrongly_called_a_change": 6
+    },
+    "much warmer light": {
+      "accepted": 160,
+      "median_similarity": 1.0,
+      "wrongly_called_a_change": 5
+    },
+    "turned 90 degrees": {
+      "accepted": 153,
+      "median_similarity": 1.0,
+      "wrongly_called_a_change": 0
+    },
+    "turned 8 degrees, closer, darker, warmer": {
+      "accepted": 159,
+      "median_similarity": 0.991,
+      "wrongly_called_a_change": 5
+    },
+    "smaller photo": {
+      "accepted": 153,
+      "median_similarity": 0.999,
+      "wrongly_called_a_change": 0
+    }
+  },
+  "known_change": {
+    "brown patches on 10 percent": {
+      "accepted": 144,
+      "found_as_worse": 138,
+      "called_better": 0
+    },
+    "brown patches on 20 percent": {
+      "accepted": 69,
+      "found_as_worse": 69,
+      "called_better": 0
+    },
+    "brown patches on 30 percent": {
+      "accepted": 8,
+      "found_as_worse": 8,
+      "called_better": 0
+    }
+  },
+  "another_leaf": {
+    "pairs": 480,
+    "accepted": 2,
+    "highest_similarity": 0.88
+  }
+}

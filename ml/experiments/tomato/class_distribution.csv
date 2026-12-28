@@ -1,0 +1,16 @@
+canonical_class,train,val,test,total_active,quarantined_or_excluded
+bacterial_spot,76,17,8,101,4
+binary_external_only,0,0,0,0,1030
+early_blight,59,13,9,81,3
+early_blight_alternaria,0,0,0,0,20
+healthy,44,10,8,62,0
+insect_damage_unspecified,0,0,0,0,3
+late_blight,80,18,10,108,2
+leaf_miner,0,0,0,0,65
+leaf_mold,64,14,6,84,1
+mosaic_virus,35,8,10,53,1
+multi_label_alternaria_leafminer,0,0,0,0,17
+physiological_disorder,0,0,0,0,1
+septoria_leaf_spot,108,24,11,143,6
+spider_mites,0,0,0,0,2
+yellow_leaf_curl_virus,54,12,6,72,3

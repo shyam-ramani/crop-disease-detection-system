@@ -1,0 +1,184 @@
+{
+ "status": "PROPOSED_NOT_TRAINED",
+ "classes": [
+  {
+   "output": 0,
+   "class_id": "cotton/alternaria_leaf_spot",
+   "crop": "cotton",
+   "category": "disease_or_damage",
+   "training_label": "alternaria_leaf_spot",
+   "original_class_names": [
+    "cotton_agml_6hm6pc3y43: Alternaria",
+    "mendeley_cotton_ripon: Alternaria Leaf Spot"
+   ]
+  },
+  {
+   "output": 1,
+   "class_id": "cotton/bacterial_blight",
+   "crop": "cotton",
+   "category": "disease_or_damage",
+   "training_label": "bacterial_blight",
+   "original_class_names": [
+    "cotton_agml_6hm6pc3y43: Bacterial_Blight",
+    "mendeley_cotton_ripon: Bacterial Blight",
+    "mendeley_sar_cld_2024: Bacterial Blight"
+   ]
+  },
+  {
+   "output": 2,
+   "class_id": "cotton/curl_virus",
+   "crop": "cotton",
+   "category": "disease_or_damage",
+   "training_label": "curl_virus",
+   "original_class_names": [
+    "cotton_cosev: curl_stage1",
+    "cotton_cosev: curl_stage2",
+    "mendeley_sar_cld_2024: Curl Virus"
+   ]
+  },
+  {
+   "output": 3,
+   "class_id": "cotton/fusarium_wilt",
+   "crop": "cotton",
+   "category": "disease_or_damage",
+   "training_label": "fusarium_wilt",
+   "original_class_names": [
+    "mendeley_cotton_ripon: Fusarium Wilt"
+   ]
+  },
+  {
+   "output": 4,
+   "class_id": "cotton/healthy",
+   "crop": "cotton",
+   "category": "healthy",
+   "training_label": "healthy",
+   "original_class_names": [
+    "cotton_agml_6hm6pc3y43: Healthy",
+    "cotton_cosev: healthy",
+    "cotton_zenodo_17011709: Healthy cotton leaf",
+    "mendeley_cotton_ripon: Healthy Leaf",
+    "mendeley_sar_cld_2024: Healthy Leaf"
+   ]
+  },
+  {
+   "output": 5,
+   "class_id": "cotton/herbicide_growth_damage",
+   "crop": "cotton",
+   "category": "disease_or_damage",
+   "training_label": "herbicide_growth_damage",
+   "original_class_names": [
+    "mendeley_sar_cld_2024: Herbicide Growth Damage"
+   ]
+  },
+  {
+   "output": 6,
+   "class_id": "cotton/leaf_hopper_jassids",
+   "crop": "cotton",
+   "category": "disease_or_damage",
+   "training_label": "leaf_hopper_jassids",
+   "original_class_names": [
+    "mendeley_sar_cld_2024: Leaf Hopper Jassids"
+   ]
+  },
+  {
+   "output": 7,
+   "class_id": "cotton/leaf_reddening",
+   "crop": "cotton",
+   "category": "disease_or_damage",
+   "training_label": "leaf_reddening",
+   "original_class_names": [
+    "mendeley_sar_cld_2024: Leaf Redding"
+   ]
+  },
+  {
+   "output": 8,
+   "class_id": "cotton/leaf_variegation",
+   "crop": "cotton",
+   "category": "disease_or_damage",
+   "training_label": "leaf_variegation",
+   "original_class_names": [
+    "mendeley_sar_cld_2024: Leaf Variegation"
+   ]
+  },
+  {
+   "output": 9,
+   "class_id": "cotton/verticillium_wilt",
+   "crop": "cotton",
+   "category": "disease_or_damage",
+   "training_label": "verticillium_wilt",
+   "original_class_names": [
+    "mendeley_cotton_ripon: Verticillium Wilt"
+   ]
+  },
+  {
+   "output": 10,
+   "class_id": "groundnut/alternaria_leaf_spot",
+   "crop": "groundnut",
+   "category": "disease_or_damage",
+   "training_label": "alternaria_leaf_spot",
+   "original_class_names": [
+    "groundnut_mendeley_1720: ALTERNARIA LEAF SPOT"
+   ]
+  },
+  {
+   "output": 11,
+   "class_id": "groundnut/early_leaf_spot",
+   "crop": "groundnut",
+   "category": "disease_or_damage",
+   "training_label": "early_leaf_spot",
+   "original_class_names": [
+    "groundnut_mendeley_10361: early_leaf_spot",
+    "groundnut_zenodo_17053222: ARHHY_MYCOAR_passalora arachidicola"
+   ]
+  },
+  {
+   "output": 12,
+   "class_id": "groundnut/healthy",
+   "crop": "groundnut",
+   "category": "healthy",
+   "training_label": "healthy",
+   "original_class_names": [
+    "groundnut_mendeley_10361: healthy leaf",
+    "groundnut_mendeley_1720: HEALTHY",
+    "groundnut_zenodo_17053222: ARHHY_healthy leaves"
+   ]
+  },
+  {
+   "output": 13,
+   "class_id": "groundnut/late_leaf_spot",
+   "crop": "groundnut",
+   "category": "disease_or_damage",
+   "training_label": "late_leaf_spot",
+   "original_class_names": [
+    "groundnut_mendeley_10361: late leaf spot",
+    "groundnut_zenodo_17053222: ARHHY_MYCOBE_nothapassalora personata"
+   ]
+  },
+  {
+   "output": 14,
+   "class_id": "groundnut/nutrition_deficiency",
+   "crop": "groundnut",
+   "category": "disease_or_damage",
+   "training_label": "nutrition_deficiency",
+   "original_class_names": [
+    "groundnut_mendeley_10361: nutrition deficiency"
+   ]
+  },
+  {
+   "output": 15,
+   "class_id": "groundnut/rust",
+   "crop": "groundnut",
+   "category": "disease_or_damage",
+   "training_label": "rust",
+   "original_class_names": [
+    "groundnut_mendeley_10361: rust",
+    "groundnut_mendeley_1720: RUST",
+    "groundnut_zenodo_17053222: ARHHY_PUCCAR_puccinia arachidis"
+   ]
+  }
+ ],
+ "left_out": {
+  "groundnut/leaf_spot_combined": "class_overlaps_early_and_late_leaf_spot",
+  "groundnut/rosette_virus": "disputed_label"
+ }
+}

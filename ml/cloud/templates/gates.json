@@ -1,0 +1,86 @@
+{
+ "note": "Measured limits of the X3 gates 3, 4 and 6. PENDING: the Project Lead decides, then fills in threshold, agreed_by and agreed_on. The pipeline refuses this file as it is. Proposals and their basis: ml/cloud/governance/x3.json",
+ "gates": [
+  {
+   "id": "overall-against-v1",
+   "metric": "baselines.V1.unseen_macro_f1_difference",
+   "rule": "at_least",
+   "threshold": null,
+   "agreed_by": "",
+   "agreed_on": "",
+   "why": "Gate 3. Proposed: 0.03"
+  },
+  {
+   "id": "overall-new-collections",
+   "metric": "summary.unseen_macro_f1",
+   "rule": "at_least",
+   "threshold": null,
+   "agreed_by": "",
+   "agreed_on": "",
+   "why": "Gate 3. Proposed: 0.2731"
+  },
+  {
+   "id": "overall-wrong-names",
+   "metric": "baselines.V1.more_wrong_names_at_most",
+   "rule": "at_most",
+   "threshold": null,
+   "agreed_by": "",
+   "agreed_on": "",
+   "why": "Gate 3. Proposed: 0.0"
+  },
+  {
+   "id": "class-against-v1",
+   "metric": "baselines.V1.lowest_class_recall_difference",
+   "rule": "at_least",
+   "threshold": null,
+   "agreed_by": "",
+   "agreed_on": "",
+   "why": "Gate 4. Proposed: 0.0"
+  },
+  {
+   "id": "class-weakest",
+   "metric": "summary.unseen_lowest_class_recall",
+   "rule": "at_least",
+   "threshold": null,
+   "agreed_by": "",
+   "agreed_on": "",
+   "why": "Gate 4. Proposed: none"
+  },
+  {
+   "id": "calibration",
+   "metric": "summary.unseen_ece",
+   "rule": "at_most",
+   "threshold": null,
+   "agreed_by": "",
+   "agreed_on": "",
+   "why": "Gate 6. Proposed: 0.2081"
+  },
+  {
+   "id": "sure-names",
+   "metric": "summary.high_confidence_precision",
+   "rule": "at_least",
+   "threshold": null,
+   "agreed_by": "",
+   "agreed_on": "",
+   "why": "Gate 6. Proposed: 0.7627"
+  },
+  {
+   "id": "unknown-diseases",
+   "metric": "summary.unknown_accepted",
+   "rule": "at_most",
+   "threshold": null,
+   "agreed_by": "",
+   "agreed_on": "",
+   "why": "Gate 6. Proposed: 0.8308"
+  },
+  {
+   "id": "wrong-crop",
+   "metric": "summary.wrong_crop_accepted",
+   "rule": "at_most",
+   "threshold": null,
+   "agreed_by": "",
+   "agreed_on": "",
+   "why": "Gate 6. Proposed: 0.592"
+  }
+ ]
+}
