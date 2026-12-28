@@ -1,0 +1,43 @@
+{
+ "about": "Every fixed text of the advisory. Add a language by adding its code to each text and to Language in app/schemas/advisory.py. The Gujarati texts are drafts: no native reader and no agriculture expert has checked them.",
+ "status": {
+  "AVAILABLE": {"en": "General field care steps from checked sources. The photo result is only a possible match. Ask a local agriculture expert to look at the crop.", "gu": "ચકાસેલા સ્ત્રોતોમાંથી ખેતરની સામાન્ય સંભાળનાં પગલાં. ફોટાનું પરિણામ માત્ર એક શક્યતા છે. સ્થાનિક કૃષિ નિષ્ણાતને પાક બતાવો."},
+  "DRAFT_FOR_EXPERT_REVIEW": {"en": "Draft for an agriculture expert. No expert has approved these steps yet. Do not show them to farmers.", "gu": "કૃષિ નિષ્ણાત માટેનો મુસદ્દો. કોઈ નિષ્ણાતે હજી આ પગલાં મંજૂર કર્યાં નથી. ખેડૂતોને બતાવશો નહીં."},
+  "INSUFFICIENT_EVIDENCE": {"en": "There is not enough checked evidence for this result, so no steps are given. Ask your local agriculture office before treating the crop.", "gu": "આ પરિણામ માટે પૂરતા ચકાસેલા પુરાવા નથી, તેથી કોઈ પગલાં આપ્યાં નથી. પાકની સારવાર પહેલાં સ્થાનિક કૃષિ કચેરીને પૂછો."},
+  "EXPERT_REVIEW_REQUIRED": {"en": "The photo result is not certain enough, so no steps for a disease are given. Take another sharp photo of one leaf in daylight, or ask a local agriculture expert. Do not spray based only on this result.", "gu": "ફોટાનું પરિણામ પૂરતું ચોક્કસ નથી, તેથી કોઈ રોગ માટે પગલાં આપ્યાં નથી. દિવસના પ્રકાશમાં એક પાનનો બીજો સ્પષ્ટ ફોટો લો, અથવા સ્થાનિક કૃષિ નિષ્ણાતને પૂછો. માત્ર આ પરિણામના આધારે દવા છાંટશો નહીં."},
+  "HEALTHY_CLASS": {"en": "The photo shows no sign that this tool can recognise. This does not prove that the plant is healthy. If you see a problem, ask a local agriculture expert.", "gu": "ફોટામાં આ સાધન ઓળખી શકે એવું કોઈ લક્ષણ દેખાતું નથી. તેનાથી છોડ તંદુરસ્ત છે એવું સાબિત થતું નથી. સમસ્યા દેખાય તો સ્થાનિક કૃષિ નિષ્ણાતને પૂછો."},
+  "STATE_NOT_COVERED": {"en": "We have information for Gujarat only, so no steps are given. Ask your local agriculture office before treating the crop.", "gu": "અમારી પાસે માત્ર ગુજરાત માટેની માહિતી છે, તેથી કોઈ પગલાં આપ્યાં નથી. પાકની સારવાર પહેલાં સ્થાનિક કૃષિ કચેરીને પૂછો."},
+  "NOT_ELIGIBLE": {"en": "No steps can be given for this photo result. Take another sharp photo of one cotton or groundnut leaf in daylight, or ask a local agriculture expert.", "gu": "ફોટાના આ પરિણામ માટે કોઈ પગલાં આપી શકાતાં નથી. દિવસના પ્રકાશમાં કપાસ અથવા મગફળીના એક પાનનો બીજો સ્પષ્ટ ફોટો લો, અથવા સ્થાનિક કૃષિ નિષ્ણાતને પૂછો."}
+ },
+ "why": {
+  "prevention": {"en": "Named sources list this as a prevention step for this problem.", "gu": "નામ આપેલા સ્ત્રોતો આ સમસ્યા અટકાવવા આ પગલું જણાવે છે."},
+  "cultural": {"en": "Named sources list this as a field care step for this problem.", "gu": "નામ આપેલા સ્ત્રોતો આ સમસ્યા માટે ખેતરની સંભાળનું આ પગલું જણાવે છે."}
+ },
+ "notes": {
+  "NOT_APPROVED": {"en": "No agriculture expert has approved this step.", "gu": "કોઈ કૃષિ નિષ્ણાતે આ પગલું મંજૂર કર્યું નથી."},
+  "NOT_DISTRICT_SPECIFIC": {"en": "The sources cover India or Gujarat as a whole, not this district.", "gu": "સ્ત્રોતો સમગ્ર ભારત અથવા ગુજરાત માટે છે, આ જિલ્લા માટે નહીં."},
+  "NO_AMOUNT": {"en": "No amount is given. Ask the soil laboratory or the agriculture office for the amount.", "gu": "કોઈ માત્રા આપી નથી. માત્રા માટે જમીન ચકાસણી પ્રયોગશાળા અથવા કૃષિ કચેરીને પૂછો."},
+  "LINK_NOT_FOUND": {"en": "A page behind this step no longer opens. An expert has to check the source again.", "gu": "આ પગલા પાછળનું એક પાનું હવે ખૂલતું નથી. નિષ્ણાતે સ્ત્રોત ફરી તપાસવો પડશે."}
+ },
+ "warnings": {
+  "NOT_A_DIAGNOSIS": {"en": "A photo cannot confirm a disease.", "gu": "ફોટાથી રોગની ખાતરી થઈ શકતી નથી."},
+  "CROP_NOT_CHECKED": {"en": "The tool has not checked that the photo shows the selected crop.", "gu": "ફોટામાં પસંદ કરેલો પાક જ છે કે નહીં તે સાધને તપાસ્યું નથી."},
+  "GUJARAT_NOT_ESTABLISHED": {"en": "We have no clear record of this problem in Gujarat. That does not mean it is absent.", "gu": "ગુજરાતમાં આ સમસ્યાની સ્પષ્ટ નોંધ અમારી પાસે નથી. તેનો અર્થ એ નથી કે તે નથી."},
+  "LABORATORY_TEST_NEEDED": {"en": "Only a laboratory test can confirm this problem.", "gu": "માત્ર પ્રયોગશાળાની તપાસ આ સમસ્યાની ખાતરી કરી શકે."},
+  "STATE_NOT_GIVEN": {"en": "The state of the farm was not given. The information was checked for Gujarat only.", "gu": "ખેતરનું રાજ્ય જણાવ્યું નથી. માહિતી માત્ર ગુજરાત માટે તપાસેલી છે."},
+  "SOURCES_DISAGREE": {"en": "Sources disagree on a point about this problem. That point was left out. An expert has to decide.", "gu": "આ સમસ્યાની એક બાબતે સ્ત્રોતો વચ્ચે મતભેદ છે. તે બાબત છોડી દીધી છે. નિષ્ણાતે નક્કી કરવું પડશે."},
+  "SOIL_TEST_MISSING": {"en": "Steps about fertiliser were left out, because there is no recent soil test of this farm. A Soil Health Card or a laboratory report is needed.", "gu": "આ ખેતરની જમીનનો તાજેતરનો ચકાસણી અહેવાલ નથી, તેથી ખાતર વિશેનાં પગલાં છોડી દીધાં છે. સોઇલ હેલ્થ કાર્ડ અથવા પ્રયોગશાળાનો અહેવાલ જરૂરી છે."},
+  "WEATHER_MISSING": {"en": "No current weather is available, so nothing is said about the weather.", "gu": "હાલના હવામાનની માહિતી નથી, તેથી હવામાન વિશે કંઈ જણાવ્યું નથી."},
+  "WEATHER_IS_NO_PROOF": {"en": "The weather is a model value for a town in the district, not for the field. It does not show that the disease is present.", "gu": "હવામાનની માહિતી જિલ્લાના એક શહેર માટેનો અંદાજ છે, ખેતર માટે નહીં. તે રોગ હાજર છે એવું બતાવતી નથી."},
+  "DRAFT_LANGUAGE": {"en": "", "gu": "ગુજરાતી લખાણ મુસદ્દો છે. તેની ચકાસણી બાકી છે. કેટલીક વિગતો માત્ર અંગ્રેજીમાં છે."}
+ },
+ "treatment": {
+  "NOT_REQUESTED": {"en": "Do not use any product based only on this advisory.", "gu": "માત્ર આ માહિતીના આધારે કોઈ દવા વાપરશો નહીં."},
+  "CHEMICAL_VERIFICATION_REQUIRED": {"en": "No product and no dose is given. Use on this crop and this problem has not been checked against the official Indian register and approved by an expert. Ask your local agriculture office.", "gu": "કોઈ દવા કે માત્રા આપી નથી. આ પાક અને આ સમસ્યા માટેનો ઉપયોગ ભારતના સત્તાવાર રજિસ્ટર સાથે ચકાસાયો નથી અને નિષ્ણાતે મંજૂર કર્યો નથી. સ્થાનિક કૃષિ કચેરીને પૂછો."}
+ },
+ "help": {
+  "SPREADS": {"en": "The signs spread to more plants, or plants wilt or die.", "gu": "લક્ષણો વધુ છોડમાં ફેલાય, અથવા છોડ સુકાય કે મરી જાય."},
+  "DIFFERENT": {"en": "The signs on the plant do not match the ones listed here.", "gu": "છોડ પરનાં લક્ષણો અહીં જણાવેલાં લક્ષણો સાથે મળતાં ન આવે."},
+  "BEFORE_PRODUCT": {"en": "Before you use any product on the crop.", "gu": "પાક પર કોઈ પણ દવા વાપરતાં પહેલાં."}
+ }
+}

@@ -1,6 +1,8 @@
 import type { Request, Response } from "express";
+import { env } from "../config/env.js";
 import { HTTP_STATUS } from "../constants/index.js";
 import { AppError } from "../errors/AppError.js";
+import { toPublicPrediction } from "../integrations/ai/prediction-decision.js";
 import { getValidated } from "../middlewares/validate.middleware.js";
 import {
   createDiseasePrediction,
@@ -47,7 +49,7 @@ export async function createPrediction(req: Request, res: Response): Promise<voi
     idempotencyKey: headerIdempotencyKey,
   });
   sendSuccess(res, HTTP_STATUS.CREATED, "Disease prediction completed successfully", {
-    prediction,
+    prediction: toPublicPrediction(prediction, env.ENABLE_BACKEND_DISEASE_ADVICE),
   });
 }
 
@@ -62,7 +64,7 @@ export async function listPredictions(req: Request, res: Response): Promise<void
     res,
     HTTP_STATUS.OK,
     "Prediction history fetched successfully",
-    result.items,
+    result.items.map((item) => toPublicPrediction(item, env.ENABLE_BACKEND_DISEASE_ADVICE)),
     result.meta,
   );
 }
@@ -78,7 +80,9 @@ export async function getPredictionById(req: Request, res: Response): Promise<vo
   }
 
   const prediction = await getPredictionByIdForUser(params.id, req.user);
-  sendSuccess(res, HTTP_STATUS.OK, "Prediction fetched successfully", { prediction });
+  sendSuccess(res, HTTP_STATUS.OK, "Prediction fetched successfully", {
+    prediction: toPublicPrediction(prediction, env.ENABLE_BACKEND_DISEASE_ADVICE),
+  });
 }
 
 export async function deletePrediction(req: Request, res: Response): Promise<void> {

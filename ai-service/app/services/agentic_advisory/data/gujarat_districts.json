@@ -1,0 +1,264 @@
+{
+ "about": "One main town for each district of Gujarat, rounded to 0.1 degree (about 11 km). Weather for a district is asked for this point, never for a farm or a village. Vav-Tharad, a newer district, is not listed yet, so its weather is reported as not available.",
+ "source": "GeoNames, through the Open-Meteo geocoding service, CC BY 4.0",
+ "retrieved_on": "2026-12-27",
+ "state": "Gujarat",
+ "districts": {
+  "Ahmedabad": {
+   "town": "Ahmedabad",
+   "latitude": 23.0,
+   "longitude": 72.6,
+   "geonames_id": 1279233,
+   "aliases": []
+  },
+  "Amreli": {
+   "town": "Amreli",
+   "latitude": 21.6,
+   "longitude": 71.2,
+   "geonames_id": 1278715,
+   "aliases": []
+  },
+  "Anand": {
+   "town": "Anand",
+   "latitude": 22.6,
+   "longitude": 73.0,
+   "geonames_id": 1278685,
+   "aliases": []
+  },
+  "Aravalli": {
+   "town": "Modasa",
+   "latitude": 23.5,
+   "longitude": 73.3,
+   "geonames_id": 1262958,
+   "aliases": [
+    "Arvalli"
+   ]
+  },
+  "Banaskantha": {
+   "town": "Palanpur",
+   "latitude": 24.2,
+   "longitude": 72.4,
+   "geonames_id": 1260777,
+   "aliases": [
+    "Banas Kantha"
+   ]
+  },
+  "Bharuch": {
+   "town": "Bharuch",
+   "latitude": 21.7,
+   "longitude": 73.0,
+   "geonames_id": 1276100,
+   "aliases": []
+  },
+  "Bhavnagar": {
+   "town": "Bhavnagar",
+   "latitude": 21.8,
+   "longitude": 72.2,
+   "geonames_id": 1276032,
+   "aliases": []
+  },
+  "Botad": {
+   "town": "Botad",
+   "latitude": 22.2,
+   "longitude": 71.7,
+   "geonames_id": 1275218,
+   "aliases": []
+  },
+  "Chhota Udepur": {
+   "town": "Chhota Udepur",
+   "latitude": 22.3,
+   "longitude": 74.0,
+   "geonames_id": 1274285,
+   "aliases": [
+    "Chhotaudepur",
+    "Chhota Udaipur"
+   ]
+  },
+  "Dahod": {
+   "town": "Dohad",
+   "latitude": 22.8,
+   "longitude": 74.3,
+   "geonames_id": 1273687,
+   "aliases": [
+    "Dohad"
+   ]
+  },
+  "Dang": {
+   "town": "Ahwa",
+   "latitude": 20.8,
+   "longitude": 73.7,
+   "geonames_id": 1279213,
+   "aliases": [
+    "Dangs",
+    "The Dangs"
+   ]
+  },
+  "Devbhumi Dwarka": {
+   "town": "Khambhalia",
+   "latitude": 22.2,
+   "longitude": 69.7,
+   "geonames_id": 1267091,
+   "aliases": [
+    "Devbhoomi Dwarka"
+   ]
+  },
+  "Gandhinagar": {
+   "town": "Gandhinagar",
+   "latitude": 23.2,
+   "longitude": 72.7,
+   "geonames_id": 1271715,
+   "aliases": []
+  },
+  "Gir Somnath": {
+   "town": "Veraval",
+   "latitude": 20.9,
+   "longitude": 70.4,
+   "geonames_id": 1253237,
+   "aliases": []
+  },
+  "Jamnagar": {
+   "town": "Jamnagar",
+   "latitude": 22.5,
+   "longitude": 70.1,
+   "geonames_id": 1269317,
+   "aliases": []
+  },
+  "Junagadh": {
+   "town": "Junagadh",
+   "latitude": 21.5,
+   "longitude": 70.5,
+   "geonames_id": 1268773,
+   "aliases": []
+  },
+  "Kachchh": {
+   "town": "Bhuj",
+   "latitude": 23.3,
+   "longitude": 69.7,
+   "geonames_id": 1275812,
+   "aliases": [
+    "Kutch"
+   ]
+  },
+  "Kheda": {
+   "town": "Nadiad",
+   "latitude": 22.7,
+   "longitude": 72.9,
+   "geonames_id": 1262292,
+   "aliases": []
+  },
+  "Mahisagar": {
+   "town": "Lunavada",
+   "latitude": 23.1,
+   "longitude": 73.6,
+   "geonames_id": 1264700,
+   "aliases": []
+  },
+  "Mehsana": {
+   "town": "Mehsana",
+   "latitude": 23.6,
+   "longitude": 72.4,
+   "geonames_id": 1264389,
+   "aliases": [
+    "Mahesana"
+   ]
+  },
+  "Morbi": {
+   "town": "Morvi",
+   "latitude": 22.8,
+   "longitude": 70.8,
+   "geonames_id": 1262775,
+   "aliases": [
+    "Morvi"
+   ]
+  },
+  "Narmada": {
+   "town": "Rajpipla",
+   "latitude": 21.9,
+   "longitude": 73.5,
+   "geonames_id": 1258819,
+   "aliases": []
+  },
+  "Navsari": {
+   "town": "Navsari",
+   "latitude": 20.9,
+   "longitude": 72.9,
+   "geonames_id": 1261653,
+   "aliases": []
+  },
+  "Panchmahal": {
+   "town": "Godhra",
+   "latitude": 22.8,
+   "longitude": 73.6,
+   "geonames_id": 1271107,
+   "aliases": [
+    "Panchmahals",
+    "Panch Mahals"
+   ]
+  },
+  "Patan": {
+   "town": "Patan",
+   "latitude": 23.9,
+   "longitude": 72.1,
+   "geonames_id": 1260173,
+   "aliases": []
+  },
+  "Porbandar": {
+   "town": "Porbandar",
+   "latitude": 21.6,
+   "longitude": 69.6,
+   "geonames_id": 1259395,
+   "aliases": []
+  },
+  "Rajkot": {
+   "town": "Rajkot",
+   "latitude": 22.3,
+   "longitude": 70.8,
+   "geonames_id": 1258847,
+   "aliases": []
+  },
+  "Sabarkantha": {
+   "town": "Himatnagar",
+   "latitude": 23.6,
+   "longitude": 73.0,
+   "geonames_id": 1270099,
+   "aliases": [
+    "Sabar Kantha"
+   ]
+  },
+  "Surat": {
+   "town": "Surat",
+   "latitude": 21.2,
+   "longitude": 72.8,
+   "geonames_id": 1255364,
+   "aliases": []
+  },
+  "Surendranagar": {
+   "town": "Surendranagar",
+   "latitude": 22.7,
+   "longitude": 71.6,
+   "geonames_id": 1255349,
+   "aliases": []
+  },
+  "Tapi": {
+   "town": "Vyara",
+   "latitude": 21.1,
+   "longitude": 73.4,
+   "geonames_id": 1253074,
+   "aliases": []
+  },
+  "Vadodara": {
+   "town": "Vadodara",
+   "latitude": 22.3,
+   "longitude": 73.2,
+   "geonames_id": 1253573,
+   "aliases": []
+  },
+  "Valsad": {
+   "town": "Valsad",
+   "latitude": 20.6,
+   "longitude": 72.9,
+   "geonames_id": 1253468,
+   "aliases": []
+  }
+ }
+}
