@@ -10,6 +10,7 @@ import {
   createCropImage,
   deleteCropImage,
   findCropImageById,
+  listAllCropImageStorageKeys,
   listCropImagesByUploader,
 } from "../repositories/prediction.repository.js";
 import type { AuthenticatedUser } from "../types/express.d.js";
@@ -17,8 +18,10 @@ import type { PaginationMeta } from "../utils/api-response.js";
 import {
   computeBufferSha256,
   detectImageMimeType,
+  extractImageDimensions,
   getExtensionForMimeType,
 } from "../utils/image-validation.js";
+import { recordAuditEvent } from "./audit-log.service.js";
 import { buildPaginationMeta, parsePaginationParams } from "../utils/pagination.js";
 import type { ListImagesQuery, UploadImageInput } from "../validators/upload.validator.js";
 
@@ -103,6 +106,8 @@ export async function uploadCropImage(
     throw AppError.badRequest("Uploaded file signature does not match declared Content-Type");
   }
 
+  const dimensions = extractImageDimensions(file.buffer, detectedMime);
+
   const { farmId, cropId } = await resolveFarmAndCropLinks(requester, input);
 
   const extension = getExtensionForMimeType(detectedMime);
@@ -118,7 +123,7 @@ export async function uploadCropImage(
   });
 
   try {
-    return await createCropImage({
+    const created = await createCropImage({
       uploadedById: requester.id,
       farmId,
       cropId,
@@ -128,8 +133,27 @@ export async function uploadCropImage(
       originalFilename: safeOriginalFilename,
       mimeType: detectedMime,
       sizeBytes: file.size,
+      width: dimensions?.width ?? null,
+      height: dimensions?.height ?? null,
       checksum,
     });
+
+    await recordAuditEvent({
+      actorId: requester.id,
+      actorRole: requester.role,
+      action: "IMAGE_UPLOADED",
+      resourceType: "CROP_IMAGE",
+      resourceId: created.id,
+      metadata: {
+        farmId: farmId ?? null,
+        cropId: cropId ?? null,
+        mimeType: detectedMime,
+        sizeBytes: file.size,
+        storageProvider: stored.provider,
+      },
+    });
+
+    return created;
   } catch (error) {
     await storage.delete(stored.storageKey);
     throw error;
@@ -189,4 +213,71 @@ export async function deleteUploadedImage(
 
   await deleteCropImage(imageId);
   await storage.delete(image.storageKey);
+  await recordAuditEvent({
+    actorId: requester.id,
+    actorRole: requester.role,
+    action: "IMAGE_DELETED",
+    resourceType: "CROP_IMAGE",
+    resourceId: imageId,
+  });
+}
+
+export interface OrphanCleanupReport {
+  scannedFiles: number;
+  removedFiles: number;
+  removedKeys: string[];
+}
+
+/**
+ * Reconciles local upload files against database CropImage records and deletes
+ * orphaned files created by interrupted requests. Safe for scheduled maintenance.
+ */
+export async function cleanupOrphanedLocalImages(
+  uploadDir = env.UPLOAD_DIR,
+): Promise<OrphanCleanupReport> {
+  const { readdir, unlink } = await import("node:fs/promises");
+  const path = await import("node:path");
+
+  const trackedKeys = new Set(await listAllCropImageStorageKeys());
+  const rootDir = path.resolve(uploadDir);
+
+  async function walk(currentDir: string): Promise<string[]> {
+    let entries;
+    try {
+      entries = await readdir(currentDir, { withFileTypes: true });
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+        return [];
+      }
+      throw error;
+    }
+
+    const files: string[] = [];
+    for (const entry of entries) {
+      const fullPath = path.join(currentDir, entry.name);
+      if (entry.isDirectory()) {
+        files.push(...(await walk(fullPath)));
+      } else if (entry.isFile()) {
+        files.push(fullPath);
+      }
+    }
+    return files;
+  }
+
+  const allFiles = await walk(rootDir);
+  const removedKeys: string[] = [];
+
+  for (const absolutePath of allFiles) {
+    const relativeKey = path.relative(rootDir, absolutePath).split(path.sep).join("/");
+    if (!trackedKeys.has(relativeKey)) {
+      await unlink(absolutePath);
+      removedKeys.push(relativeKey);
+    }
+  }
+
+  return {
+    scannedFiles: allFiles.length,
+    removedFiles: removedKeys.length,
+    removedKeys,
+  };
 }

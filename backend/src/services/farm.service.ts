@@ -16,6 +16,7 @@ import type {
   ListFarmsQuery,
   UpdateFarmInput,
 } from "../validators/farm.validator.js";
+import { recordAuditEvent } from "./audit-log.service.js";
 
 function toUpdateFarmData(input: UpdateFarmInput): UpdateFarmData {
   const data: UpdateFarmData = {};
@@ -71,7 +72,7 @@ function assertFarmAccess(
 }
 
 export async function createFarmForOwner(ownerId: string, input: CreateFarmInput): Promise<Farm> {
-  return createFarmRecord({
+  const farm = await createFarmRecord({
     ownerId,
     name: input.name,
     locationName: input.locationName ?? null,
@@ -82,6 +83,16 @@ export async function createFarmForOwner(ownerId: string, input: CreateFarmInput
     irrigationType: input.irrigationType ?? null,
     notes: input.notes ?? null,
   });
+
+  await recordAuditEvent({
+    actorId: ownerId,
+    action: "FARM_CREATED",
+    resourceType: "FARM",
+    resourceId: farm.id,
+    metadata: { name: farm.name },
+  });
+
+  return farm;
 }
 
 export async function listOwnedFarms(
@@ -120,7 +131,15 @@ export async function updateOwnedFarm(
   const farm = await getFarmOrThrow(farmId);
   assertFarmAccess(farm, requester, false);
 
-  return updateFarmRecord(farmId, toUpdateFarmData(input));
+  const updated = await updateFarmRecord(farmId, toUpdateFarmData(input));
+  await recordAuditEvent({
+    actorId: requester.id,
+    actorRole: requester.role,
+    action: "FARM_UPDATED",
+    resourceType: "FARM",
+    resourceId: farmId,
+  });
+  return updated;
 }
 
 export async function deleteOwnedFarm(farmId: string, requester: AuthenticatedUser): Promise<void> {
@@ -128,4 +147,11 @@ export async function deleteOwnedFarm(farmId: string, requester: AuthenticatedUs
   assertFarmAccess(farm, requester, false);
 
   await deleteFarmRecord(farmId);
+  await recordAuditEvent({
+    actorId: requester.id,
+    actorRole: requester.role,
+    action: "FARM_DELETED",
+    resourceType: "FARM",
+    resourceId: farmId,
+  });
 }

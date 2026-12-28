@@ -35,6 +35,12 @@ export const createPredictionBodySchema = z
     cropId: z.string().uuid("Crop ID must be a valid UUID").optional(),
     cropName: z.string().trim().min(1).max(120).optional(),
     region: z.string().trim().min(1).max(120).optional(),
+    idempotencyKey: z
+      .string()
+      .trim()
+      .min(8, "Idempotency key must be at least 8 characters")
+      .max(128, "Idempotency key must not exceed 128 characters")
+      .optional(),
     fieldEvidence: fieldEvidenceSchema.optional(),
   })
   .refine(

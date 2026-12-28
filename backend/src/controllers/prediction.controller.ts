@@ -41,7 +41,11 @@ export async function createPrediction(req: Request, res: Response): Promise<voi
     throw AppError.badRequest("Prediction payload is required");
   }
 
-  const prediction = await createDiseasePrediction(req.user, body);
+  const headerIdempotencyKey = req.header("idempotency-key")?.trim();
+  const prediction = await createDiseasePrediction(req.user, body, undefined, {
+    requestId: req.requestId,
+    idempotencyKey: headerIdempotencyKey,
+  });
   sendSuccess(res, HTTP_STATUS.CREATED, "Disease prediction completed successfully", {
     prediction,
   });

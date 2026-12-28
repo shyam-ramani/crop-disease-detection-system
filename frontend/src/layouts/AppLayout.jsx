@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   Activity,
   Camera,
+  Cpu,
   History,
   LayoutDashboard,
   Leaf,
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
   { to: "/crops", label: "Crops", icon: Sprout },
   { to: "/diagnose", label: "Diagnose Leaf", icon: Camera },
   { to: "/history", label: "Prediction History", icon: History },
+  { to: "/iot", label: "IoT & Sensors", icon: Cpu },
   { to: "/profile", label: "Profile", icon: User },
 ];
 

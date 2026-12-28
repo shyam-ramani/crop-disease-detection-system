@@ -117,10 +117,7 @@ export class AppError extends Error {
     });
   }
 
-  static gatewayTimeout(
-    message = "AI inference service timed out",
-    cause?: unknown,
-  ): AppError {
+  static gatewayTimeout(message = "AI inference service timed out", cause?: unknown): AppError {
     return new AppError(message, {
       statusCode: HTTP_STATUS.GATEWAY_TIMEOUT,
       code: ERROR_CODES.GATEWAY_TIMEOUT,

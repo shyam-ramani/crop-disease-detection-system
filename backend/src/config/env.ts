@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import dotenv from "dotenv";
 import { z } from "zod";
 
@@ -5,8 +6,10 @@ if (!process.env.VITEST) {
   dotenv.config({ quiet: true });
 }
 
-const DEV_ONLY_ACCESS_SECRET = "dev-only-access-secret-change-in-production-32chars";
-const DEV_ONLY_REFRESH_SECRET = "dev-only-refresh-secret-change-in-production-32chars";
+// Runtime-generated ephemeral secrets for non-production environments when omitted.
+// Never ship static fallback secrets; production always requires explicit secrets.
+const EPHEMERAL_DEV_ACCESS_SECRET = randomBytes(32).toString("hex");
+const EPHEMERAL_DEV_REFRESH_SECRET = randomBytes(32).toString("hex");
 
 const optionalNonEmptyString = z.preprocess(
   (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
@@ -117,7 +120,7 @@ export const envSchema = z
     AUTH_COOKIE_SECURE: booleanOrStringSchema.optional(),
     AUTH_COOKIE_SAME_SITE: z.enum(["lax", "strict", "none"]).default("lax"),
 
-    // Phase 1.7 — Image Upload & Storage
+    // Phase 1.7 / Phase 3 — Image Upload & Private Object Storage
     STORAGE_PROVIDER: z.enum(["local", "s3"]).default("local"),
     UPLOAD_DIR: z.string().trim().min(1, "UPLOAD_DIR must not be empty").default("uploads"),
     MAX_UPLOAD_SIZE_BYTES: z.coerce
@@ -126,6 +129,16 @@ export const envSchema = z
       .positive()
       .max(25 * 1024 * 1024)
       .default(5 * 1024 * 1024),
+    S3_ENDPOINT: optionalNonEmptyString.refine(
+      (value) => value === undefined || isValidHttpUrl(value),
+      { message: "Must be a valid http(s) URL" },
+    ),
+    S3_REGION: z.string().trim().min(1).default("us-east-1"),
+    S3_BUCKET: optionalNonEmptyString,
+    S3_ACCESS_KEY_ID: optionalNonEmptyString,
+    S3_SECRET_ACCESS_KEY: optionalNonEmptyString,
+    S3_FORCE_PATH_STYLE: booleanOrStringSchema.default(true),
+    S3_SIGNED_URL_TTL_SECONDS: z.coerce.number().int().min(30).max(3600).default(300),
 
     // Phase 1.8 — AI Service Integration (FastAPI / Mock for isolated tests)
     AI_PROVIDER: z.enum(["mock", "fastapi"]).default("mock"),
@@ -135,9 +148,31 @@ export const envSchema = z
     ),
     AI_SERVICE_API_KEY: optionalNonEmptyString,
     AI_SERVICE_TIMEOUT_MS: z.coerce.number().int().min(500).max(60000).default(15000),
+    AI_SERVICE_MAX_RETRIES: z.coerce.number().int().min(0).max(5).optional(),
+    AI_RETRY_BASE_DELAY_MS: z.coerce.number().int().min(10).max(5000).default(250),
     AI_FALLBACK_TO_MOCK: booleanOrStringSchema.default(false),
     ENABLE_AI_RELIABILITY_V2: booleanOrStringSchema.default(false),
     AI_CIRCUIT_BREAKER_THRESHOLD: z.coerce.number().int().min(1).max(50).default(5),
+
+    // Phase 7 — MQTT Telemetry Broker & Ingestion Worker
+    MQTT_ENABLED: booleanOrStringSchema.default(false),
+    MQTT_BROKER_URL: optionalNonEmptyString.refine(
+      (value) => {
+        if (value === undefined) return true;
+        try {
+          const parsed = new URL(value);
+          return ["mqtt:", "mqtts:", "ws:", "wss:"].includes(parsed.protocol);
+        } catch {
+          return false;
+        }
+      },
+      { message: "Must be a valid mqtt(s):// or ws(s):// broker URL" },
+    ),
+    MQTT_USERNAME: optionalNonEmptyString,
+    MQTT_PASSWORD: optionalNonEmptyString,
+    MQTT_CLIENT_ID: z.string().trim().min(1).default("smart-crop-health-backend"),
+    MQTT_MAX_QUEUED_MESSAGES: z.coerce.number().int().min(10).max(10000).default(500),
+    SENSOR_CLOCK_TOLERANCE_SECONDS: z.coerce.number().int().min(0).max(3600).default(120),
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === "production") {
@@ -157,8 +192,8 @@ export const envSchema = z
       }
     }
 
-    const access = data.JWT_ACCESS_SECRET ?? DEV_ONLY_ACCESS_SECRET;
-    const refresh = data.JWT_REFRESH_SECRET ?? DEV_ONLY_REFRESH_SECRET;
+    const access = data.JWT_ACCESS_SECRET ?? EPHEMERAL_DEV_ACCESS_SECRET;
+    const refresh = data.JWT_REFRESH_SECRET ?? EPHEMERAL_DEV_REFRESH_SECRET;
 
     if (access.length < 32) {
       ctx.addIssue({
@@ -189,17 +224,50 @@ export const envSchema = z
         message: "Must be provided when AI_PROVIDER is set to 'fastapi'",
       });
     }
+
+    if (data.STORAGE_PROVIDER === "s3") {
+      if (!data.S3_BUCKET) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["S3_BUCKET"],
+          message: "Must be provided when STORAGE_PROVIDER is set to 's3'",
+        });
+      }
+      if (!data.S3_ACCESS_KEY_ID) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["S3_ACCESS_KEY_ID"],
+          message: "Must be provided when STORAGE_PROVIDER is set to 's3'",
+        });
+      }
+      if (!data.S3_SECRET_ACCESS_KEY) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["S3_SECRET_ACCESS_KEY"],
+          message: "Must be provided when STORAGE_PROVIDER is set to 's3'",
+        });
+      }
+    }
+
+    if (data.MQTT_ENABLED && !data.MQTT_BROKER_URL) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["MQTT_BROKER_URL"],
+        message: "Must be provided when MQTT_ENABLED is true",
+      });
+    }
   });
 
 export type RawEnvInput = Record<string, string | undefined>;
 
 export type EnvConfig = Omit<
   z.infer<typeof envSchema>,
-  "JWT_ACCESS_SECRET" | "JWT_REFRESH_SECRET" | "AUTH_COOKIE_SECURE"
+  "JWT_ACCESS_SECRET" | "JWT_REFRESH_SECRET" | "AUTH_COOKIE_SECURE" | "AI_SERVICE_MAX_RETRIES"
 > & {
   JWT_ACCESS_SECRET: string;
   JWT_REFRESH_SECRET: string;
   AUTH_COOKIE_SECURE: boolean;
+  AI_SERVICE_MAX_RETRIES: number;
   corsOrigins: string[];
   isDevelopment: boolean;
   isProduction: boolean;
@@ -230,9 +298,10 @@ export function parseEnv(rawEnv: RawEnvInput): EnvConfig {
 
   return {
     ...data,
-    JWT_ACCESS_SECRET: data.JWT_ACCESS_SECRET ?? DEV_ONLY_ACCESS_SECRET,
-    JWT_REFRESH_SECRET: data.JWT_REFRESH_SECRET ?? DEV_ONLY_REFRESH_SECRET,
+    JWT_ACCESS_SECRET: data.JWT_ACCESS_SECRET ?? EPHEMERAL_DEV_ACCESS_SECRET,
+    JWT_REFRESH_SECRET: data.JWT_REFRESH_SECRET ?? EPHEMERAL_DEV_REFRESH_SECRET,
     AUTH_COOKIE_SECURE: data.AUTH_COOKIE_SECURE ?? data.NODE_ENV === "production",
+    AI_SERVICE_MAX_RETRIES: data.AI_SERVICE_MAX_RETRIES ?? (data.NODE_ENV === "test" ? 0 : 2),
     corsOrigins,
     isDevelopment: data.NODE_ENV === "development",
     isProduction: data.NODE_ENV === "production",

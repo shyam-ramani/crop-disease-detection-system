@@ -8,15 +8,23 @@ const REDACTED_FIELDS = [
   "req.headers.authorization",
   "req.headers.cookie",
   'req.headers["x-api-key"]',
+  'req.headers["x-device-secret"]',
   'res.headers["set-cookie"]',
   "*.password",
+  "*.passwordHash",
   "*.token",
   "*.accessToken",
   "*.refreshToken",
   "*.apiKey",
   "*.secret",
+  "*.deviceSecret",
+  "*.secretAccessKey",
+  "*.credentialHash",
+  "*.jwtSecret",
   "*.databaseUrl",
   "*.DATABASE_URL",
+  "*.mqttPassword",
+  "*.MQTT_PASSWORD",
 ];
 
 function sanitizePath(url: string | undefined): string {

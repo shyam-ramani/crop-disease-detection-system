@@ -1,0 +1,20 @@
+# Smart Crop Health — Mosquitto Per-Device Topic ACL Example
+# Format:
+#   user <deviceKey>
+#   topic write v1/farms/<farmId>/devices/<deviceId>/telemetry
+#   topic write v1/farms/<farmId>/devices/<deviceId>/status
+#   topic write v1/farms/<farmId>/devices/<deviceId>/ack
+#   topic read  v1/farms/<farmId>/devices/<deviceId>/commands
+
+# Backend ingestion subscriber & command publisher service account:
+user smart-crop-backend
+topic read  v1/farms/+/devices/+/telemetry
+topic read  v1/farms/+/devices/+/status
+topic read  v1/farms/+/devices/+/ack
+topic write v1/farms/+/devices/+/commands
+
+# Example provisioned virtual/ESP32 device pattern:
+# pattern write v1/farms/+/devices/%c/telemetry
+# pattern write v1/farms/+/devices/%c/status
+# pattern write v1/farms/+/devices/%c/ack
+# pattern read  v1/farms/+/devices/%c/commands

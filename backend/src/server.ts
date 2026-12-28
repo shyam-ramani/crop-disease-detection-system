@@ -3,6 +3,7 @@ import { app } from "./app.js";
 import { connectDatabase, disconnectDatabase } from "./config/database.js";
 import { env } from "./config/env.js";
 import { logger } from "./config/logger.js";
+import { startMqttWorker, stopMqttWorker } from "./integrations/mqtt/mqtt-worker.service.js";
 
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 
@@ -37,6 +38,7 @@ async function shutdown(signal: string, exitCode = 0): Promise<void> {
       logger.info("HTTP server closed");
     }
 
+    await stopMqttWorker();
     await disconnectDatabase();
     clearTimeout(forceExitTimer);
     process.exit(exitCode);
@@ -49,6 +51,7 @@ async function shutdown(signal: string, exitCode = 0): Promise<void> {
 
 async function startServer(): Promise<void> {
   await connectDatabase();
+  await startMqttWorker();
 
   server = app.listen(env.PORT, () => {
     logger.info(

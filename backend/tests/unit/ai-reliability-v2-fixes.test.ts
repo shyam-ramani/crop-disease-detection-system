@@ -69,7 +69,9 @@ describe("E5-B7.4 Targeted Backend V2 Fixes", () => {
     const c2 = createAiClient();
     expect(c1).toBe(c2);
 
-    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("{}", { status: 503 }));
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response("{}", { status: 503 }));
 
     await expect(runDiseaseInference(BASE_INPUT)).rejects.toMatchObject({ statusCode: 503 });
     await expect(runDiseaseInference(BASE_INPUT)).rejects.toMatchObject({ statusCode: 503 });
@@ -132,8 +134,12 @@ describe("E5-B7.4 Targeted Backend V2 Fixes", () => {
     const client = new FastApiAiClient({ baseUrl: "http://127.0.0.1:8000", timeoutMs: 5000 });
 
     vi.spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(new Response(JSON.stringify(makeAcceptedV2(0.96, false)), { status: 200 }))
-      .mockResolvedValueOnce(new Response(JSON.stringify(makeAcceptedV2(0.55, true)), { status: 200 }));
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(makeAcceptedV2(0.96, false)), { status: 200 }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(makeAcceptedV2(0.55, true)), { status: 200 }),
+      );
 
     const highConfRes = await client.predictDiseaseV2(BASE_INPUT);
     const lowConfRes = await client.predictDiseaseV2(BASE_INPUT);

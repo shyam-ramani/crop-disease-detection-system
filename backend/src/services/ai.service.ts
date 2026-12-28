@@ -14,7 +14,9 @@ export interface AiServiceStatus {
   health: AiHealthStatus;
 }
 
-export function extractLowConfidenceFlag(rawResponse: Record<string, unknown> | undefined): boolean {
+export function extractLowConfidenceFlag(
+  rawResponse: Record<string, unknown> | undefined,
+): boolean {
   if (!rawResponse || typeof rawResponse !== "object") {
     return false;
   }
@@ -35,6 +37,7 @@ export async function runDiseaseInference(
       : await client.predictDisease(input);
   logger.info(
     {
+      requestId: input.requestId ?? null,
       inferenceSource: result.inferenceSource,
       modelName: result.modelName,
       modelVersion: result.modelVersion,

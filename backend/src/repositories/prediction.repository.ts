@@ -48,6 +48,7 @@ export interface CreatePredictionData {
   farmerId: string;
   farmId?: string | null;
   cropId?: string | null;
+  idempotencyKey?: string | null;
   imageIds?: string[];
   status?: PredictionStatus;
   predictedDisease?: string | null;
@@ -146,6 +147,15 @@ export async function deleteCropImage(
   return db.cropImage.delete({ where: { id } });
 }
 
+export async function listAllCropImageStorageKeys(
+  db: DbClient = getPrismaClient(),
+): Promise<string[]> {
+  const rows = await db.cropImage.findMany({
+    select: { storageKey: true },
+  });
+  return rows.map((row) => row.storageKey);
+}
+
 export async function createPrediction(
   data: CreatePredictionData,
   db: DbClient = getPrismaClient(),
@@ -180,6 +190,17 @@ export async function findPredictionById(
 ): Promise<PredictionWithRelations | null> {
   return db.prediction.findUnique({
     where: { id },
+    include: PREDICTION_WITH_RELATIONS,
+  });
+}
+
+export async function findPredictionByIdempotencyKey(
+  farmerId: string,
+  idempotencyKey: string,
+  db: DbClient = getPrismaClient(),
+): Promise<PredictionWithRelations | null> {
+  return db.prediction.findFirst({
+    where: { farmerId, idempotencyKey },
     include: PREDICTION_WITH_RELATIONS,
   });
 }

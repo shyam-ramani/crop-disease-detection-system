@@ -17,6 +17,9 @@ export const SUPPORTED_AI_CROPS = new Set(["cotton", "groundnut", "tomato"]);
 const RETRYABLE_UPSTREAM_STATUSES = new Set([502, 503, 504]);
 const REQUEST_ID_SAFE_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 
+const RETRYABLE_UPSTREAM_STATUSES = new Set([502, 503, 504]);
+const REQUEST_ID_SAFE_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+
 export function normalizeSupportedCrop(cropName?: string | null): string | null {
   const normalized = cropName?.trim().toLowerCase() ?? "";
   if (!normalized) {
