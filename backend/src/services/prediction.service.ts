@@ -154,17 +154,21 @@ export async function createDiseasePrediction(
   });
 
   // Never trust confidence-derived severity or unverified adapter templates.
-  // Run grounded knowledge lookup, disease evidence severity, and explanation synthesis.
-  const intelligence = await assessDiagnosisIntelligence({
-    crop: context.cropName,
-    predictedDisease: inference.predictedDisease,
-    isHealthy: inference.isHealthy,
-    confidence: inference.confidence,
-    lowConfidence: inference.rawResponse?.low_confidence === true,
-    region: input.region ?? context.farmRegion,
-    fieldEvidence: input.fieldEvidence ?? null,
-    rawResponse: inference.rawResponse,
-  });
+  // Run grounded knowledge lookup, disease evidence severity, and explanation synthesis
+  // only when the AI service returned an accepted disease label and health flag.
+  const intelligence =
+    inference.predictedDisease !== null && inference.isHealthy !== null
+      ? await assessDiagnosisIntelligence({
+          crop: context.cropName,
+          predictedDisease: inference.predictedDisease,
+          isHealthy: inference.isHealthy,
+          confidence: inference.confidence,
+          lowConfidence: inference.rawResponse?.low_confidence === true,
+          region: input.region ?? context.farmRegion,
+          fieldEvidence: input.fieldEvidence ?? null,
+          rawResponse: inference.rawResponse,
+        })
+      : null;
 
   const createdPrediction = await createPredictionRecord({
     farmerId: requester.id,
@@ -176,16 +180,22 @@ export async function createDiseasePrediction(
     predictedDisease: inference.predictedDisease,
     isHealthy: inference.isHealthy,
     confidence: inference.confidence,
-    severity: intelligence.severityAssessment.severity,
-    severityAssessment: intelligence.severityAssessment as unknown as Prisma.InputJsonValue,
-    farmerExplanation: intelligence.farmerExplanation as unknown as Prisma.InputJsonValue,
+    severity: intelligence?.severityAssessment.severity ?? null,
+    ...(intelligence
+      ? {
+          severityAssessment: intelligence.severityAssessment as unknown as Prisma.InputJsonValue,
+          farmerExplanation: intelligence.farmerExplanation as unknown as Prisma.InputJsonValue,
+        }
+      : {}),
     modelName: inference.modelName,
     modelVersion: inference.modelVersion,
     inferenceSource: inference.inferenceSource,
     rawResponse: inference.rawResponse as Prisma.InputJsonValue,
     processingTimeMs: inference.processingTimeMs,
     predictedAt: new Date(),
-    recommendations: intelligence.recommendations.map(toPrismaRecommendationCreateInput),
+    recommendations: intelligence
+      ? intelligence.recommendations.map(toPrismaRecommendationCreateInput)
+      : [],
   });
 
   await recordAuditEvent({
