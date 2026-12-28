@@ -1,4 +1,5 @@
 import type { CausalAgentType } from "@prisma/client";
+import { env } from "../config/env.js";
 import { AppError } from "../errors/AppError.js";
 import {
   type DiseaseKnowledgeWithRelations,
@@ -132,9 +133,9 @@ function toKnowledgeSummary(
     preventionMethods: knowledge.preventionMethods,
     inspectionGuidance: knowledge.inspectionGuidance,
     treatmentLimitations: knowledge.treatmentLimitations,
-    isVerified: knowledge.isVerified,
-    verifiedBy: knowledge.verifiedBy,
-    lastVerifiedAt: knowledge.lastVerifiedAt,
+    isVerified: env.ENABLE_BACKEND_DISEASE_ADVICE && knowledge.isVerified,
+    verifiedBy: env.ENABLE_BACKEND_DISEASE_ADVICE ? knowledge.verifiedBy : null,
+    lastVerifiedAt: env.ENABLE_BACKEND_DISEASE_ADVICE ? knowledge.lastVerifiedAt : null,
     sources: knowledge.sources,
     regionalGuidance: knowledge.regionalGuidance,
   };
@@ -158,7 +159,7 @@ export async function assessDiagnosisIntelligence(
   const lookup = deps.findByCropAndKey ?? findDiseaseKnowledgeByCropAndKey;
   let knowledge: DiseaseKnowledgeWithRelations | null = null;
 
-  if (crop !== "unknown" && diseaseKey !== "unknown") {
+  if (env.ENABLE_BACKEND_DISEASE_ADVICE && crop !== "unknown" && diseaseKey !== "unknown") {
     try {
       knowledge = await lookup(crop, diseaseKey);
     } catch (error) {
@@ -256,7 +257,7 @@ export async function getDiseaseKnowledgeDetail(
     confidence: 1,
     lowConfidence: false,
     region,
-    knowledge,
+    knowledge: env.ENABLE_BACKEND_DISEASE_ADVICE ? knowledge : null,
   });
 
   const summary = toKnowledgeSummary(knowledge);

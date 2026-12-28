@@ -6,6 +6,7 @@ import { PredictionIntelligencePanel } from "../components/PredictionIntelligenc
 import { StatusBadge } from "../components/StatusBadge.jsx";
 import { ApiError } from "../services/api.js";
 import { farmService } from "../services/farm.service.js";
+import { describePrediction } from "../services/predictionDisplay.js";
 import { predictionService } from "../services/prediction.service.js";
 
 const AI_DISCLAIMER =
@@ -159,9 +160,7 @@ export function HistoryPage() {
     }
   };
 
-  const confidencePercent = selectedPrediction
-    ? Math.round((selectedPrediction.confidence ?? 0) * 100)
-    : 0;
+  const selectedView = describePrediction(selectedPrediction);
 
   return (
     <section>
@@ -273,6 +272,7 @@ export function HistoryPage() {
                 <tbody>
                   {predictions.map((item) => {
                     const isSelected = item.id === selectedId;
+                    const itemView = describePrediction(item);
                     return (
                       <tr
                         key={item.id}
@@ -283,7 +283,7 @@ export function HistoryPage() {
                         onClick={() => setSelectedId(item.id)}
                       >
                         <td>
-                          <strong>{item.predictedDisease}</strong>
+                          <strong>{itemView.title}</strong>
                           {item.farmId && farmNameById.has(item.farmId) ? (
                             <div
                               style={{
@@ -298,17 +298,19 @@ export function HistoryPage() {
                         <td>
                           <StatusBadge
                             variant={
-                              item.isHealthy
-                                ? "success"
-                                : item.severity
-                                  ? getSeverityVariant(item.severity)
-                                  : "neutral"
+                              itemView.held
+                                ? itemView.variant
+                                : item.isHealthy
+                                  ? "success"
+                                  : getSeverityVariant(item.severity)
                             }
                           >
-                            {item.isHealthy ? "Healthy" : (item.severity ?? "Unavailable")}
+                            {itemView.held || item.isHealthy
+                              ? itemView.badge
+                              : itemView.severity}
                           </StatusBadge>
                         </td>
-                        <td>{Math.round((item.confidence ?? 0) * 100)}%</td>
+                        <td>{itemView.held ? "—" : `${itemView.confidencePercent}%`}</td>
                         <td>
                           {new Date(
                             item.predictedAt || item.createdAt,
@@ -373,22 +375,22 @@ export function HistoryPage() {
                 <div>
                   <span className="kpi-label">Selected Prediction</span>
                   <h3 style={{ margin: "4px 0" }}>
-                    {selectedPrediction.predictedDisease}
+                    {selectedView.title}
                   </h3>
                 </div>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   <StatusBadge
-                    variant={
-                      selectedPrediction.isHealthy ? "success" : "danger"
-                    }
+                    variant={selectedView.variant}
                   >
-                    {selectedPrediction.isHealthy ? "Healthy" : "Diseased"}
+                    {selectedView.badge}
                   </StatusBadge>
-                  <StatusBadge
-                    variant={getSeverityVariant(selectedPrediction.severity)}
-                  >
-                    {selectedPrediction.severity ?? "Unavailable"}
-                  </StatusBadge>
+                  {selectedView.held ? null : (
+                    <StatusBadge
+                      variant={getSeverityVariant(selectedPrediction.severity)}
+                    >
+                      {selectedView.severity}
+                    </StatusBadge>
+                  )}
                 </div>
               </div>
 
@@ -396,49 +398,49 @@ export function HistoryPage() {
                 <div style={{ marginTop: 12 }}>
                   <AuthImage
                     imageId={selectedPrediction.images[0].id}
-                    alt={selectedPrediction.predictedDisease}
+                    alt={selectedView.title}
                     className="preview-img"
                   />
                 </div>
               ) : null}
 
-              <div style={{ marginTop: 14 }}>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    fontSize: "0.88rem",
-                    fontWeight: 600,
-                  }}
-                >
-                  <span>Calibrated Confidence</span>
-                  <span>{confidencePercent}%</span>
+              {selectedView.held ? (
+                <div className="alert alert-error" role="alert" style={{ marginTop: 12 }}>
+                  {selectedView.message}
                 </div>
-                <div className="progress-track">
+              ) : (
+                <div style={{ marginTop: 14 }}>
                   <div
-                    className="progress-fill"
-                    style={{ width: `${confidencePercent}%` }}
-                  />
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      fontSize: "0.88rem",
+                      fontWeight: 600,
+                    }}
+                  >
+                    <span>Calibrated Confidence</span>
+                    <span>{selectedView.confidencePercent}%</span>
+                  </div>
+                  <div className="progress-track">
+                    <div
+                      className="progress-fill"
+                      style={{ width: `${selectedView.confidencePercent}%` }}
+                    />
+                  </div>
                 </div>
-              </div>
+              )}
 
-              {selectedPrediction.rawResponse?.low_confidence ? (
-                <div
-                  className="alert alert-error"
-                  role="alert"
-                  style={{ marginTop: 12 }}
-                >
-                  <strong>Low Confidence Warning:</strong> Verify this result
-                  with field observations or an agronomist.
-                </div>
+              {selectedView.cropNote ? (
+                <p className="page-subtitle" style={{ margin: "10px 0 0" }}>
+                  {selectedView.cropNote}
+                </p>
               ) : null}
 
-              {Array.isArray(selectedPrediction.rawResponse?.top_3) &&
-              selectedPrediction.rawResponse.top_3.length > 0 ? (
+              {selectedView.alternatives.length > 0 ? (
                 <div style={{ marginTop: 14 }}>
                   <h4 style={{ margin: "0 0 8px" }}>Top-3 Predictions</h4>
                   <div className="card-list">
-                    {selectedPrediction.rawResponse.top_3.map((entry, idx) => {
+                    {selectedView.alternatives.map((entry, idx) => {
                       const pct = Math.round((entry.confidence ?? 0) * 1000) / 10;
                       return (
                         <div key={`${entry.class}-${idx}`} className="rec-item">
@@ -493,7 +495,9 @@ export function HistoryPage() {
                 {AI_DISCLAIMER}
               </p>
 
-              <PredictionIntelligencePanel prediction={selectedPrediction} />
+              {selectedView.held ? null : (
+                <PredictionIntelligencePanel prediction={selectedPrediction} />
+              )}
             </div>
           ) : null}
         </div>
