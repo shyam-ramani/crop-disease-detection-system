@@ -10,8 +10,9 @@ import {
   fastApiCropResponseSchema,
   fastApiV2ResponseSchema,
 } from "./ai.types.js";
+import { isAcceptedResult } from "./prediction-decision.js";
 
-export const SUPPORTED_AI_CROPS = new Set(["cotton", "groundnut"]);
+export const SUPPORTED_AI_CROPS = new Set(["cotton", "groundnut", "tomato"]);
 
 const RETRYABLE_UPSTREAM_STATUSES = new Set([502, 503, 504]);
 const REQUEST_ID_SAFE_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
@@ -180,7 +181,7 @@ export class FastApiAiClient implements AiInferenceClient {
     const normalizedCrop = normalizeSupportedCrop(input.cropName);
     if (!normalizedCrop) {
       throw AppError.badRequest(
-        "Unsupported crop type. Supported crops for AI prediction are: cotton, groundnut.",
+        "Unsupported crop type. Supported crops for AI prediction are: cotton, groundnut, tomato (experimental).",
       );
     }
     if (!input.imageBuffer || input.imageBuffer.length === 0) {
@@ -318,6 +319,12 @@ export class FastApiAiClient implements AiInferenceClient {
   public async predictDiseaseV2(input: AiInferenceInput): Promise<AiInferenceResult> {
     this.assertCircuitClosed();
     const normalizedCrop = this.validateInferenceInput(input);
+    if (normalizedCrop === "tomato") {
+      throw AppError.badRequest(
+        "Tomato experimental inference is not supported on the V2 reliability endpoint. Use /experimental/predict/tomato.",
+      );
+    }
+
     const start = Date.now();
     const endpoint = `${this.baseUrl}/v2/predict/${normalizedCrop}`;
 
@@ -341,6 +348,9 @@ export class FastApiAiClient implements AiInferenceClient {
     }
 
     const data = parsed.data;
+    if (data.crop !== normalizedCrop) {
+      throw AppError.externalService("AI inference service answered for another crop.");
+    }
     if (data.gate_status === "INTERNAL_ERROR") {
       throw AppError.externalService(
         data.rejection_reason ?? "AI reliability pipeline encountered an internal error.",
@@ -364,14 +374,16 @@ export class FastApiAiClient implements AiInferenceClient {
     const classLabel = formatLabel(pred.predicted_class);
     const isHealthy = pred.predicted_class.toLowerCase().includes("healthy");
     const predictedDisease = `${cropLabel} - ${classLabel}`;
+    const accepted = isAcceptedResult(jsonBody);
 
     return {
-      predictedDisease,
-      isHealthy,
+      predictedDisease: accepted ? predictedDisease : null,
+      isHealthy: accepted ? isHealthy : null,
       confidence: pred.confidence,
       severity: null,
       modelName: data.model_versions.disease ?? `${data.crop}_efficientnet_b0`,
-      modelVersion: "2.0.0",
+      // The AI service says which disease model answered. A fixed text here would hide a changed model.
+      modelVersion: data.model_versions.disease ?? "unknown",
       inferenceSource: this.source,
       processingTimeMs: data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
       recommendations: buildCropServiceRecommendations(
@@ -391,7 +403,10 @@ export class FastApiAiClient implements AiInferenceClient {
     this.assertCircuitClosed();
     const normalizedCrop = this.validateInferenceInput(input);
     const start = Date.now();
-    const endpoint = `${this.baseUrl}/predict/${normalizedCrop}`;
+    const endpoint =
+      normalizedCrop === "tomato"
+        ? `${this.baseUrl}/experimental/predict/tomato`
+        : `${this.baseUrl}/predict/${normalizedCrop}`;
 
     const response = await this.postImageWithRetry(endpoint, normalizedCrop, input);
     if (!response.ok) {
@@ -425,29 +440,44 @@ export class FastApiAiClient implements AiInferenceClient {
     }
 
     const data = cropServiceParsed.data;
+    if (data.crop !== normalizedCrop) {
+      logger.error(
+        { crop: normalizedCrop, endpoint },
+        "FastAPI AI service answered for another crop",
+      );
+      throw AppError.externalService("AI inference service answered for another crop.");
+    }
+
     const elapsedMs = Date.now() - start;
     const cropLabel = formatLabel(data.crop);
     const classLabel = formatLabel(data.predicted_class);
     const isHealthy = data.predicted_class.toLowerCase().includes("healthy");
     const predictedDisease = `${cropLabel} - ${classLabel}`;
     const rawResponse = jsonBody as Record<string, unknown>;
+    const isTomatoExperimental = normalizedCrop === "tomato";
+    const accepted = isTomatoExperimental
+      ? (rawResponse.prediction_status === "PREDICTED_PROVISIONAL" ||
+          rawResponse.prediction_status === "REQUIRES_EXPERT_REVIEW") &&
+        rawResponse.displayable_class === data.predicted_class
+      : isAcceptedResult(rawResponse);
 
     return {
-      predictedDisease,
-      isHealthy,
+      predictedDisease: accepted ? predictedDisease : null,
+      isHealthy: accepted ? isHealthy : null,
       confidence: data.confidence,
-      severity: inferSeverity(isHealthy, data.confidence),
+      severity:
+        !isTomatoExperimental && accepted ? inferSeverity(isHealthy, data.confidence) : null,
       modelName: data.model_name,
-      modelVersion: "1.0.0",
+      modelVersion: data.model_version ?? "unknown",
       inferenceSource: this.source,
       processingTimeMs: data.inference_time_ms > 0 ? Math.round(data.inference_time_ms) : elapsedMs,
-      recommendations: buildCropServiceRecommendations(
-        cropLabel,
-        classLabel,
-        isHealthy,
-        data.low_confidence,
-      ),
+      // Keep disease prediction strictly separated from treatment recommendations:
+      // Tomato experimental predictions never auto-trigger pesticide/treatment advice.
+      recommendations: isTomatoExperimental
+        ? []
+        : buildCropServiceRecommendations(cropLabel, classLabel, isHealthy, data.low_confidence),
       rawResponse,
+      requiresExpertReview: isTomatoExperimental ? true : undefined,
     };
   }
 

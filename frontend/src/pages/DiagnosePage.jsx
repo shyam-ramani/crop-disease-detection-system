@@ -5,8 +5,10 @@ import { PredictionIntelligencePanel } from "../components/PredictionIntelligenc
 import { StatusBadge } from "../components/StatusBadge.jsx";
 import { ApiError } from "../services/api.js";
 import { cropService } from "../services/crop.service.js";
+import { cropNameAfterChoice } from "../services/cropChoice.js";
 import { farmService } from "../services/farm.service.js";
 import { buildFieldEvidencePayload } from "../services/intelligence.service.js";
+import { describePrediction } from "../services/predictionDisplay.js";
 import { predictionService } from "../services/prediction.service.js";
 import { uploadService } from "../services/upload.service.js";
 
@@ -164,12 +166,7 @@ export function DiagnosePage() {
       if (!farmId && matched.farmId) {
         setFarmId(matched.farmId);
       }
-      if (!cropName.trim()) {
-        const rawCrop = (matched.cropName || matched.name || "").trim().toLowerCase();
-        if (rawCrop === "cotton" || rawCrop === "groundnut") {
-          setCropName(rawCrop);
-        }
-      }
+      setCropName(cropNameAfterChoice(matched, cropName));
     }
   };
 
@@ -260,12 +257,8 @@ export function DiagnosePage() {
     setSystemicSymptomsObserved(false);
   };
 
-  const confidencePercent = prediction
-    ? Math.round((prediction.confidence ?? 0) * 100)
-    : 0;
-  const rawResponse = prediction?.rawResponse || {};
-  const isLowConfidence = Boolean(rawResponse.low_confidence);
-  const topPredictions = Array.isArray(rawResponse.top_3) ? rawResponse.top_3 : [];
+  const view = describePrediction(prediction);
+  const topPredictions = view.alternatives;
 
   return (
     <section>
@@ -388,7 +381,7 @@ export function DiagnosePage() {
 
             <div className="form-group">
               <label className="form-label" htmlFor="diagnose-crop-name">
-                Crop Type (Supported: Cotton, Groundnut)
+                Crop Type (Supported: Cotton, Groundnut, Tomato Experimental)
               </label>
               <select
                 id="diagnose-crop-name"
@@ -400,6 +393,7 @@ export function DiagnosePage() {
                 <option value="">-- Select crop type --</option>
                 <option value="cotton">Cotton (EfficientNet-B0)</option>
                 <option value="groundnut">Groundnut (EfficientNet-B0)</option>
+                <option value="tomato">Tomato (EfficientNet-B0 — Experimental)</option>
               </select>
             </div>
 
@@ -533,51 +527,77 @@ export function DiagnosePage() {
                 <div>
                   <span className="kpi-label">Diagnosis Result</span>
                   <h3 style={{ margin: "4px 0 6px" }}>
-                    {prediction.predictedDisease}
+                    {view.title}
                   </h3>
                 </div>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                  <StatusBadge
-                    variant={prediction.isHealthy ? "success" : "danger"}
-                  >
-                    {prediction.isHealthy ? "Healthy" : "Disease Detected"}
-                  </StatusBadge>
-                  <StatusBadge variant={getSeverityVariant(prediction.severity)}>
-                    Severity: {prediction.severity ?? "Unavailable"}
-                  </StatusBadge>
+                  <StatusBadge variant={view.variant}>{view.badge}</StatusBadge>
+                  {view.held ? null : (
+                    <StatusBadge variant={getSeverityVariant(prediction.severity)}>
+                      Severity: {view.severity}
+                    </StatusBadge>
+                  )}
                 </div>
               </div>
 
-              <div style={{ marginTop: 14 }}>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    fontSize: "0.88rem",
-                    fontWeight: 600,
-                  }}
-                >
-                  <span>Calibrated Model Confidence</span>
-                  <span>{confidencePercent}%</span>
-                </div>
-                <div className="progress-track">
+              {view.held ? (
+                <>
+                  <div className="alert alert-error" role="alert" style={{ marginTop: 14 }}>
+                    {view.message}
+                  </div>
+                  {view.experimental && view.confidencePercent != null ? (
+                    <div style={{ marginTop: 12 }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          fontSize: "0.88rem",
+                          fontWeight: 600,
+                        }}
+                      >
+                        <span>Calibrated Model Confidence (Experimental)</span>
+                        <span>{view.confidencePercent}%</span>
+                      </div>
+                      <div className="progress-track">
+                        <div
+                          className="progress-fill"
+                          style={{ width: `${view.confidencePercent}%` }}
+                        />
+                      </div>
+                    </div>
+                  ) : null}
+                  {view.experimental && view.disclaimer ? (
+                    <p className="page-subtitle" style={{ margin: "10px 0 0", fontSize: "0.82rem" }}>
+                      {view.disclaimer}
+                    </p>
+                  ) : null}
+                </>
+              ) : (
+                <div style={{ marginTop: 14 }}>
                   <div
-                    className="progress-fill"
-                    style={{ width: `${confidencePercent}%` }}
-                  />
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      fontSize: "0.88rem",
+                      fontWeight: 600,
+                    }}
+                  >
+                    <span>Calibrated Model Confidence</span>
+                    <span>{view.confidencePercent}%</span>
+                  </div>
+                  <div className="progress-track">
+                    <div
+                      className="progress-fill"
+                      style={{ width: `${view.confidencePercent}%` }}
+                    />
+                  </div>
                 </div>
-              </div>
+              )}
 
-              {isLowConfidence ? (
-                <div
-                  className="alert alert-error"
-                  role="alert"
-                  style={{ marginTop: 14 }}
-                >
-                  <strong>Low Confidence Warning:</strong> The model is not
-                  strongly confident about this prediction. Please retake a
-                  clear, well-lit close-up leaf photo and consult an agronomist.
-                </div>
+              {view.cropNote ? (
+                <p className="page-subtitle" style={{ margin: "10px 0 0" }}>
+                  {view.cropNote}
+                </p>
               ) : null}
 
               {topPredictions.length > 0 ? (
@@ -634,7 +654,7 @@ export function DiagnosePage() {
                 {AI_DISCLAIMER}
               </p>
 
-              <PredictionIntelligencePanel prediction={prediction} />
+              {view.held ? null : <PredictionIntelligencePanel prediction={prediction} />}
             </div>
           ) : (
             <EmptyState

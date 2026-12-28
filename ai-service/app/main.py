@@ -18,6 +18,7 @@ from app.api.environment_routes import environment_router
 from app.api.knowledge_routes import knowledge_router
 from app.api.recommendation_routes import recommendation_router
 from app.api.routes import router
+from app.api.tomato_routes import tomato_router
 from app.api.v2_routes import v2_router
 from app.core.config import settings
 from app.core.errors import error_code_for
@@ -27,6 +28,7 @@ from app.services.knowledge import KnowledgeBase
 from app.services.model_manager import ModelManager
 from app.services.quality import load_quality_config
 from app.services.reliability_manager import ReliabilityManager
+from app.services.tomato_service import TomatoPredictor
 
 configure_logging(settings.log_level, settings.log_format)
 logger = logging.getLogger("ai_service")
@@ -38,6 +40,11 @@ async def lifespan(app: FastAPI):
     manager = ModelManager(settings.device, settings.models_dir, settings.model_registry_path)
     manager.load_all()
     app.state.model_manager = manager
+
+    # Isolated experimental Tomato model (never blocks or alters Cotton/Groundnut readiness).
+    tomato_predictor = TomatoPredictor(device_pref=settings.device)
+    tomato_predictor.load()
+    app.state.tomato_predictor = tomato_predictor
 
     # Only used for V1 advisory warnings, so V1 keeps working without it.
     try:
@@ -176,6 +183,8 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
     return response
 
 
+# Register isolated experimental Tomato route BEFORE router's /predict/{crop} catch-all.
+app.include_router(tomato_router)
 app.include_router(router)
 app.include_router(v2_router)
 app.include_router(knowledge_router)
