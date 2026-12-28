@@ -500,9 +500,7 @@ describe("FastApiAiClient", () => {
       circuitBreakerThreshold: 2,
       circuitResetMs: 30_000,
     });
-    const failFetch = vi
-      .fn()
-      .mockResolvedValue(new Response("unavailable", { status: 503 }));
+    const failFetch = vi.fn().mockResolvedValue(new Response("unavailable", { status: 503 }));
     globalThis.fetch = failFetch as unknown as typeof fetch;
 
     await expect(

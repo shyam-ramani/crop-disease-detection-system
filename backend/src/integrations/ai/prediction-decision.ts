@@ -4,12 +4,7 @@ export const HELD_BACK_MESSAGE =
   "The photo does not give a reliable result. Take another sharp, well-lit photo of one leaf, or ask a local agriculture expert.";
 
 /** The values of the AI service that explain why a result is held back. Any other value is not passed on. */
-const HELD_BACK_STATUSES = [
-  "LOW_CONFIDENCE",
-  "AMBIGUOUS",
-  "REVIEW_REQUIRED",
-  "UNKNOWN",
-];
+const HELD_BACK_STATUSES = ["LOW_CONFIDENCE", "AMBIGUOUS", "REVIEW_REQUIRED", "UNKNOWN"];
 
 /** Allowed statuses for the isolated experimental Tomato model. */
 const TOMATO_STATUSES = [
@@ -97,7 +92,8 @@ export function toPublicPrediction(
       ...prediction,
       predictedDisease: showDisease ? prediction.predictedDisease : null,
       isHealthy: showDisease ? prediction.isHealthy : null,
-      confidence: typeof rawEarly.confidence === "number" ? rawEarly.confidence : prediction.confidence,
+      confidence:
+        typeof rawEarly.confidence === "number" ? rawEarly.confidence : prediction.confidence,
       severity: null,
       severityAssessment: null,
       farmerExplanation: null,
