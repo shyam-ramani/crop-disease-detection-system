@@ -15,6 +15,7 @@ from app.core.errors import ServiceError
 from app.core.label_safety import safety_fields
 from app.core.metrics import metrics
 from app.schemas.prediction import HealthResponse, ModelsListResponse, PredictionResponse
+from app.services import crop_identity_shadow
 from app.services.execution import InvalidModelOutput
 from app.services.quality import quality_warnings
 
@@ -135,6 +136,8 @@ async def _predict_for_crop(crop: str, request: Request, file: UploadFile) -> Pr
         "device": manager.device, **image_facts,
     }
     quality_cfg = getattr(request.app.state, "quality_config", None)
+    shadow = getattr(request.app.state, "crop_identity_shadow", None)  # None unless switched on for research
+    shadow_photo = await crop_identity_shadow.copy_photo(shadow, image)
     response = await run_logged(
         logger, trace, _inference_lock, image,
         lambda: _build_response(predictor, version, prediction_id, image, crop, quality_cfg),
@@ -144,6 +147,8 @@ async def _predict_for_crop(crop: str, request: Request, file: UploadFile) -> Pr
         predicted=response.predicted_class, calibrated_confidence=response.confidence,
         margin=response.confidence_margin, reasons=response.decision_reasons,
     )
+    crop_identity_shadow.hand_over(shadow, shadow_photo, crop, crop_identity_shadow.V1Result(
+        prediction_id, response.prediction_status, response.predicted_class, response.confidence))
     return response
 
 
