@@ -10,6 +10,7 @@ import {
   rotateDeviceCredential,
   updateDevice,
 } from "../controllers/device.controller.js";
+import { issueDeviceCommand, listDeviceCommands } from "../controllers/telemetry.controller.js";
 import { authenticate } from "../middlewares/auth.middleware.js";
 import { authenticateDevice } from "../middlewares/auth-device.middleware.js";
 import { validateRequest } from "../middlewares/validate.middleware.js";
@@ -23,6 +24,7 @@ import {
   rotateCredentialBodySchema,
   updateDeviceBodySchema,
 } from "../validators/device.validator.js";
+import { issueDeviceCommandBodySchema } from "../validators/telemetry.validator.js";
 
 const deviceRouter = Router();
 
@@ -64,6 +66,16 @@ deviceRouter.delete(
   "/:id/credentials/:credentialId",
   validateRequest({ params: credentialIdParamsSchema }),
   revokeDeviceCredential,
+);
+deviceRouter.get(
+  "/:id/commands",
+  validateRequest({ params: deviceIdParamsSchema }),
+  listDeviceCommands,
+);
+deviceRouter.post(
+  "/:id/commands",
+  validateRequest({ params: deviceIdParamsSchema, body: issueDeviceCommandBodySchema }),
+  issueDeviceCommand,
 );
 
 export { deviceRouter };

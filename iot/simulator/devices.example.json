@@ -1,0 +1,18 @@
+[
+  {
+    "farmId": "770e8400-e29b-41d4-a716-446655440002",
+    "deviceKey": "dev_0123456789abcdef",
+    "deviceSecret": "replace-with-device-secret-from-registration",
+    "name": "Virtual Cotton Plot Node 1",
+    "firmwareVersion": "1.0.0-sim",
+    "virtual": true
+  },
+  {
+    "farmId": "770e8400-e29b-41d4-a716-446655440003",
+    "deviceKey": "dev_fedcba9876543210",
+    "deviceSecret": "replace-with-device-secret-2",
+    "name": "Virtual Groundnut Plot Node 2",
+    "firmwareVersion": "1.0.0-sim",
+    "virtual": true
+  }
+]

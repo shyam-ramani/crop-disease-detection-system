@@ -103,6 +103,14 @@ enum AlertSeverity {
   CRITICAL
 }
 
+enum DeviceCommandStatus {
+  PENDING
+  SENT
+  ACKED
+  FAILED
+  EXPIRED
+}
+
 enum AuditStatus {
   SUCCESS
   FAILURE
@@ -458,6 +466,7 @@ model IotDevice {
   registeredBy User?              @relation("RegisteredDevices", fields: [registeredById], references: [id], onDelete: SetNull)
   credentials  DeviceCredential[]
   sensors      Sensor[]
+  commands     DeviceCommand[]
   alerts       Alert[]
 
   @@index([farmId])
@@ -507,15 +516,38 @@ model Sensor {
 }
 
 model SensorReading {
-  id         String   @id @default(uuid()) @db.Uuid
-  sensorId   String   @map("sensor_id") @db.Uuid
-  value      Float
-  recordedAt DateTime @default(now()) @map("recorded_at")
+  id               String    @id @default(uuid()) @db.Uuid
+  sensorId         String    @map("sensor_id") @db.Uuid
+  messageId        String?   @map("message_id")
+  value            Float
+  deviceRecordedAt DateTime? @map("device_recorded_at")
+  recordedAt       DateTime  @default(now()) @map("recorded_at")
 
   sensor Sensor @relation(fields: [sensorId], references: [id], onDelete: Cascade)
 
+  @@unique([sensorId, messageId])
   @@index([sensorId, recordedAt])
+  @@index([sensorId, deviceRecordedAt])
   @@map("sensor_readings")
+}
+
+model DeviceCommand {
+  id            String              @id @default(uuid()) @db.Uuid
+  deviceId      String              @map("device_id") @db.Uuid
+  issuedById    String?             @map("issued_by_id") @db.Uuid
+  commandType   String              @map("command_type")
+  payload       Json
+  status        DeviceCommandStatus @default(PENDING)
+  correlationId String              @unique @map("correlation_id")
+  ackPayload    Json?               @map("ack_payload")
+  issuedAt      DateTime            @default(now()) @map("issued_at")
+  ackedAt       DateTime?           @map("acked_at")
+
+  device IotDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@index([deviceId, issuedAt])
+  @@index([status])
+  @@map("device_commands")
 }
 
 model Alert {
