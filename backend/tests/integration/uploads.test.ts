@@ -8,15 +8,14 @@ import { env } from "../../src/config/env.js";
 import * as farmRepository from "../../src/repositories/farm.repository.js";
 import * as predictionRepository from "../../src/repositories/prediction.repository.js";
 import { signAccessToken } from "../../src/utils/token.js";
+import { plainPng } from "../helpers/images.js";
 
 const OWNER_ID = "550e8400-e29b-41d4-a716-446655440000";
 const OTHER_ID = "660e8400-e29b-41d4-a716-446655440001";
 const FARM_ID = "770e8400-e29b-41d4-a716-446655440002";
 const IMAGE_ID = "880e8400-e29b-41d4-a716-446655440003";
 
-const VALID_PNG = Buffer.from([
-  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
-]);
+const VALID_PNG = await plainPng();
 
 const SAMPLE_FARM: Farm = {
   id: FARM_ID,
