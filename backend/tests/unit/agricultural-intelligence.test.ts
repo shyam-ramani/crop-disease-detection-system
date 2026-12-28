@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DISEASE_KNOWLEDGE_SEED, type DiseaseKnowledgeSeed } from "../../prisma/knowledge-seed.js";
+import { env } from "../../src/config/env.js";
 import type { DiseaseKnowledgeWithRelations } from "../../src/repositories/disease-knowledge.repository.js";
 import {
   assessDiagnosisIntelligence,
@@ -90,6 +91,16 @@ function getSeedEntry(
 }
 
 describe("Agricultural Intelligence Services (Phase 2.4)", () => {
+  const originalAdviceFlag = env.ENABLE_BACKEND_DISEASE_ADVICE;
+
+  beforeEach(() => {
+    (env as { ENABLE_BACKEND_DISEASE_ADVICE: boolean }).ENABLE_BACKEND_DISEASE_ADVICE = true;
+  });
+
+  afterEach(() => {
+    (env as { ENABLE_BACKEND_DISEASE_ADVICE: boolean }).ENABLE_BACKEND_DISEASE_ADVICE =
+      originalAdviceFlag;
+  });
   it("extracts normalized crop & disease keys from raw FastAPI or display strings", () => {
     expect(
       extractCropAndDiseaseKey({

@@ -16,6 +16,8 @@ function makeCottonPayload() {
     success: true,
     crop: "cotton",
     predicted_class: "healthy",
+    prediction_status: "ACCEPTED",
+    displayable_class: "healthy",
     confidence: 0.96,
     low_confidence: false,
     top_3: [{ class: "healthy", confidence: 0.96 }],
