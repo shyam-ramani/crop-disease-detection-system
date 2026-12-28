@@ -6,6 +6,7 @@ import { subscribeToFarmTelemetry } from "../integrations/mqtt/telemetry-stream.
 import { getValidated } from "../middlewares/validate.middleware.js";
 import {
   assertFarmStreamAccess,
+  getOwnedAggregatedTelemetry,
   getOwnedFarmLatestTelemetry,
   issueOwnedDeviceCommand,
   listOwnedDeviceCommands,
@@ -16,6 +17,7 @@ import type { DeviceIdParams } from "../validators/device.validator.js";
 import type {
   FarmTelemetryParams,
   IssueDeviceCommandInput,
+  QueryAggregatedReadingsInput,
   QuerySensorReadingsInput,
 } from "../validators/telemetry.validator.js";
 
@@ -38,8 +40,23 @@ export async function getTelemetryReadings(req: Request, res: Response): Promise
   sendSuccess(res, HTTP_STATUS.OK, "Sensor readings fetched successfully", {
     items: result.items,
     summary: result.summary,
+    nextCursor: result.nextCursor,
     meta: result.meta,
   });
+}
+
+export async function getAggregatedReadings(req: Request, res: Response): Promise<void> {
+  if (!req.user) {
+    throw AppError.unauthorized("Authentication required");
+  }
+
+  const { query } = getValidated<unknown, QueryAggregatedReadingsInput>(req);
+  if (!query) {
+    throw AppError.badRequest("Aggregation query parameters are required");
+  }
+
+  const result = await getOwnedAggregatedTelemetry(req.user, query);
+  sendSuccess(res, HTTP_STATUS.OK, "Aggregated sensor telemetry fetched successfully", result);
 }
 
 export async function getFarmLatestTelemetry(req: Request, res: Response): Promise<void> {

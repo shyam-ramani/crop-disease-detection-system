@@ -1,0 +1,73 @@
+export const SUPPORTED_LANGUAGES = [
+  { code: "en", label: "English" },
+  { code: "hi", label: "हिन्दी (Hindi)" },
+  { code: "gu", label: "ગુજરાતી (Gujarati)" },
+];
+
+export const TRANSLATIONS = {
+  en: {
+    "nav.dashboard": "Dashboard",
+    "nav.farms": "Farms",
+    "nav.crops": "Crops",
+    "nav.diagnose": "Diagnose Leaf",
+    "nav.history": "Prediction History",
+    "nav.iot": "IoT & Sensors",
+    "nav.alerts": "Alerts & Risk",
+    "nav.profile": "Profile",
+    "status.online": "API Connected",
+    "status.offline": "Offline Mode (Cached View)",
+    "status.checking": "Checking connection...",
+    "actions.logout": "Log Out",
+    "actions.retry": "Retry",
+    "actions.acknowledge": "Acknowledge",
+    "actions.markRead": "Mark Read",
+    "alerts.title": "Alerts & Notification Center",
+    "alerts.subtitle": "Monitor device connectivity, sensor anomalies, and reviewed environmental conditions.",
+    "alerts.disclaimer": "Environmental conditions NEVER confirm a disease diagnosis. Upload a leaf image or consult an agricultural expert.",
+  },
+  hi: {
+    "nav.dashboard": "डैशबोर्ड",
+    "nav.farms": "खेत",
+    "nav.crops": "फसलें",
+    "nav.diagnose": "पत्ती जांच",
+    "nav.history": "जांच इतिहास",
+    "nav.iot": "आईओटी सेंसर",
+    "nav.alerts": "अलर्ट और जोखिम",
+    "nav.profile": "प्रोफ़ाइल",
+    "status.online": "सर्वर से जुड़ा है",
+    "status.offline": "ऑफ़लाइन मोड (सहेजा गया डेटा)",
+    "status.checking": "कनेक्शन जांचा जा रहा है...",
+    "actions.logout": "लॉग आउट",
+    "actions.retry": "पुनः प्रयास करें",
+    "actions.acknowledge": "स्वीकार करें",
+    "actions.markRead": "पढ़ा हुआ चिह्नित करें",
+    "alerts.title": "अलर्ट और सूचना केंद्र",
+    "alerts.subtitle": "डिवाइस स्थिति, सेंसर चेतावनी और पर्यावरणीय स्थितियों की निगरानी करें।",
+    "alerts.disclaimer": "पर्यावरणीय स्थितियां कभी भी रोग की पुष्टि नहीं करती हैं। पुष्टि के लिए पत्ती की फोटो जांचें या कृषि विशेषज्ञ से सलाह लें।",
+  },
+  gu: {
+    "nav.dashboard": "ડેશબોર્ડ",
+    "nav.farms": "ખેતરો",
+    "nav.crops": "પાક",
+    "nav.diagnose": "પાંદડા તપાસ",
+    "nav.history": "તપાસ ઇતિહાસ",
+    "nav.iot": "આઈઓટી સેન્સર",
+    "nav.alerts": "ચેતવણીઓ અને જોખમ",
+    "nav.profile": "પ્રોફાઇલ",
+    "status.online": "સર્વર સાથે જોડાયેલ",
+    "status.offline": "ઓફલાઇન મોડ (સંગ્રહિત માહિતી)",
+    "status.checking": "કનેક્શન તપાસી રહ્યું છે...",
+    "actions.logout": "લોગ આઉટ",
+    "actions.retry": "ફરી પ્રયાસ કરો",
+    "actions.acknowledge": "સ્વીકારો",
+    "actions.markRead": "વાંચેલ ચિહ્નિત કરો",
+    "alerts.title": "ચેતવણીઓ અને સૂચના કેન્દ્ર",
+    "alerts.subtitle": "ઉપકરણ જોડાણ, સેન્સર ખામી અને પર્યાવરણીય પરિસ્થિતિઓ જુઓ.",
+    "alerts.disclaimer": "પર્યાવરણીય માહિતી ક્યારેય રોગની પુષ્ટિ કરતી નથી. પુષ્ટિ માટે પાંદડાનો ફોટો અપલોડ કરો અથવા કૃષિ નિષ્ણાતની સલાહ લો.",
+  },
+};
+
+export function translateKey(language, key) {
+  const dict = TRANSLATIONS[language] || TRANSLATIONS.en;
+  return dict[key] || TRANSLATIONS.en[key] || key;
+}

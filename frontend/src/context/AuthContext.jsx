@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { setAccessToken } from "../services/api.js";
 import { authService } from "../services/auth.service.js";
+import { clearAllFarmerCache } from "../utils/rural-cache.js";
 import { AuthContext } from "./auth-context.js";
 
 export function AuthProvider({ children }) {
@@ -53,6 +54,7 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(async () => {
     await authService.logout();
+    clearAllFarmerCache();
     setUser(null);
   }, []);
 

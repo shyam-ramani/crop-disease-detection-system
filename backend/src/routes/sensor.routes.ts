@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  getAggregatedReadings,
   getFarmLatestTelemetry,
   getMqttStatus,
   getTelemetryReadings,
@@ -9,6 +10,7 @@ import { authenticate } from "../middlewares/auth.middleware.js";
 import { validateRequest } from "../middlewares/validate.middleware.js";
 import {
   farmTelemetryParamsSchema,
+  queryAggregatedReadingsSchema,
   querySensorReadingsSchema,
 } from "../validators/telemetry.validator.js";
 
@@ -17,6 +19,11 @@ const sensorRouter = Router();
 sensorRouter.use(authenticate);
 
 sensorRouter.get("/mqtt-status", getMqttStatus);
+sensorRouter.get(
+  "/readings/aggregated",
+  validateRequest({ query: queryAggregatedReadingsSchema }),
+  getAggregatedReadings,
+);
 sensorRouter.get(
   "/readings",
   validateRequest({ query: querySensorReadingsSchema }),

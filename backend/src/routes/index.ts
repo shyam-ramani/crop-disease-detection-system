@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { alertRouter } from "./alert.routes.js";
 import { authRouter } from "./auth.routes.js";
 import { cropRouter } from "./crop.routes.js";
 import { deviceRouter } from "./device.routes.js";
@@ -22,8 +23,6 @@ apiRouter.use("/predictions", predictionRouter);
 apiRouter.use("/intelligence", intelligenceRouter);
 apiRouter.use("/devices", deviceRouter);
 apiRouter.use("/sensors", sensorRouter);
-
-// Future alert notification group (Phase 10):
-// apiRouter.use("/alerts", alertRouter);
+apiRouter.use("/alerts", alertRouter);
 
 export { apiRouter };

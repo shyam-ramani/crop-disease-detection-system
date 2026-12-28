@@ -9,10 +9,12 @@ import { findDeviceById } from "../repositories/device.repository.js";
 import { findFarmById } from "../repositories/farm.repository.js";
 import {
   createDeviceCommandRecord,
+  deleteSensorReadingsBefore,
   findDeviceForTelemetry,
   getFarmDevicesWithLatestReadings,
   insertDeduplicatedReadings,
   listDeviceCommandHistory,
+  listSensorReadingsForAggregation,
   querySensorReadingsHistory,
   type ReadingAggregateSummary,
   type ReadingWithSensorDevice,
@@ -27,10 +29,12 @@ import {
   mqttCommandAckPayloadSchema,
   mqttStatusPayloadSchema,
   mqttTelemetryPayloadSchema,
+  type QueryAggregatedReadingsInput,
   type QuerySensorReadingsInput,
   SENSOR_STALE_MINUTES,
   TELEMETRY_READING_TO_SENSOR_TYPE,
 } from "../validators/telemetry.validator.js";
+import { notifyDeviceOffline, notifyDeviceReconnected } from "./alert.service.js";
 import { recordAuditEvent } from "./audit-log.service.js";
 
 export interface TelemetryIngestionOutcome {
@@ -116,6 +120,12 @@ function resolveRangeBounds(input: Partial<QuerySensorReadingsInput>): {
   };
 }
 
+export interface TelemetryIngestionDeps {
+  findDevice?: typeof findDeviceForTelemetry;
+  insertReadings?: typeof insertDeduplicatedReadings;
+  updateConnectivity?: typeof updateDeviceConnectivityIfNewer;
+}
+
 /**
  * Validates, deduplicates, and persists incoming MQTT device telemetry without
  * trusting device clocks blindly or regressing newer connectivity state.
@@ -124,6 +134,7 @@ export async function ingestMqttTelemetryMessage(
   topic: string,
   rawPayload: string | Buffer,
   serverNow: Date = new Date(),
+  deps: TelemetryIngestionDeps = {},
 ): Promise<TelemetryIngestionOutcome> {
   const parsedTopic = parseDeviceTopic(topic);
   if (!parsedTopic || parsedTopic.channel !== "telemetry") {
@@ -187,7 +198,11 @@ export async function ingestMqttTelemetryMessage(
     };
   }
 
-  const device = await findDeviceForTelemetry(parsedTopic.farmId, parsedTopic.deviceIdentifier);
+  const findDevice = deps.findDevice ?? findDeviceForTelemetry;
+  const insertReadings = deps.insertReadings ?? insertDeduplicatedReadings;
+  const updateConnectivity = deps.updateConnectivity ?? updateDeviceConnectivityIfNewer;
+
+  const device = await findDevice(parsedTopic.farmId, parsedTopic.deviceIdentifier);
   if (!device || !device.isActive || device.status === "DEACTIVATED") {
     return {
       accepted: false,
@@ -253,10 +268,10 @@ export async function ingestMqttTelemetryMessage(
     });
   }
 
-  const { insertedCount } = await insertDeduplicatedReadings(rowsToInsert);
+  const { insertedCount } = await insertReadings(rowsToInsert);
   const deduplicatedCount = Math.max(0, rowsToInsert.length - insertedCount);
 
-  await updateDeviceConnectivityIfNewer(device.id, "ONLINE", serverNow);
+  await updateConnectivity(device.id, "ONLINE", serverNow);
 
   if (insertedCount > 0 && eventReadings.length > 0) {
     emitFarmTelemetryEvent({
@@ -313,6 +328,38 @@ export async function ingestMqttStatusMessage(
     candidateTimestamp,
     parsed.data.firmwareVersion,
   );
+
+  // Trigger lifecycle alerts cleanly without crashing telemetry worker on lookup failure
+  try {
+    const farm = await findFarmById(device.farmId);
+    if (farm) {
+      if (parsed.data.status === "OFFLINE") {
+        await notifyDeviceOffline({
+          userId: farm.ownerId,
+          farmId: farm.id,
+          deviceId: device.id,
+          deviceName: device.name,
+          reason: parsed.data.reason,
+        });
+      } else if (parsed.data.status === "ONLINE") {
+        await notifyDeviceReconnected({
+          userId: farm.ownerId,
+          farmId: farm.id,
+          deviceId: device.id,
+          deviceName: device.name,
+        });
+      }
+    }
+  } catch (error) {
+    logger.warn(
+      {
+        deviceId: device.id,
+        err: error instanceof Error ? { message: error.message } : undefined,
+      },
+      "Failed creating connectivity alert for MQTT status message",
+    );
+  }
+
   return true;
 }
 
@@ -358,6 +405,7 @@ export async function queryOwnedTelemetryReadings(
   items: ReadingWithSensorDevice[];
   meta: PaginationMeta;
   summary: ReadingAggregateSummary;
+  nextCursor: string | null;
 }> {
   if (query.farmId) {
     const farm = await findFarmById(query.farmId);
@@ -386,6 +434,7 @@ export async function queryOwnedTelemetryReadings(
     sensorType: query.sensorType,
     from,
     to,
+    cursor: query.cursor,
     skip,
     take,
   });
@@ -394,7 +443,84 @@ export async function queryOwnedTelemetryReadings(
     items: result.items,
     meta: buildPaginationMeta(result.total, page, limit),
     summary: result.summary,
+    nextCursor: result.nextCursor ?? null,
   };
+}
+
+export interface AggregatedTelemetryBucket {
+  bucketStart: string;
+  count: number;
+  min: number;
+  avg: number;
+  max: number;
+}
+
+export async function getOwnedAggregatedTelemetry(
+  requester: AuthenticatedUser,
+  query: QueryAggregatedReadingsInput,
+): Promise<{
+  farmId: string;
+  sensorType: SensorType;
+  bucket: "hour" | "day";
+  buckets: AggregatedTelemetryBucket[];
+}> {
+  const farm = await findFarmById(query.farmId);
+  if (!farm) {
+    throw AppError.notFound("Farm not found");
+  }
+  assertFarmOrDeviceReadAccess(farm.ownerId, requester);
+
+  const { from, to } = resolveRangeBounds(query);
+  const rows = await listSensorReadingsForAggregation({
+    farmId: query.farmId,
+    deviceId: query.deviceId,
+    sensorType: query.sensorType,
+    from: from ?? new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+    to: to ?? new Date(),
+  });
+
+  const bucketMap = new Map<string, { count: number; sum: number; min: number; max: number }>();
+
+  for (const row of rows) {
+    const dt = row.deviceRecordedAt ?? row.recordedAt;
+    const key =
+      query.bucket === "day"
+        ? `${dt.toISOString().slice(0, 10)}T00:00:00.000Z`
+        : `${dt.toISOString().slice(0, 13)}:00:00.000Z`;
+
+    const existing = bucketMap.get(key);
+    if (!existing) {
+      bucketMap.set(key, { count: 1, sum: row.value, min: row.value, max: row.value });
+    } else {
+      existing.count += 1;
+      existing.sum += row.value;
+      existing.min = Math.min(existing.min, row.value);
+      existing.max = Math.max(existing.max, row.value);
+    }
+  }
+
+  const buckets: AggregatedTelemetryBucket[] = Array.from(bucketMap.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([bucketStart, stats]) => ({
+      bucketStart,
+      count: stats.count,
+      min: Number(stats.min.toFixed(2)),
+      avg: Number((stats.sum / stats.count).toFixed(2)),
+      max: Number(stats.max.toFixed(2)),
+    }));
+
+  return {
+    farmId: query.farmId,
+    sensorType: query.sensorType,
+    bucket: query.bucket,
+    buckets,
+  };
+}
+
+export async function purgeExpiredTelemetryReadings(retentionDays = 90): Promise<number> {
+  const safeDays = Math.max(7, retentionDays);
+  const cutoff = new Date(Date.now() - safeDays * 24 * 60 * 60 * 1000);
+  return deleteSensorReadingsBefore(cutoff);
 }
 
 export async function getOwnedFarmLatestTelemetry(
