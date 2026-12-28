@@ -24,6 +24,7 @@ import type {
 import { assessDiagnosisIntelligence } from "./agricultural-intelligence.service.js";
 import { type AiServiceStatus, getAiServiceStatus, runDiseaseInference } from "./ai.service.js";
 import { recordAuditEvent } from "./audit-log.service.js";
+import { ensureSanitized } from "./image-sanitizer.service.js";
 import { toPrismaRecommendationCreateInput } from "./recommendation-engine.service.js";
 
 function assertPredictionAccess(
@@ -141,7 +142,7 @@ export async function createDiseasePrediction(
   }
 
   const context = await resolvePredictionContext(requester, input, primaryImage);
-  const imageBuffer = await storage.read(primaryImage.storageKey);
+  const imageBuffer = await ensureSanitized(await storage.read(primaryImage.storageKey));
 
   const inference = await runDiseaseInference({
     imageBuffer,

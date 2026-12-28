@@ -6,6 +6,8 @@ import time
 from contextvars import ContextVar
 from typing import Any
 
+from app.core import log_privacy
+
 request_id_var: ContextVar[str] = ContextVar("request_id", default="-")
 
 
@@ -35,19 +37,21 @@ class JsonFormatter(logging.Formatter):
         fields = getattr(record, "event_fields", None)
         line.update({"event": record.event_name, **fields} if fields is not None else {"message": record.getMessage()})
         if record.exc_info:
-            line["exception"] = self.formatException(record.exc_info)
+            line["exception"] = record.exc_text or self.formatException(record.exc_info)
         return json.dumps(line, default=str)
 
 
 def log_event(logger: logging.Logger, level: int, event: str, **fields: Any) -> None:
     """Log `event key=value ...`. Pass only safe values: no image data, file names, tokens or personal data."""
     if logger.isEnabledFor(level):
+        fields = log_privacy.safe_fields(fields)
         text = " ".join(f"{k}={','.join(map(str, v)) or 'none' if isinstance(v, (list, tuple)) else v}"
                         for k, v in fields.items())
         logger.log(level, "%s %s", event, text, extra={"event_name": event, "event_fields": fields})
 
 
 def configure_logging(level: str, fmt: str = "text") -> None:
+    log_privacy.install()  # first, and also when the host process has its own handlers
     handler = logging.StreamHandler()
     handler.addFilter(RequestIdFilter())
     handler.setFormatter(JsonFormatter() if fmt == "json" else TextFormatter(
