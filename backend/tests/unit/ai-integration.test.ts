@@ -15,6 +15,9 @@ function makeCottonResponse(overrides: Record<string, unknown> = {}) {
     success: true,
     crop: "cotton",
     predicted_class: "bacterial_blight",
+    prediction_status: "ACCEPTED",
+    displayable_class: "bacterial_blight",
+    model_version: "1.0.0",
     confidence: 0.9521,
     low_confidence: false,
     confidence_note:
@@ -35,6 +38,9 @@ function makeGroundnutResponse(overrides: Record<string, unknown> = {}) {
     success: true,
     crop: "groundnut",
     predicted_class: "early_leaf_spot",
+    prediction_status: "ACCEPTED",
+    displayable_class: "early_leaf_spot",
+    model_version: "1.0.0",
     confidence: 0.8842,
     low_confidence: false,
     confidence_note:
@@ -222,9 +228,9 @@ describe("FastApiAiClient", () => {
     await expect(
       client.predictDisease({
         imageBuffer: SAMPLE_BUFFER,
-        filename: "tomato.png",
+        filename: "wheat.png",
         mimeType: "image/png",
-        cropName: "tomato",
+        cropName: "wheat",
       }),
     ).rejects.toMatchObject({ statusCode: 400, code: "BAD_REQUEST" });
 
@@ -339,6 +345,196 @@ describe("FastApiAiClient", () => {
     const health = await client.checkHealth();
     expect(health.available).toBe(false);
     expect(health.provider).toBe("FASTAPI");
+  });
+
+  it("routes tomato to /experimental/predict/tomato with empty recommendations, null severity, and expert review required", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          success: true,
+          crop: "tomato",
+          predicted_class: "yellow_leaf_curl_virus",
+          displayable_class: "yellow_leaf_curl_virus",
+          prediction_status: "PREDICTED_PROVISIONAL",
+          confidence: 0.91,
+          low_confidence: false,
+          top_3: [{ class: "yellow_leaf_curl_virus", confidence: 0.91 }],
+          model_name: "tomato_efficientnet_b0",
+          model_version: "exp-1.0.0",
+          inference_time_ms: 42,
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      ),
+    );
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    const client = new FastApiAiClient({
+      baseUrl: "http://ai-service.local:8000",
+      timeoutMs: 5000,
+    });
+
+    const result = await client.predictDisease({
+      imageBuffer: SAMPLE_BUFFER,
+      filename: "tomato.jpg",
+      mimeType: "image/jpeg",
+      cropName: "tomato",
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe("http://ai-service.local:8000/experimental/predict/tomato");
+    expect(result.predictedDisease).toBe("Tomato - Yellow Leaf Curl Virus");
+    expect(result.isHealthy).toBe(false);
+    expect(result.severity).toBeNull();
+    expect(result.recommendations).toEqual([]);
+    expect(result.requiresExpertReview).toBe(true);
+  });
+
+  it("holds back tomato displayable_class when prediction_status is UNCERTAIN", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          success: true,
+          crop: "tomato",
+          predicted_class: "early_blight",
+          displayable_class: null,
+          prediction_status: "UNCERTAIN",
+          confidence: 0.42,
+          low_confidence: true,
+          model_name: "tomato_efficientnet_b0",
+          model_version: "exp-1.0.0",
+          inference_time_ms: 35,
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      ),
+    );
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    const client = new FastApiAiClient({
+      baseUrl: "http://ai-service.local:8000",
+      timeoutMs: 5000,
+    });
+
+    const result = await client.predictDisease({
+      imageBuffer: SAMPLE_BUFFER,
+      filename: "tomato.jpg",
+      mimeType: "image/jpeg",
+      cropName: "tomato",
+    });
+
+    expect(result.predictedDisease).toBeNull();
+    expect(result.isHealthy).toBeNull();
+    expect(result.severity).toBeNull();
+    expect(result.recommendations).toEqual([]);
+    expect(result.requiresExpertReview).toBe(true);
+  });
+
+  it("rejects tomato on predictDiseaseV2 without calling /v2/predict/tomato", async () => {
+    const fetchMock = vi.fn();
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    const client = new FastApiAiClient({
+      baseUrl: "http://ai-service.local:8000",
+      timeoutMs: 5000,
+    });
+
+    await expect(
+      client.predictDiseaseV2({
+        imageBuffer: SAMPLE_BUFFER,
+        filename: "tomato.jpg",
+        mimeType: "image/jpeg",
+        cropName: "tomato",
+      }),
+    ).rejects.toMatchObject({ statusCode: 400, code: "BAD_REQUEST" });
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("retries transient 503 responses and opens circuit breaker after repeated failures", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("unavailable", { status: 503 }))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            success: true,
+            crop: "cotton",
+            predicted_class: "healthy",
+            displayable_class: "healthy",
+            prediction_status: "ACCEPTED",
+            confidence: 0.96,
+            low_confidence: false,
+            model_name: "cotton_efficientnet_b0",
+            model_version: "1.0.0",
+            inference_time_ms: 20,
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      );
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    const client = new FastApiAiClient({
+      baseUrl: "http://ai-service.local:8000",
+      timeoutMs: 5000,
+      maxRetries: 1,
+      retryBaseDelayMs: 10,
+      circuitBreakerThreshold: 2,
+      circuitResetMs: 5000,
+    });
+
+    const recovered = await client.predictDisease({
+      imageBuffer: SAMPLE_BUFFER,
+      filename: "cotton.jpg",
+      mimeType: "image/jpeg",
+      cropName: "cotton",
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(recovered.predictedDisease).toBe("Cotton - Healthy");
+    expect(recovered.recommendations.length).toBeGreaterThan(0);
+
+    // Exhaust circuit breaker with 2 consecutive 503 responses (no retries).
+    const failClient = new FastApiAiClient({
+      baseUrl: "http://ai-service.local:8000",
+      timeoutMs: 5000,
+      maxRetries: 0,
+      circuitBreakerThreshold: 2,
+      circuitResetMs: 30_000,
+    });
+    const failFetch = vi
+      .fn()
+      .mockResolvedValue(new Response("unavailable", { status: 503 }));
+    globalThis.fetch = failFetch as unknown as typeof fetch;
+
+    await expect(
+      failClient.predictDisease({
+        imageBuffer: SAMPLE_BUFFER,
+        filename: "cotton.jpg",
+        mimeType: "image/jpeg",
+        cropName: "cotton",
+      }),
+    ).rejects.toMatchObject({ statusCode: 503 });
+    await expect(
+      failClient.predictDisease({
+        imageBuffer: SAMPLE_BUFFER,
+        filename: "cotton.jpg",
+        mimeType: "image/jpeg",
+        cropName: "cotton",
+      }),
+    ).rejects.toMatchObject({ statusCode: 503 });
+
+    const callsBeforeOpen = failFetch.mock.calls.length;
+    await expect(
+      failClient.predictDisease({
+        imageBuffer: SAMPLE_BUFFER,
+        filename: "cotton.jpg",
+        mimeType: "image/jpeg",
+        cropName: "cotton",
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      message: expect.stringMatching(/circuit breaker/i),
+    });
+    expect(failFetch.mock.calls.length).toBe(callsBeforeOpen);
   });
 });
 
