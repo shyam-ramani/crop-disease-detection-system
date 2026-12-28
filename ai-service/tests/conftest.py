@@ -9,14 +9,16 @@ from fastapi.testclient import TestClient
 
 _TESTS = os.path.dirname(os.path.abspath(__file__))
 _AI_SERVICE_ROOT = os.path.dirname(_TESTS)
-for _path in (_AI_SERVICE_ROOT, _TESTS):
+for _path in (os.path.dirname(_AI_SERVICE_ROOT), _AI_SERVICE_ROOT, _TESTS):
     if _path not in sys.path:
         sys.path.insert(0, _path)
 
+import pytest_storage
 import synthetic
 from app.core.config import Settings, settings
 from app.core.metrics import metrics
 from app.main import app
+from app.services.crop_identity_shadow import CropIdentityCheck, CropIdentityShadow
 from app.services.model_manager import ModelManager
 from app.services.quality import load_quality_config
 from app.services.reliability_manager import ReliabilityManager
@@ -35,6 +37,7 @@ def _missing_trained_weights() -> list:
 
 
 def pytest_configure(config):
+    pytest_storage.use("pytest-ai-service")
     config.addinivalue_line("markers", "trained_weights: needs the gitignored trained checkpoints")
 
 
@@ -54,8 +57,11 @@ def _isolated_app_state():
     """Every test starts without managers or counters left over from the previous one."""
     metrics.reset()
     yield
-    for name in ("model_manager", "reliability_manager", "quality_config", "knowledge_base"):
+    for name in ("model_manager", "reliability_manager", "quality_config", "knowledge_base", "analysis_models", "advisory_service",
+                 "crop_identity_shadow"):
         if hasattr(app.state, name):
+            if name == "crop_identity_shadow" and app.state.crop_identity_shadow is not None:
+                app.state.crop_identity_shadow.close()
             delattr(app.state, name)
 
 
@@ -106,14 +112,24 @@ def _shared_managers(_v1_template, _v2_template):
     return v1, v2, load_quality_config(_v2_template)
 
 
+@pytest.fixture(scope="session")
+def shadow_check(_v2_template):
+    return CropIdentityCheck(_v2_template, _DEFAULTS.reliability_gate_config_relpath)
+
+
 @pytest.fixture
-def v1_client(_shared_managers, monkeypatch):
-    """Service with already-loaded untrained models, reset to known outputs. V2 disabled."""
+def v1_client(_shared_managers, monkeypatch, shadow_check):
+    """Service with already-loaded untrained models, reset to known outputs. V2 disabled.
+
+    Run the suite with ENABLE_CROP_IDENTITY_SHADOW=true to repeat every test with the crop identity shadow on.
+    """
     v1, v2, quality = _shared_managers
     for predictor in v1.predictors.values():
         synthetic.set_logits(predictor.model, synthetic.one_hot_logits(len(predictor.class_names), 0))
     app.state.model_manager, app.state.reliability_manager, app.state.quality_config = v1, None, quality
     monkeypatch.setattr(settings, "enable_v2_reliability_pipeline", False)
+    if settings.enable_crop_identity_shadow:
+        app.state.crop_identity_shadow = CropIdentityShadow(shadow_check)
     return TestClient(app, raise_server_exceptions=False)
 
 

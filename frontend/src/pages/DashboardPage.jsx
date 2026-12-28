@@ -5,6 +5,7 @@ import { StatusBadge } from "../components/StatusBadge.jsx";
 import { useAuth } from "../context/auth-context.js";
 import { cropService } from "../services/crop.service.js";
 import { farmService } from "../services/farm.service.js";
+import { describePrediction } from "../services/predictionDisplay.js";
 import { predictionService } from "../services/prediction.service.js";
 
 function severityBadgeVariant(severity) {
@@ -178,23 +179,19 @@ export function DashboardPage() {
                 </tr>
               </thead>
               <tbody>
-                {recentPredictions.map((pred) => (
+                {recentPredictions.map((pred) => ({ pred, view: describePrediction(pred) })).map(({ pred, view }) => (
                   <tr key={pred.id}>
-                    <td style={{ fontWeight: 600 }}>{pred.predictedDisease || "Pending"}</td>
+                    <td style={{ fontWeight: 600 }}>{view.title}</td>
                     <td>
-                      <StatusBadge variant={pred.isHealthy ? "success" : "warning"}>
-                        {pred.isHealthy ? "Healthy" : "Attention Needed"}
+                      <StatusBadge variant={view.variant}>{view.badge}</StatusBadge>
+                    </td>
+                    <td>
+                      <StatusBadge variant={pred.severity ? severityBadgeVariant(pred.severity) : "neutral"}>
+                        {view.severity}
                       </StatusBadge>
                     </td>
                     <td>
-                      <StatusBadge variant={severityBadgeVariant(pred.severity)}>
-                        {pred.severity || "NONE"}
-                      </StatusBadge>
-                    </td>
-                    <td>
-                      {typeof pred.confidence === "number"
-                        ? `${Math.round(pred.confidence * 100)}%`
-                        : "—"}
+                      {view.held ? "—" : `${view.confidencePercent}%`}
                     </td>
                     <td>{new Date(pred.createdAt).toLocaleDateString()}</td>
                   </tr>

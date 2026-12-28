@@ -80,6 +80,8 @@ Settings are listed in [.env.example](.env.example). Swagger UI: `http://localho
 | `POST /v1/recommendations` | Safe advice, or the reason why none is given. Send the values of a prediction. [Contract](../docs/agricultural-intelligence/phase-5-recommendation-engine/05_API_CONTRACT.md) |
 | `POST /v1/environmental-assessments` | Checks sensor readings and describes air and soil. Never a disease risk. [Contract](../docs/agricultural-intelligence/phase-6-environmental-intelligence/05_API_CONTRACT.md) |
 | `POST /v1/disease-risk-assessments` | Compares sensor readings with documented conditions of a disease. No risk level, no diagnosis. [Contract](../docs/agricultural-intelligence/phase-7-disease-risk-scoring/05_API_CONTRACT.md) |
+| `POST /v1/image-analyses`, `POST /v1/observation-comparisons` | **Research only, off by default** (`ENABLE_ADVANCED_ANALYSIS`). Extra checks around V1, and a careful comparison of two photos of one plant. Not in Swagger. [Contract](../docs/advanced-ai/04_API_CONTRACT_AND_HANDOFF.md) |
+| `POST /v1/agricultural-advisories` | **Research only, off by default** (`AGENTIC_ADVISORY_ENABLED`). Field care drafts from sourced statements, for signed calls of the backend. Not in Swagger. [Contract](../docs/agentic-advisory/06_API_CONTRACT.md) |
 
 ```powershell
 curl.exe -X POST "http://localhost:8000/predict/cotton" -F "file=@tests/fixtures/cotton_leaf.jpg"
@@ -87,6 +89,11 @@ curl.exe -X POST "http://localhost:8000/predict/cotton" -F "file=@tests/fixtures
 
 Log lines carry a `request_id`, which is also returned as `X-Request-ID`. Each prediction also has its own
 `prediction_id` in the response and in the log. Image contents and file names are never logged.
+
+**Crop identity shadow** (`ENABLE_CROP_IDENTITY_SHADOW`, off by default, research only): after V1 has answered, a second
+check notes which crop it sees. The notes stay in memory (the newest 200) and `GET /metrics` shows only totals. V1's
+answer never depends on it, and no answer mentions it. The check is not reliable for photos from new places:
+[report](../docs/ai-audit/prediction-quality/27_CROP_IDENTITY_SHADOW_MODE_REPORT.md).
 
 **Before showing a disease name, check `prediction_status`.** Only `ACCEPTED` means that it may be shown, and
 `displayable_class` is empty for every other status. V1 cannot tell whether the photo shows a leaf at all; only V2
@@ -113,6 +120,8 @@ There are two tiers, and neither needs a dataset:
 ```powershell
 $env:AI_REQUIRE_TRAINED_WEIGHTS = "1"; .\venv\Scripts\python.exe -m pytest -ra
 ```
+
+To repeat every test with the crop identity shadow switched on, set `$env:ENABLE_CROP_IDENTITY_SHADOW = "true"` first.
 
 `tests/test_backend_contract.py` runs the backend's own AI client against this service. It needs Node.js on `PATH`
 and `npm install` in `backend/`; otherwise it is skipped as `BLOCKED`. It needs no database.
