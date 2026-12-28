@@ -1,0 +1,50 @@
+{
+  "registry_version": 1,
+  "status": "experimental",
+  "production_selectable": false,
+  "description": "Isolated experimental Tomato EfficientNet-B0 research model. Never merged into ai-service/model_registry.json or used to replace Cotton/Groundnut models.",
+  "crop": "tomato",
+  "model_name": "tomato_efficientnet_b0_experimental",
+  "model_version": "0.1.0-experimental",
+  "arch": "efficientnet_b0",
+  "checkpoint": "D:\\SmartCropHealth_Tomato_Runs\\tomato_efficientnet_b0_s42\\best_val_loss.pt",
+  "checkpoint_sha256": "69cb5bb2c53df926a9cb75bc8ece12982937119ace7cbe1d8cf8816374aae9be",
+  "config": "ml/experiments/tomato/serving_config.json",
+  "class_names": [
+    "bacterial_spot",
+    "early_blight",
+    "healthy",
+    "late_blight",
+    "leaf_mold",
+    "mosaic_virus",
+    "septoria_leaf_spot",
+    "yellow_leaf_curl_virus"
+  ],
+  "temperature": 1.0189,
+  "low_confidence_threshold": 0.70,
+  "preprocessing": {
+    "exif_transpose": true,
+    "color_mode": "RGB",
+    "resize": 256,
+    "crop": 224,
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225]
+  },
+  "class_tiers": {
+    "provisional": [
+      "yellow_leaf_curl_virus",
+      "septoria_leaf_spot"
+    ],
+    "review_gated": [
+      "early_blight",
+      "late_blight",
+      "healthy"
+    ],
+    "expert_review_only": [
+      "bacterial_spot",
+      "leaf_mold",
+      "mosaic_virus"
+    ]
+  },
+  "ood_detection_validated": false
+}
