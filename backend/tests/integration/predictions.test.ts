@@ -2,6 +2,7 @@ import type { CropImage, Farm } from "@prisma/client";
 import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
 import { app } from "../../src/app.js";
+import { env } from "../../src/config/env.js";
 import * as aiService from "../../src/services/ai.service.js";
 import * as storageModule from "../../src/integrations/storage/index.js";
 import * as cropRepository from "../../src/repositories/crop.repository.js";
@@ -9,6 +10,9 @@ import * as diseaseKnowledgeRepository from "../../src/repositories/disease-know
 import * as farmRepository from "../../src/repositories/farm.repository.js";
 import * as predictionRepository from "../../src/repositories/prediction.repository.js";
 import { signAccessToken } from "../../src/utils/token.js";
+import { plainPng } from "../helpers/images.js";
+
+const VALID_PNG = await plainPng();
 
 const OWNER_ID = "550e8400-e29b-41d4-a716-446655440000";
 const OTHER_ID = "660e8400-e29b-41d4-a716-446655440001";
@@ -116,64 +120,72 @@ describe("Prediction & history endpoints integration (mocked repositories/storag
   });
 
   it("POST /api/v1/predictions runs inference on owned image and persists prediction + recommendations", async () => {
-    vi.spyOn(predictionRepository, "findCropImageById").mockResolvedValueOnce(SAMPLE_IMAGE);
-    vi.spyOn(farmRepository, "findFarmById").mockResolvedValueOnce(SAMPLE_FARM);
-    vi.spyOn(cropRepository, "findCropWithFarmById").mockResolvedValueOnce({
-      id: CROP_ID,
-      farmId: FARM_ID,
-      varietyId: null,
-      cropName: "Tomato",
-      varietyName: "Roma",
-      status: "ACTIVE",
-      plantedAt: null,
-      expectedHarvestAt: null,
-      actualHarvestAt: null,
-      areaHectares: 1,
-      notes: null,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-      farm: { id: FARM_ID, ownerId: OWNER_ID, name: "North Valley Farm" },
-      variety: null,
-    });
-    vi.spyOn(storageModule, "getStorageAdapter").mockReturnValueOnce({
-      provider: "LOCAL",
-      save: vi.fn(),
-      read: vi.fn().mockResolvedValueOnce(Buffer.from([0x89, 0x50, 0x4e, 0x47])),
-      delete: vi.fn(),
-    });
-    vi.spyOn(diseaseKnowledgeRepository, "findDiseaseKnowledgeByCropAndKey").mockResolvedValueOnce(
-      null,
-    );
-    const createSpy = vi
-      .spyOn(predictionRepository, "createPrediction")
-      .mockResolvedValueOnce(SAMPLE_PREDICTION);
-
-    const res = await request(app)
-      .post("/api/v1/predictions")
-      .set("Authorization", `Bearer ${makeToken()}`)
-      .send({ imageId: IMAGE_ID });
-
-    expect(res.status).toBe(201);
-    expect(res.body.data.prediction.id).toBe(PREDICTION_ID);
-    expect(res.body.data.prediction.inferenceSource).toBe("MOCK");
-    expect(res.body.data.prediction.recommendations).toHaveLength(1);
-    expect(createSpy).toHaveBeenCalledWith(
-      expect.objectContaining({
-        farmerId: OWNER_ID,
+    const prevAdviceFlag = env.ENABLE_BACKEND_DISEASE_ADVICE;
+    (env as { ENABLE_BACKEND_DISEASE_ADVICE: boolean }).ENABLE_BACKEND_DISEASE_ADVICE = true;
+    try {
+      vi.spyOn(predictionRepository, "findCropImageById").mockResolvedValueOnce(SAMPLE_IMAGE);
+      vi.spyOn(farmRepository, "findFarmById").mockResolvedValueOnce(SAMPLE_FARM);
+      vi.spyOn(cropRepository, "findCropWithFarmById").mockResolvedValueOnce({
+        id: CROP_ID,
         farmId: FARM_ID,
-        cropId: CROP_ID,
-        imageIds: [IMAGE_ID],
-        status: "COMPLETED",
-        severity: null,
-        severityAssessment: expect.objectContaining({
-          status: "UNDETERMINED",
-          message: "Severity cannot be reliably determined from the available information.",
+        varietyId: null,
+        cropName: "Tomato",
+        varietyName: "Roma",
+        status: "ACTIVE",
+        plantedAt: null,
+        expectedHarvestAt: null,
+        actualHarvestAt: null,
+        areaHectares: 1,
+        notes: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        farm: { id: FARM_ID, ownerId: OWNER_ID, name: "North Valley Farm" },
+        variety: null,
+      });
+      vi.spyOn(storageModule, "getStorageAdapter").mockReturnValueOnce({
+        provider: "LOCAL",
+        save: vi.fn(),
+        read: vi.fn().mockResolvedValueOnce(VALID_PNG),
+        delete: vi.fn(),
+      });
+      vi.spyOn(
+        diseaseKnowledgeRepository,
+        "findDiseaseKnowledgeByCropAndKey",
+      ).mockResolvedValueOnce(null);
+      const createSpy = vi
+        .spyOn(predictionRepository, "createPrediction")
+        .mockResolvedValueOnce(SAMPLE_PREDICTION);
+
+      const res = await request(app)
+        .post("/api/v1/predictions")
+        .set("Authorization", `Bearer ${makeToken()}`)
+        .send({ imageId: IMAGE_ID });
+
+      expect(res.status).toBe(201);
+      expect(res.body.data.prediction.id).toBe(PREDICTION_ID);
+      expect(res.body.data.prediction.inferenceSource).toBe("MOCK");
+      expect(res.body.data.prediction.recommendations).toHaveLength(1);
+      expect(createSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          farmerId: OWNER_ID,
+          farmId: FARM_ID,
+          cropId: CROP_ID,
+          imageIds: [IMAGE_ID],
+          status: "COMPLETED",
+          severity: null,
+          severityAssessment: expect.objectContaining({
+            status: "UNDETERMINED",
+            message: "Severity cannot be reliably determined from the available information.",
+          }),
+          farmerExplanation: expect.objectContaining({
+            doNotDoWithoutExpert: expect.any(Array),
+          }),
         }),
-        farmerExplanation: expect.objectContaining({
-          doNotDoWithoutExpert: expect.any(Array),
-        }),
-      }),
-    );
+      );
+    } finally {
+      (env as { ENABLE_BACKEND_DISEASE_ADVICE: boolean }).ENABLE_BACKEND_DISEASE_ADVICE =
+        prevAdviceFlag;
+    }
   });
 
   it("POST /api/v1/predictions accepts optional fieldEvidence without coupling severity to confidence", async () => {
@@ -199,7 +211,7 @@ describe("Prediction & history endpoints integration (mocked repositories/storag
     vi.spyOn(storageModule, "getStorageAdapter").mockReturnValueOnce({
       provider: "LOCAL",
       save: vi.fn(),
-      read: vi.fn().mockResolvedValueOnce(Buffer.from([0x89, 0x50, 0x4e, 0x47])),
+      read: vi.fn().mockResolvedValueOnce(VALID_PNG),
       delete: vi.fn(),
     });
     vi.spyOn(aiService, "runDiseaseInference").mockResolvedValueOnce({
@@ -275,7 +287,7 @@ describe("Prediction & history endpoints integration (mocked repositories/storag
     vi.spyOn(storageModule, "getStorageAdapter").mockReturnValueOnce({
       provider: "LOCAL",
       save: vi.fn(),
-      read: vi.fn().mockResolvedValueOnce(Buffer.from([0x89, 0x50, 0x4e, 0x47])),
+      read: vi.fn().mockResolvedValueOnce(VALID_PNG),
       delete: vi.fn(),
     });
     const { AppError } = await import("../../src/errors/AppError.js");

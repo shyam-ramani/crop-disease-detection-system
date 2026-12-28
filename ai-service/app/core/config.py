@@ -51,6 +51,11 @@ class Settings:
         self.enable_advanced_analysis: bool = os.getenv("ENABLE_ADVANCED_ANALYSIS", "false").strip().lower() == "true"
         # Research only: advisories built from sourced claims. Its other settings: services/agentic_advisory/configuration.py.
         self.enable_agentic_advisory: bool = os.getenv("AGENTIC_ADVISORY_ENABLED", "false").strip().lower() == "true"
+        # Optional heuristic check for leaf visibility in real-world photos (hand-held leaves, skin, occlusion, blur).
+        # Off by default so existing production behavior is preserved.
+        self.enable_leaf_visibility_check: bool = (
+            os.getenv("ENABLE_LEAF_VISIBILITY_CHECK", "false").strip().lower() == "true"
+        )
         self.sensor_max_age_seconds: Dict[str, float] = {
             name: 60 * _positive_float(f"SENSOR_MAX_AGE_MINUTES_{name.upper()}", default) for name, default in _MAX_AGE_MINUTES.items()
         }

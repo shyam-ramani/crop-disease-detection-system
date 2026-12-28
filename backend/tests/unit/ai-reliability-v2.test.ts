@@ -20,6 +20,8 @@ function makeAcceptedV2(crop: "cotton" | "groundnut", cls: string, conf = 0.94) 
     success: true,
     crop,
     gate_status: "ACCEPTED",
+    prediction_status: "ACCEPTED",
+    displayable_class: cls,
     detected_crop: `${crop}_leaf`,
     gate_confidence: 0.99,
     gate_margin: 0.98,
@@ -135,7 +137,7 @@ describe("Backend AI Reliability V2 Integration (E5-B7.2)", () => {
     );
     expect(res.predictedDisease).toBe("Cotton - Bacterial Blight");
     expect(res.gateStatus).toBe("ACCEPTED");
-    expect(res.modelVersion).toBe("2.0.0");
+    expect(res.modelVersion).toBe("cotton_e3a");
   });
 
   it("3. handles ACCEPTED Groundnut prediction via /v2/predict/groundnut", async () => {
