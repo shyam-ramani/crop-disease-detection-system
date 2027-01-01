@@ -1,0 +1,28 @@
+{
+	email {$ACME_EMAIL:ops@smartcrophealth.local}
+}
+
+{$APP_DOMAIN:localhost} {
+	encode gzip zstd
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# Proxy REST & Server-Sent Events telemetry stream directly to Express without buffering
+	handle /api/* {
+		reverse_proxy backend:5000 {
+			flush_interval -1
+			transport http {
+				read_timeout 300s
+			}
+		}
+	}
+
+	handle {
+		reverse_proxy frontend:80
+	}
+}
