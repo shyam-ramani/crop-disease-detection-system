@@ -29,6 +29,7 @@ jobs:
           cache-dependency-path: |
             backend/package-lock.json
             frontend/package-lock.json
+            iot/simulator/package-lock.json
 
       - name: Build and verify backend
         working-directory: backend
@@ -67,4 +68,23 @@ jobs:
             frontend/dist
             frontend/nginx.conf
             frontend/Dockerfile
+          retention-days: 14
+
+      - name: Test and package IoT simulator
+        working-directory: iot/simulator
+        run: |
+          npm ci
+          npm test
+
+      - name: Upload simulator release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulator-release-${{ github.sha }}
+          path: |
+            iot/simulator/src
+            iot/simulator/devices.example.json
+            iot/simulator/package.json
+            iot/simulator/package-lock.json
+            iot/simulator/Dockerfile
+            iot/mosquitto/config
           retention-days: 14

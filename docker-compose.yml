@@ -11,6 +11,8 @@ services:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - smart_crop_net
     healthcheck:
       test:
         [
@@ -19,6 +21,53 @@ services:
         ]
       interval: 10s
       timeout: 5s
+      retries: 5
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: smart-crop-mosquitto
+    restart: unless-stopped
+    ports:
+      - "${MOSQUITTO_PORT:-1883}:1883"
+    volumes:
+      - ./iot/mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    networks:
+      - smart_crop_net
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -t '$$SYS/#' -C 1 -W 3 >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: smart-crop-ai-service
+    restart: unless-stopped
+    environment:
+      AI_SERVICE_HOST: 0.0.0.0
+      AI_SERVICE_PORT: 8000
+      AI_DEVICE: ${AI_DEVICE:-cpu}
+      LOG_LEVEL: ${AI_LOG_LEVEL:-INFO}
+      LOG_FORMAT: ${AI_LOG_FORMAT:-json}
+      CORS_ORIGINS: http://backend:5000,http://localhost:5000
+      ENABLE_V2_RELIABILITY_PIPELINE: ${ENABLE_V2_RELIABILITY_PIPELINE:-false}
+    ports:
+      - "${AI_SERVICE_PORT:-8000}:8000"
+    networks:
+      - smart_crop_net
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health').read()\" || exit 1",
+        ]
+      interval: 20s
+      timeout: 5s
+      start_period: 25s
       retries: 5
 
   backend:
@@ -30,6 +79,10 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      mosquitto:
+        condition: service_started
+      ai-service:
+        condition: service_started
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
@@ -50,13 +103,22 @@ services:
       UPLOAD_DIR: /app/uploads
       MAX_UPLOAD_SIZE_BYTES: ${MAX_UPLOAD_SIZE_BYTES:-5242880}
       AI_PROVIDER: ${AI_PROVIDER:-mock}
-      AI_SERVICE_URL: ${AI_SERVICE_URL:-http://host.docker.internal:8000}
-      AI_SERVICE_TIMEOUT_MS: ${AI_SERVICE_TIMEOUT_MS:-10000}
-      AI_FALLBACK_TO_MOCK: ${AI_FALLBACK_TO_MOCK:-true}
+      AI_SERVICE_URL: ${AI_SERVICE_URL:-http://ai-service:8000}
+      AI_SERVICE_API_KEY: ${AI_SERVICE_API_KEY:-}
+      AI_SERVICE_TIMEOUT_MS: ${AI_SERVICE_TIMEOUT_MS:-15000}
+      AI_FALLBACK_TO_MOCK: ${AI_FALLBACK_TO_MOCK:-false}
+      ENABLE_AI_RELIABILITY_V2: ${ENABLE_AI_RELIABILITY_V2:-false}
+      MQTT_ENABLED: ${MQTT_ENABLED:-true}
+      MQTT_BROKER_URL: ${MQTT_BROKER_URL:-mqtt://mosquitto:1883}
+      MQTT_USERNAME: ${MQTT_USERNAME:-}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:-}
+      MQTT_CLIENT_ID: ${MQTT_CLIENT_ID:-smart-crop-health-backend}
     ports:
       - "${BACKEND_PORT:-5000}:5000"
     volumes:
       - backend_uploads:/app/uploads
+    networks:
+      - smart_crop_net
     healthcheck:
       test:
         [
@@ -83,7 +145,35 @@ services:
         condition: service_healthy
     ports:
       - "${FRONTEND_PORT:-8080}:80"
+    networks:
+      - smart_crop_net
+
+  iot-simulator:
+    build:
+      context: ./iot/simulator
+      dockerfile: Dockerfile
+    container_name: smart-crop-iot-simulator
+    profiles: ["simulator"]
+    restart: unless-stopped
+    depends_on:
+      mosquitto:
+        condition: service_started
+    environment:
+      MQTT_BROKER_URL: mqtt://mosquitto:1883
+      PUBLISH_INTERVAL_MS: ${PUBLISH_INTERVAL_MS:-5000}
+      HEARTBEAT_INTERVAL_MS: ${HEARTBEAT_INTERVAL_MS:-15000}
+      SCENARIO: ${SCENARIO:-normal}
+      ALLOW_FAULT_INJECTION: ${ALLOW_FAULT_INJECTION:-false}
+      DEVICES_CONFIG_PATH: /app/devices.example.json
+    networks:
+      - smart_crop_net
+
+networks:
+  smart_crop_net:
+    driver: bridge
 
 volumes:
   postgres_data:
   backend_uploads:
+  mosquitto_data:
+  mosquitto_log:
