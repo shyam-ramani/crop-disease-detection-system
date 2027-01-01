@@ -1,0 +1,28 @@
+{
+  "updated_at_utc": "2026-12-28T14:55:09+00:00",
+  "stop_reason": null,
+  "runs": [
+    {
+      "run_name": "X3-A_D1_seed43",
+      "status": "FINISHED",
+      "metrics_file": "D:\\SmartCropHealth_X3_Runs\\stage2\\X3-A_D1_seed43\\metrics.json"
+    },
+    {
+      "run_name": "X3-A_D2_seed43",
+      "status": "FINISHED",
+      "metrics_file": "D:\\SmartCropHealth_X3_Runs\\stage2\\X3-A_D2_seed43\\metrics.json"
+    },
+    {
+      "run_name": "X3-A_D1_seed44",
+      "exit_code": 0,
+      "metrics_file": "D:\\SmartCropHealth_X3_Runs\\stage2\\X3-A_D1_seed44\\metrics.json",
+      "status": "FINISHED"
+    },
+    {
+      "run_name": "X3-A_D2_seed44",
+      "exit_code": 0,
+      "metrics_file": "D:\\SmartCropHealth_X3_Runs\\stage2\\X3-A_D2_seed44\\metrics.json",
+      "status": "FINISHED"
+    }
+  ]
+}

@@ -14,8 +14,15 @@ _HELP = {
     "ai_recommendations_total": "Finished recommendation requests by crop and status.",
     "ai_environmental_assessments_total": "Finished environmental assessments by crop and data quality.",
     "ai_disease_risk_assessments_total": "Finished disease risk assessments by crop and status.",
+    "ai_advisories_total": "Finished agricultural advisories by crop and status.",
+    "ai_observation_comparisons_total": "Finished comparisons of two photos of a plant by crop and status.",
+    "ai_crop_identity_shadow_total": "Research only: photos seen by the crop identity shadow, by selected crop, status and match.",
+    "ai_crop_identity_shadow_dropped_total": "Research only: photos the crop identity shadow skipped because too many were waiting.",
+    "ai_analysis_steps_missing_total": "Steps of the advanced analysis that failed or were not available.",
     "ai_errors_total": "Requests that ended with an error code.",
     "ai_inference_seconds": "Model time per prediction.",
+    "ai_crop_identity_shadow_seconds": "Research only: background time of the crop identity shadow per photo.",
+    "ai_analysis_step_seconds": "Time of each step of the advanced analysis.",
     "ai_request_seconds": "Total HTTP request time by route template.",
 }
 

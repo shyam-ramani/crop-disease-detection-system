@@ -1,0 +1,1343 @@
+{
+ "what": "Crop identity shadow, measured offline. Labels are those of the publishers. No expert label, no photo from Gujarat.",
+ "check": {
+  "model": "e5b2_weighted_calibrated_v2",
+  "preprocessing": "resize256_crop224_58246263",
+  "limits": "unchanged"
+ },
+ "photo_list_sha256": "ac95a133e5dcd35ce6bdd0bc4820c1e094dcd9bd0bae905faf4134c3efa09b28",
+ "smallest_group_reported": 30,
+ "photos": 4307,
+ "not_evaluable_photos": 0,
+ "errors": 0,
+ "not_evaluable": {
+  "tomato from a new source": "Every tomato collection on this computer was also used to train the check.",
+  "photos without a leaf from a new source": "The only collection was also used to train the check.",
+  "several leaves": "Only one tomato collection marks leaves, and only 7 of its 1,028 photos hold more than one.",
+  "complex backgrounds": "No collection says what the background is.",
+  "really blurred, dark or overexposed photos": "No collection marks them. Copies made poor by software are measured instead.",
+  "Gujarat": "No photo exists.",
+  "photos without a known origin": "Only their file name says what they show."
+ },
+ "familiar": {
+  "collections": {
+   "chilli_mendeley_resized_raw | chilli": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "OTHER_CROP": 290
+    },
+    "right": {
+     "photos": 290,
+     "count": 290,
+     "percent": 100.0,
+     "from": 98.7,
+     "to": 100.0
+    }
+   },
+   "groundnut_mendeley_10361 | groundnut": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "GROUNDNUT": 450,
+     "UNCERTAIN": 6,
+     "OTHER_CROP": 3,
+     "NON_LEAF": 1
+    },
+    "right": {
+     "photos": 460,
+     "count": 450,
+     "percent": 97.8,
+     "from": 96.0,
+     "to": 98.8
+    }
+   },
+   "groundnut_mendeley_1720 | groundnut": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "GROUNDNUT": 253,
+     "OTHER_CROP": 1,
+     "UNCERTAIN": 1
+    },
+    "right": {
+     "photos": 255,
+     "count": 253,
+     "percent": 99.2,
+     "from": 97.2,
+     "to": 99.8
+    }
+   },
+   "mendeley_cotton_ripon | cotton": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "COTTON": 167
+    },
+    "right": {
+     "photos": 167,
+     "count": 167,
+     "percent": 100.0,
+     "from": 97.8,
+     "to": 100.0
+    }
+   },
+   "mendeley_sar_cld_2024 | cotton": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "COTTON": 318,
+     "UNCERTAIN": 1
+    },
+    "right": {
+     "photos": 319,
+     "count": 318,
+     "percent": 99.7,
+     "from": 98.2,
+     "to": 99.9
+    }
+   },
+   "plantdoc | other plants": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "OTHER_CROP": 237,
+     "UNCERTAIN": 6,
+     "COTTON": 5,
+     "NON_LEAF": 1,
+     "GROUNDNUT": 1
+    },
+    "right": {
+     "photos": 250,
+     "count": 237,
+     "percent": 94.8,
+     "from": 91.3,
+     "to": 96.9
+    }
+   },
+   "plantdoc | tomato": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "OTHER_CROP": 96,
+     "UNCERTAIN": 7
+    },
+    "right": {
+     "photos": 103,
+     "count": 96,
+     "percent": 93.2,
+     "from": 86.6,
+     "to": 96.7
+    }
+   },
+   "tomato_mendeley_khan | tomato": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "OTHER_CROP": 16
+    },
+    "right": {
+     "photos": 16,
+     "not_reported": "fewer than 30 photos"
+    }
+   },
+   "tomato_mendeley_real_world | tomato": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "OTHER_CROP": 154
+    },
+    "right": {
+     "photos": 154,
+     "count": 154,
+     "percent": 100.0,
+     "from": 97.6,
+     "to": 100.0
+    }
+   },
+   "wheat_mendeley_leaf | wheat": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "OTHER_CROP": 61
+    },
+    "right": {
+     "photos": 61,
+     "count": 61,
+     "percent": 100.0,
+     "from": 94.1,
+     "to": 100.0
+    }
+   },
+   "wheat_mendeley_nitrogen_leaf_rust | wheat": {
+    "counted_in_pooled_numbers": false,
+    "answers": {
+     "OTHER_CROP": 100
+    },
+    "right": {
+     "photos": 100,
+     "count": 100,
+     "percent": 100.0,
+     "from": 96.3,
+     "to": 100.0
+    }
+   },
+   "wikimedia_commons | hands and tools": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "NON_LEAF": 27,
+     "OTHER_CROP": 3,
+     "COTTON": 2
+    },
+    "right": {
+     "photos": 32,
+     "count": 27,
+     "percent": 84.4,
+     "from": 68.2,
+     "to": 93.1
+    }
+   },
+   "wikimedia_commons | other objects": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "OTHER_CROP": 3,
+     "NON_LEAF": 1
+    },
+    "right": {
+     "photos": 4,
+     "not_reported": "fewer than 30 photos"
+    }
+   },
+   "wikimedia_commons | surroundings": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "NON_LEAF": 15
+    },
+    "right": {
+     "photos": 15,
+     "not_reported": "fewer than 30 photos"
+    }
+   }
+  },
+  "identity": {
+   "confusion": {
+    "COTTON": {
+     "COTTON": 485,
+     "GROUNDNUT": 0,
+     "OTHER_CROP": 0,
+     "NON_LEAF": 0,
+     "UNCERTAIN": 1
+    },
+    "GROUNDNUT": {
+     "COTTON": 0,
+     "GROUNDNUT": 703,
+     "OTHER_CROP": 4,
+     "NON_LEAF": 1,
+     "UNCERTAIN": 7
+    },
+    "OTHER_CROP": {
+     "COTTON": 5,
+     "GROUNDNUT": 1,
+     "OTHER_CROP": 854,
+     "NON_LEAF": 1,
+     "UNCERTAIN": 13
+    },
+    "NON_LEAF": {
+     "COTTON": 2,
+     "GROUNDNUT": 0,
+     "OTHER_CROP": 6,
+     "NON_LEAF": 43,
+     "UNCERTAIN": 0
+    }
+   },
+   "accuracy": {
+    "photos": 2126,
+    "count": 2085,
+    "percent": 98.1,
+    "from": 97.4,
+    "to": 98.6
+   },
+   "per_class": {
+    "COTTON": {
+     "recall": {
+      "photos": 486,
+      "count": 485,
+      "percent": 99.8,
+      "from": 98.8,
+      "to": 100.0
+     },
+     "precision": {
+      "photos": 492,
+      "count": 485,
+      "percent": 98.6,
+      "from": 97.1,
+      "to": 99.3
+     },
+     "f1": 0.9918
+    },
+    "GROUNDNUT": {
+     "recall": {
+      "photos": 715,
+      "count": 703,
+      "percent": 98.3,
+      "from": 97.1,
+      "to": 99.0
+     },
+     "precision": {
+      "photos": 704,
+      "count": 703,
+      "percent": 99.9,
+      "from": 99.2,
+      "to": 100.0
+     },
+     "f1": 0.9908
+    },
+    "OTHER_CROP": {
+     "recall": {
+      "photos": 874,
+      "count": 854,
+      "percent": 97.7,
+      "from": 96.5,
+      "to": 98.5
+     },
+     "precision": {
+      "photos": 864,
+      "count": 854,
+      "percent": 98.8,
+      "from": 97.9,
+      "to": 99.4
+     },
+     "f1": 0.9827
+    },
+    "NON_LEAF": {
+     "recall": {
+      "photos": 51,
+      "count": 43,
+      "percent": 84.3,
+      "from": 72.0,
+      "to": 91.8
+     },
+     "precision": {
+      "photos": 45,
+      "count": 43,
+      "percent": 95.6,
+      "from": 85.2,
+      "to": 98.8
+     },
+     "f1": 0.8958
+    }
+   },
+   "not_reported": {},
+   "macro_f1": {
+    "classes": [
+     "COTTON",
+     "GROUNDNUT",
+     "OTHER_CROP",
+     "NON_LEAF"
+    ],
+    "value": 0.9653
+   },
+   "sure_but_wrong": {
+    "meaning": "wrong answer with a confidence of 0.9 or more",
+    "photos": 2126,
+    "count": 7,
+    "percent": 0.3,
+    "from": 0.2,
+    "to": 0.7
+   }
+  },
+  "safety": {
+   "cotton selected": {
+    "right crop not confirmed (false rejection)": {
+     "photos": 486,
+     "count": 8,
+     "percent": 1.6,
+     "from": 0.8,
+     "to": 3.2
+    },
+    "of these: something false is said": {
+     "photos": 486,
+     "count": 0,
+     "percent": 0.0,
+     "from": 0.0,
+     "to": 0.8
+    },
+    "of these: uncertain or poor photo": {
+     "photos": 486,
+     "count": 8,
+     "percent": 1.6,
+     "from": 0.8,
+     "to": 3.2
+    },
+    "other supported crop accepted": {
+     "photos": 715,
+     "count": 0,
+     "percent": 0.0,
+     "from": 0.0,
+     "to": 0.5
+    },
+    "unsupported crop accepted": {
+     "photos": 874,
+     "count": 5,
+     "percent": 0.6,
+     "from": 0.2,
+     "to": 1.3
+    },
+    "photo without a leaf accepted": {
+     "photos": 51,
+     "count": 1,
+     "percent": 2.0,
+     "from": 0.3,
+     "to": 10.3
+    },
+    "uncertain": {
+     "COTTON": {
+      "photos": 486,
+      "count": 1,
+      "percent": 0.2,
+      "from": 0.0,
+      "to": 1.2
+     },
+     "GROUNDNUT": {
+      "photos": 715,
+      "count": 7,
+      "percent": 1.0,
+      "from": 0.5,
+      "to": 2.0
+     },
+     "OTHER_CROP": {
+      "photos": 874,
+      "count": 12,
+      "percent": 1.4,
+      "from": 0.8,
+      "to": 2.4
+     },
+     "NON_LEAF": {
+      "photos": 51,
+      "count": 0,
+      "percent": 0.0,
+      "from": 0.0,
+      "to": 7.0
+     }
+    },
+    "poor photo": {
+     "COTTON": {
+      "photos": 486,
+      "count": 7,
+      "percent": 1.4,
+      "from": 0.7,
+      "to": 2.9
+     },
+     "GROUNDNUT": {
+      "photos": 715,
+      "count": 40,
+      "percent": 5.6,
+      "from": 4.1,
+      "to": 7.5
+     },
+     "OTHER_CROP": {
+      "photos": 874,
+      "count": 31,
+      "percent": 3.5,
+      "from": 2.5,
+      "to": 5.0
+     },
+     "NON_LEAF": {
+      "photos": 51,
+      "count": 15,
+      "percent": 29.4,
+      "from": 18.7,
+      "to": 43.0
+     }
+    },
+    "unsupported crop recognised": {
+     "photos": 874,
+     "count": 824,
+     "percent": 94.3,
+     "from": 92.5,
+     "to": 95.6
+    },
+    "photo without a leaf recognised": {
+     "photos": 51,
+     "count": 29,
+     "percent": 56.9,
+     "from": 43.3,
+     "to": 69.5
+    }
+   },
+   "groundnut selected": {
+    "right crop not confirmed (false rejection)": {
+     "photos": 715,
+     "count": 30,
+     "percent": 4.2,
+     "from": 3.0,
+     "to": 5.9
+    },
+    "of these: something false is said": {
+     "photos": 715,
+     "count": 5,
+     "percent": 0.7,
+     "from": 0.3,
+     "to": 1.6
+    },
+    "of these: uncertain or poor photo": {
+     "photos": 715,
+     "count": 25,
+     "percent": 3.5,
+     "from": 2.4,
+     "to": 5.1
+    },
+    "other supported crop accepted": {
+     "photos": 486,
+     "count": 0,
+     "percent": 0.0,
+     "from": 0.0,
+     "to": 0.8
+    },
+    "unsupported crop accepted": {
+     "photos": 874,
+     "count": 1,
+     "percent": 0.1,
+     "from": 0.0,
+     "to": 0.6
+    },
+    "photo without a leaf accepted": {
+     "photos": 51,
+     "count": 0,
+     "percent": 0.0,
+     "from": 0.0,
+     "to": 7.0
+    },
+    "uncertain": {
+     "COTTON": {
+      "photos": 486,
+      "count": 1,
+      "percent": 0.2,
+      "from": 0.0,
+      "to": 1.2
+     },
+     "GROUNDNUT": {
+      "photos": 715,
+      "count": 7,
+      "percent": 1.0,
+      "from": 0.5,
+      "to": 2.0
+     },
+     "OTHER_CROP": {
+      "photos": 874,
+      "count": 12,
+      "percent": 1.4,
+      "from": 0.8,
+      "to": 2.4
+     },
+     "NON_LEAF": {
+      "photos": 51,
+      "count": 0,
+      "percent": 0.0,
+      "from": 0.0,
+      "to": 7.0
+     }
+    },
+    "poor photo": {
+     "COTTON": {
+      "photos": 486,
+      "count": 3,
+      "percent": 0.6,
+      "from": 0.2,
+      "to": 1.8
+     },
+     "GROUNDNUT": {
+      "photos": 715,
+      "count": 18,
+      "percent": 2.5,
+      "from": 1.6,
+      "to": 3.9
+     },
+     "OTHER_CROP": {
+      "photos": 874,
+      "count": 17,
+      "percent": 1.9,
+      "from": 1.2,
+      "to": 3.1
+     },
+     "NON_LEAF": {
+      "photos": 51,
+      "count": 9,
+      "percent": 17.6,
+      "from": 9.6,
+      "to": 30.3
+     }
+    },
+    "unsupported crop recognised": {
+     "photos": 874,
+     "count": 838,
+     "percent": 95.9,
+     "from": 94.4,
+     "to": 97.0
+    },
+    "photo without a leaf recognised": {
+     "photos": 51,
+     "count": 34,
+     "percent": 66.7,
+     "from": 53.0,
+     "to": 78.0
+    }
+   }
+  },
+  "selected_crop_against_photo": [
+   {
+    "selected": "cotton",
+    "photo_shows": "Cotton",
+    "expected": "MATCH",
+    "as_expected": {
+     "photos": 486,
+     "count": 478,
+     "percent": 98.4,
+     "from": 96.8,
+     "to": 99.2
+    },
+    "outcomes": {
+     "MATCH": 478,
+     "NOT_DETERMINED": 8
+    }
+   },
+   {
+    "selected": "cotton",
+    "photo_shows": "Groundnut",
+    "expected": "MISMATCH",
+    "as_expected": {
+     "photos": 715,
+     "count": 663,
+     "percent": 92.7,
+     "from": 90.6,
+     "to": 94.4
+    },
+    "outcomes": {
+     "MISMATCH": 663,
+     "NOT_DETERMINED": 47,
+     "UNSUPPORTED_CROP": 4,
+     "NON_LEAF": 1
+    }
+   },
+   {
+    "selected": "cotton",
+    "photo_shows": "Tomato",
+    "expected": "UNSUPPORTED_CROP",
+    "as_expected": {
+     "photos": 273,
+     "count": 263,
+     "percent": 96.3,
+     "from": 93.4,
+     "to": 98.0
+    },
+    "outcomes": {
+     "UNSUPPORTED_CROP": 263,
+     "NOT_DETERMINED": 10
+    }
+   },
+   {
+    "selected": "cotton",
+    "photo_shows": "Other plants",
+    "expected": "UNSUPPORTED_CROP",
+    "as_expected": {
+     "photos": 601,
+     "count": 561,
+     "percent": 93.3,
+     "from": 91.1,
+     "to": 95.1
+    },
+    "outcomes": {
+     "UNSUPPORTED_CROP": 561,
+     "NOT_DETERMINED": 33,
+     "MATCH": 5,
+     "NON_LEAF": 1,
+     "MISMATCH": 1
+    }
+   },
+   {
+    "selected": "cotton",
+    "photo_shows": "No leaf",
+    "expected": "NON_LEAF",
+    "as_expected": {
+     "photos": 51,
+     "count": 29,
+     "percent": 56.9,
+     "from": 43.3,
+     "to": 69.5
+    },
+    "outcomes": {
+     "NON_LEAF": 29,
+     "NOT_DETERMINED": 15,
+     "UNSUPPORTED_CROP": 6,
+     "MATCH": 1
+    }
+   },
+   {
+    "selected": "groundnut",
+    "photo_shows": "Cotton",
+    "expected": "MISMATCH",
+    "as_expected": {
+     "photos": 486,
+     "count": 482,
+     "percent": 99.2,
+     "from": 97.9,
+     "to": 99.7
+    },
+    "outcomes": {
+     "MISMATCH": 482,
+     "NOT_DETERMINED": 4
+    }
+   },
+   {
+    "selected": "groundnut",
+    "photo_shows": "Groundnut",
+    "expected": "MATCH",
+    "as_expected": {
+     "photos": 715,
+     "count": 685,
+     "percent": 95.8,
+     "from": 94.1,
+     "to": 97.0
+    },
+    "outcomes": {
+     "MATCH": 685,
+     "NOT_DETERMINED": 25,
+     "UNSUPPORTED_CROP": 4,
+     "NON_LEAF": 1
+    }
+   },
+   {
+    "selected": "groundnut",
+    "photo_shows": "Tomato",
+    "expected": "UNSUPPORTED_CROP",
+    "as_expected": {
+     "photos": 273,
+     "count": 264,
+     "percent": 96.7,
+     "from": 93.9,
+     "to": 98.3
+    },
+    "outcomes": {
+     "UNSUPPORTED_CROP": 264,
+     "NOT_DETERMINED": 9
+    }
+   },
+   {
+    "selected": "groundnut",
+    "photo_shows": "Other plants",
+    "expected": "UNSUPPORTED_CROP",
+    "as_expected": {
+     "photos": 601,
+     "count": 574,
+     "percent": 95.5,
+     "from": 93.5,
+     "to": 96.9
+    },
+    "outcomes": {
+     "UNSUPPORTED_CROP": 574,
+     "NOT_DETERMINED": 20,
+     "MISMATCH": 5,
+     "NON_LEAF": 1,
+     "MATCH": 1
+    }
+   },
+   {
+    "selected": "groundnut",
+    "photo_shows": "No leaf",
+    "expected": "NON_LEAF",
+    "as_expected": {
+     "photos": 51,
+     "count": 34,
+     "percent": 66.7,
+     "from": 53.0,
+     "to": 78.0
+    },
+    "outcomes": {
+     "NON_LEAF": 34,
+     "NOT_DETERMINED": 9,
+     "UNSUPPORTED_CROP": 6,
+     "MISMATCH": 2
+    }
+   }
+  ]
+ },
+ "unseen": {
+  "collections": {
+   "chilli_kaggle | chilli": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "OTHER_CROP": 500,
+     "UNCERTAIN": 40,
+     "NON_LEAF": 16,
+     "GROUNDNUT": 3,
+     "COTTON": 2
+    },
+    "right": {
+     "photos": 561,
+     "count": 500,
+     "percent": 89.1,
+     "from": 86.3,
+     "to": 91.4
+    }
+   },
+   "cotton_agml_6hm6pc3y43 | cotton": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "OTHER_CROP": 56,
+     "COTTON": 29,
+     "UNCERTAIN": 28,
+     "GROUNDNUT": 10
+    },
+    "right": {
+     "photos": 123,
+     "count": 29,
+     "percent": 23.6,
+     "from": 16.9,
+     "to": 31.8
+    }
+   },
+   "cotton_cosev | cotton": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "OTHER_CROP": 319,
+     "UNCERTAIN": 98,
+     "COTTON": 58,
+     "NON_LEAF": 6
+    },
+    "right": {
+     "photos": 481,
+     "count": 58,
+     "percent": 12.1,
+     "from": 9.4,
+     "to": 15.3
+    }
+   },
+   "cotton_zenodo_17011709 | cotton": {
+    "counted_in_pooled_numbers": false,
+    "answers": {
+     "COTTON": 198,
+     "UNCERTAIN": 52,
+     "OTHER_CROP": 45,
+     "GROUNDNUT": 5
+    },
+    "right": {
+     "photos": 300,
+     "count": 198,
+     "percent": 66.0,
+     "from": 60.5,
+     "to": 71.1
+    }
+   },
+   "groundnut_zenodo_17053222 | groundnut": {
+    "counted_in_pooled_numbers": true,
+    "answers": {
+     "OTHER_CROP": 503,
+     "COTTON": 71,
+     "UNCERTAIN": 39,
+     "NON_LEAF": 3
+    },
+    "right": {
+     "photos": 616,
+     "count": 0,
+     "percent": 0.0,
+     "from": 0.0,
+     "to": 0.6
+    }
+   }
+  },
+  "identity": {
+   "confusion": {
+    "COTTON": {
+     "COTTON": 87,
+     "GROUNDNUT": 10,
+     "OTHER_CROP": 375,
+     "NON_LEAF": 6,
+     "UNCERTAIN": 126
+    },
+    "GROUNDNUT": {
+     "COTTON": 71,
+     "GROUNDNUT": 0,
+     "OTHER_CROP": 503,
+     "NON_LEAF": 3,
+     "UNCERTAIN": 39
+    },
+    "OTHER_CROP": {
+     "COTTON": 2,
+     "GROUNDNUT": 3,
+     "OTHER_CROP": 500,
+     "NON_LEAF": 16,
+     "UNCERTAIN": 40
+    }
+   },
+   "accuracy": {
+    "photos": 1781,
+    "count": 587,
+    "percent": 33.0,
+    "from": 30.8,
+    "to": 35.2
+   },
+   "per_class": {
+    "COTTON": {
+     "recall": {
+      "photos": 604,
+      "count": 87,
+      "percent": 14.4,
+      "from": 11.8,
+      "to": 17.4
+     },
+     "precision": {
+      "photos": 160,
+      "count": 87,
+      "percent": 54.4,
+      "from": 46.6,
+      "to": 61.9
+     },
+     "f1": 0.2277
+    },
+    "GROUNDNUT": {
+     "recall": {
+      "photos": 616,
+      "count": 0,
+      "percent": 0.0,
+      "from": 0.0,
+      "to": 0.6
+     },
+     "precision": {
+      "photos": 13,
+      "not_reported": "fewer than 30 photos"
+     },
+     "f1": 0.0
+    },
+    "OTHER_CROP": {
+     "recall": {
+      "photos": 561,
+      "count": 500,
+      "percent": 89.1,
+      "from": 86.3,
+      "to": 91.4
+     },
+     "precision": {
+      "photos": 1378,
+      "count": 500,
+      "percent": 36.3,
+      "from": 33.8,
+      "to": 38.9
+     },
+     "f1": 0.5157
+    }
+   },
+   "not_reported": {
+    "NON_LEAF": "0 photos"
+   },
+   "macro_f1": {
+    "classes": [
+     "COTTON",
+     "GROUNDNUT",
+     "OTHER_CROP"
+    ],
+    "value": 0.2478
+   },
+   "sure_but_wrong": {
+    "meaning": "wrong answer with a confidence of 0.9 or more",
+    "photos": 1781,
+    "count": 579,
+    "percent": 32.5,
+    "from": 30.4,
+    "to": 34.7
+   }
+  },
+  "safety": {
+   "cotton selected": {
+    "right crop not confirmed (false rejection)": {
+     "photos": 604,
+     "count": 518,
+     "percent": 85.8,
+     "from": 82.7,
+     "to": 88.3
+    },
+    "of these: something false is said": {
+     "photos": 604,
+     "count": 378,
+     "percent": 62.6,
+     "from": 58.7,
+     "to": 66.4
+    },
+    "of these: uncertain or poor photo": {
+     "photos": 604,
+     "count": 140,
+     "percent": 23.2,
+     "from": 20.0,
+     "to": 26.7
+    },
+    "other supported crop accepted": {
+     "photos": 616,
+     "count": 60,
+     "percent": 9.7,
+     "from": 7.6,
+     "to": 12.3
+    },
+    "unsupported crop accepted": {
+     "photos": 561,
+     "count": 2,
+     "percent": 0.4,
+     "from": 0.1,
+     "to": 1.3
+    },
+    "photo without a leaf accepted": {
+     "photos": 0,
+     "not_reported": "fewer than 30 photos"
+    },
+    "uncertain": {
+     "COTTON": {
+      "photos": 604,
+      "count": 120,
+      "percent": 19.9,
+      "from": 16.9,
+      "to": 23.2
+     },
+     "GROUNDNUT": {
+      "photos": 616,
+      "count": 35,
+      "percent": 5.7,
+      "from": 4.1,
+      "to": 7.8
+     },
+     "OTHER_CROP": {
+      "photos": 561,
+      "count": 38,
+      "percent": 6.8,
+      "from": 5.0,
+      "to": 9.2
+     }
+    },
+    "poor photo": {
+     "COTTON": {
+      "photos": 604,
+      "count": 20,
+      "percent": 3.3,
+      "from": 2.2,
+      "to": 5.1
+     },
+     "GROUNDNUT": {
+      "photos": 616,
+      "count": 40,
+      "percent": 6.5,
+      "from": 4.8,
+      "to": 8.7
+     },
+     "OTHER_CROP": {
+      "photos": 561,
+      "count": 9,
+      "percent": 1.6,
+      "from": 0.8,
+      "to": 3.0
+     }
+    },
+    "unsupported crop recognised": {
+     "photos": 561,
+     "count": 493,
+     "percent": 87.9,
+     "from": 84.9,
+     "to": 90.3
+    },
+    "photo without a leaf recognised": {
+     "photos": 0,
+     "not_reported": "fewer than 30 photos"
+    }
+   },
+   "groundnut selected": {
+    "right crop not confirmed (false rejection)": {
+     "photos": 616,
+     "count": 616,
+     "percent": 100.0,
+     "from": 99.4,
+     "to": 100.0
+    },
+    "of these: something false is said": {
+     "photos": 616,
+     "count": 560,
+     "percent": 90.9,
+     "from": 88.4,
+     "to": 92.9
+    },
+    "of these: uncertain or poor photo": {
+     "photos": 616,
+     "count": 56,
+     "percent": 9.1,
+     "from": 7.1,
+     "to": 11.6
+    },
+    "other supported crop accepted": {
+     "photos": 604,
+     "count": 10,
+     "percent": 1.7,
+     "from": 0.9,
+     "to": 3.0
+    },
+    "unsupported crop accepted": {
+     "photos": 561,
+     "count": 3,
+     "percent": 0.5,
+     "from": 0.2,
+     "to": 1.6
+    },
+    "photo without a leaf accepted": {
+     "photos": 0,
+     "not_reported": "fewer than 30 photos"
+    },
+    "uncertain": {
+     "COTTON": {
+      "photos": 604,
+      "count": 120,
+      "percent": 19.9,
+      "from": 16.9,
+      "to": 23.2
+     },
+     "GROUNDNUT": {
+      "photos": 616,
+      "count": 37,
+      "percent": 6.0,
+      "from": 4.4,
+      "to": 8.2
+     },
+     "OTHER_CROP": {
+      "photos": 561,
+      "count": 38,
+      "percent": 6.8,
+      "from": 5.0,
+      "to": 9.2
+     }
+    },
+    "poor photo": {
+     "COTTON": {
+      "photos": 604,
+      "count": 19,
+      "percent": 3.1,
+      "from": 2.0,
+      "to": 4.9
+     },
+     "GROUNDNUT": {
+      "photos": 616,
+      "count": 19,
+      "percent": 3.1,
+      "from": 2.0,
+      "to": 4.8
+     },
+     "OTHER_CROP": {
+      "photos": 561,
+      "count": 7,
+      "percent": 1.2,
+      "from": 0.6,
+      "to": 2.6
+     }
+    },
+    "unsupported crop recognised": {
+     "photos": 561,
+     "count": 495,
+     "percent": 88.2,
+     "from": 85.3,
+     "to": 90.6
+    },
+    "photo without a leaf recognised": {
+     "photos": 0,
+     "not_reported": "fewer than 30 photos"
+    }
+   }
+  },
+  "selected_crop_against_photo": [
+   {
+    "selected": "cotton",
+    "photo_shows": "Cotton",
+    "expected": "MATCH",
+    "as_expected": {
+     "photos": 604,
+     "count": 86,
+     "percent": 14.2,
+     "from": 11.7,
+     "to": 17.3
+    },
+    "outcomes": {
+     "UNSUPPORTED_CROP": 362,
+     "NOT_DETERMINED": 140,
+     "MATCH": 86,
+     "MISMATCH": 10,
+     "NON_LEAF": 6
+    }
+   },
+   {
+    "selected": "cotton",
+    "photo_shows": "Groundnut",
+    "expected": "MISMATCH",
+    "as_expected": {
+     "photos": 616,
+     "count": 0,
+     "percent": 0.0,
+     "from": 0.0,
+     "to": 0.6
+    },
+    "outcomes": {
+     "UNSUPPORTED_CROP": 478,
+     "NOT_DETERMINED": 75,
+     "MATCH": 60,
+     "NON_LEAF": 3
+    }
+   },
+   {
+    "selected": "cotton",
+    "photo_shows": "Other plants",
+    "expected": "UNSUPPORTED_CROP",
+    "as_expected": {
+     "photos": 561,
+     "count": 493,
+     "percent": 87.9,
+     "from": 84.9,
+     "to": 90.3
+    },
+    "outcomes": {
+     "UNSUPPORTED_CROP": 493,
+     "NOT_DETERMINED": 47,
+     "NON_LEAF": 16,
+     "MISMATCH": 3,
+     "MATCH": 2
+    }
+   },
+   {
+    "selected": "groundnut",
+    "photo_shows": "Cotton",
+    "expected": "MISMATCH",
+    "as_expected": {
+     "photos": 604,
+     "count": 87,
+     "percent": 14.4,
+     "from": 11.8,
+     "to": 17.4
+    },
+    "outcomes": {
+     "UNSUPPORTED_CROP": 362,
+     "NOT_DETERMINED": 139,
+     "MISMATCH": 87,
+     "MATCH": 10,
+     "NON_LEAF": 6
+    }
+   },
+   {
+    "selected": "groundnut",
+    "photo_shows": "Groundnut",
+    "expected": "MATCH",
+    "as_expected": {
+     "photos": 616,
+     "count": 0,
+     "percent": 0.0,
+     "from": 0.0,
+     "to": 0.6
+    },
+    "outcomes": {
+     "UNSUPPORTED_CROP": 492,
+     "MISMATCH": 65,
+     "NOT_DETERMINED": 56,
+     "NON_LEAF": 3
+    }
+   },
+   {
+    "selected": "groundnut",
+    "photo_shows": "Other plants",
+    "expected": "UNSUPPORTED_CROP",
+    "as_expected": {
+     "photos": 561,
+     "count": 495,
+     "percent": 88.2,
+     "from": 85.3,
+     "to": 90.6
+    },
+    "outcomes": {
+     "UNSUPPORTED_CROP": 495,
+     "NOT_DETERMINED": 45,
+     "NON_LEAF": 16,
+     "MATCH": 3,
+     "MISMATCH": 2
+    }
+   }
+  ]
+ },
+ "made_poor_by_software": {
+  "blurred | cotton": {
+   "called a poor photo": {
+    "photos": 100,
+    "count": 100,
+    "percent": 100.0,
+    "from": 96.3,
+    "to": 100.0
+   },
+   "answers of the check without the quality step": {
+    "COTTON": 92,
+    "UNCERTAIN": 4,
+    "OTHER_CROP": 2,
+    "GROUNDNUT": 2
+   }
+  },
+  "blurred | groundnut": {
+   "called a poor photo": {
+    "photos": 100,
+    "count": 100,
+    "percent": 100.0,
+    "from": 96.3,
+    "to": 100.0
+   },
+   "answers of the check without the quality step": {
+    "GROUNDNUT": 70,
+    "UNCERTAIN": 27,
+    "COTTON": 2,
+    "OTHER_CROP": 1
+   }
+  },
+  "dark | cotton": {
+   "called a poor photo": {
+    "photos": 100,
+    "count": 100,
+    "percent": 100.0,
+    "from": 96.3,
+    "to": 100.0
+   },
+   "answers of the check without the quality step": {
+    "NON_LEAF": 44,
+    "UNCERTAIN": 38,
+    "COTTON": 14,
+    "OTHER_CROP": 4
+   }
+  },
+  "dark | groundnut": {
+   "called a poor photo": {
+    "photos": 100,
+    "count": 100,
+    "percent": 100.0,
+    "from": 96.3,
+    "to": 100.0
+   },
+   "answers of the check without the quality step": {
+    "UNCERTAIN": 45,
+    "NON_LEAF": 36,
+    "OTHER_CROP": 18,
+    "GROUNDNUT": 1
+   }
+  },
+  "overexposed | cotton": {
+   "called a poor photo": {
+    "photos": 100,
+    "count": 96,
+    "percent": 96.0,
+    "from": 90.2,
+    "to": 98.4
+   },
+   "answers of the check without the quality step": {
+    "NON_LEAF": 69,
+    "UNCERTAIN": 16,
+    "COTTON": 8,
+    "OTHER_CROP": 7
+   }
+  },
+  "overexposed | groundnut": {
+   "called a poor photo": {
+    "photos": 100,
+    "count": 96,
+    "percent": 96.0,
+    "from": 90.2,
+    "to": 98.4
+   },
+   "answers of the check without the quality step": {
+    "NON_LEAF": 60,
+    "UNCERTAIN": 22,
+    "OTHER_CROP": 18
+   }
+  }
+ }
+}

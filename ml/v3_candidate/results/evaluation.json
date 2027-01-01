@@ -1,0 +1,7560 @@
+{
+ "limits": {
+  "V1 as released": {
+   "temperature": {
+    "cotton": 1.0989,
+    "groundnut": 1.4766
+   },
+   "limits": {
+    "cotton": {
+     "confidence": 0.7
+    },
+    "groundnut": {
+     "confidence": 0.7
+    }
+   }
+  },
+  "V1 with limits set like V3": {
+   "temperature": {
+    "cotton": 0.7567,
+    "groundnut": 1.6169
+   },
+   "limits": {
+    "cotton": {
+     "confidence": 0.5
+    },
+    "groundnut": {
+     "confidence": 0.6
+    }
+   }
+  },
+  "V3 X0": {
+   "temperature": 1.0466,
+   "limits": {
+    "cotton": {
+     "confidence": 0.5,
+     "crop_share": 0.9714,
+     "energy": 5.3496
+    },
+    "groundnut": {
+     "confidence": 0.57,
+     "crop_share": 0.9941,
+     "energy": 5.8693
+    }
+   }
+  },
+  "V3 X1": {
+   "temperature": 0.989,
+   "limits": {
+    "cotton": {
+     "confidence": 0.5,
+     "crop_share": 0.9887,
+     "energy": 5.5071
+    },
+    "groundnut": {
+     "confidence": 0.73,
+     "crop_share": 0.9932,
+     "energy": 5.7498
+    }
+   }
+  },
+  "V3 X2": {
+   "temperature": 1.0063,
+   "limits": {
+    "cotton": {
+     "confidence": 0.5,
+     "crop_share": 0.9948,
+     "energy": 5.9315
+    },
+    "groundnut": {
+     "confidence": 0.72,
+     "crop_share": 0.9933,
+     "energy": 5.4748
+    }
+   }
+  }
+ },
+ "tuning": {
+  "X0": {
+   "macro_f1_on_shared_tuning_photos": 0.9694,
+   "temperature": 1.0466
+  },
+  "X1": {
+   "macro_f1_on_shared_tuning_photos": 0.9527,
+   "temperature": 0.989
+  },
+  "X2": {
+   "macro_f1_on_shared_tuning_photos": 0.9625,
+   "temperature": 1.0063
+  }
+ },
+ "systems": {
+  "V1 as released": {
+   "familiar sources | asked as cotton": {
+    "photos": 485,
+    "accuracy": 0.9814,
+    "macro_precision": 0.9823,
+    "macro_recall": 0.9818,
+    "macro_f1": 0.9819,
+    "accuracy_early_late_combined_as_one": 0.9814,
+    "accepted": 475,
+    "coverage": 0.9794,
+    "accepted_right": 471,
+    "accepted_wrong": 4,
+    "wrong_name_share_of_all": 0.0082,
+    "selective_risk": 0.0084,
+    "right_but_held_back": 5,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.0024,
+    "healthy_named_as_disease_before_limits": 0.0,
+    "disease_named_as_healthy_before_limits": 0.0048,
+    "ece": 0.0077,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     0,
+     4,
+     3,
+     3,
+     5,
+     5,
+     465
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "bacterial_blight": {
+      "photos": 66,
+      "precision": 0.9701,
+      "recall": 0.9848,
+      "f1": 0.9774
+     },
+     "curl_virus": {
+      "photos": 64,
+      "precision": 1.0,
+      "recall": 0.9844,
+      "f1": 0.9921
+     },
+     "fusarium_wilt": {
+      "photos": 48,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677
+     },
+     "healthy": {
+      "photos": 64,
+      "precision": 0.9697,
+      "recall": 1.0,
+      "f1": 0.9846
+     },
+     "herbicide_growth_damage": {
+      "photos": 42,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "leaf_hopper_jassids": {
+      "photos": 33,
+      "precision": 0.9412,
+      "recall": 0.9697,
+      "f1": 0.9552
+     },
+     "leaf_reddening": {
+      "photos": 87,
+      "precision": 0.9885,
+      "recall": 0.9885,
+      "f1": 0.9885
+     },
+     "leaf_variegation": {
+      "photos": 18,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "verticillium_wilt": {
+      "photos": 43,
+      "precision": 0.9535,
+      "recall": 0.9535,
+      "f1": 0.9535
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       20,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       65,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       63,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       45,
+       1,
+       0,
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       64,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       42,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       32,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       86,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       18,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       41
+      ]
+     ]
+    },
+    "by_source": {
+     "mendeley_cotton_ripon": {
+      "photos": 166,
+      "accuracy": 0.9699,
+      "accepted": 161,
+      "accepted_wrong": 1
+     },
+     "mendeley_sar_cld_2024": {
+      "photos": 319,
+      "accuracy": 0.9875,
+      "accepted": 314,
+      "accepted_wrong": 3
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 4,
+      "accuracy": 1.0,
+      "accepted": 4,
+      "accepted_wrong": 0
+     },
+     "sharp": {
+      "photos": 481,
+      "accuracy": 0.9813,
+      "accepted": 471,
+      "accepted_wrong": 4
+     }
+    }
+   },
+   "familiar sources | asked as groundnut": {
+    "photos": 697,
+    "accuracy": 0.9168,
+    "macro_precision": 0.9436,
+    "macro_recall": 0.9168,
+    "macro_f1": 0.9276,
+    "accuracy_early_late_combined_as_one": 0.9197,
+    "accepted": 649,
+    "coverage": 0.9311,
+    "accepted_right": 609,
+    "accepted_wrong": 40,
+    "wrong_name_share_of_all": 0.0574,
+    "selective_risk": 0.0616,
+    "right_but_held_back": 30,
+    "healthy_named_as_disease_accepted": 0.0175,
+    "disease_named_as_healthy_accepted": 0.0577,
+    "healthy_named_as_disease_before_limits": 0.0262,
+    "disease_named_as_healthy_before_limits": 0.0812,
+    "ece": 0.0315,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     2,
+     6,
+     24,
+     16,
+     27,
+     59,
+     563
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 66,
+      "precision": 1.0,
+      "recall": 0.9848,
+      "f1": 0.9924
+     },
+     "early_leaf_spot": {
+      "photos": 132,
+      "precision": 0.8972,
+      "recall": 0.7273,
+      "f1": 0.8033
+     },
+     "healthy": {
+      "photos": 229,
+      "precision": 0.8544,
+      "recall": 0.9738,
+      "f1": 0.9102
+     },
+     "late_leaf_spot": {
+      "photos": 104,
+      "precision": 0.9717,
+      "recall": 0.9904,
+      "f1": 0.981
+     },
+     "leaf_spot_combined": {
+      "photos": 65,
+      "precision": 1.0,
+      "recall": 0.9385,
+      "f1": 0.9683
+     },
+     "nutrition_deficiency": {
+      "photos": 50,
+      "precision": 0.9038,
+      "recall": 0.94,
+      "f1": 0.9216
+     },
+     "rust": {
+      "photos": 51,
+      "precision": 0.9778,
+      "recall": 0.8627,
+      "f1": 0.9167
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "early_leaf_spot",
+      "healthy",
+      "late_leaf_spot",
+      "leaf_spot_combined",
+      "nutrition_deficiency",
+      "rosette_virus",
+      "rust"
+     ],
+     "counts": [
+      [
+       65,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       96,
+       33,
+       1,
+       0,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       6,
+       223,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       103,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       4,
+       0,
+       61,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0,
+       0,
+       47,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       2,
+       0,
+       3,
+       0,
+       44
+      ]
+     ]
+    },
+    "by_source": {
+     "groundnut_mendeley_10361": {
+      "photos": 460,
+      "accuracy": 0.8848,
+      "accepted": 418,
+      "accepted_wrong": 36
+     },
+     "groundnut_mendeley_1720": {
+      "photos": 237,
+      "accuracy": 0.9789,
+      "accepted": 231,
+      "accepted_wrong": 4
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 7,
+      "accuracy": 0.7143,
+      "accepted": 5,
+      "accepted_wrong": 1
+     },
+     "sharp": {
+      "photos": 690,
+      "accuracy": 0.9188,
+      "accepted": 644,
+      "accepted_wrong": 39
+     }
+    }
+   },
+   "Kenya and Pakistan holdout | asked as cotton": {
+    "photos": 98,
+    "accuracy": 0.3163,
+    "macro_precision": 0.5473,
+    "macro_recall": 0.3196,
+    "macro_f1": 0.3666,
+    "accuracy_early_late_combined_as_one": 0.3163,
+    "accepted": 64,
+    "coverage": 0.6531,
+    "accepted_right": 19,
+    "accepted_wrong": 45,
+    "wrong_name_share_of_all": 0.4592,
+    "selective_risk": 0.7031,
+    "right_but_held_back": 12,
+    "healthy_named_as_disease_accepted": 0.2708,
+    "disease_named_as_healthy_accepted": 0.4,
+    "healthy_named_as_disease_before_limits": 0.5208,
+    "disease_named_as_healthy_before_limits": 0.5,
+    "ece": 0.4717,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     3,
+     6,
+     15,
+     10,
+     7,
+     17,
+     40
+    ],
+    "per_class": {
+     "curl_virus": {
+      "photos": 50,
+      "precision": 0.6154,
+      "recall": 0.16,
+      "f1": 0.254
+     },
+     "healthy": {
+      "photos": 48,
+      "precision": 0.4792,
+      "recall": 0.4792,
+      "f1": 0.4792
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       8,
+       0,
+       25,
+       1,
+       5,
+       11,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       5,
+       0,
+       23,
+       0,
+       16,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_cosev": {
+      "photos": 98,
+      "accuracy": 0.3163,
+      "accepted": 64,
+      "accepted_wrong": 45
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 98,
+      "accuracy": 0.3163,
+      "accepted": 64,
+      "accepted_wrong": 45
+     }
+    }
+   },
+   "Kenya and Pakistan holdout | asked as groundnut": {
+    "photos": 92,
+    "accuracy": 0.337,
+    "macro_precision": 0.4424,
+    "macro_recall": 0.3289,
+    "macro_f1": 0.3645,
+    "accuracy_early_late_combined_as_one": 0.5,
+    "accepted": 25,
+    "coverage": 0.2717,
+    "accepted_right": 7,
+    "accepted_wrong": 18,
+    "wrong_name_share_of_all": 0.1957,
+    "selective_risk": 0.72,
+    "right_but_held_back": 24,
+    "healthy_named_as_disease_accepted": 0.0909,
+    "disease_named_as_healthy_accepted": 0.0,
+    "healthy_named_as_disease_before_limits": 0.5455,
+    "disease_named_as_healthy_before_limits": 0.0169,
+    "ece": 0.2691,
+    "confidence_histogram": [
+     0,
+     0,
+     2,
+     10,
+     15,
+     20,
+     20,
+     9,
+     10,
+     6
+    ],
+    "per_class": {
+     "early_leaf_spot": {
+      "photos": 24,
+      "precision": 0.0952,
+      "recall": 0.0833,
+      "f1": 0.0889
+     },
+     "healthy": {
+      "photos": 33,
+      "precision": 0.9375,
+      "recall": 0.4545,
+      "f1": 0.6122
+     },
+     "late_leaf_spot": {
+      "photos": 17,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "rust": {
+      "photos": 18,
+      "precision": 0.7368,
+      "recall": 0.7778,
+      "f1": 0.7568
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "early_leaf_spot",
+      "healthy",
+      "late_leaf_spot",
+      "leaf_spot_combined",
+      "nutrition_deficiency",
+      "rosette_virus",
+      "rust"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       11,
+       2,
+       0,
+       0,
+       8,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       13,
+       15,
+       0,
+       0,
+       3,
+       2,
+       0
+      ],
+      [
+       6,
+       6,
+       1,
+       0,
+       1,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       3,
+       0,
+       1,
+       14
+      ]
+     ]
+    },
+    "by_source": {
+     "groundnut_zenodo_17053222": {
+      "photos": 92,
+      "accuracy": 0.337,
+      "accepted": 25,
+      "accepted_wrong": 18
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 92,
+      "accuracy": 0.337,
+      "accepted": 25,
+      "accepted_wrong": 18
+     }
+    }
+   },
+   "outside source 6hm6pc3y43 | asked as cotton": {
+    "photos": 58,
+    "accuracy": 0.2931,
+    "macro_precision": 0.3148,
+    "macro_recall": 0.3148,
+    "macro_f1": 0.3148,
+    "accuracy_early_late_combined_as_one": 0.2931,
+    "accepted": 51,
+    "coverage": 0.8793,
+    "accepted_right": 14,
+    "accepted_wrong": 37,
+    "wrong_name_share_of_all": 0.6379,
+    "selective_risk": 0.7255,
+    "right_but_held_back": 3,
+    "healthy_named_as_disease_accepted": 0.0556,
+    "disease_named_as_healthy_accepted": 0.0,
+    "healthy_named_as_disease_before_limits": 0.0556,
+    "disease_named_as_healthy_before_limits": 0.025,
+    "ece": 0.6277,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     4,
+     3,
+     9,
+     39
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 18,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "bacterial_blight": {
+      "photos": 22,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "healthy": {
+      "photos": 18,
+      "precision": 0.9444,
+      "recall": 0.9444,
+      "f1": 0.9444
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       22,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       17,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_agml_6hm6pc3y43": {
+      "photos": 58,
+      "accuracy": 0.2931,
+      "accepted": 51,
+      "accepted_wrong": 37
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 58,
+      "accuracy": 0.2931,
+      "accepted": 51,
+      "accepted_wrong": 37
+     }
+    }
+   },
+   "outside healthy leaves (Zenodo 17011709) | asked as cotton": {
+    "photos": 500,
+    "accuracy": 0.922,
+    "macro_precision": 1.0,
+    "macro_recall": 0.922,
+    "macro_f1": 0.9594,
+    "accuracy_early_late_combined_as_one": 0.922,
+    "accepted": 446,
+    "coverage": 0.892,
+    "accepted_right": 435,
+    "accepted_wrong": 11,
+    "wrong_name_share_of_all": 0.022,
+    "selective_risk": 0.0247,
+    "right_but_held_back": 26,
+    "healthy_named_as_disease_accepted": 0.022,
+    "disease_named_as_healthy_accepted": null,
+    "healthy_named_as_disease_before_limits": 0.078,
+    "disease_named_as_healthy_before_limits": null,
+    "ece": 0.0265,
+    "confidence_histogram": [
+     0,
+     0,
+     1,
+     4,
+     10,
+     19,
+     20,
+     24,
+     46,
+     376
+    ],
+    "per_class": {
+     "healthy": {
+      "photos": 500,
+      "precision": 1.0,
+      "recall": 0.922,
+      "f1": 0.9594
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       14,
+       0,
+       461,
+       0,
+       12,
+       12,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_zenodo_17011709": {
+      "photos": 500,
+      "accuracy": 0.922,
+      "accepted": 446,
+      "accepted_wrong": 11
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 4,
+      "accuracy": 1.0,
+      "accepted": 4,
+      "accepted_wrong": 0
+     },
+     "sharp": {
+      "photos": 496,
+      "accuracy": 0.9214,
+      "accepted": 442,
+      "accepted_wrong": 11
+     }
+    }
+   },
+   "outside diseased leaves, disease not named (Zenodo 17011709) | asked as cotton": {
+    "photos": 356,
+    "held_back": 176,
+    "names_given": {
+     "healthy": 52,
+     "leaf_hopper_jassids": 44,
+     "leaf_variegation": 33,
+     "leaf_reddening": 31,
+     "curl_virus": 18,
+     "bacterial_blight": 2
+    }
+   },
+   "unknown disease, without rosette | asked as cotton": {
+    "photos": 65,
+    "accepted_wrong": 54,
+    "false_acceptance": 0.8308,
+    "held_back": 0.1692,
+    "names_given": {
+     "leaf_reddening": 42,
+     "curl_virus": 12
+    },
+    "median_confidence": 0.9414
+   },
+   "unknown disease, without rosette | asked as groundnut": {
+    "photos": 116,
+    "accepted_wrong": 59,
+    "false_acceptance": 0.5086,
+    "held_back": 0.4914,
+    "names_given": {
+     "alternaria_leaf_spot": 26,
+     "early_leaf_spot": 14,
+     "leaf_spot_combined": 9,
+     "rust": 8,
+     "healthy": 2
+    },
+    "median_confidence": 0.7263
+   },
+   "rosette | asked as groundnut": {
+    "photos": 41,
+    "held_back": 33,
+    "names_given": {
+     "alternaria_leaf_spot": 3,
+     "rust": 2,
+     "rosette_virus": 2,
+     "early_leaf_spot": 1
+    }
+   },
+   "two conditions on one leaf | asked as cotton": {
+    "photos": 170,
+    "held_back": 103,
+    "names_given": {
+     "leaf_reddening": 39,
+     "leaf_hopper_jassids": 9,
+     "curl_virus": 8,
+     "healthy": 6,
+     "bacterial_blight": 5
+    }
+   },
+   "wrong crop chosen, familiar sources | asked as cotton": {
+    "photos": 697,
+    "accepted_wrong": 425,
+    "false_acceptance": 0.6098,
+    "held_back": 0.3902,
+    "names_given": {
+     "curl_virus": 257,
+     "healthy": 98,
+     "leaf_reddening": 53,
+     "bacterial_blight": 10,
+     "leaf_hopper_jassids": 5,
+     "fusarium_wilt": 1
+    },
+    "median_confidence": 0.7697
+   },
+   "wrong crop chosen, familiar sources | asked as groundnut": {
+    "photos": 485,
+    "accepted_wrong": 198,
+    "false_acceptance": 0.4082,
+    "held_back": 0.5918,
+    "names_given": {
+     "healthy": 88,
+     "early_leaf_spot": 77,
+     "rosette_virus": 10,
+     "late_leaf_spot": 8,
+     "alternaria_leaf_spot": 6,
+     "rust": 6
+    },
+    "median_confidence": 0.6323
+   },
+   "wrong crop chosen, new sources | asked as cotton": {
+    "photos": 249,
+    "accepted_wrong": 135,
+    "false_acceptance": 0.5422,
+    "held_back": 0.4578,
+    "names_given": {
+     "leaf_reddening": 79,
+     "bacterial_blight": 26,
+     "leaf_variegation": 18,
+     "healthy": 7,
+     "fusarium_wilt": 3,
+     "leaf_hopper_jassids": 2
+    },
+    "median_confidence": 0.7311
+   },
+   "wrong crop chosen, new sources | asked as groundnut": {
+    "photos": 221,
+    "accepted_wrong": 69,
+    "false_acceptance": 0.3122,
+    "held_back": 0.6878,
+    "names_given": {
+     "early_leaf_spot": 33,
+     "late_leaf_spot": 15,
+     "nutrition_deficiency": 9,
+     "healthy": 7,
+     "rust": 5
+    },
+    "median_confidence": 0.5922
+   },
+   "leaf of another crop, species in V3 training | asked as cotton": {
+    "photos": 300,
+    "accepted_wrong": 190,
+    "false_acceptance": 0.6333,
+    "held_back": 0.3667,
+    "names_given": {
+     "curl_virus": 76,
+     "leaf_reddening": 76,
+     "leaf_variegation": 11,
+     "healthy": 7,
+     "bacterial_blight": 7,
+     "herbicide_growth_damage": 6
+    },
+    "median_confidence": 0.8104
+   },
+   "leaf of another crop, species in V3 training | asked as groundnut": {
+    "photos": 300,
+    "accepted_wrong": 147,
+    "false_acceptance": 0.49,
+    "held_back": 0.51,
+    "names_given": {
+     "early_leaf_spot": 52,
+     "rust": 33,
+     "healthy": 29,
+     "late_leaf_spot": 22,
+     "alternaria_leaf_spot": 5,
+     "rosette_virus": 3
+    },
+    "median_confidence": 0.6923
+   },
+   "leaf of another crop, wheat (never trained) | asked as cotton": {
+    "photos": 300,
+    "accepted_wrong": 15,
+    "false_acceptance": 0.05,
+    "held_back": 0.95,
+    "names_given": {
+     "healthy": 8,
+     "leaf_reddening": 2,
+     "herbicide_growth_damage": 2,
+     "curl_virus": 1,
+     "leaf_variegation": 1,
+     "bacterial_blight": 1
+    },
+    "median_confidence": 0.4093
+   },
+   "leaf of another crop, wheat (never trained) | asked as groundnut": {
+    "photos": 300,
+    "accepted_wrong": 7,
+    "false_acceptance": 0.0233,
+    "held_back": 0.9767,
+    "names_given": {
+     "healthy": 4,
+     "early_leaf_spot": 3
+    },
+    "median_confidence": 0.3339
+   },
+   "no crop leaf | asked as cotton": {
+    "photos": 134,
+    "accepted_wrong": 33,
+    "false_acceptance": 0.2463,
+    "held_back": 0.7537,
+    "names_given": {
+     "leaf_reddening": 17,
+     "bacterial_blight": 10,
+     "curl_virus": 5,
+     "herbicide_growth_damage": 1
+    },
+    "median_confidence": 0.4867
+   },
+   "no crop leaf | asked as groundnut": {
+    "photos": 134,
+    "accepted_wrong": 34,
+    "false_acceptance": 0.2537,
+    "held_back": 0.7463,
+    "names_given": {
+     "early_leaf_spot": 13,
+     "rust": 12,
+     "nutrition_deficiency": 5,
+     "healthy": 4
+    },
+    "median_confidence": 0.5391
+   }
+  },
+  "V1 with limits set like V3": {
+   "familiar sources | asked as cotton": {
+    "photos": 485,
+    "accuracy": 0.9814,
+    "macro_precision": 0.9823,
+    "macro_recall": 0.9818,
+    "macro_f1": 0.9819,
+    "accuracy_early_late_combined_as_one": 0.9814,
+    "accepted": 485,
+    "coverage": 1.0,
+    "accepted_right": 476,
+    "accepted_wrong": 9,
+    "wrong_name_share_of_all": 0.0186,
+    "selective_risk": 0.0186,
+    "right_but_held_back": 0,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.0048,
+    "healthy_named_as_disease_before_limits": 0.0,
+    "disease_named_as_healthy_before_limits": 0.0048,
+    "ece": 0.011,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     2,
+     3,
+     6,
+     469
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "bacterial_blight": {
+      "photos": 66,
+      "precision": 0.9701,
+      "recall": 0.9848,
+      "f1": 0.9774
+     },
+     "curl_virus": {
+      "photos": 64,
+      "precision": 1.0,
+      "recall": 0.9844,
+      "f1": 0.9921
+     },
+     "fusarium_wilt": {
+      "photos": 48,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677
+     },
+     "healthy": {
+      "photos": 64,
+      "precision": 0.9697,
+      "recall": 1.0,
+      "f1": 0.9846
+     },
+     "herbicide_growth_damage": {
+      "photos": 42,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "leaf_hopper_jassids": {
+      "photos": 33,
+      "precision": 0.9412,
+      "recall": 0.9697,
+      "f1": 0.9552
+     },
+     "leaf_reddening": {
+      "photos": 87,
+      "precision": 0.9885,
+      "recall": 0.9885,
+      "f1": 0.9885
+     },
+     "leaf_variegation": {
+      "photos": 18,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "verticillium_wilt": {
+      "photos": 43,
+      "precision": 0.9535,
+      "recall": 0.9535,
+      "f1": 0.9535
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       20,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       65,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       63,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       45,
+       1,
+       0,
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       64,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       42,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       32,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       86,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       18,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       41
+      ]
+     ]
+    },
+    "by_source": {
+     "mendeley_cotton_ripon": {
+      "photos": 166,
+      "accuracy": 0.9699,
+      "accepted": 166,
+      "accepted_wrong": 5
+     },
+     "mendeley_sar_cld_2024": {
+      "photos": 319,
+      "accuracy": 0.9875,
+      "accepted": 319,
+      "accepted_wrong": 4
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 4,
+      "accuracy": 1.0,
+      "accepted": 4,
+      "accepted_wrong": 0
+     },
+     "sharp": {
+      "photos": 481,
+      "accuracy": 0.9813,
+      "accepted": 481,
+      "accepted_wrong": 9
+     }
+    }
+   },
+   "familiar sources | asked as groundnut": {
+    "photos": 697,
+    "accuracy": 0.9168,
+    "macro_precision": 0.9436,
+    "macro_recall": 0.9168,
+    "macro_f1": 0.9276,
+    "accuracy_early_late_combined_as_one": 0.9197,
+    "accepted": 661,
+    "coverage": 0.9484,
+    "accepted_right": 617,
+    "accepted_wrong": 44,
+    "wrong_name_share_of_all": 0.0631,
+    "selective_risk": 0.0666,
+    "right_but_held_back": 22,
+    "healthy_named_as_disease_accepted": 0.0175,
+    "disease_named_as_healthy_accepted": 0.0641,
+    "healthy_named_as_disease_before_limits": 0.0262,
+    "disease_named_as_healthy_before_limits": 0.0812,
+    "ece": 0.0266,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     2,
+     8,
+     26,
+     20,
+     33,
+     60,
+     548
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 66,
+      "precision": 1.0,
+      "recall": 0.9848,
+      "f1": 0.9924
+     },
+     "early_leaf_spot": {
+      "photos": 132,
+      "precision": 0.8972,
+      "recall": 0.7273,
+      "f1": 0.8033
+     },
+     "healthy": {
+      "photos": 229,
+      "precision": 0.8544,
+      "recall": 0.9738,
+      "f1": 0.9102
+     },
+     "late_leaf_spot": {
+      "photos": 104,
+      "precision": 0.9717,
+      "recall": 0.9904,
+      "f1": 0.981
+     },
+     "leaf_spot_combined": {
+      "photos": 65,
+      "precision": 1.0,
+      "recall": 0.9385,
+      "f1": 0.9683
+     },
+     "nutrition_deficiency": {
+      "photos": 50,
+      "precision": 0.9038,
+      "recall": 0.94,
+      "f1": 0.9216
+     },
+     "rust": {
+      "photos": 51,
+      "precision": 0.9778,
+      "recall": 0.8627,
+      "f1": 0.9167
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "early_leaf_spot",
+      "healthy",
+      "late_leaf_spot",
+      "leaf_spot_combined",
+      "nutrition_deficiency",
+      "rosette_virus",
+      "rust"
+     ],
+     "counts": [
+      [
+       65,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       96,
+       33,
+       1,
+       0,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       6,
+       223,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       103,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       4,
+       0,
+       61,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0,
+       0,
+       47,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       2,
+       0,
+       3,
+       0,
+       44
+      ]
+     ]
+    },
+    "by_source": {
+     "groundnut_mendeley_10361": {
+      "photos": 460,
+      "accuracy": 0.8848,
+      "accepted": 429,
+      "accepted_wrong": 40
+     },
+     "groundnut_mendeley_1720": {
+      "photos": 237,
+      "accuracy": 0.9789,
+      "accepted": 232,
+      "accepted_wrong": 4
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 7,
+      "accuracy": 0.7143,
+      "accepted": 5,
+      "accepted_wrong": 1
+     },
+     "sharp": {
+      "photos": 690,
+      "accuracy": 0.9188,
+      "accepted": 656,
+      "accepted_wrong": 43
+     }
+    }
+   },
+   "Kenya and Pakistan holdout | asked as cotton": {
+    "photos": 98,
+    "accuracy": 0.3163,
+    "macro_precision": 0.5473,
+    "macro_recall": 0.3196,
+    "macro_f1": 0.3666,
+    "accuracy_early_late_combined_as_one": 0.3163,
+    "accepted": 92,
+    "coverage": 0.9388,
+    "accepted_right": 28,
+    "accepted_wrong": 64,
+    "wrong_name_share_of_all": 0.6531,
+    "selective_risk": 0.6957,
+    "right_but_held_back": 3,
+    "healthy_named_as_disease_accepted": 0.4792,
+    "disease_named_as_healthy_accepted": 0.5,
+    "healthy_named_as_disease_before_limits": 0.5208,
+    "disease_named_as_healthy_before_limits": 0.5,
+    "ece": 0.5515,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     1,
+     5,
+     7,
+     10,
+     10,
+     7,
+     58
+    ],
+    "per_class": {
+     "curl_virus": {
+      "photos": 50,
+      "precision": 0.6154,
+      "recall": 0.16,
+      "f1": 0.254
+     },
+     "healthy": {
+      "photos": 48,
+      "precision": 0.4792,
+      "recall": 0.4792,
+      "f1": 0.4792
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       8,
+       0,
+       25,
+       1,
+       5,
+       11,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       5,
+       0,
+       23,
+       0,
+       16,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_cosev": {
+      "photos": 98,
+      "accuracy": 0.3163,
+      "accepted": 92,
+      "accepted_wrong": 64
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 98,
+      "accuracy": 0.3163,
+      "accepted": 92,
+      "accepted_wrong": 64
+     }
+    }
+   },
+   "Kenya and Pakistan holdout | asked as groundnut": {
+    "photos": 92,
+    "accuracy": 0.337,
+    "macro_precision": 0.4424,
+    "macro_recall": 0.3289,
+    "macro_f1": 0.3645,
+    "accuracy_early_late_combined_as_one": 0.5,
+    "accepted": 40,
+    "coverage": 0.4348,
+    "accepted_right": 16,
+    "accepted_wrong": 24,
+    "wrong_name_share_of_all": 0.2609,
+    "selective_risk": 0.6,
+    "right_but_held_back": 15,
+    "healthy_named_as_disease_accepted": 0.1212,
+    "disease_named_as_healthy_accepted": 0.0,
+    "healthy_named_as_disease_before_limits": 0.5455,
+    "disease_named_as_healthy_before_limits": 0.0169,
+    "ece": 0.2392,
+    "confidence_histogram": [
+     0,
+     0,
+     3,
+     12,
+     16,
+     21,
+     18,
+     9,
+     9,
+     4
+    ],
+    "per_class": {
+     "early_leaf_spot": {
+      "photos": 24,
+      "precision": 0.0952,
+      "recall": 0.0833,
+      "f1": 0.0889
+     },
+     "healthy": {
+      "photos": 33,
+      "precision": 0.9375,
+      "recall": 0.4545,
+      "f1": 0.6122
+     },
+     "late_leaf_spot": {
+      "photos": 17,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "rust": {
+      "photos": 18,
+      "precision": 0.7368,
+      "recall": 0.7778,
+      "f1": 0.7568
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "early_leaf_spot",
+      "healthy",
+      "late_leaf_spot",
+      "leaf_spot_combined",
+      "nutrition_deficiency",
+      "rosette_virus",
+      "rust"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       11,
+       2,
+       0,
+       0,
+       8,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       13,
+       15,
+       0,
+       0,
+       3,
+       2,
+       0
+      ],
+      [
+       6,
+       6,
+       1,
+       0,
+       1,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       3,
+       0,
+       1,
+       14
+      ]
+     ]
+    },
+    "by_source": {
+     "groundnut_zenodo_17053222": {
+      "photos": 92,
+      "accuracy": 0.337,
+      "accepted": 40,
+      "accepted_wrong": 24
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 92,
+      "accuracy": 0.337,
+      "accepted": 40,
+      "accepted_wrong": 24
+     }
+    }
+   },
+   "outside source 6hm6pc3y43 | asked as cotton": {
+    "photos": 58,
+    "accuracy": 0.2931,
+    "macro_precision": 0.3148,
+    "macro_recall": 0.3148,
+    "macro_f1": 0.3148,
+    "accuracy_early_late_combined_as_one": 0.2931,
+    "accepted": 58,
+    "coverage": 1.0,
+    "accepted_right": 17,
+    "accepted_wrong": 41,
+    "wrong_name_share_of_all": 0.7069,
+    "selective_risk": 0.7069,
+    "right_but_held_back": 0,
+    "healthy_named_as_disease_accepted": 0.0556,
+    "disease_named_as_healthy_accepted": 0.025,
+    "healthy_named_as_disease_before_limits": 0.0556,
+    "disease_named_as_healthy_before_limits": 0.025,
+    "ece": 0.6732,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     3,
+     3,
+     49
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 18,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "bacterial_blight": {
+      "photos": 22,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "healthy": {
+      "photos": 18,
+      "precision": 0.9444,
+      "recall": 0.9444,
+      "f1": 0.9444
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       22,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       17,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_agml_6hm6pc3y43": {
+      "photos": 58,
+      "accuracy": 0.2931,
+      "accepted": 58,
+      "accepted_wrong": 41
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 58,
+      "accuracy": 0.2931,
+      "accepted": 58,
+      "accepted_wrong": 41
+     }
+    }
+   },
+   "outside healthy leaves (Zenodo 17011709) | asked as cotton": {
+    "photos": 500,
+    "accuracy": 0.922,
+    "macro_precision": 1.0,
+    "macro_recall": 0.922,
+    "macro_f1": 0.9594,
+    "accuracy_early_late_combined_as_one": 0.922,
+    "accepted": 491,
+    "coverage": 0.982,
+    "accepted_right": 460,
+    "accepted_wrong": 31,
+    "wrong_name_share_of_all": 0.062,
+    "selective_risk": 0.0631,
+    "right_but_held_back": 1,
+    "healthy_named_as_disease_accepted": 0.062,
+    "disease_named_as_healthy_accepted": null,
+    "healthy_named_as_disease_before_limits": 0.078,
+    "disease_named_as_healthy_before_limits": null,
+    "ece": 0.0254,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     2,
+     7,
+     15,
+     15,
+     12,
+     26,
+     423
+    ],
+    "per_class": {
+     "healthy": {
+      "photos": 500,
+      "precision": 1.0,
+      "recall": 0.922,
+      "f1": 0.9594
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       14,
+       0,
+       461,
+       0,
+       12,
+       12,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_zenodo_17011709": {
+      "photos": 500,
+      "accuracy": 0.922,
+      "accepted": 491,
+      "accepted_wrong": 31
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 4,
+      "accuracy": 1.0,
+      "accepted": 4,
+      "accepted_wrong": 0
+     },
+     "sharp": {
+      "photos": 496,
+      "accuracy": 0.9214,
+      "accepted": 487,
+      "accepted_wrong": 31
+     }
+    }
+   },
+   "outside diseased leaves, disease not named (Zenodo 17011709) | asked as cotton": {
+    "photos": 356,
+    "held_back": 24,
+    "names_given": {
+     "healthy": 85,
+     "leaf_hopper_jassids": 82,
+     "leaf_variegation": 66,
+     "leaf_reddening": 62,
+     "curl_virus": 31,
+     "bacterial_blight": 6
+    }
+   },
+   "unknown disease, without rosette | asked as cotton": {
+    "photos": 65,
+    "accepted_wrong": 62,
+    "false_acceptance": 0.9538,
+    "held_back": 0.0462,
+    "names_given": {
+     "leaf_reddening": 46,
+     "curl_virus": 15,
+     "leaf_variegation": 1
+    },
+    "median_confidence": 0.9904
+   },
+   "unknown disease, without rosette | asked as groundnut": {
+    "photos": 116,
+    "accepted_wrong": 68,
+    "false_acceptance": 0.5862,
+    "held_back": 0.4138,
+    "names_given": {
+     "alternaria_leaf_spot": 29,
+     "early_leaf_spot": 15,
+     "leaf_spot_combined": 11,
+     "rust": 11,
+     "healthy": 2
+    },
+    "median_confidence": 0.6901
+   },
+   "rosette | asked as groundnut": {
+    "photos": 41,
+    "held_back": 29,
+    "names_given": {
+     "alternaria_leaf_spot": 3,
+     "rosette_virus": 3,
+     "leaf_spot_combined": 2,
+     "rust": 2,
+     "early_leaf_spot": 2
+    }
+   },
+   "two conditions on one leaf | asked as cotton": {
+    "photos": 170,
+    "held_back": 27,
+    "names_given": {
+     "leaf_reddening": 73,
+     "leaf_hopper_jassids": 22,
+     "curl_virus": 16,
+     "bacterial_blight": 16,
+     "healthy": 14,
+     "alternaria_leaf_spot": 1,
+     "herbicide_growth_damage": 1
+    }
+   },
+   "wrong crop chosen, familiar sources | asked as cotton": {
+    "photos": 697,
+    "accepted_wrong": 659,
+    "false_acceptance": 0.9455,
+    "held_back": 0.0545,
+    "names_given": {
+     "curl_virus": 365,
+     "healthy": 162,
+     "leaf_reddening": 91,
+     "bacterial_blight": 18,
+     "leaf_hopper_jassids": 13,
+     "leaf_variegation": 6
+    },
+    "median_confidence": 0.8867
+   },
+   "wrong crop chosen, familiar sources | asked as groundnut": {
+    "photos": 485,
+    "accepted_wrong": 244,
+    "false_acceptance": 0.5031,
+    "held_back": 0.4969,
+    "names_given": {
+     "healthy": 102,
+     "early_leaf_spot": 99,
+     "rosette_virus": 12,
+     "rust": 11,
+     "late_leaf_spot": 10,
+     "alternaria_leaf_spot": 7
+    },
+    "median_confidence": 0.6015
+   },
+   "wrong crop chosen, new sources | asked as cotton": {
+    "photos": 249,
+    "accepted_wrong": 224,
+    "false_acceptance": 0.8996,
+    "held_back": 0.1004,
+    "names_given": {
+     "leaf_reddening": 98,
+     "bacterial_blight": 49,
+     "leaf_variegation": 33,
+     "leaf_hopper_jassids": 17,
+     "fusarium_wilt": 15,
+     "healthy": 11
+    },
+    "median_confidence": 0.8621
+   },
+   "wrong crop chosen, new sources | asked as groundnut": {
+    "photos": 221,
+    "accepted_wrong": 92,
+    "false_acceptance": 0.4163,
+    "held_back": 0.5837,
+    "names_given": {
+     "early_leaf_spot": 40,
+     "late_leaf_spot": 18,
+     "healthy": 12,
+     "nutrition_deficiency": 11,
+     "rust": 10,
+     "alternaria_leaf_spot": 1
+    },
+    "median_confidence": 0.5654
+   },
+   "leaf of another crop, species in V3 training | asked as cotton": {
+    "photos": 300,
+    "accepted_wrong": 273,
+    "false_acceptance": 0.91,
+    "held_back": 0.09,
+    "names_given": {
+     "curl_virus": 101,
+     "leaf_reddening": 98,
+     "leaf_variegation": 21,
+     "healthy": 18,
+     "herbicide_growth_damage": 13,
+     "bacterial_blight": 11
+    },
+    "median_confidence": 0.9296
+   },
+   "leaf of another crop, species in V3 training | asked as groundnut": {
+    "photos": 300,
+    "accepted_wrong": 176,
+    "false_acceptance": 0.5867,
+    "held_back": 0.4133,
+    "names_given": {
+     "early_leaf_spot": 60,
+     "rust": 46,
+     "healthy": 34,
+     "late_leaf_spot": 22,
+     "alternaria_leaf_spot": 6,
+     "nutrition_deficiency": 5
+    },
+    "median_confidence": 0.6547
+   },
+   "leaf of another crop, wheat (never trained) | asked as cotton": {
+    "photos": 300,
+    "accepted_wrong": 174,
+    "false_acceptance": 0.58,
+    "held_back": 0.42,
+    "names_given": {
+     "healthy": 100,
+     "herbicide_growth_damage": 35,
+     "bacterial_blight": 24,
+     "leaf_variegation": 8,
+     "leaf_reddening": 4,
+     "curl_virus": 3
+    },
+    "median_confidence": 0.5304
+   },
+   "leaf of another crop, wheat (never trained) | asked as groundnut": {
+    "photos": 300,
+    "accepted_wrong": 9,
+    "false_acceptance": 0.03,
+    "held_back": 0.97,
+    "names_given": {
+     "healthy": 5,
+     "early_leaf_spot": 4
+    },
+    "median_confidence": 0.3139
+   },
+   "no crop leaf | asked as cotton": {
+    "photos": 134,
+    "accepted_wrong": 89,
+    "false_acceptance": 0.6642,
+    "held_back": 0.3358,
+    "names_given": {
+     "leaf_reddening": 36,
+     "bacterial_blight": 24,
+     "curl_virus": 13,
+     "herbicide_growth_damage": 7,
+     "leaf_variegation": 7,
+     "healthy": 1
+    },
+    "median_confidence": 0.6041
+   },
+   "no crop leaf | asked as groundnut": {
+    "photos": 134,
+    "accepted_wrong": 48,
+    "false_acceptance": 0.3582,
+    "held_back": 0.6418,
+    "names_given": {
+     "early_leaf_spot": 19,
+     "rust": 17,
+     "nutrition_deficiency": 8,
+     "healthy": 4
+    },
+    "median_confidence": 0.5141
+   }
+  },
+  "V3 X0": {
+   "familiar sources | asked as cotton": {
+    "photos": 485,
+    "accuracy": 0.9753,
+    "macro_precision": 0.9786,
+    "macro_recall": 0.9777,
+    "macro_f1": 0.978,
+    "accuracy_early_late_combined_as_one": 0.9753,
+    "accepted": 445,
+    "coverage": 0.9175,
+    "accepted_right": 440,
+    "accepted_wrong": 5,
+    "wrong_name_share_of_all": 0.0103,
+    "selective_risk": 0.0112,
+    "right_but_held_back": 33,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.0024,
+    "healthy_named_as_disease_before_limits": 0.0,
+    "disease_named_as_healthy_before_limits": 0.0071,
+    "ece": 0.0129,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     4,
+     6,
+     14,
+     458
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "bacterial_blight": {
+      "photos": 66,
+      "precision": 0.9538,
+      "recall": 0.9394,
+      "f1": 0.9466
+     },
+     "curl_virus": {
+      "photos": 64,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "fusarium_wilt": {
+      "photos": 48,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677
+     },
+     "healthy": {
+      "photos": 64,
+      "precision": 0.9552,
+      "recall": 1.0,
+      "f1": 0.9771
+     },
+     "herbicide_growth_damage": {
+      "photos": 42,
+      "precision": 0.9767,
+      "recall": 1.0,
+      "f1": 0.9882
+     },
+     "leaf_hopper_jassids": {
+      "photos": 33,
+      "precision": 0.9697,
+      "recall": 0.9697,
+      "f1": 0.9697
+     },
+     "leaf_reddening": {
+      "photos": 87,
+      "precision": 0.977,
+      "recall": 0.977,
+      "f1": 0.977
+     },
+     "leaf_variegation": {
+      "photos": 18,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "verticillium_wilt": {
+      "photos": 43,
+      "precision": 0.9535,
+      "recall": 0.9535,
+      "f1": 0.9535
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       20,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       62,
+       0,
+       0,
+       2,
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       64,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       45,
+       1,
+       0,
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       64,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       42,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       32,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       85,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       18,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       41
+      ]
+     ]
+    },
+    "by_source": {
+     "mendeley_cotton_ripon": {
+      "photos": 166,
+      "accuracy": 0.9699,
+      "accepted": 161,
+      "accepted_wrong": 2
+     },
+     "mendeley_sar_cld_2024": {
+      "photos": 319,
+      "accuracy": 0.9781,
+      "accepted": 284,
+      "accepted_wrong": 3
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 4,
+      "accuracy": 1.0,
+      "accepted": 4,
+      "accepted_wrong": 0
+     },
+     "sharp": {
+      "photos": 481,
+      "accuracy": 0.9751,
+      "accepted": 441,
+      "accepted_wrong": 5
+     }
+    }
+   },
+   "familiar sources | asked as groundnut": {
+    "photos": 697,
+    "accuracy": 0.911,
+    "macro_precision": 0.9198,
+    "macro_recall": 0.9212,
+    "macro_f1": 0.9201,
+    "accuracy_early_late_combined_as_one": 0.9154,
+    "accepted": 613,
+    "coverage": 0.8795,
+    "accepted_right": 580,
+    "accepted_wrong": 33,
+    "wrong_name_share_of_all": 0.0473,
+    "selective_risk": 0.0538,
+    "right_but_held_back": 55,
+    "healthy_named_as_disease_accepted": 0.0524,
+    "disease_named_as_healthy_accepted": 0.0256,
+    "healthy_named_as_disease_before_limits": 0.0917,
+    "disease_named_as_healthy_before_limits": 0.0427,
+    "ece": 0.0249,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     0,
+     6,
+     28,
+     31,
+     34,
+     44,
+     554
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 66,
+      "precision": 0.9839,
+      "recall": 0.9242,
+      "f1": 0.9531
+     },
+     "early_leaf_spot": {
+      "photos": 132,
+      "precision": 0.8148,
+      "recall": 0.8333,
+      "f1": 0.824
+     },
+     "healthy": {
+      "photos": 229,
+      "precision": 0.9123,
+      "recall": 0.9083,
+      "f1": 0.9103
+     },
+     "late_leaf_spot": {
+      "photos": 104,
+      "precision": 0.9802,
+      "recall": 0.9519,
+      "f1": 0.9659
+     },
+     "leaf_spot_combined": {
+      "photos": 65,
+      "precision": 0.9545,
+      "recall": 0.9692,
+      "f1": 0.9618
+     },
+     "nutrition_deficiency": {
+      "photos": 50,
+      "precision": 0.92,
+      "recall": 0.92,
+      "f1": 0.92
+     },
+     "rust": {
+      "photos": 51,
+      "precision": 0.8727,
+      "recall": 0.9412,
+      "f1": 0.9057
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "early_leaf_spot",
+      "healthy",
+      "late_leaf_spot",
+      "leaf_spot_combined",
+      "nutrition_deficiency",
+      "rust"
+     ],
+     "counts": [
+      [
+       61,
+       0,
+       2,
+       0,
+       3,
+       0,
+       0
+      ],
+      [
+       0,
+       110,
+       17,
+       2,
+       0,
+       3,
+       0
+      ],
+      [
+       0,
+       20,
+       208,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       99,
+       0,
+       1,
+       3
+      ],
+      [
+       1,
+       0,
+       1,
+       0,
+       63,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0,
+       0,
+       46,
+       3
+      ],
+      [
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       48
+      ]
+     ]
+    },
+    "by_source": {
+     "groundnut_mendeley_10361": {
+      "photos": 460,
+      "accuracy": 0.8804,
+      "accepted": 396,
+      "accepted_wrong": 30
+     },
+     "groundnut_mendeley_1720": {
+      "photos": 237,
+      "accuracy": 0.9705,
+      "accepted": 217,
+      "accepted_wrong": 3
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 7,
+      "accuracy": 0.8571,
+      "accepted": 5,
+      "accepted_wrong": 0
+     },
+     "sharp": {
+      "photos": 690,
+      "accuracy": 0.9116,
+      "accepted": 608,
+      "accepted_wrong": 33
+     }
+    }
+   },
+   "Kenya and Pakistan holdout | asked as cotton": {
+    "photos": 98,
+    "accuracy": 0.3673,
+    "macro_precision": 0.3158,
+    "macro_recall": 0.375,
+    "macro_f1": 0.3429,
+    "accuracy_early_late_combined_as_one": 0.3673,
+    "accepted": 8,
+    "coverage": 0.0816,
+    "accepted_right": 7,
+    "accepted_wrong": 1,
+    "wrong_name_share_of_all": 0.0102,
+    "selective_risk": 0.125,
+    "right_but_held_back": 29,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.02,
+    "healthy_named_as_disease_before_limits": 0.25,
+    "disease_named_as_healthy_before_limits": 0.42,
+    "ece": 0.3816,
+    "confidence_histogram": [
+     0,
+     0,
+     1,
+     2,
+     15,
+     9,
+     8,
+     11,
+     24,
+     28
+    ],
+    "per_class": {
+     "curl_virus": {
+      "photos": 50,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "healthy": {
+      "photos": 48,
+      "precision": 0.6316,
+      "recall": 0.75,
+      "f1": 0.6857
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       12,
+       0,
+       0,
+       21,
+       4,
+       3,
+       10,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4,
+       0,
+       0,
+       36,
+       1,
+       7,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_cosev": {
+      "photos": 98,
+      "accuracy": 0.3673,
+      "accepted": 8,
+      "accepted_wrong": 1
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 98,
+      "accuracy": 0.3673,
+      "accepted": 8,
+      "accepted_wrong": 1
+     }
+    }
+   },
+   "Kenya and Pakistan holdout | asked as groundnut": {
+    "photos": 92,
+    "accuracy": 0.2065,
+    "macro_precision": 0.3238,
+    "macro_recall": 0.2576,
+    "macro_f1": 0.1286,
+    "accuracy_early_late_combined_as_one": 0.2609,
+    "accepted": 0,
+    "coverage": 0.0,
+    "accepted_right": 0,
+    "accepted_wrong": 0,
+    "wrong_name_share_of_all": 0.0,
+    "selective_risk": null,
+    "right_but_held_back": 19,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.0,
+    "healthy_named_as_disease_before_limits": 0.9697,
+    "disease_named_as_healthy_before_limits": 0.0,
+    "ece": 0.4472,
+    "confidence_histogram": [
+     0,
+     0,
+     5,
+     13,
+     13,
+     10,
+     9,
+     10,
+     8,
+     24
+    ],
+    "per_class": {
+     "early_leaf_spot": {
+      "photos": 24,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "healthy": {
+      "photos": 33,
+      "precision": 1.0,
+      "recall": 0.0303,
+      "f1": 0.0588
+     },
+     "late_leaf_spot": {
+      "photos": 17,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "rust": {
+      "photos": 18,
+      "precision": 0.2951,
+      "recall": 1.0,
+      "f1": 0.4557
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "early_leaf_spot",
+      "healthy",
+      "late_leaf_spot",
+      "leaf_spot_combined",
+      "nutrition_deficiency",
+      "rust"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       3,
+       0,
+       0,
+       2,
+       2,
+       0,
+       17
+      ],
+      [
+       2,
+       7,
+       1,
+       0,
+       7,
+       3,
+       13
+      ],
+      [
+       3,
+       0,
+       0,
+       0,
+       1,
+       0,
+       13
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       18
+      ]
+     ]
+    },
+    "by_source": {
+     "groundnut_zenodo_17053222": {
+      "photos": 92,
+      "accuracy": 0.2065,
+      "accepted": 0,
+      "accepted_wrong": 0
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 92,
+      "accuracy": 0.2065,
+      "accepted": 0,
+      "accepted_wrong": 0
+     }
+    }
+   },
+   "outside source 6hm6pc3y43 | asked as cotton": {
+    "photos": 58,
+    "accuracy": 0.5172,
+    "macro_precision": 0.5072,
+    "macro_recall": 0.5152,
+    "macro_f1": 0.5111,
+    "accuracy_early_late_combined_as_one": 0.5172,
+    "accepted": 6,
+    "coverage": 0.1034,
+    "accepted_right": 5,
+    "accepted_wrong": 1,
+    "wrong_name_share_of_all": 0.0172,
+    "selective_risk": 0.1667,
+    "right_but_held_back": 25,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.0,
+    "healthy_named_as_disease_before_limits": 0.0,
+    "disease_named_as_healthy_before_limits": 0.0,
+    "ece": 0.2733,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     3,
+     0,
+     6,
+     11,
+     8,
+     7,
+     23
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 18,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "bacterial_blight": {
+      "photos": 22,
+      "precision": 0.5217,
+      "recall": 0.5455,
+      "f1": 0.5333
+     },
+     "healthy": {
+      "photos": 18,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       11,
+       0,
+       0,
+       0,
+       1,
+       0,
+       6,
+       0,
+       0
+      ],
+      [
+       0,
+       12,
+       0,
+       0,
+       0,
+       1,
+       0,
+       9,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       18,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_agml_6hm6pc3y43": {
+      "photos": 58,
+      "accuracy": 0.5172,
+      "accepted": 6,
+      "accepted_wrong": 1
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 58,
+      "accuracy": 0.5172,
+      "accepted": 6,
+      "accepted_wrong": 1
+     }
+    }
+   },
+   "outside healthy leaves (Zenodo 17011709) | asked as cotton": {
+    "photos": 500,
+    "accuracy": 0.99,
+    "macro_precision": 1.0,
+    "macro_recall": 0.99,
+    "macro_f1": 0.995,
+    "accuracy_early_late_combined_as_one": 0.99,
+    "accepted": 294,
+    "coverage": 0.588,
+    "accepted_right": 294,
+    "accepted_wrong": 0,
+    "wrong_name_share_of_all": 0.0,
+    "selective_risk": 0.0,
+    "right_but_held_back": 201,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": null,
+    "healthy_named_as_disease_before_limits": 0.01,
+    "disease_named_as_healthy_before_limits": null,
+    "ece": 0.0146,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     1,
+     3,
+     4,
+     2,
+     4,
+     8,
+     478
+    ],
+    "per_class": {
+     "healthy": {
+      "photos": 500,
+      "precision": 1.0,
+      "recall": 0.99,
+      "f1": 0.995
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       0,
+       495,
+       0,
+       3,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_zenodo_17011709": {
+      "photos": 500,
+      "accuracy": 0.99,
+      "accepted": 294,
+      "accepted_wrong": 0
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 4,
+      "accuracy": 1.0,
+      "accepted": 3,
+      "accepted_wrong": 0
+     },
+     "sharp": {
+      "photos": 496,
+      "accuracy": 0.9899,
+      "accepted": 291,
+      "accepted_wrong": 0
+     }
+    }
+   },
+   "outside diseased leaves, disease not named (Zenodo 17011709) | asked as cotton": {
+    "photos": 356,
+    "held_back": 349,
+    "names_given": {
+     "healthy": 7
+    }
+   },
+   "unknown disease, without rosette | asked as cotton": {
+    "photos": 65,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6219
+   },
+   "unknown disease, without rosette | asked as groundnut": {
+    "photos": 116,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.7921
+   },
+   "rosette | asked as groundnut": {
+    "photos": 41,
+    "held_back": 41,
+    "names_given": {}
+   },
+   "two conditions on one leaf | asked as cotton": {
+    "photos": 170,
+    "held_back": 170,
+    "names_given": {}
+   },
+   "wrong crop chosen, familiar sources | asked as cotton": {
+    "photos": 697,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6447
+   },
+   "wrong crop chosen, familiar sources | asked as groundnut": {
+    "photos": 485,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.5609
+   },
+   "wrong crop chosen, new sources | asked as cotton": {
+    "photos": 249,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6102
+   },
+   "wrong crop chosen, new sources | asked as groundnut": {
+    "photos": 221,
+    "accepted_wrong": 2,
+    "false_acceptance": 0.009,
+    "held_back": 0.991,
+    "names_given": {
+     "nutrition_deficiency": 2
+    },
+    "median_confidence": 0.6625
+   },
+   "leaf of another crop, species in V3 training | asked as cotton": {
+    "photos": 300,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.5442
+   },
+   "leaf of another crop, species in V3 training | asked as groundnut": {
+    "photos": 300,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6298
+   },
+   "leaf of another crop, wheat (never trained) | asked as cotton": {
+    "photos": 300,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6332
+   },
+   "leaf of another crop, wheat (never trained) | asked as groundnut": {
+    "photos": 300,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.652
+   },
+   "no crop leaf | asked as cotton": {
+    "photos": 134,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6957
+   },
+   "no crop leaf | asked as groundnut": {
+    "photos": 134,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6718
+   }
+  },
+  "V3 X1": {
+   "familiar sources | asked as cotton": {
+    "photos": 485,
+    "accuracy": 0.9856,
+    "macro_precision": 0.9877,
+    "macro_recall": 0.9851,
+    "macro_f1": 0.9863,
+    "accuracy_early_late_combined_as_one": 0.9856,
+    "accepted": 442,
+    "coverage": 0.9113,
+    "accepted_right": 439,
+    "accepted_wrong": 3,
+    "wrong_name_share_of_all": 0.0062,
+    "selective_risk": 0.0068,
+    "right_but_held_back": 39,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.0,
+    "healthy_named_as_disease_before_limits": 0.0,
+    "disease_named_as_healthy_before_limits": 0.0024,
+    "ece": 0.0119,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     5,
+     6,
+     14,
+     456
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "bacterial_blight": {
+      "photos": 66,
+      "precision": 0.9697,
+      "recall": 0.9697,
+      "f1": 0.9697
+     },
+     "curl_virus": {
+      "photos": 64,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "fusarium_wilt": {
+      "photos": 48,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "healthy": {
+      "photos": 64,
+      "precision": 0.9846,
+      "recall": 1.0,
+      "f1": 0.9922
+     },
+     "herbicide_growth_damage": {
+      "photos": 42,
+      "precision": 0.9767,
+      "recall": 1.0,
+      "f1": 0.9882
+     },
+     "leaf_hopper_jassids": {
+      "photos": 33,
+      "precision": 0.9688,
+      "recall": 0.9394,
+      "f1": 0.9538
+     },
+     "leaf_reddening": {
+      "photos": 87,
+      "precision": 0.9773,
+      "recall": 0.9885,
+      "f1": 0.9829
+     },
+     "leaf_variegation": {
+      "photos": 18,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "verticillium_wilt": {
+      "photos": 43,
+      "precision": 1.0,
+      "recall": 0.9535,
+      "f1": 0.9762
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       20,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       64,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       64,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       48,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       64,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       42,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       31,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       86,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       18,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       41
+      ]
+     ]
+    },
+    "by_source": {
+     "mendeley_cotton_ripon": {
+      "photos": 166,
+      "accuracy": 0.988,
+      "accepted": 162,
+      "accepted_wrong": 2
+     },
+     "mendeley_sar_cld_2024": {
+      "photos": 319,
+      "accuracy": 0.9843,
+      "accepted": 280,
+      "accepted_wrong": 1
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 4,
+      "accuracy": 1.0,
+      "accepted": 4,
+      "accepted_wrong": 0
+     },
+     "sharp": {
+      "photos": 481,
+      "accuracy": 0.9854,
+      "accepted": 438,
+      "accepted_wrong": 3
+     }
+    }
+   },
+   "familiar sources | asked as groundnut": {
+    "photos": 697,
+    "accuracy": 0.8809,
+    "macro_precision": 0.9147,
+    "macro_recall": 0.8862,
+    "macro_f1": 0.8966,
+    "accuracy_early_late_combined_as_one": 0.8852,
+    "accepted": 561,
+    "coverage": 0.8049,
+    "accepted_right": 527,
+    "accepted_wrong": 34,
+    "wrong_name_share_of_all": 0.0488,
+    "selective_risk": 0.0606,
+    "right_but_held_back": 87,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.0556,
+    "healthy_named_as_disease_before_limits": 0.0437,
+    "disease_named_as_healthy_before_limits": 0.1154,
+    "ece": 0.0269,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     2,
+     4,
+     39,
+     39,
+     54,
+     61,
+     498
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 66,
+      "precision": 0.9688,
+      "recall": 0.9394,
+      "f1": 0.9538
+     },
+     "early_leaf_spot": {
+      "photos": 132,
+      "precision": 0.85,
+      "recall": 0.6439,
+      "f1": 0.7328
+     },
+     "healthy": {
+      "photos": 229,
+      "precision": 0.8022,
+      "recall": 0.9563,
+      "f1": 0.8725
+     },
+     "late_leaf_spot": {
+      "photos": 104,
+      "precision": 0.99,
+      "recall": 0.9519,
+      "f1": 0.9706
+     },
+     "leaf_spot_combined": {
+      "photos": 65,
+      "precision": 0.9643,
+      "recall": 0.8308,
+      "f1": 0.8926
+     },
+     "nutrition_deficiency": {
+      "photos": 50,
+      "precision": 0.8868,
+      "recall": 0.94,
+      "f1": 0.9126
+     },
+     "rust": {
+      "photos": 51,
+      "precision": 0.9412,
+      "recall": 0.9412,
+      "f1": 0.9412
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "early_leaf_spot",
+      "healthy",
+      "late_leaf_spot",
+      "leaf_spot_combined",
+      "nutrition_deficiency",
+      "rust"
+     ],
+     "counts": [
+      [
+       62,
+       0,
+       2,
+       0,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       85,
+       43,
+       0,
+       0,
+       4,
+       0
+      ],
+      [
+       0,
+       9,
+       219,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       3,
+       0,
+       99,
+       0,
+       2,
+       0
+      ],
+      [
+       2,
+       0,
+       9,
+       0,
+       54,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0,
+       0,
+       47,
+       2
+      ],
+      [
+       0,
+       2,
+       0,
+       1,
+       0,
+       0,
+       48
+      ]
+     ]
+    },
+    "by_source": {
+     "groundnut_mendeley_10361": {
+      "photos": 460,
+      "accuracy": 0.8522,
+      "accepted": 351,
+      "accepted_wrong": 27
+     },
+     "groundnut_mendeley_1720": {
+      "photos": 237,
+      "accuracy": 0.9367,
+      "accepted": 210,
+      "accepted_wrong": 7
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 7,
+      "accuracy": 0.8571,
+      "accepted": 5,
+      "accepted_wrong": 0
+     },
+     "sharp": {
+      "photos": 690,
+      "accuracy": 0.8812,
+      "accepted": 556,
+      "accepted_wrong": 34
+     }
+    }
+   },
+   "Kenya and Pakistan holdout | asked as cotton": {
+    "photos": 98,
+    "accuracy": 0.3469,
+    "macro_precision": 0.4493,
+    "macro_recall": 0.3508,
+    "macro_f1": 0.3847,
+    "accuracy_early_late_combined_as_one": 0.3469,
+    "accepted": 9,
+    "coverage": 0.0918,
+    "accepted_right": 8,
+    "accepted_wrong": 1,
+    "wrong_name_share_of_all": 0.0102,
+    "selective_risk": 0.1111,
+    "right_but_held_back": 26,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.02,
+    "healthy_named_as_disease_before_limits": 0.4583,
+    "disease_named_as_healthy_before_limits": 0.4,
+    "ece": 0.4059,
+    "confidence_histogram": [
+     0,
+     0,
+     2,
+     3,
+     9,
+     13,
+     8,
+     17,
+     12,
+     34
+    ],
+    "per_class": {
+     "curl_virus": {
+      "photos": 50,
+      "precision": 0.3333,
+      "recall": 0.16,
+      "f1": 0.2162
+     },
+     "healthy": {
+      "photos": 48,
+      "precision": 0.5652,
+      "recall": 0.5417,
+      "f1": 0.5532
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4,
+       8,
+       7,
+       20,
+       3,
+       1,
+       7,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       16,
+       0,
+       26,
+       0,
+       3,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_cosev": {
+      "photos": 98,
+      "accuracy": 0.3469,
+      "accepted": 9,
+      "accepted_wrong": 1
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 98,
+      "accuracy": 0.3469,
+      "accepted": 9,
+      "accepted_wrong": 1
+     }
+    }
+   },
+   "Kenya and Pakistan holdout | asked as groundnut": {
+    "photos": 92,
+    "accuracy": 0.4891,
+    "macro_precision": 0.4514,
+    "macro_recall": 0.4596,
+    "macro_f1": 0.4235,
+    "accuracy_early_late_combined_as_one": 0.5978,
+    "accepted": 0,
+    "coverage": 0.0,
+    "accepted_right": 0,
+    "accepted_wrong": 0,
+    "wrong_name_share_of_all": 0.0,
+    "selective_risk": null,
+    "right_but_held_back": 45,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.0,
+    "healthy_named_as_disease_before_limits": 0.2727,
+    "disease_named_as_healthy_before_limits": 0.0,
+    "ece": 0.1975,
+    "confidence_histogram": [
+     0,
+     0,
+     1,
+     10,
+     12,
+     13,
+     11,
+     14,
+     14,
+     17
+    ],
+    "per_class": {
+     "early_leaf_spot": {
+      "photos": 24,
+      "precision": 0.3333,
+      "recall": 0.1667,
+      "f1": 0.2222
+     },
+     "healthy": {
+      "photos": 33,
+      "precision": 1.0,
+      "recall": 0.7273,
+      "f1": 0.8421
+     },
+     "late_leaf_spot": {
+      "photos": 17,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "rust": {
+      "photos": 18,
+      "precision": 0.4722,
+      "recall": 0.9444,
+      "f1": 0.6296
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "early_leaf_spot",
+      "healthy",
+      "late_leaf_spot",
+      "leaf_spot_combined",
+      "nutrition_deficiency",
+      "rust"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       6,
+       4,
+       0,
+       3,
+       3,
+       0,
+       8
+      ],
+      [
+       0,
+       8,
+       24,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       3,
+       0,
+       0,
+       0,
+       4,
+       0,
+       10
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       17
+      ]
+     ]
+    },
+    "by_source": {
+     "groundnut_zenodo_17053222": {
+      "photos": 92,
+      "accuracy": 0.4891,
+      "accepted": 0,
+      "accepted_wrong": 0
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 92,
+      "accuracy": 0.4891,
+      "accepted": 0,
+      "accepted_wrong": 0
+     }
+    }
+   },
+   "outside source 6hm6pc3y43 | asked as cotton": {
+    "photos": 58,
+    "accuracy": 0.3793,
+    "macro_precision": 0.5333,
+    "macro_recall": 0.3872,
+    "macro_f1": 0.4387,
+    "accuracy_early_late_combined_as_one": 0.3793,
+    "accepted": 0,
+    "coverage": 0.0,
+    "accepted_right": 0,
+    "accepted_wrong": 0,
+    "wrong_name_share_of_all": 0.0,
+    "selective_risk": null,
+    "right_but_held_back": 22,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.0,
+    "healthy_named_as_disease_before_limits": 0.1111,
+    "disease_named_as_healthy_before_limits": 0.0,
+    "ece": 0.3522,
+    "confidence_histogram": [
+     0,
+     0,
+     1,
+     2,
+     12,
+     5,
+     6,
+     8,
+     4,
+     20
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 18,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "bacterial_blight": {
+      "photos": 22,
+      "precision": 0.6,
+      "recall": 0.2727,
+      "f1": 0.375
+     },
+     "healthy": {
+      "photos": 18,
+      "precision": 1.0,
+      "recall": 0.8889,
+      "f1": 0.9412
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       4,
+       0,
+       0,
+       0,
+       3,
+       0,
+       10,
+       1,
+       0
+      ],
+      [
+       0,
+       6,
+       2,
+       1,
+       0,
+       0,
+       0,
+       12,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       16,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_agml_6hm6pc3y43": {
+      "photos": 58,
+      "accuracy": 0.3793,
+      "accepted": 0,
+      "accepted_wrong": 0
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 58,
+      "accuracy": 0.3793,
+      "accepted": 0,
+      "accepted_wrong": 0
+     }
+    }
+   },
+   "outside healthy leaves (Zenodo 17011709) | asked as cotton": {
+    "photos": 500,
+    "accuracy": 0.998,
+    "macro_precision": 1.0,
+    "macro_recall": 0.998,
+    "macro_f1": 0.999,
+    "accuracy_early_late_combined_as_one": 0.998,
+    "accepted": 214,
+    "coverage": 0.428,
+    "accepted_right": 214,
+    "accepted_wrong": 0,
+    "wrong_name_share_of_all": 0.0,
+    "selective_risk": 0.0,
+    "right_but_held_back": 285,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": null,
+    "healthy_named_as_disease_before_limits": 0.002,
+    "disease_named_as_healthy_before_limits": null,
+    "ece": 0.0168,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     2,
+     5,
+     10,
+     480
+    ],
+    "per_class": {
+     "healthy": {
+      "photos": 500,
+      "precision": 1.0,
+      "recall": 0.998,
+      "f1": 0.999
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       499,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_zenodo_17011709": {
+      "photos": 500,
+      "accuracy": 0.998,
+      "accepted": 214,
+      "accepted_wrong": 0
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 4,
+      "accuracy": 1.0,
+      "accepted": 4,
+      "accepted_wrong": 0
+     },
+     "sharp": {
+      "photos": 496,
+      "accuracy": 0.998,
+      "accepted": 210,
+      "accepted_wrong": 0
+     }
+    }
+   },
+   "outside diseased leaves, disease not named (Zenodo 17011709) | asked as cotton": {
+    "photos": 356,
+    "held_back": 355,
+    "names_given": {
+     "healthy": 1
+    }
+   },
+   "unknown disease, without rosette | asked as cotton": {
+    "photos": 65,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.7155
+   },
+   "unknown disease, without rosette | asked as groundnut": {
+    "photos": 116,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.7115
+   },
+   "rosette | asked as groundnut": {
+    "photos": 41,
+    "held_back": 41,
+    "names_given": {}
+   },
+   "two conditions on one leaf | asked as cotton": {
+    "photos": 170,
+    "held_back": 170,
+    "names_given": {}
+   },
+   "wrong crop chosen, familiar sources | asked as cotton": {
+    "photos": 697,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6059
+   },
+   "wrong crop chosen, familiar sources | asked as groundnut": {
+    "photos": 485,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.5929
+   },
+   "wrong crop chosen, new sources | asked as cotton": {
+    "photos": 249,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.694
+   },
+   "wrong crop chosen, new sources | asked as groundnut": {
+    "photos": 221,
+    "accepted_wrong": 2,
+    "false_acceptance": 0.009,
+    "held_back": 0.991,
+    "names_given": {
+     "nutrition_deficiency": 2
+    },
+    "median_confidence": 0.6313
+   },
+   "leaf of another crop, species in V3 training | asked as cotton": {
+    "photos": 300,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6514
+   },
+   "leaf of another crop, species in V3 training | asked as groundnut": {
+    "photos": 300,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6237
+   },
+   "leaf of another crop, wheat (never trained) | asked as cotton": {
+    "photos": 300,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6087
+   },
+   "leaf of another crop, wheat (never trained) | asked as groundnut": {
+    "photos": 300,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.5329
+   },
+   "no crop leaf | asked as cotton": {
+    "photos": 134,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6389
+   },
+   "no crop leaf | asked as groundnut": {
+    "photos": 134,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6755
+   }
+  },
+  "V3 X2": {
+   "familiar sources | asked as cotton": {
+    "photos": 485,
+    "accuracy": 0.9856,
+    "macro_precision": 0.9888,
+    "macro_recall": 0.9868,
+    "macro_f1": 0.9876,
+    "accuracy_early_late_combined_as_one": 0.9856,
+    "accepted": 438,
+    "coverage": 0.9031,
+    "accepted_right": 435,
+    "accepted_wrong": 3,
+    "wrong_name_share_of_all": 0.0062,
+    "selective_risk": 0.0068,
+    "right_but_held_back": 43,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.0,
+    "healthy_named_as_disease_before_limits": 0.0,
+    "disease_named_as_healthy_before_limits": 0.0,
+    "ece": 0.0128,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     9,
+     27,
+     442
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "bacterial_blight": {
+      "photos": 66,
+      "precision": 0.9296,
+      "recall": 1.0,
+      "f1": 0.9635
+     },
+     "curl_virus": {
+      "photos": 64,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "fusarium_wilt": {
+      "photos": 48,
+      "precision": 1.0,
+      "recall": 0.9792,
+      "f1": 0.9895
+     },
+     "healthy": {
+      "photos": 64,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "herbicide_growth_damage": {
+      "photos": 42,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "leaf_hopper_jassids": {
+      "photos": 33,
+      "precision": 0.9697,
+      "recall": 0.9697,
+      "f1": 0.9697
+     },
+     "leaf_reddening": {
+      "photos": 87,
+      "precision": 0.9882,
+      "recall": 0.9655,
+      "f1": 0.9767
+     },
+     "leaf_variegation": {
+      "photos": 18,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "verticillium_wilt": {
+      "photos": 43,
+      "precision": 1.0,
+      "recall": 0.9535,
+      "f1": 0.9762
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       20,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       66,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       64,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       47,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       64,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       42,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       32,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       1,
+       84,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       18,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       41
+      ]
+     ]
+    },
+    "by_source": {
+     "mendeley_cotton_ripon": {
+      "photos": 166,
+      "accuracy": 0.9819,
+      "accepted": 163,
+      "accepted_wrong": 1
+     },
+     "mendeley_sar_cld_2024": {
+      "photos": 319,
+      "accuracy": 0.9875,
+      "accepted": 275,
+      "accepted_wrong": 2
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 4,
+      "accuracy": 1.0,
+      "accepted": 4,
+      "accepted_wrong": 0
+     },
+     "sharp": {
+      "photos": 481,
+      "accuracy": 0.9854,
+      "accepted": 434,
+      "accepted_wrong": 3
+     }
+    }
+   },
+   "familiar sources | asked as groundnut": {
+    "photos": 697,
+    "accuracy": 0.9024,
+    "macro_precision": 0.927,
+    "macro_recall": 0.9108,
+    "macro_f1": 0.9168,
+    "accuracy_early_late_combined_as_one": 0.9067,
+    "accepted": 567,
+    "coverage": 0.8135,
+    "accepted_right": 541,
+    "accepted_wrong": 26,
+    "wrong_name_share_of_all": 0.0373,
+    "selective_risk": 0.0459,
+    "right_but_held_back": 88,
+    "healthy_named_as_disease_accepted": 0.0087,
+    "disease_named_as_healthy_accepted": 0.0342,
+    "healthy_named_as_disease_before_limits": 0.0437,
+    "disease_named_as_healthy_before_limits": 0.0876,
+    "ece": 0.007,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     2,
+     2,
+     33,
+     45,
+     53,
+     72,
+     490
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 66,
+      "precision": 0.9846,
+      "recall": 0.9697,
+      "f1": 0.9771
+     },
+     "early_leaf_spot": {
+      "photos": 132,
+      "precision": 0.8692,
+      "recall": 0.7045,
+      "f1": 0.7782
+     },
+     "healthy": {
+      "photos": 229,
+      "precision": 0.8423,
+      "recall": 0.9563,
+      "f1": 0.8957
+     },
+     "late_leaf_spot": {
+      "photos": 104,
+      "precision": 0.9802,
+      "recall": 0.9519,
+      "f1": 0.9659
+     },
+     "leaf_spot_combined": {
+      "photos": 65,
+      "precision": 0.9667,
+      "recall": 0.8923,
+      "f1": 0.928
+     },
+     "nutrition_deficiency": {
+      "photos": 50,
+      "precision": 0.9038,
+      "recall": 0.94,
+      "f1": 0.9216
+     },
+     "rust": {
+      "photos": 51,
+      "precision": 0.9423,
+      "recall": 0.9608,
+      "f1": 0.9515
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "early_leaf_spot",
+      "healthy",
+      "late_leaf_spot",
+      "leaf_spot_combined",
+      "nutrition_deficiency",
+      "rust"
+     ],
+     "counts": [
+      [
+       64,
+       0,
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       93,
+       35,
+       0,
+       0,
+       3,
+       1
+      ],
+      [
+       0,
+       9,
+       219,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       3,
+       0,
+       99,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       6,
+       0,
+       58,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0,
+       0,
+       47,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       49
+      ]
+     ]
+    },
+    "by_source": {
+     "groundnut_mendeley_10361": {
+      "photos": 460,
+      "accuracy": 0.8717,
+      "accepted": 348,
+      "accepted_wrong": 22
+     },
+     "groundnut_mendeley_1720": {
+      "photos": 237,
+      "accuracy": 0.962,
+      "accepted": 219,
+      "accepted_wrong": 4
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 7,
+      "accuracy": 0.8571,
+      "accepted": 5,
+      "accepted_wrong": 0
+     },
+     "sharp": {
+      "photos": 690,
+      "accuracy": 0.9029,
+      "accepted": 562,
+      "accepted_wrong": 26
+     }
+    }
+   },
+   "Kenya and Pakistan holdout | asked as cotton": {
+    "photos": 98,
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "accuracy_early_late_combined_as_one": 1.0,
+    "accepted": 93,
+    "coverage": 0.949,
+    "accepted_right": 93,
+    "accepted_wrong": 0,
+    "wrong_name_share_of_all": 0.0,
+    "selective_risk": 0.0,
+    "right_but_held_back": 5,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.0,
+    "healthy_named_as_disease_before_limits": 0.0,
+    "disease_named_as_healthy_before_limits": 0.0,
+    "ece": 0.0077,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     96
+    ],
+    "per_class": {
+     "curl_virus": {
+      "photos": 50,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "healthy": {
+      "photos": 48,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       50,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       48,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_cosev": {
+      "photos": 98,
+      "accuracy": 1.0,
+      "accepted": 93,
+      "accepted_wrong": 0
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 98,
+      "accuracy": 1.0,
+      "accepted": 93,
+      "accepted_wrong": 0
+     }
+    }
+   },
+   "Kenya and Pakistan holdout | asked as groundnut": {
+    "photos": 92,
+    "accuracy": 0.913,
+    "macro_precision": 0.9019,
+    "macro_recall": 0.8952,
+    "macro_f1": 0.8975,
+    "accuracy_early_late_combined_as_one": 1.0,
+    "accepted": 83,
+    "coverage": 0.9022,
+    "accepted_right": 77,
+    "accepted_wrong": 6,
+    "wrong_name_share_of_all": 0.0652,
+    "selective_risk": 0.0723,
+    "right_but_held_back": 7,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.0,
+    "healthy_named_as_disease_before_limits": 0.0,
+    "disease_named_as_healthy_before_limits": 0.0,
+    "ece": 0.0517,
+    "confidence_histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     2,
+     3,
+     8,
+     77
+    ],
+    "per_class": {
+     "early_leaf_spot": {
+      "photos": 24,
+      "precision": 0.8077,
+      "recall": 0.875,
+      "f1": 0.84
+     },
+     "healthy": {
+      "photos": 33,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "late_leaf_spot": {
+      "photos": 17,
+      "precision": 0.8,
+      "recall": 0.7059,
+      "f1": 0.75
+     },
+     "rust": {
+      "photos": 18,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "early_leaf_spot",
+      "healthy",
+      "late_leaf_spot",
+      "leaf_spot_combined",
+      "nutrition_deficiency",
+      "rust"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       21,
+       0,
+       3,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       33,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       5,
+       0,
+       12,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       18
+      ]
+     ]
+    },
+    "by_source": {
+     "groundnut_zenodo_17053222": {
+      "photos": 92,
+      "accuracy": 0.913,
+      "accepted": 83,
+      "accepted_wrong": 6
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 92,
+      "accuracy": 0.913,
+      "accepted": 83,
+      "accepted_wrong": 6
+     }
+    }
+   },
+   "outside source 6hm6pc3y43 | asked as cotton": {
+    "photos": 58,
+    "accuracy": 0.3621,
+    "macro_precision": 0.5,
+    "macro_recall": 0.3788,
+    "macro_f1": 0.4048,
+    "accuracy_early_late_combined_as_one": 0.3621,
+    "accepted": 1,
+    "coverage": 0.0172,
+    "accepted_right": 1,
+    "accepted_wrong": 0,
+    "wrong_name_share_of_all": 0.0,
+    "selective_risk": 0.0,
+    "right_but_held_back": 20,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": 0.0,
+    "healthy_named_as_disease_before_limits": 0.0,
+    "disease_named_as_healthy_before_limits": 0.0,
+    "ece": 0.4141,
+    "confidence_histogram": [
+     0,
+     0,
+     2,
+     2,
+     5,
+     6,
+     5,
+     7,
+     10,
+     21
+    ],
+    "per_class": {
+     "alternaria_leaf_spot": {
+      "photos": 18,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "bacterial_blight": {
+      "photos": 22,
+      "precision": 0.5,
+      "recall": 0.1364,
+      "f1": 0.2143
+     },
+     "healthy": {
+      "photos": 18,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       3,
+       1,
+       0,
+       0,
+       1,
+       0,
+       13,
+       0,
+       0
+      ],
+      [
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       19,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       18,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_agml_6hm6pc3y43": {
+      "photos": 58,
+      "accuracy": 0.3621,
+      "accepted": 1,
+      "accepted_wrong": 0
+     }
+    },
+    "by_sharpness": {
+     "sharp": {
+      "photos": 58,
+      "accuracy": 0.3621,
+      "accepted": 1,
+      "accepted_wrong": 0
+     }
+    }
+   },
+   "outside healthy leaves (Zenodo 17011709) | asked as cotton": {
+    "photos": 500,
+    "accuracy": 0.99,
+    "macro_precision": 1.0,
+    "macro_recall": 0.99,
+    "macro_f1": 0.995,
+    "accuracy_early_late_combined_as_one": 0.99,
+    "accepted": 178,
+    "coverage": 0.356,
+    "accepted_right": 178,
+    "accepted_wrong": 0,
+    "wrong_name_share_of_all": 0.0,
+    "selective_risk": 0.0,
+    "right_but_held_back": 317,
+    "healthy_named_as_disease_accepted": 0.0,
+    "disease_named_as_healthy_accepted": null,
+    "healthy_named_as_disease_before_limits": 0.01,
+    "disease_named_as_healthy_before_limits": null,
+    "ece": 0.0232,
+    "confidence_histogram": [
+     0,
+     0,
+     1,
+     0,
+     4,
+     5,
+     6,
+     11,
+     13,
+     460
+    ],
+    "per_class": {
+     "healthy": {
+      "photos": 500,
+      "precision": 1.0,
+      "recall": 0.99,
+      "f1": 0.995
+     }
+    },
+    "confusion": {
+     "classes": [
+      "alternaria_leaf_spot",
+      "bacterial_blight",
+      "curl_virus",
+      "fusarium_wilt",
+      "healthy",
+      "herbicide_growth_damage",
+      "leaf_hopper_jassids",
+      "leaf_reddening",
+      "leaf_variegation",
+      "verticillium_wilt"
+     ],
+     "counts": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       495,
+       1,
+       3,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "by_source": {
+     "cotton_zenodo_17011709": {
+      "photos": 500,
+      "accuracy": 0.99,
+      "accepted": 178,
+      "accepted_wrong": 0
+     }
+    },
+    "by_sharpness": {
+     "possibly blurred": {
+      "photos": 4,
+      "accuracy": 1.0,
+      "accepted": 4,
+      "accepted_wrong": 0
+     },
+     "sharp": {
+      "photos": 496,
+      "accuracy": 0.9899,
+      "accepted": 174,
+      "accepted_wrong": 0
+     }
+    }
+   },
+   "outside diseased leaves, disease not named (Zenodo 17011709) | asked as cotton": {
+    "photos": 356,
+    "held_back": 352,
+    "names_given": {
+     "healthy": 4
+    }
+   },
+   "unknown disease, without rosette | asked as cotton": {
+    "photos": 65,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.7617
+   },
+   "unknown disease, without rosette | asked as groundnut": {
+    "photos": 116,
+    "accepted_wrong": 50,
+    "false_acceptance": 0.431,
+    "held_back": 0.569,
+    "names_given": {
+     "early_leaf_spot": 33,
+     "late_leaf_spot": 17
+    },
+    "median_confidence": 0.8585
+   },
+   "rosette | asked as groundnut": {
+    "photos": 41,
+    "held_back": 23,
+    "names_given": {
+     "early_leaf_spot": 15,
+     "late_leaf_spot": 2,
+     "healthy": 1
+    }
+   },
+   "two conditions on one leaf | asked as cotton": {
+    "photos": 170,
+    "held_back": 92,
+    "names_given": {
+     "curl_virus": 78
+    }
+   },
+   "wrong crop chosen, familiar sources | asked as cotton": {
+    "photos": 697,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6579
+   },
+   "wrong crop chosen, familiar sources | asked as groundnut": {
+    "photos": 485,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.5844
+   },
+   "wrong crop chosen, new sources | asked as cotton": {
+    "photos": 249,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.5388
+   },
+   "wrong crop chosen, new sources | asked as groundnut": {
+    "photos": 221,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.7254
+   },
+   "leaf of another crop, species in V3 training | asked as cotton": {
+    "photos": 300,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.675
+   },
+   "leaf of another crop, species in V3 training | asked as groundnut": {
+    "photos": 300,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.645
+   },
+   "leaf of another crop, wheat (never trained) | asked as cotton": {
+    "photos": 300,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.7069
+   },
+   "leaf of another crop, wheat (never trained) | asked as groundnut": {
+    "photos": 300,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.4894
+   },
+   "no crop leaf | asked as cotton": {
+    "photos": 134,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6475
+   },
+   "no crop leaf | asked as groundnut": {
+    "photos": 134,
+    "accepted_wrong": 0,
+    "false_acceptance": 0.0,
+    "held_back": 1.0,
+    "names_given": {},
+    "median_confidence": 0.6511
+   }
+  }
+ },
+ "same_coverage": {
+  "V1 as released | cotton": {
+   "known_photos": 156,
+   "wrong_among_the_surest_25_percent": 0.7179,
+   "wrong_among_the_surest_50_percent": 0.7949,
+   "wrong_among_the_surest_75_percent": 0.7179,
+   "wrong_among_the_surest_100_percent": 0.6923,
+   "auroc_known_against_strangers": 0.6288
+  },
+  "V1 with limits set like V3 | cotton": {
+   "known_photos": 156,
+   "wrong_among_the_surest_25_percent": 0.7436,
+   "wrong_among_the_surest_50_percent": 0.7949,
+   "wrong_among_the_surest_75_percent": 0.7265,
+   "wrong_among_the_surest_100_percent": 0.6923,
+   "auroc_known_against_strangers": 0.6241
+  },
+  "V3 X0 | cotton": {
+   "known_photos": 156,
+   "wrong_among_the_surest_25_percent": 0.3077,
+   "wrong_among_the_surest_50_percent": 0.5,
+   "wrong_among_the_surest_75_percent": 0.5641,
+   "wrong_among_the_surest_100_percent": 0.5769,
+   "auroc_known_against_strangers": 0.7032
+  },
+  "V3 X1 | cotton": {
+   "known_photos": 156,
+   "wrong_among_the_surest_25_percent": 0.4359,
+   "wrong_among_the_surest_50_percent": 0.5385,
+   "wrong_among_the_surest_75_percent": 0.5812,
+   "wrong_among_the_surest_100_percent": 0.641,
+   "auroc_known_against_strangers": 0.6714
+  },
+  "V3 X2 | cotton": {
+   "known_photos": 156,
+   "wrong_among_the_surest_25_percent": 0.0,
+   "wrong_among_the_surest_50_percent": 0.0,
+   "wrong_among_the_surest_75_percent": 0.0513,
+   "wrong_among_the_surest_100_percent": 0.2372,
+   "auroc_known_against_strangers": 0.9155
+  },
+  "V1 as released | groundnut": {
+   "known_photos": 92,
+   "wrong_among_the_surest_25_percent": 0.7391,
+   "wrong_among_the_surest_50_percent": 0.5652,
+   "wrong_among_the_surest_75_percent": 0.6232,
+   "wrong_among_the_surest_100_percent": 0.663,
+   "auroc_known_against_strangers": 0.4624
+  },
+  "V1 with limits set like V3 | groundnut": {
+   "known_photos": 92,
+   "wrong_among_the_surest_25_percent": 0.7391,
+   "wrong_among_the_surest_50_percent": 0.5652,
+   "wrong_among_the_surest_75_percent": 0.6232,
+   "wrong_among_the_surest_100_percent": 0.663,
+   "auroc_known_against_strangers": 0.4569
+  },
+  "V3 X0 | groundnut": {
+   "known_photos": 92,
+   "wrong_among_the_surest_25_percent": 0.3913,
+   "wrong_among_the_surest_50_percent": 0.6087,
+   "wrong_among_the_surest_75_percent": 0.7246,
+   "wrong_among_the_surest_100_percent": 0.7935,
+   "auroc_known_against_strangers": 0.4479
+  },
+  "V3 X1 | groundnut": {
+   "known_photos": 92,
+   "wrong_among_the_surest_25_percent": 0.3478,
+   "wrong_among_the_surest_50_percent": 0.3696,
+   "wrong_among_the_surest_75_percent": 0.4348,
+   "wrong_among_the_surest_100_percent": 0.5109,
+   "auroc_known_against_strangers": 0.5075
+  },
+  "V3 X2 | groundnut": {
+   "known_photos": 92,
+   "wrong_among_the_surest_25_percent": 0.0,
+   "wrong_among_the_surest_50_percent": 0.0217,
+   "wrong_among_the_surest_75_percent": 0.058,
+   "wrong_among_the_surest_100_percent": 0.087,
+   "auroc_known_against_strangers": 0.931
+  }
+ },
+ "difference_to_v1_released": {
+  "V1 with limits set like V3": {
+   "familiar sources | asked as cotton": {
+    "wrong_names_share_difference": 0.0103,
+    "interval_95": [
+     0.0021,
+     0.0205
+    ]
+   },
+   "familiar sources | asked as groundnut": {
+    "wrong_names_share_difference": 0.0057,
+    "interval_95": [
+     0.0014,
+     0.0117
+    ]
+   },
+   "Kenya and Pakistan holdout | asked as cotton": {
+    "wrong_names_share_difference": 0.1939,
+    "interval_95": [
+     0.117,
+     0.2727
+    ]
+   },
+   "Kenya and Pakistan holdout | asked as groundnut": {
+    "wrong_names_share_difference": 0.0652,
+    "interval_95": [
+     0.0233,
+     0.1163
+    ]
+   },
+   "outside source 6hm6pc3y43 | asked as cotton": {
+    "wrong_names_share_difference": 0.069,
+    "interval_95": [
+     0.0172,
+     0.1379
+    ]
+   },
+   "outside healthy leaves (Zenodo 17011709) | asked as cotton": {
+    "wrong_names_share_difference": 0.04,
+    "interval_95": [
+     0.024,
+     0.058
+    ]
+   },
+   "unknown disease, without rosette | asked as cotton": {
+    "wrong_names_share_difference": 0.1231,
+    "interval_95": [
+     0.0462,
+     0.2188
+    ]
+   },
+   "unknown disease, without rosette | asked as groundnut": {
+    "wrong_names_share_difference": 0.0776,
+    "interval_95": [
+     0.0265,
+     0.1282
+    ]
+   },
+   "wrong crop chosen, familiar sources | asked as cotton": {
+    "wrong_names_share_difference": 0.3357,
+    "interval_95": [
+     0.299,
+     0.3727
+    ]
+   },
+   "wrong crop chosen, familiar sources | asked as groundnut": {
+    "wrong_names_share_difference": 0.0948,
+    "interval_95": [
+     0.07,
+     0.1224
+    ]
+   },
+   "wrong crop chosen, new sources | asked as cotton": {
+    "wrong_names_share_difference": 0.3574,
+    "interval_95": [
+     0.2925,
+     0.4164
+    ]
+   },
+   "wrong crop chosen, new sources | asked as groundnut": {
+    "wrong_names_share_difference": 0.1041,
+    "interval_95": [
+     0.0655,
+     0.1476
+    ]
+   },
+   "leaf of another crop, species in V3 training | asked as cotton": {
+    "wrong_names_share_difference": 0.2767,
+    "interval_95": [
+     0.2267,
+     0.33
+    ]
+   },
+   "leaf of another crop, species in V3 training | asked as groundnut": {
+    "wrong_names_share_difference": 0.0967,
+    "interval_95": [
+     0.0633,
+     0.13
+    ]
+   },
+   "leaf of another crop, wheat (never trained) | asked as cotton": {
+    "wrong_names_share_difference": 0.53,
+    "interval_95": [
+     0.4878,
+     0.7715
+    ]
+   },
+   "leaf of another crop, wheat (never trained) | asked as groundnut": {
+    "wrong_names_share_difference": 0.0067,
+    "interval_95": [
+     0.0,
+     0.1212
+    ]
+   },
+   "no crop leaf | asked as cotton": {
+    "wrong_names_share_difference": 0.4179,
+    "interval_95": [
+     0.3358,
+     0.5
+    ]
+   },
+   "no crop leaf | asked as groundnut": {
+    "wrong_names_share_difference": 0.1045,
+    "interval_95": [
+     0.0522,
+     0.1567
+    ]
+   }
+  },
+  "V3 X0": {
+   "familiar sources | asked as cotton": {
+    "wrong_names_share_difference": 0.0021,
+    "interval_95": [
+     -0.0062,
+     0.0104
+    ]
+   },
+   "familiar sources | asked as groundnut": {
+    "wrong_names_share_difference": -0.01,
+    "interval_95": [
+     -0.0302,
+     0.0114
+    ]
+   },
+   "Kenya and Pakistan holdout | asked as cotton": {
+    "wrong_names_share_difference": -0.449,
+    "interval_95": [
+     -0.5464,
+     -0.3372
+    ]
+   },
+   "Kenya and Pakistan holdout | asked as groundnut": {
+    "wrong_names_share_difference": -0.1957,
+    "interval_95": [
+     -0.2895,
+     -0.1212
+    ]
+   },
+   "outside source 6hm6pc3y43 | asked as cotton": {
+    "wrong_names_share_difference": -0.6207,
+    "interval_95": [
+     -0.7414,
+     -0.4828
+    ]
+   },
+   "outside healthy leaves (Zenodo 17011709) | asked as cotton": {
+    "wrong_names_share_difference": -0.022,
+    "interval_95": [
+     -0.036,
+     -0.01
+    ]
+   },
+   "unknown disease, without rosette | asked as cotton": {
+    "wrong_names_share_difference": -0.8308,
+    "interval_95": [
+     -0.9206,
+     -0.723
+    ]
+   },
+   "unknown disease, without rosette | asked as groundnut": {
+    "wrong_names_share_difference": -0.5086,
+    "interval_95": [
+     -0.6018,
+     -0.4215
+    ]
+   },
+   "wrong crop chosen, familiar sources | asked as cotton": {
+    "wrong_names_share_difference": -0.6098,
+    "interval_95": [
+     -0.6474,
+     -0.5712
+    ]
+   },
+   "wrong crop chosen, familiar sources | asked as groundnut": {
+    "wrong_names_share_difference": -0.4082,
+    "interval_95": [
+     -0.4546,
+     -0.3685
+    ]
+   },
+   "wrong crop chosen, new sources | asked as cotton": {
+    "wrong_names_share_difference": -0.5422,
+    "interval_95": [
+     -0.6217,
+     -0.4735
+    ]
+   },
+   "wrong crop chosen, new sources | asked as groundnut": {
+    "wrong_names_share_difference": -0.3032,
+    "interval_95": [
+     -0.3611,
+     -0.2441
+    ]
+   },
+   "leaf of another crop, species in V3 training | asked as cotton": {
+    "wrong_names_share_difference": -0.6333,
+    "interval_95": [
+     -0.6867,
+     -0.5733
+    ]
+   },
+   "leaf of another crop, species in V3 training | asked as groundnut": {
+    "wrong_names_share_difference": -0.49,
+    "interval_95": [
+     -0.5467,
+     -0.4333
+    ]
+   },
+   "leaf of another crop, wheat (never trained) | asked as cotton": {
+    "wrong_names_share_difference": -0.05,
+    "interval_95": [
+     -0.1936,
+     -0.0359
+    ]
+   },
+   "leaf of another crop, wheat (never trained) | asked as groundnut": {
+    "wrong_names_share_difference": -0.0233,
+    "interval_95": [
+     -0.2857,
+     -0.0053
+    ]
+   },
+   "no crop leaf | asked as cotton": {
+    "wrong_names_share_difference": -0.2463,
+    "interval_95": [
+     -0.3134,
+     -0.1791
+    ]
+   },
+   "no crop leaf | asked as groundnut": {
+    "wrong_names_share_difference": -0.2537,
+    "interval_95": [
+     -0.3285,
+     -0.1791
+    ]
+   }
+  },
+  "V3 X1": {
+   "familiar sources | asked as cotton": {
+    "wrong_names_share_difference": -0.0021,
+    "interval_95": [
+     -0.0103,
+     0.0041
+    ]
+   },
+   "familiar sources | asked as groundnut": {
+    "wrong_names_share_difference": -0.0086,
+    "interval_95": [
+     -0.0288,
+     0.0142
+    ]
+   },
+   "Kenya and Pakistan holdout | asked as cotton": {
+    "wrong_names_share_difference": -0.449,
+    "interval_95": [
+     -0.5464,
+     -0.3372
+    ]
+   },
+   "Kenya and Pakistan holdout | asked as groundnut": {
+    "wrong_names_share_difference": -0.1957,
+    "interval_95": [
+     -0.2895,
+     -0.1212
+    ]
+   },
+   "outside source 6hm6pc3y43 | asked as cotton": {
+    "wrong_names_share_difference": -0.6379,
+    "interval_95": [
+     -0.7586,
+     -0.5172
+    ]
+   },
+   "outside healthy leaves (Zenodo 17011709) | asked as cotton": {
+    "wrong_names_share_difference": -0.022,
+    "interval_95": [
+     -0.036,
+     -0.01
+    ]
+   },
+   "unknown disease, without rosette | asked as cotton": {
+    "wrong_names_share_difference": -0.8308,
+    "interval_95": [
+     -0.9206,
+     -0.723
+    ]
+   },
+   "unknown disease, without rosette | asked as groundnut": {
+    "wrong_names_share_difference": -0.5086,
+    "interval_95": [
+     -0.6018,
+     -0.4215
+    ]
+   },
+   "wrong crop chosen, familiar sources | asked as cotton": {
+    "wrong_names_share_difference": -0.6098,
+    "interval_95": [
+     -0.6474,
+     -0.5712
+    ]
+   },
+   "wrong crop chosen, familiar sources | asked as groundnut": {
+    "wrong_names_share_difference": -0.4082,
+    "interval_95": [
+     -0.4546,
+     -0.3685
+    ]
+   },
+   "wrong crop chosen, new sources | asked as cotton": {
+    "wrong_names_share_difference": -0.5422,
+    "interval_95": [
+     -0.6217,
+     -0.4735
+    ]
+   },
+   "wrong crop chosen, new sources | asked as groundnut": {
+    "wrong_names_share_difference": -0.3032,
+    "interval_95": [
+     -0.3614,
+     -0.2435
+    ]
+   },
+   "leaf of another crop, species in V3 training | asked as cotton": {
+    "wrong_names_share_difference": -0.6333,
+    "interval_95": [
+     -0.6867,
+     -0.5733
+    ]
+   },
+   "leaf of another crop, species in V3 training | asked as groundnut": {
+    "wrong_names_share_difference": -0.49,
+    "interval_95": [
+     -0.5467,
+     -0.4333
+    ]
+   },
+   "leaf of another crop, wheat (never trained) | asked as cotton": {
+    "wrong_names_share_difference": -0.05,
+    "interval_95": [
+     -0.1936,
+     -0.0359
+    ]
+   },
+   "leaf of another crop, wheat (never trained) | asked as groundnut": {
+    "wrong_names_share_difference": -0.0233,
+    "interval_95": [
+     -0.2857,
+     -0.0053
+    ]
+   },
+   "no crop leaf | asked as cotton": {
+    "wrong_names_share_difference": -0.2463,
+    "interval_95": [
+     -0.3134,
+     -0.1791
+    ]
+   },
+   "no crop leaf | asked as groundnut": {
+    "wrong_names_share_difference": -0.2537,
+    "interval_95": [
+     -0.3285,
+     -0.1791
+    ]
+   }
+  },
+  "V3 X2": {
+   "familiar sources | asked as cotton": {
+    "wrong_names_share_difference": -0.0021,
+    "interval_95": [
+     -0.0102,
+     0.0041
+    ]
+   },
+   "familiar sources | asked as groundnut": {
+    "wrong_names_share_difference": -0.0201,
+    "interval_95": [
+     -0.0415,
+     -0.0014
+    ]
+   },
+   "Kenya and Pakistan holdout | asked as cotton": {
+    "wrong_names_share_difference": -0.4592,
+    "interval_95": [
+     -0.5565,
+     -0.3448
+    ]
+   },
+   "Kenya and Pakistan holdout | asked as groundnut": {
+    "wrong_names_share_difference": -0.1304,
+    "interval_95": [
+     -0.2234,
+     -0.037
+    ]
+   },
+   "outside source 6hm6pc3y43 | asked as cotton": {
+    "wrong_names_share_difference": -0.6379,
+    "interval_95": [
+     -0.7586,
+     -0.5172
+    ]
+   },
+   "outside healthy leaves (Zenodo 17011709) | asked as cotton": {
+    "wrong_names_share_difference": -0.022,
+    "interval_95": [
+     -0.036,
+     -0.01
+    ]
+   },
+   "unknown disease, without rosette | asked as cotton": {
+    "wrong_names_share_difference": -0.8308,
+    "interval_95": [
+     -0.9206,
+     -0.723
+    ]
+   },
+   "unknown disease, without rosette | asked as groundnut": {
+    "wrong_names_share_difference": -0.0776,
+    "interval_95": [
+     -0.2156,
+     0.0513
+    ]
+   },
+   "wrong crop chosen, familiar sources | asked as cotton": {
+    "wrong_names_share_difference": -0.6098,
+    "interval_95": [
+     -0.6474,
+     -0.5712
+    ]
+   },
+   "wrong crop chosen, familiar sources | asked as groundnut": {
+    "wrong_names_share_difference": -0.4082,
+    "interval_95": [
+     -0.4546,
+     -0.3685
+    ]
+   },
+   "wrong crop chosen, new sources | asked as cotton": {
+    "wrong_names_share_difference": -0.5422,
+    "interval_95": [
+     -0.6217,
+     -0.4735
+    ]
+   },
+   "wrong crop chosen, new sources | asked as groundnut": {
+    "wrong_names_share_difference": -0.3122,
+    "interval_95": [
+     -0.3714,
+     -0.2523
+    ]
+   },
+   "leaf of another crop, species in V3 training | asked as cotton": {
+    "wrong_names_share_difference": -0.6333,
+    "interval_95": [
+     -0.6867,
+     -0.5733
+    ]
+   },
+   "leaf of another crop, species in V3 training | asked as groundnut": {
+    "wrong_names_share_difference": -0.49,
+    "interval_95": [
+     -0.5467,
+     -0.4333
+    ]
+   },
+   "leaf of another crop, wheat (never trained) | asked as cotton": {
+    "wrong_names_share_difference": -0.05,
+    "interval_95": [
+     -0.1936,
+     -0.0359
+    ]
+   },
+   "leaf of another crop, wheat (never trained) | asked as groundnut": {
+    "wrong_names_share_difference": -0.0233,
+    "interval_95": [
+     -0.2857,
+     -0.0053
+    ]
+   },
+   "no crop leaf | asked as cotton": {
+    "wrong_names_share_difference": -0.2463,
+    "interval_95": [
+     -0.3134,
+     -0.1791
+    ]
+   },
+   "no crop leaf | asked as groundnut": {
+    "wrong_names_share_difference": -0.2537,
+    "interval_95": [
+     -0.3285,
+     -0.1791
+    ]
+   }
+  }
+ },
+ "damaged_photos": {
+  "V1 as released | unchanged": {
+   "photos": 248,
+   "right": 79,
+   "accepted_right": 40,
+   "accepted_wrong": 100
+  },
+  "V1 with limits set like V3 | unchanged": {
+   "photos": 248,
+   "right": 79,
+   "accepted_right": 61,
+   "accepted_wrong": 129
+  },
+  "V3 X0 | unchanged": {
+   "photos": 248,
+   "right": 85,
+   "accepted_right": 12,
+   "accepted_wrong": 2
+  },
+  "V3 X1 | unchanged": {
+   "photos": 248,
+   "right": 101,
+   "accepted_right": 8,
+   "accepted_wrong": 1
+  },
+  "V3 X2 | unchanged": {
+   "photos": 248,
+   "right": 203,
+   "accepted_right": 171,
+   "accepted_wrong": 6
+  },
+  "V1 as released | dark": {
+   "photos": 248,
+   "right": 73,
+   "accepted_right": 56,
+   "accepted_wrong": 68
+  },
+  "V1 with limits set like V3 | dark": {
+   "photos": 248,
+   "right": 73,
+   "accepted_right": 63,
+   "accepted_wrong": 95
+  },
+  "V3 X0 | dark": {
+   "photos": 248,
+   "right": 110,
+   "accepted_right": 17,
+   "accepted_wrong": 3
+  },
+  "V3 X1 | dark": {
+   "photos": 248,
+   "right": 131,
+   "accepted_right": 34,
+   "accepted_wrong": 3
+  },
+  "V3 X2 | dark": {
+   "photos": 248,
+   "right": 191,
+   "accepted_right": 122,
+   "accepted_wrong": 10
+  },
+  "V1 as released | blur": {
+   "photos": 248,
+   "right": 43,
+   "accepted_right": 4,
+   "accepted_wrong": 48
+  },
+  "V1 with limits set like V3 | blur": {
+   "photos": 248,
+   "right": 43,
+   "accepted_right": 19,
+   "accepted_wrong": 99
+  },
+  "V3 X0 | blur": {
+   "photos": 248,
+   "right": 54,
+   "accepted_right": 0,
+   "accepted_wrong": 0
+  },
+  "V3 X1 | blur": {
+   "photos": 248,
+   "right": 54,
+   "accepted_right": 0,
+   "accepted_wrong": 0
+  },
+  "V3 X2 | blur": {
+   "photos": 248,
+   "right": 95,
+   "accepted_right": 4,
+   "accepted_wrong": 3
+  }
+ }
+}

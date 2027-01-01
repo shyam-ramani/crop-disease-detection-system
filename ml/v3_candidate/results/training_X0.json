@@ -1,0 +1,202 @@
+{
+ "experiment": "X0",
+ "status": "REVIEW_REQUIRED",
+ "purpose": "V1 recipe in the joint model",
+ "manifest": "ml/v3_candidate/data/dataset_manifest.csv",
+ "manifest_sha256": "8ea2e933790644acfe74c96445213a6e2408ac1566bdb42e90364215b041a37c",
+ "plan_sha256": "9028772ab7ab1b92e6bf224ff234e4f52779f05fd69f160c36a4229dda06ad7a",
+ "config": {
+  "architecture": "efficientnet_b0",
+  "init_weights": "imagenet",
+  "input": "whole photo squashed to 224 x 224, as V1",
+  "batch_size": 32,
+  "head_epochs": 3,
+  "fine_tune_epochs": 9,
+  "head_lr": 0.001,
+  "fine_tune_lr": 0.0002,
+  "weight_decay": 0.0001,
+  "patience": 3,
+  "seed": 42,
+  "sampling": "weight = 1/sqrt(photos of the class) x 1/sqrt(photos of the class in this source)",
+  "mixed_precision": false,
+  "mixed_precision_note": "Tried first. The loss was not a number on the GTX 1650, so full precision is used.",
+  "loader_threads": 4
+ },
+ "data_column": "in_x0_x1",
+ "augmentation": "light",
+ "start_weights": {
+  "kind": "imagenet",
+  "file": "efficientnet_b0_rwightman-7f5810bc.pth",
+  "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934"
+ },
+ "classes": [
+  "cotton/alternaria_leaf_spot",
+  "cotton/bacterial_blight",
+  "cotton/curl_virus",
+  "cotton/fusarium_wilt",
+  "cotton/healthy",
+  "cotton/herbicide_growth_damage",
+  "cotton/leaf_hopper_jassids",
+  "cotton/leaf_reddening",
+  "cotton/leaf_variegation",
+  "cotton/verticillium_wilt",
+  "groundnut/alternaria_leaf_spot",
+  "groundnut/early_leaf_spot",
+  "groundnut/healthy",
+  "groundnut/late_leaf_spot",
+  "groundnut/leaf_spot_combined",
+  "groundnut/nutrition_deficiency",
+  "groundnut/rust",
+  "other_crop"
+ ],
+ "photos": {
+  "train": 7037,
+  "val": 1489,
+  "train_per_class": {
+   "cotton/alternaria_leaf_spot": 114,
+   "cotton/bacterial_blight": 302,
+   "cotton/curl_virus": 298,
+   "cotton/fusarium_wilt": 221,
+   "cotton/healthy": 297,
+   "cotton/herbicide_growth_damage": 196,
+   "cotton/leaf_hopper_jassids": 158,
+   "cotton/leaf_reddening": 404,
+   "cotton/leaf_variegation": 81,
+   "cotton/verticillium_wilt": 204,
+   "groundnut/alternaria_leaf_spot": 315,
+   "groundnut/early_leaf_spot": 620,
+   "groundnut/healthy": 1071,
+   "groundnut/late_leaf_spot": 482,
+   "groundnut/leaf_spot_combined": 302,
+   "groundnut/nutrition_deficiency": 230,
+   "groundnut/rust": 242,
+   "other_crop": 1500
+  }
+ },
+ "best_epoch": 12,
+ "best_val_macro_f1": 0.9694,
+ "history": [
+  {
+   "epoch": 1,
+   "stage": 1,
+   "train_loss": 1.2861,
+   "train_accuracy": 0.6727,
+   "val_accuracy": 0.7529,
+   "val_macro_f1": 0.7604,
+   "seconds": 26
+  },
+  {
+   "epoch": 2,
+   "stage": 1,
+   "train_loss": 0.7151,
+   "train_accuracy": 0.8047,
+   "val_accuracy": 0.7945,
+   "val_macro_f1": 0.7967,
+   "seconds": 24
+  },
+  {
+   "epoch": 3,
+   "stage": 1,
+   "train_loss": 0.6474,
+   "train_accuracy": 0.8171,
+   "val_accuracy": 0.7972,
+   "val_macro_f1": 0.7994,
+   "seconds": 24
+  },
+  {
+   "epoch": 4,
+   "stage": 2,
+   "train_loss": 0.3018,
+   "train_accuracy": 0.9027,
+   "val_accuracy": 0.9208,
+   "val_macro_f1": 0.9342,
+   "seconds": 36
+  },
+  {
+   "epoch": 5,
+   "stage": 2,
+   "train_loss": 0.1488,
+   "train_accuracy": 0.9501,
+   "val_accuracy": 0.9429,
+   "val_macro_f1": 0.9553,
+   "seconds": 37
+  },
+  {
+   "epoch": 6,
+   "stage": 2,
+   "train_loss": 0.1081,
+   "train_accuracy": 0.9625,
+   "val_accuracy": 0.9422,
+   "val_macro_f1": 0.9545,
+   "seconds": 36
+  },
+  {
+   "epoch": 7,
+   "stage": 2,
+   "train_loss": 0.0831,
+   "train_accuracy": 0.9719,
+   "val_accuracy": 0.9443,
+   "val_macro_f1": 0.9615,
+   "seconds": 37
+  },
+  {
+   "epoch": 8,
+   "stage": 2,
+   "train_loss": 0.0616,
+   "train_accuracy": 0.9797,
+   "val_accuracy": 0.949,
+   "val_macro_f1": 0.9595,
+   "seconds": 37
+  },
+  {
+   "epoch": 9,
+   "stage": 2,
+   "train_loss": 0.0539,
+   "train_accuracy": 0.9817,
+   "val_accuracy": 0.9516,
+   "val_macro_f1": 0.9631,
+   "seconds": 36
+  },
+  {
+   "epoch": 10,
+   "stage": 2,
+   "train_loss": 0.0398,
+   "train_accuracy": 0.9878,
+   "val_accuracy": 0.9537,
+   "val_macro_f1": 0.9628,
+   "seconds": 38
+  },
+  {
+   "epoch": 11,
+   "stage": 2,
+   "train_loss": 0.0415,
+   "train_accuracy": 0.9865,
+   "val_accuracy": 0.957,
+   "val_macro_f1": 0.9657,
+   "seconds": 36
+  },
+  {
+   "epoch": 12,
+   "stage": 2,
+   "train_loss": 0.0389,
+   "train_accuracy": 0.9878,
+   "val_accuracy": 0.959,
+   "val_macro_f1": 0.9694,
+   "seconds": 34
+  }
+ ],
+ "minutes": 6.7,
+ "peak_graphics_memory_mb": 814,
+ "environment": {
+  "python": "3.12.10",
+  "system": "Windows",
+  "torch": "2.6.0+cu124",
+  "torchvision": "0.21.0+cu124",
+  "numpy": "2.5.4",
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce GTX 1650"
+ },
+ "checkpoint": "ml/v3_candidate/checkpoints/v3_x0_best.pt",
+ "checkpoint_sha256": "b0e95967d7c853bb78338923adea822f9403d8fe6d9bf9e59ef792e5fb6ffe8b",
+ "weights_checksum": "681c870a91b6650a1f89193089481d61eae61478c1644726741c7e041af1c830"
+}

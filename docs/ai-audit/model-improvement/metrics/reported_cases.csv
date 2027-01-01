@@ -1,0 +1,57 @@
+photo,"shows, by file name","condition, by file name",chosen_crop,model,part,top1,c1,top2,c2,top3,c3,status,sharpness,light,v2_crop_check
+R1,cotton,alternaria leaf spot,cotton,V1,whole photo,bacterial_blight,0.549,healthy,0.29,leaf_hopper_jassids,0.094,AMBIGUOUS,91.4,77.1,other_crop_leaf 0.974
+R1,cotton,alternaria leaf spot,cotton,V3 X2,whole photo,bacterial_blight,0.48,healthy,0.261,leaf_variegation,0.161,HELD: crop not sure,91.4,77.1,other_crop_leaf 0.974
+R1,cotton,alternaria leaf spot,cotton,V1,middle 95%,bacterial_blight,0.7,healthy,0.141,leaf_hopper_jassids,0.09,ACCEPTED,83.1,77.1,other_crop_leaf 0.987
+R1,cotton,alternaria leaf spot,cotton,V3 X2,middle 95%,healthy,0.393,bacterial_blight,0.331,leaf_variegation,0.169,HELD: crop not sure,83.1,77.1,other_crop_leaf 0.987
+R1,cotton,alternaria leaf spot,cotton,V1,middle 90%,bacterial_blight,0.62,healthy,0.273,leaf_hopper_jassids,0.05,AMBIGUOUS,76.1,77.2,other_crop_leaf 0.991
+R1,cotton,alternaria leaf spot,cotton,V3 X2,middle 90%,bacterial_blight,0.714,healthy,0.108,leaf_reddening,0.087,HELD: crop not sure,76.1,77.2,other_crop_leaf 0.991
+R1,cotton,alternaria leaf spot,cotton,V1,middle 80%,bacterial_blight,0.598,healthy,0.343,verticillium_wilt,0.025,AMBIGUOUS,57.6,77.0,other_crop_leaf 0.992
+R1,cotton,alternaria leaf spot,cotton,V3 X2,middle 80%,bacterial_blight,0.458,healthy,0.279,leaf_variegation,0.166,HELD: crop not sure,57.6,77.0,other_crop_leaf 0.992
+R2,tomato,early blight of tomato,cotton,V1,whole photo,leaf_reddening,0.9,curl_virus,0.074,leaf_hopper_jassids,0.009,ACCEPTED,312.8,116.9,other_crop_leaf 0.966
+R2,tomato,early blight of tomato,cotton,V3 X2,whole photo,leaf_reddening,0.779,verticillium_wilt,0.105,herbicide_growth_damage,0.042,HELD: crop not sure,312.8,116.9,other_crop_leaf 0.966
+R2,tomato,early blight of tomato,cotton,V1,middle 95%,leaf_reddening,0.613,curl_virus,0.262,alternaria_leaf_spot,0.077,AMBIGUOUS,315.0,117.5,other_crop_leaf 0.949
+R2,tomato,early blight of tomato,cotton,V3 X2,middle 95%,leaf_reddening,0.703,verticillium_wilt,0.121,alternaria_leaf_spot,0.118,HELD: crop not sure,315.0,117.5,other_crop_leaf 0.949
+R2,tomato,early blight of tomato,cotton,V1,middle 90%,leaf_reddening,0.847,curl_virus,0.045,alternaria_leaf_spot,0.044,ACCEPTED,323.1,118.2,other_crop_leaf 0.957
+R2,tomato,early blight of tomato,cotton,V3 X2,middle 90%,leaf_reddening,0.706,verticillium_wilt,0.158,alternaria_leaf_spot,0.099,HELD: crop not sure,323.1,118.2,other_crop_leaf 0.957
+R2,tomato,early blight of tomato,cotton,V1,middle 80%,leaf_reddening,0.739,alternaria_leaf_spot,0.112,leaf_variegation,0.07,ACCEPTED,338.2,120.1,other_crop_leaf 0.952
+R2,tomato,early blight of tomato,cotton,V3 X2,middle 80%,leaf_reddening,0.511,verticillium_wilt,0.278,alternaria_leaf_spot,0.159,HELD: crop not sure,338.2,120.1,other_crop_leaf 0.952
+R2,tomato,early blight of tomato,groundnut,V1,whole photo,rust,0.775,alternaria_leaf_spot,0.212,nutrition_deficiency,0.009,ACCEPTED,312.8,116.9,other_crop_leaf 0.966
+R2,tomato,early blight of tomato,groundnut,V3 X2,whole photo,alternaria_leaf_spot,0.977,rust,0.02,early_leaf_spot,0.003,HELD: crop not sure,312.8,116.9,other_crop_leaf 0.966
+R2,tomato,early blight of tomato,groundnut,V1,middle 95%,rust,0.83,alternaria_leaf_spot,0.15,early_leaf_spot,0.01,ACCEPTED,315.0,117.5,other_crop_leaf 0.949
+R2,tomato,early blight of tomato,groundnut,V3 X2,middle 95%,alternaria_leaf_spot,0.942,rust,0.044,early_leaf_spot,0.011,HELD: crop not sure,315.0,117.5,other_crop_leaf 0.949
+R2,tomato,early blight of tomato,groundnut,V1,middle 90%,rust,0.87,alternaria_leaf_spot,0.12,early_leaf_spot,0.006,ACCEPTED,323.1,118.2,other_crop_leaf 0.957
+R2,tomato,early blight of tomato,groundnut,V3 X2,middle 90%,alternaria_leaf_spot,0.949,rust,0.036,early_leaf_spot,0.013,HELD: crop not sure,323.1,118.2,other_crop_leaf 0.957
+R2,tomato,early blight of tomato,groundnut,V1,middle 80%,alternaria_leaf_spot,0.567,rust,0.399,nutrition_deficiency,0.014,AMBIGUOUS,338.2,120.1,other_crop_leaf 0.952
+R2,tomato,early blight of tomato,groundnut,V3 X2,middle 80%,alternaria_leaf_spot,0.989,early_leaf_spot,0.006,rust,0.003,HELD: crop not sure,338.2,120.1,other_crop_leaf 0.952
+R3,cotton,bacterial blight,cotton,V1,whole photo,bacterial_blight,0.467,leaf_hopper_jassids,0.325,leaf_reddening,0.194,AMBIGUOUS,380.9,127.6,other_crop_leaf 0.990
+R3,cotton,bacterial blight,cotton,V3 X2,whole photo,bacterial_blight,0.981,verticillium_wilt,0.011,leaf_hopper_jassids,0.003,HELD: crop not sure,380.9,127.6,other_crop_leaf 0.990
+R3,cotton,bacterial blight,cotton,V1,middle 95%,bacterial_blight,0.776,leaf_reddening,0.173,leaf_hopper_jassids,0.049,ACCEPTED,369.2,129.4,other_crop_leaf 0.976
+R3,cotton,bacterial blight,cotton,V3 X2,middle 95%,bacterial_blight,0.979,leaf_hopper_jassids,0.015,verticillium_wilt,0.004,HELD: crop not sure,369.2,129.4,other_crop_leaf 0.976
+R3,cotton,bacterial blight,cotton,V1,middle 90%,bacterial_blight,0.791,leaf_hopper_jassids,0.163,curl_virus,0.031,ACCEPTED,369.9,131.5,other_crop_leaf 0.984
+R3,cotton,bacterial blight,cotton,V3 X2,middle 90%,bacterial_blight,0.976,leaf_hopper_jassids,0.02,verticillium_wilt,0.002,HELD: crop not sure,369.9,131.5,other_crop_leaf 0.984
+R3,cotton,bacterial blight,cotton,V1,middle 80%,leaf_hopper_jassids,0.545,bacterial_blight,0.444,leaf_reddening,0.006,AMBIGUOUS,316.1,137.2,other_crop_leaf 0.937
+R3,cotton,bacterial blight,cotton,V3 X2,middle 80%,bacterial_blight,0.997,curl_virus,0.001,herbicide_growth_damage,0.001,HELD: crop not sure,316.1,137.2,other_crop_leaf 0.937
+R4,cotton,target spot (unknown to all models),cotton,V1,whole photo,leaf_reddening,0.985,bacterial_blight,0.007,leaf_variegation,0.004,ACCEPTED,988.7,132.4,other_crop_leaf 0.816
+R4,cotton,target spot (unknown to all models),cotton,V3 X2,whole photo,bacterial_blight,0.336,leaf_reddening,0.272,fusarium_wilt,0.238,HELD: crop not sure,988.7,132.4,other_crop_leaf 0.816
+R4,cotton,target spot (unknown to all models),cotton,V1,middle 95%,leaf_reddening,0.982,bacterial_blight,0.008,leaf_variegation,0.005,ACCEPTED,915.6,134.8,other_crop_leaf 0.923
+R4,cotton,target spot (unknown to all models),cotton,V3 X2,middle 95%,bacterial_blight,0.396,leaf_reddening,0.284,fusarium_wilt,0.157,HELD: crop not sure,915.6,134.8,other_crop_leaf 0.923
+R4,cotton,target spot (unknown to all models),cotton,V1,middle 90%,leaf_reddening,0.973,bacterial_blight,0.01,leaf_variegation,0.01,ACCEPTED,862.0,136.9,other_crop_leaf 0.873
+R4,cotton,target spot (unknown to all models),cotton,V3 X2,middle 90%,leaf_reddening,0.391,bacterial_blight,0.315,fusarium_wilt,0.211,HELD: crop not sure,862.0,136.9,other_crop_leaf 0.873
+R4,cotton,target spot (unknown to all models),cotton,V1,middle 80%,leaf_reddening,0.892,leaf_variegation,0.066,fusarium_wilt,0.023,ACCEPTED,779.7,140.6,other_crop_leaf 0.949
+R4,cotton,target spot (unknown to all models),cotton,V3 X2,middle 80%,leaf_reddening,0.322,bacterial_blight,0.321,fusarium_wilt,0.273,HELD: crop not sure,779.7,140.6,other_crop_leaf 0.949
+R5,groundnut,early leaf spot,groundnut,V1,whole photo,early_leaf_spot,0.362,late_leaf_spot,0.341,alternaria_leaf_spot,0.233,AMBIGUOUS,290.4,119.9,groundnut_leaf 0.875
+R5,groundnut,early leaf spot,groundnut,V3 X2,whole photo,early_leaf_spot,0.475,rust,0.22,alternaria_leaf_spot,0.173,HELD: crop not sure,290.4,119.9,groundnut_leaf 0.875
+R5,groundnut,early leaf spot,groundnut,V1,middle 95%,alternaria_leaf_spot,0.427,early_leaf_spot,0.415,late_leaf_spot,0.087,AMBIGUOUS,286.8,120.2,groundnut_leaf 0.864
+R5,groundnut,early leaf spot,groundnut,V3 X2,middle 95%,alternaria_leaf_spot,0.386,early_leaf_spot,0.296,rust,0.258,HELD: crop not sure,286.8,120.2,groundnut_leaf 0.864
+R5,groundnut,early leaf spot,groundnut,V1,middle 90%,alternaria_leaf_spot,0.484,early_leaf_spot,0.274,late_leaf_spot,0.167,AMBIGUOUS,283.7,120.6,groundnut_leaf 0.903
+R5,groundnut,early leaf spot,groundnut,V3 X2,middle 90%,alternaria_leaf_spot,0.388,rust,0.328,early_leaf_spot,0.25,HELD: crop not sure,283.7,120.6,groundnut_leaf 0.903
+R5,groundnut,early leaf spot,groundnut,V1,middle 80%,alternaria_leaf_spot,0.778,early_leaf_spot,0.197,late_leaf_spot,0.017,ACCEPTED,244.8,121.7,groundnut_leaf 0.983
+R5,groundnut,early leaf spot,groundnut,V3 X2,middle 80%,early_leaf_spot,0.735,rust,0.172,alternaria_leaf_spot,0.065,HELD: crop not sure,244.8,121.7,groundnut_leaf 0.983
+R6,groundnut,late leaf spot,groundnut,V1,whole photo,rust,0.873,late_leaf_spot,0.079,early_leaf_spot,0.019,ACCEPTED,1149.2,212.9,other_crop_leaf 0.723
+R6,groundnut,late leaf spot,groundnut,V3 X2,whole photo,late_leaf_spot,0.906,rust,0.062,early_leaf_spot,0.022,HELD: crop not sure,1149.2,212.9,other_crop_leaf 0.723
+R6,groundnut,late leaf spot,groundnut,V1,middle 95%,rust,0.66,late_leaf_spot,0.256,early_leaf_spot,0.032,AMBIGUOUS,1187.1,210.6,other_crop_leaf 0.615
+R6,groundnut,late leaf spot,groundnut,V3 X2,middle 95%,late_leaf_spot,0.859,rust,0.121,nutrition_deficiency,0.012,HELD: crop not sure,1187.1,210.6,other_crop_leaf 0.615
+R6,groundnut,late leaf spot,groundnut,V1,middle 90%,rust,0.944,late_leaf_spot,0.032,healthy,0.009,ACCEPTED,1238.0,208.3,other_crop_leaf 0.770
+R6,groundnut,late leaf spot,groundnut,V3 X2,middle 90%,late_leaf_spot,0.571,rust,0.413,nutrition_deficiency,0.007,HELD: crop not sure,1238.0,208.3,other_crop_leaf 0.770
+R6,groundnut,late leaf spot,groundnut,V1,middle 80%,rust,0.917,late_leaf_spot,0.049,healthy,0.015,ACCEPTED,1269.5,204.6,other_crop_leaf 0.627
+R6,groundnut,late leaf spot,groundnut,V3 X2,middle 80%,late_leaf_spot,0.646,rust,0.333,leaf_spot_combined,0.009,HELD: crop not sure,1269.5,204.6,other_crop_leaf 0.627

@@ -113,6 +113,7 @@ export const fastApiCropResponseSchema = z.object({
     )
     .optional(),
   model_name: z.string().trim().min(1).max(120),
+  model_version: z.string().trim().min(1).max(60).nullish(),
   inference_time_ms: z.number().nonnegative().default(0),
 });
 
@@ -135,8 +136,9 @@ export interface AiInferenceInput {
 }
 
 export interface AiInferenceResult {
-  predictedDisease: string;
-  isHealthy: boolean;
+  /** Null when the AI service holds the label back. */
+  predictedDisease: string | null;
+  isHealthy: boolean | null;
   confidence: number;
   severity: DiseaseSeverity | null;
   modelName: string;

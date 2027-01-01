@@ -22,6 +22,7 @@ import {
   getExtensionForMimeType,
 } from "../utils/image-validation.js";
 import { recordAuditEvent } from "./audit-log.service.js";
+import { sanitizeImage } from "./image-sanitizer.service.js";
 import { recordStorageFailureMetric } from "./metrics.service.js";
 import { buildPaginationMeta, parsePaginationParams } from "../utils/pagination.js";
 import type { ListImagesQuery, UploadImageInput } from "../validators/upload.validator.js";
@@ -107,21 +108,23 @@ export async function uploadCropImage(
     throw AppError.badRequest("Uploaded file signature does not match declared Content-Type");
   }
 
-  const dimensions = extractImageDimensions(file.buffer, detectedMime);
-
   const { farmId, cropId } = await resolveFarmAndCropLinks(requester, input);
+
+  // From here on only the clean copy exists. If it cannot be made, nothing is stored.
+  const buffer = await sanitizeImage(file.buffer);
+  const dimensions = extractImageDimensions(buffer, detectedMime);
 
   const extension = getExtensionForMimeType(detectedMime);
   const imageId = randomUUID();
   const storageKey = `crops/${requester.id}/${imageId}${extension}`;
-  const checksum = computeBufferSha256(file.buffer);
+  const checksum = computeBufferSha256(buffer);
   const safeOriginalFilename = sanitizeOriginalFilename(file.originalname);
 
   let stored;
   try {
     stored = await storage.save({
       storageKey,
-      buffer: file.buffer,
+      buffer,
       mimeType: detectedMime,
     });
   } catch (error) {
@@ -139,7 +142,7 @@ export async function uploadCropImage(
       publicUrl: `${env.API_PREFIX}/uploads/${imageId}/file`,
       originalFilename: safeOriginalFilename,
       mimeType: detectedMime,
-      sizeBytes: file.size,
+      sizeBytes: buffer.length,
       width: dimensions?.width ?? null,
       height: dimensions?.height ?? null,
       checksum,
@@ -155,7 +158,7 @@ export async function uploadCropImage(
         farmId: farmId ?? null,
         cropId: cropId ?? null,
         mimeType: detectedMime,
-        sizeBytes: file.size,
+        sizeBytes: buffer.length,
         storageProvider: stored.provider,
       },
     });

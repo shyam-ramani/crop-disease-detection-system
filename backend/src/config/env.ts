@@ -173,6 +173,12 @@ export const envSchema = z
     MQTT_CLIENT_ID: z.string().trim().min(1).default("smart-crop-health-backend"),
     MQTT_MAX_QUEUED_MESSAGES: z.coerce.number().int().min(10).max(10000).default(500),
     SENSOR_CLOCK_TOLERANCE_SECONDS: z.coerce.number().int().min(0).max(3600).default(120),
+
+    // Advice from the backend's own disease table. No agriculture expert has approved these texts.
+    ENABLE_BACKEND_DISEASE_ADVICE: booleanOrStringSchema.default(false),
+    // Agricultural advisory: off until the project lead and an agriculture expert approve it.
+    AGENTIC_ADVISORY_ENABLED: booleanOrStringSchema.default(false),
+    AGENTIC_ADVISORY_SHARED_KEY: optionalNonEmptyString,
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === "production") {
@@ -215,6 +221,24 @@ export const envSchema = z
         path: ["JWT_REFRESH_SECRET"],
         message: "Must be different from JWT_ACCESS_SECRET",
       });
+    }
+
+    if (data.AGENTIC_ADVISORY_ENABLED) {
+      const key = data.AGENTIC_ADVISORY_SHARED_KEY;
+      if (!key || key.length < 32 || [access, refresh, data.AI_SERVICE_API_KEY].includes(key)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["AGENTIC_ADVISORY_SHARED_KEY"],
+          message: "Must be its own secret with at least 32 characters when the advisory is on",
+        });
+      }
+      if (!data.AI_SERVICE_URL) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["AI_SERVICE_URL"],
+          message: "Must be provided when the advisory is on",
+        });
+      }
     }
 
     if (data.AI_PROVIDER === "fastapi" && !data.AI_SERVICE_URL) {

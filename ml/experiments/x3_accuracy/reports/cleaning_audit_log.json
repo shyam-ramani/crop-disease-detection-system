@@ -1,0 +1,58 @@
+{
+  "generated_at_utc": "2026-12-28T07:30:07+00:00",
+  "total_original": 12927,
+  "total_cleaned_active": 11107,
+  "total_quarantined": 1820,
+  "conservation_check_passed": true,
+  "active_role_counts": {
+    "train": 4320,
+    "val": 964,
+    "familiar_test": 1116,
+    "unknown_test": 340,
+    "unseen_test": 1309,
+    "two_condition_test": 170,
+    "names_only_test": 356,
+    "other_crop_test": 2398,
+    "non_leaf_test": 134
+  },
+  "quarantine_category_counts": {
+    "CORRUPT_OR_MISSING_FILE": 2,
+    "CONFLICTING_LABEL": 68,
+    "SERIES_GAP_BUFFER": 173,
+    "NEAR_DUPLICATE_OR_LEAKAGE_BUFFER": 902,
+    "EARLIER_PREP_EXCLUSION": 241,
+    "OVERLAPPING_COMBINED_CLASS": 432,
+    "EXACT_DUPLICATE": 2
+  },
+  "quarantine_raw_reason_counts": {
+    "ok, header not readable": 2,
+    "same_photo_has_two_labels": 67,
+    "gap_between_blocks": 173,
+    "related_to_familiar_test_photo": 529,
+    "related_to_val_photo": 343,
+    "related_to_a_photo_with_two_labels": 1,
+    "left_out_by_earlier_preparation": 241,
+    "related_to_unseen_test_photo": 3,
+    "related_to_names_only_test_photo": 1,
+    "related_to_other_crop_test_photo": 2,
+    "related_to_unknown_test_photo": 24,
+    "class_overlaps_early_and_late_leaf_spot": 432,
+    "exact_copy": 2
+  },
+  "blur_lt50_flagged_in_cleaned_not_removed": {
+    "val": 1,
+    "familiar_test": 1,
+    "non_leaf_test": 2
+  },
+  "outputs_sha256": {
+    "cleaned_manifest.csv": "d422f850f22423338a6d5bfbe0e83aeaa7e68a2bb59514a80ae3ed000f602d06",
+    "quarantine_manifest.csv": "a696a037eb146d0f44d5015f64e4ebdecf98878889e507d991d5089342bcabb3",
+    "original_to_cleaned_map.csv": "baf618df79da602895b22ea0b4ccc9194304da06ccba772aa14be42a348398b9"
+  },
+  "policy": {
+    "raw_images_modified": false,
+    "labels_relabelled": false,
+    "locked_split_modified": false,
+    "blurry_photos_note": "Flagged for robustness evaluation; NOT silently dropped from train/test."
+  }
+}

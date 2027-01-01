@@ -11,10 +11,9 @@ import * as diseaseKnowledgeRepository from "../../src/repositories/disease-know
 import * as farmRepository from "../../src/repositories/farm.repository.js";
 import * as predictionRepository from "../../src/repositories/prediction.repository.js";
 import * as userRepository from "../../src/repositories/user.repository.js";
+import { plainPng } from "../helpers/images.js";
 
-const VALID_PNG = Buffer.from([
-  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
-]);
+const VALID_PNG = await plainPng();
 
 interface StoredUser extends userRepository.SafeUserWithProfile {
   passwordHash: string;

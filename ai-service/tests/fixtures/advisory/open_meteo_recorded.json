@@ -1,0 +1,57 @@
+{
+ "about": "Recorded once from api.open-meteo.com on 2026-12-27 for a point in Gujarat, shortened. CC BY 4.0, Open-Meteo.com. For tests only.",
+ "answer": {
+  "latitude": 21.476273,
+  "longitude": 70.51072,
+  "utc_offset_seconds": 19800,
+  "current_units": {
+   "time": "iso8601",
+   "interval": "seconds",
+   "temperature_2m": "°C",
+   "relative_humidity_2m": "%",
+   "precipitation": "mm",
+   "wind_speed_10m": "km/h",
+   "cloud_cover": "%"
+  },
+  "current": {
+   "time": "2026-12-27T14:00",
+   "interval": 900,
+   "temperature_2m": 20.5,
+   "relative_humidity_2m": 33,
+   "precipitation": 0.0,
+   "wind_speed_10m": 8.0,
+   "cloud_cover": 0
+  },
+  "daily_units": {
+   "precipitation_sum": "mm"
+  },
+  "daily": {
+   "time": [
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+   ],
+   "precipitation_sum": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

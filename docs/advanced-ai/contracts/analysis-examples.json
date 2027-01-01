@@ -1,0 +1,2407 @@
+{
+  "note": "MADE-UP model answers and generated pictures. Not approved for farmers.",
+  "examples": [
+    {
+      "name": "accepted_by_all_checks",
+      "method": "POST",
+      "path": "/v1/image-analyses",
+      "request": "multipart/form-data: file, crop=cotton",
+      "status": 200,
+      "response": {
+        "prediction_status": "ACCEPTED",
+        "decision_reasons": [],
+        "confidence_margin": 0.86,
+        "displayable_class": "bacterial_blight",
+        "crop_identity_checked": false,
+        "schema_version": "1.0",
+        "analysis_id": "00000000000000000000000000000002",
+        "prediction_id": "00000000000000000000000000000001",
+        "final_status": "ACCEPTED",
+        "requires_expert_review": false,
+        "advisory_message": null,
+        "image_analysis": {
+          "image_type": "UNKNOWN",
+          "image_type_validation": "NOT_VALIDATED",
+          "quality_status": "ACCEPTABLE",
+          "quality_indicators": [
+            {
+              "name": "blur",
+              "status": "OK",
+              "value": 4779.35,
+              "limit": ">= 76.09",
+              "limit_status": "IN_USE",
+              "meaning": "Sharpness in the middle of the photo."
+            },
+            {
+              "name": "exposure",
+              "status": "OK",
+              "value": 99.42,
+              "limit": "35 to 225",
+              "limit_status": "IN_USE",
+              "meaning": "Average brightness in the middle, 0 to 255."
+            },
+            {
+              "name": "resolution",
+              "status": "OK",
+              "value": 256.0,
+              "limit": ">= 224",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Shorter side in pixels. Below 224 the photo must be enlarged for the model."
+            },
+            {
+              "name": "blur_whole_photo",
+              "status": "OK",
+              "value": 160.9207,
+              "limit": ">= 23.28",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Sharpness of the whole photo. A soft background also lowers it."
+            },
+            {
+              "name": "contrast",
+              "status": "NOTE",
+              "value": 9.6917,
+              "limit": ">= 22.59",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Spread of light and dark."
+            },
+            {
+              "name": "noise",
+              "status": "OK",
+              "value": 1.0284,
+              "limit": "<= 3.243",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Grain. Fine texture of a leaf also raises it."
+            },
+            {
+              "name": "lost_shadows",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.0003389",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely black."
+            },
+            {
+              "name": "lost_highlights",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.03166",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely white. A white background also raises it."
+            },
+            {
+              "name": "leaf_coloured_share",
+              "status": "OK",
+              "value": 1.0,
+              "limit": ">= 0.132",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share with colours that leaves can have. It does not show that there is a leaf."
+            },
+            {
+              "name": "occlusion",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Whether something covers the leaf cannot be measured without a model for leaf outlines."
+            },
+            {
+              "name": "distance",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "The distance is unknown. No object of known size is in the photo."
+            },
+            {
+              "name": "leaf_orientation",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Only the rotation that the camera noted is corrected."
+            }
+          ],
+          "enhancement_applied": true,
+          "enhancement_steps": [
+            "LIGHT_AND_CONTRAST_CORRECTED"
+          ],
+          "enhanced_result": "SAME_RESULT"
+        },
+        "crop_identification": {
+          "crop": "cotton",
+          "status": "SIGNAL_MATCHES",
+          "confirmed": false,
+          "signal_confidence": 0.97,
+          "validation": "NOT_VALIDATED"
+        },
+        "disease_analysis": {
+          "predicted_class": "bacterial_blight",
+          "candidates": [
+            {
+              "class": "bacterial_blight",
+              "confidence": 0.91,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "alternaria_leaf_spot",
+              "confidence": 0.05,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "curl_virus",
+              "confidence": 0.02,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            }
+          ],
+          "localization": [
+            {
+              "class_name": "bacterial_blight",
+              "method": "GRAD_CAM",
+              "model_version": "cotton_efficientnet_b0@1.0.0",
+              "grid": [
+                7,
+                7
+              ],
+              "regions": [
+                {
+                  "left": 0.4286,
+                  "top": 0.2857,
+                  "right": 0.7143,
+                  "bottom": 0.5714
+                }
+              ],
+              "region_meaning": "AREA_USED_BY_THE_MODEL",
+              "evidence_quality": "NOT_VALIDATED"
+            }
+          ],
+          "multi_disease": {
+            "status": "NOT_SUPPORTED_BY_MODEL",
+            "more_than_one_possible": false,
+            "same_region": null,
+            "confirmed_diseases": []
+          },
+          "unknown": {
+            "category": "KNOWN_DISEASE",
+            "familiarity": "LIKE_TRAINING_PHOTOS",
+            "score": 9.0,
+            "limit": 5.0123,
+            "limit_status": "NOT_APPROVED"
+          }
+        },
+        "environmental_context": {
+          "status": "NOT_PROVIDED",
+          "source": null,
+          "assessment": null,
+          "weather_provider": "NOT_AVAILABLE",
+          "rainfall": "NOT_AVAILABLE",
+          "used_for_diagnosis": false
+        },
+        "second_opinion": {
+          "status": "AGREES",
+          "predicted_class": "bacterial_blight",
+          "confidence": 0.93,
+          "model_version": "cotton_resnet18@baseline",
+          "independence": "SAME_TRAINING_SOURCES",
+          "can_confirm": false
+        },
+        "research_case": null,
+        "pictures": null,
+        "model_versions": {
+          "pipeline": "image-analysis@0.1.0",
+          "disease": "cotton_efficientnet_b0@1.0.0",
+          "crop_signal": "e5b2_weighted_calibrated_v2",
+          "second_opinion": "cotton_resnet18@baseline"
+        },
+        "limitations": [
+          "RESEARCH_ONLY_NOT_VALIDATED_IN_THE_FIELD",
+          "NO_EXPERT_CHECKED_THIS_RESULT",
+          "CROP_IS_NOT_CONFIRMED",
+          "PEOPLE_ANIMALS_VEHICLES_BUILDINGS_AND_SOIL_ARE_NOT_RECOGNISED_AS_SUCH",
+          "HEAT_MAP_IS_NO_OUTLINE_OF_A_SYMPTOM",
+          "ONLY_ONE_DISEASE_CAN_BE_NAMED",
+          "AGREEMENT_OF_TWO_MODELS_IS_NO_CONFIRMATION",
+          "ENVIRONMENT_IS_NOT_USED_FOR_THE_DIAGNOSIS"
+        ],
+        "trace": [
+          {
+            "step": "image_quality",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_classification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "crop_identification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "image_enhancement",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "unknown_detection",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_localization",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "environmental_context",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "second_opinion",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "verification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          }
+        ],
+        "inference_time_ms": 230.0,
+        "diagnosis_confirmed": false,
+        "approved_for_farmer_display": false,
+        "do_not_rely_on_prediction": false
+      }
+    },
+    {
+      "name": "second_model_disagrees",
+      "method": "POST",
+      "path": "/v1/image-analyses",
+      "request": "multipart/form-data: file, crop=cotton",
+      "status": 200,
+      "response": {
+        "prediction_status": "REVIEW_REQUIRED",
+        "decision_reasons": [
+          "SECOND_MODEL_DISAGREES"
+        ],
+        "confidence_margin": 0.86,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "schema_version": "1.0",
+        "analysis_id": "00000000000000000000000000000002",
+        "prediction_id": "00000000000000000000000000000001",
+        "final_status": "REVIEW_REQUIRED",
+        "requires_expert_review": true,
+        "advisory_message": "The checks of this photo do not agree, so no disease is named. Take another sharp photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+        "image_analysis": {
+          "image_type": "UNKNOWN",
+          "image_type_validation": "NOT_VALIDATED",
+          "quality_status": "ACCEPTABLE",
+          "quality_indicators": [
+            {
+              "name": "blur",
+              "status": "OK",
+              "value": 4779.35,
+              "limit": ">= 76.09",
+              "limit_status": "IN_USE",
+              "meaning": "Sharpness in the middle of the photo."
+            },
+            {
+              "name": "exposure",
+              "status": "OK",
+              "value": 99.42,
+              "limit": "35 to 225",
+              "limit_status": "IN_USE",
+              "meaning": "Average brightness in the middle, 0 to 255."
+            },
+            {
+              "name": "resolution",
+              "status": "OK",
+              "value": 256.0,
+              "limit": ">= 224",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Shorter side in pixels. Below 224 the photo must be enlarged for the model."
+            },
+            {
+              "name": "blur_whole_photo",
+              "status": "OK",
+              "value": 160.9207,
+              "limit": ">= 23.28",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Sharpness of the whole photo. A soft background also lowers it."
+            },
+            {
+              "name": "contrast",
+              "status": "NOTE",
+              "value": 9.6917,
+              "limit": ">= 22.59",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Spread of light and dark."
+            },
+            {
+              "name": "noise",
+              "status": "OK",
+              "value": 1.0284,
+              "limit": "<= 3.243",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Grain. Fine texture of a leaf also raises it."
+            },
+            {
+              "name": "lost_shadows",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.0003389",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely black."
+            },
+            {
+              "name": "lost_highlights",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.03166",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely white. A white background also raises it."
+            },
+            {
+              "name": "leaf_coloured_share",
+              "status": "OK",
+              "value": 1.0,
+              "limit": ">= 0.132",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share with colours that leaves can have. It does not show that there is a leaf."
+            },
+            {
+              "name": "occlusion",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Whether something covers the leaf cannot be measured without a model for leaf outlines."
+            },
+            {
+              "name": "distance",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "The distance is unknown. No object of known size is in the photo."
+            },
+            {
+              "name": "leaf_orientation",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Only the rotation that the camera noted is corrected."
+            }
+          ],
+          "enhancement_applied": true,
+          "enhancement_steps": [
+            "LIGHT_AND_CONTRAST_CORRECTED"
+          ],
+          "enhanced_result": "SAME_RESULT"
+        },
+        "crop_identification": {
+          "crop": "cotton",
+          "status": "SIGNAL_MATCHES",
+          "confirmed": false,
+          "signal_confidence": 0.97,
+          "validation": "NOT_VALIDATED"
+        },
+        "disease_analysis": {
+          "predicted_class": "bacterial_blight",
+          "candidates": [
+            {
+              "class": "bacterial_blight",
+              "confidence": 0.91,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "alternaria_leaf_spot",
+              "confidence": 0.05,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "curl_virus",
+              "confidence": 0.02,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            }
+          ],
+          "localization": [
+            {
+              "class_name": "bacterial_blight",
+              "method": "GRAD_CAM",
+              "model_version": "cotton_efficientnet_b0@1.0.0",
+              "grid": [
+                7,
+                7
+              ],
+              "regions": [
+                {
+                  "left": 0.4286,
+                  "top": 0.2857,
+                  "right": 0.7143,
+                  "bottom": 0.5714
+                }
+              ],
+              "region_meaning": "AREA_USED_BY_THE_MODEL",
+              "evidence_quality": "NOT_VALIDATED"
+            }
+          ],
+          "multi_disease": {
+            "status": "NOT_SUPPORTED_BY_MODEL",
+            "more_than_one_possible": false,
+            "same_region": null,
+            "confirmed_diseases": []
+          },
+          "unknown": {
+            "category": "UNCERTAIN_RESULT",
+            "familiarity": "LIKE_TRAINING_PHOTOS",
+            "score": 9.0,
+            "limit": 5.0123,
+            "limit_status": "NOT_APPROVED"
+          }
+        },
+        "environmental_context": {
+          "status": "NOT_PROVIDED",
+          "source": null,
+          "assessment": null,
+          "weather_provider": "NOT_AVAILABLE",
+          "rainfall": "NOT_AVAILABLE",
+          "used_for_diagnosis": false
+        },
+        "second_opinion": {
+          "status": "DISAGREES",
+          "predicted_class": "fusarium_wilt",
+          "confidence": 0.93,
+          "model_version": "cotton_resnet18@baseline",
+          "independence": "SAME_TRAINING_SOURCES",
+          "can_confirm": false
+        },
+        "research_case": {
+          "case_id": "00000000000000000000000000000003",
+          "created_at": "2026-12-27T06:00:00Z",
+          "crop": "cotton",
+          "category": "UNCERTAIN_RESULT",
+          "reasons": [
+            "SECOND_MODEL_DISAGREES"
+          ],
+          "crop_status": "SIGNAL_MATCHES",
+          "quality_status": "ACCEPTABLE",
+          "model_outputs": {
+            "top_3": [
+              {
+                "class": "bacterial_blight",
+                "confidence": 0.91
+              },
+              {
+                "class": "alternaria_leaf_spot",
+                "confidence": 0.05
+              },
+              {
+                "class": "curl_virus",
+                "confidence": 0.02
+              }
+            ],
+            "second_class": "fusarium_wilt",
+            "familiarity": {
+              "score": 9.0,
+              "limit": 5.0123
+            },
+            "versions": {
+              "pipeline": "image-analysis@0.1.0",
+              "disease": "cotton_efficientnet_b0@1.0.0",
+              "crop_signal": "e5b2_weighted_calibrated_v2",
+              "second_opinion": "cotton_resnet18@baseline"
+            }
+          },
+          "consent_status": "NOT_RECORDED",
+          "expert_review_status": "NOT_REVIEWED",
+          "label_history": [],
+          "may_be_used_for_training": false,
+          "is_a_new_disease": false
+        },
+        "pictures": null,
+        "model_versions": {
+          "pipeline": "image-analysis@0.1.0",
+          "disease": "cotton_efficientnet_b0@1.0.0",
+          "crop_signal": "e5b2_weighted_calibrated_v2",
+          "second_opinion": "cotton_resnet18@baseline"
+        },
+        "limitations": [
+          "RESEARCH_ONLY_NOT_VALIDATED_IN_THE_FIELD",
+          "NO_EXPERT_CHECKED_THIS_RESULT",
+          "CROP_IS_NOT_CONFIRMED",
+          "PEOPLE_ANIMALS_VEHICLES_BUILDINGS_AND_SOIL_ARE_NOT_RECOGNISED_AS_SUCH",
+          "HEAT_MAP_IS_NO_OUTLINE_OF_A_SYMPTOM",
+          "ONLY_ONE_DISEASE_CAN_BE_NAMED",
+          "AGREEMENT_OF_TWO_MODELS_IS_NO_CONFIRMATION",
+          "ENVIRONMENT_IS_NOT_USED_FOR_THE_DIAGNOSIS"
+        ],
+        "trace": [
+          {
+            "step": "image_quality",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_classification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "crop_identification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "image_enhancement",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "unknown_detection",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_localization",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "environmental_context",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "second_opinion",
+            "status": "COMPLETED",
+            "reasons": [
+              "SECOND_MODEL_DISAGREES"
+            ],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "verification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          }
+        ],
+        "inference_time_ms": 230.0,
+        "diagnosis_confirmed": false,
+        "approved_for_farmer_display": false,
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "not_recognised_as_plant",
+      "method": "POST",
+      "path": "/v1/image-analyses",
+      "request": "multipart/form-data: file, crop=cotton",
+      "status": 200,
+      "response": {
+        "prediction_status": "UNKNOWN",
+        "decision_reasons": [
+          "NOT_RECOGNISED_AS_PLANT",
+          "UNFAMILIAR_PHOTO"
+        ],
+        "confidence_margin": 0.86,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "schema_version": "1.0",
+        "analysis_id": "00000000000000000000000000000002",
+        "prediction_id": "00000000000000000000000000000001",
+        "final_status": "UNKNOWN",
+        "requires_expert_review": true,
+        "advisory_message": "We could not recognise what this photo shows, so no disease is named. Take another sharp photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+        "image_analysis": {
+          "image_type": "NON_PLANT_OBJECT",
+          "image_type_validation": "NOT_VALIDATED",
+          "quality_status": "ACCEPTABLE",
+          "quality_indicators": [
+            {
+              "name": "blur",
+              "status": "OK",
+              "value": 4779.35,
+              "limit": ">= 76.09",
+              "limit_status": "IN_USE",
+              "meaning": "Sharpness in the middle of the photo."
+            },
+            {
+              "name": "exposure",
+              "status": "OK",
+              "value": 99.42,
+              "limit": "35 to 225",
+              "limit_status": "IN_USE",
+              "meaning": "Average brightness in the middle, 0 to 255."
+            },
+            {
+              "name": "resolution",
+              "status": "OK",
+              "value": 256.0,
+              "limit": ">= 224",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Shorter side in pixels. Below 224 the photo must be enlarged for the model."
+            },
+            {
+              "name": "blur_whole_photo",
+              "status": "OK",
+              "value": 160.9207,
+              "limit": ">= 23.28",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Sharpness of the whole photo. A soft background also lowers it."
+            },
+            {
+              "name": "contrast",
+              "status": "NOTE",
+              "value": 9.6917,
+              "limit": ">= 22.59",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Spread of light and dark."
+            },
+            {
+              "name": "noise",
+              "status": "OK",
+              "value": 1.0284,
+              "limit": "<= 3.243",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Grain. Fine texture of a leaf also raises it."
+            },
+            {
+              "name": "lost_shadows",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.0003389",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely black."
+            },
+            {
+              "name": "lost_highlights",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.03166",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely white. A white background also raises it."
+            },
+            {
+              "name": "leaf_coloured_share",
+              "status": "OK",
+              "value": 1.0,
+              "limit": ">= 0.132",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share with colours that leaves can have. It does not show that there is a leaf."
+            },
+            {
+              "name": "occlusion",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Whether something covers the leaf cannot be measured without a model for leaf outlines."
+            },
+            {
+              "name": "distance",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "The distance is unknown. No object of known size is in the photo."
+            },
+            {
+              "name": "leaf_orientation",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Only the rotation that the camera noted is corrected."
+            }
+          ],
+          "enhancement_applied": true,
+          "enhancement_steps": [
+            "LIGHT_AND_CONTRAST_CORRECTED"
+          ],
+          "enhanced_result": "SAME_RESULT"
+        },
+        "crop_identification": {
+          "crop": "cotton",
+          "status": "SIGNAL_NON_PLANT",
+          "confirmed": false,
+          "signal_confidence": 0.97,
+          "validation": "NOT_VALIDATED"
+        },
+        "disease_analysis": {
+          "predicted_class": "bacterial_blight",
+          "candidates": [
+            {
+              "class": "bacterial_blight",
+              "confidence": 0.91,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "alternaria_leaf_spot",
+              "confidence": 0.05,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "curl_virus",
+              "confidence": 0.02,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            }
+          ],
+          "localization": [
+            {
+              "class_name": "bacterial_blight",
+              "method": "GRAD_CAM",
+              "model_version": "cotton_efficientnet_b0@1.0.0",
+              "grid": [
+                7,
+                7
+              ],
+              "regions": [
+                {
+                  "left": 0.4286,
+                  "top": 0.2857,
+                  "right": 0.7143,
+                  "bottom": 0.5714
+                }
+              ],
+              "region_meaning": "AREA_USED_BY_THE_MODEL",
+              "evidence_quality": "NOT_VALIDATED"
+            }
+          ],
+          "multi_disease": {
+            "status": "NOT_SUPPORTED_BY_MODEL",
+            "more_than_one_possible": false,
+            "same_region": null,
+            "confirmed_diseases": []
+          },
+          "unknown": {
+            "category": "NON_PLANT_IMAGE",
+            "familiarity": "UNLIKE_TRAINING_PHOTOS",
+            "score": 2.0,
+            "limit": 5.0123,
+            "limit_status": "NOT_APPROVED"
+          }
+        },
+        "environmental_context": {
+          "status": "NOT_PROVIDED",
+          "source": null,
+          "assessment": null,
+          "weather_provider": "NOT_AVAILABLE",
+          "rainfall": "NOT_AVAILABLE",
+          "used_for_diagnosis": false
+        },
+        "second_opinion": {
+          "status": "AGREES",
+          "predicted_class": "bacterial_blight",
+          "confidence": 0.93,
+          "model_version": "cotton_resnet18@baseline",
+          "independence": "SAME_TRAINING_SOURCES",
+          "can_confirm": false
+        },
+        "research_case": {
+          "case_id": "00000000000000000000000000000003",
+          "created_at": "2026-12-27T06:00:00Z",
+          "crop": "cotton",
+          "category": "NON_PLANT_IMAGE",
+          "reasons": [
+            "NOT_RECOGNISED_AS_PLANT",
+            "UNFAMILIAR_PHOTO"
+          ],
+          "crop_status": "SIGNAL_NON_PLANT",
+          "quality_status": "ACCEPTABLE",
+          "model_outputs": {
+            "top_3": [
+              {
+                "class": "bacterial_blight",
+                "confidence": 0.91
+              },
+              {
+                "class": "alternaria_leaf_spot",
+                "confidence": 0.05
+              },
+              {
+                "class": "curl_virus",
+                "confidence": 0.02
+              }
+            ],
+            "second_class": "bacterial_blight",
+            "familiarity": {
+              "score": 2.0,
+              "limit": 5.0123
+            },
+            "versions": {
+              "pipeline": "image-analysis@0.1.0",
+              "disease": "cotton_efficientnet_b0@1.0.0",
+              "crop_signal": "e5b2_weighted_calibrated_v2",
+              "second_opinion": "cotton_resnet18@baseline"
+            }
+          },
+          "consent_status": "NOT_RECORDED",
+          "expert_review_status": "NOT_REVIEWED",
+          "label_history": [],
+          "may_be_used_for_training": false,
+          "is_a_new_disease": false
+        },
+        "pictures": null,
+        "model_versions": {
+          "pipeline": "image-analysis@0.1.0",
+          "disease": "cotton_efficientnet_b0@1.0.0",
+          "crop_signal": "e5b2_weighted_calibrated_v2",
+          "second_opinion": "cotton_resnet18@baseline"
+        },
+        "limitations": [
+          "RESEARCH_ONLY_NOT_VALIDATED_IN_THE_FIELD",
+          "NO_EXPERT_CHECKED_THIS_RESULT",
+          "CROP_IS_NOT_CONFIRMED",
+          "PEOPLE_ANIMALS_VEHICLES_BUILDINGS_AND_SOIL_ARE_NOT_RECOGNISED_AS_SUCH",
+          "HEAT_MAP_IS_NO_OUTLINE_OF_A_SYMPTOM",
+          "ONLY_ONE_DISEASE_CAN_BE_NAMED",
+          "AGREEMENT_OF_TWO_MODELS_IS_NO_CONFIRMATION",
+          "ENVIRONMENT_IS_NOT_USED_FOR_THE_DIAGNOSIS"
+        ],
+        "trace": [
+          {
+            "step": "image_quality",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_classification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "crop_identification",
+            "status": "COMPLETED",
+            "reasons": [
+              "NOT_RECOGNISED_AS_PLANT"
+            ],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "image_enhancement",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "unknown_detection",
+            "status": "COMPLETED",
+            "reasons": [
+              "UNFAMILIAR_PHOTO"
+            ],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_localization",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "environmental_context",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "second_opinion",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "verification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          }
+        ],
+        "inference_time_ms": 230.0,
+        "diagnosis_confirmed": false,
+        "approved_for_farmer_display": false,
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "possible_unknown_disease",
+      "method": "POST",
+      "path": "/v1/image-analyses",
+      "request": "multipart/form-data: file, crop=cotton",
+      "status": 200,
+      "response": {
+        "prediction_status": "UNKNOWN",
+        "decision_reasons": [
+          "UNFAMILIAR_PHOTO"
+        ],
+        "confidence_margin": 0.86,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "schema_version": "1.0",
+        "analysis_id": "00000000000000000000000000000002",
+        "prediction_id": "00000000000000000000000000000001",
+        "final_status": "UNKNOWN",
+        "requires_expert_review": true,
+        "advisory_message": "We could not recognise what this photo shows, so no disease is named. Take another sharp photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+        "image_analysis": {
+          "image_type": "UNKNOWN",
+          "image_type_validation": "NOT_VALIDATED",
+          "quality_status": "ACCEPTABLE",
+          "quality_indicators": [
+            {
+              "name": "blur",
+              "status": "OK",
+              "value": 4779.35,
+              "limit": ">= 76.09",
+              "limit_status": "IN_USE",
+              "meaning": "Sharpness in the middle of the photo."
+            },
+            {
+              "name": "exposure",
+              "status": "OK",
+              "value": 99.42,
+              "limit": "35 to 225",
+              "limit_status": "IN_USE",
+              "meaning": "Average brightness in the middle, 0 to 255."
+            },
+            {
+              "name": "resolution",
+              "status": "OK",
+              "value": 256.0,
+              "limit": ">= 224",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Shorter side in pixels. Below 224 the photo must be enlarged for the model."
+            },
+            {
+              "name": "blur_whole_photo",
+              "status": "OK",
+              "value": 160.9207,
+              "limit": ">= 23.28",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Sharpness of the whole photo. A soft background also lowers it."
+            },
+            {
+              "name": "contrast",
+              "status": "NOTE",
+              "value": 9.6917,
+              "limit": ">= 22.59",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Spread of light and dark."
+            },
+            {
+              "name": "noise",
+              "status": "OK",
+              "value": 1.0284,
+              "limit": "<= 3.243",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Grain. Fine texture of a leaf also raises it."
+            },
+            {
+              "name": "lost_shadows",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.0003389",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely black."
+            },
+            {
+              "name": "lost_highlights",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.03166",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely white. A white background also raises it."
+            },
+            {
+              "name": "leaf_coloured_share",
+              "status": "OK",
+              "value": 1.0,
+              "limit": ">= 0.132",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share with colours that leaves can have. It does not show that there is a leaf."
+            },
+            {
+              "name": "occlusion",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Whether something covers the leaf cannot be measured without a model for leaf outlines."
+            },
+            {
+              "name": "distance",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "The distance is unknown. No object of known size is in the photo."
+            },
+            {
+              "name": "leaf_orientation",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Only the rotation that the camera noted is corrected."
+            }
+          ],
+          "enhancement_applied": true,
+          "enhancement_steps": [
+            "LIGHT_AND_CONTRAST_CORRECTED"
+          ],
+          "enhanced_result": "SAME_RESULT"
+        },
+        "crop_identification": {
+          "crop": "cotton",
+          "status": "SIGNAL_MATCHES",
+          "confirmed": false,
+          "signal_confidence": 0.97,
+          "validation": "NOT_VALIDATED"
+        },
+        "disease_analysis": {
+          "predicted_class": "bacterial_blight",
+          "candidates": [
+            {
+              "class": "bacterial_blight",
+              "confidence": 0.91,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "alternaria_leaf_spot",
+              "confidence": 0.05,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "curl_virus",
+              "confidence": 0.02,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            }
+          ],
+          "localization": [
+            {
+              "class_name": "bacterial_blight",
+              "method": "GRAD_CAM",
+              "model_version": "cotton_efficientnet_b0@1.0.0",
+              "grid": [
+                7,
+                7
+              ],
+              "regions": [
+                {
+                  "left": 0.4286,
+                  "top": 0.2857,
+                  "right": 0.7143,
+                  "bottom": 0.5714
+                }
+              ],
+              "region_meaning": "AREA_USED_BY_THE_MODEL",
+              "evidence_quality": "NOT_VALIDATED"
+            }
+          ],
+          "multi_disease": {
+            "status": "NOT_SUPPORTED_BY_MODEL",
+            "more_than_one_possible": false,
+            "same_region": null,
+            "confirmed_diseases": []
+          },
+          "unknown": {
+            "category": "UNKNOWN_DISEASE",
+            "familiarity": "UNLIKE_TRAINING_PHOTOS",
+            "score": 2.0,
+            "limit": 5.0123,
+            "limit_status": "NOT_APPROVED"
+          }
+        },
+        "environmental_context": {
+          "status": "NOT_PROVIDED",
+          "source": null,
+          "assessment": null,
+          "weather_provider": "NOT_AVAILABLE",
+          "rainfall": "NOT_AVAILABLE",
+          "used_for_diagnosis": false
+        },
+        "second_opinion": {
+          "status": "AGREES",
+          "predicted_class": "bacterial_blight",
+          "confidence": 0.93,
+          "model_version": "cotton_resnet18@baseline",
+          "independence": "SAME_TRAINING_SOURCES",
+          "can_confirm": false
+        },
+        "research_case": {
+          "case_id": "00000000000000000000000000000003",
+          "created_at": "2026-12-27T06:00:00Z",
+          "crop": "cotton",
+          "category": "UNKNOWN_DISEASE",
+          "reasons": [
+            "UNFAMILIAR_PHOTO"
+          ],
+          "crop_status": "SIGNAL_MATCHES",
+          "quality_status": "ACCEPTABLE",
+          "model_outputs": {
+            "top_3": [
+              {
+                "class": "bacterial_blight",
+                "confidence": 0.91
+              },
+              {
+                "class": "alternaria_leaf_spot",
+                "confidence": 0.05
+              },
+              {
+                "class": "curl_virus",
+                "confidence": 0.02
+              }
+            ],
+            "second_class": "bacterial_blight",
+            "familiarity": {
+              "score": 2.0,
+              "limit": 5.0123
+            },
+            "versions": {
+              "pipeline": "image-analysis@0.1.0",
+              "disease": "cotton_efficientnet_b0@1.0.0",
+              "crop_signal": "e5b2_weighted_calibrated_v2",
+              "second_opinion": "cotton_resnet18@baseline"
+            }
+          },
+          "consent_status": "NOT_RECORDED",
+          "expert_review_status": "NOT_REVIEWED",
+          "label_history": [],
+          "may_be_used_for_training": false,
+          "is_a_new_disease": false
+        },
+        "pictures": null,
+        "model_versions": {
+          "pipeline": "image-analysis@0.1.0",
+          "disease": "cotton_efficientnet_b0@1.0.0",
+          "crop_signal": "e5b2_weighted_calibrated_v2",
+          "second_opinion": "cotton_resnet18@baseline"
+        },
+        "limitations": [
+          "RESEARCH_ONLY_NOT_VALIDATED_IN_THE_FIELD",
+          "NO_EXPERT_CHECKED_THIS_RESULT",
+          "CROP_IS_NOT_CONFIRMED",
+          "PEOPLE_ANIMALS_VEHICLES_BUILDINGS_AND_SOIL_ARE_NOT_RECOGNISED_AS_SUCH",
+          "HEAT_MAP_IS_NO_OUTLINE_OF_A_SYMPTOM",
+          "ONLY_ONE_DISEASE_CAN_BE_NAMED",
+          "AGREEMENT_OF_TWO_MODELS_IS_NO_CONFIRMATION",
+          "ENVIRONMENT_IS_NOT_USED_FOR_THE_DIAGNOSIS"
+        ],
+        "trace": [
+          {
+            "step": "image_quality",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_classification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "crop_identification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "image_enhancement",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "unknown_detection",
+            "status": "COMPLETED",
+            "reasons": [
+              "UNFAMILIAR_PHOTO"
+            ],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_localization",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "environmental_context",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "second_opinion",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "verification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          }
+        ],
+        "inference_time_ms": 230.0,
+        "diagnosis_confirmed": false,
+        "approved_for_farmer_display": false,
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "photo_too_dark",
+      "method": "POST",
+      "path": "/v1/image-analyses",
+      "request": "multipart/form-data: file, crop=cotton",
+      "status": 200,
+      "response": {
+        "prediction_status": "REVIEW_REQUIRED",
+        "decision_reasons": [
+          "TOO_DARK"
+        ],
+        "confidence_margin": 0.86,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "schema_version": "1.0",
+        "analysis_id": "00000000000000000000000000000002",
+        "prediction_id": "00000000000000000000000000000001",
+        "final_status": "REVIEW_REQUIRED",
+        "requires_expert_review": true,
+        "advisory_message": "The photo is too dark. This result is not reliable. Take another sharp photo of one leaf in daylight, or ask an agricultural expert. Do not spray based only on this result.",
+        "image_analysis": {
+          "image_type": "UNKNOWN",
+          "image_type_validation": "NOT_VALIDATED",
+          "quality_status": "RECAPTURE_REQUIRED",
+          "quality_indicators": [
+            {
+              "name": "blur",
+              "status": "OK",
+              "value": 192.16,
+              "limit": ">= 76.09",
+              "limit_status": "IN_USE",
+              "meaning": "Sharpness in the middle of the photo."
+            },
+            {
+              "name": "exposure",
+              "status": "WARNING",
+              "value": 19.48,
+              "limit": "35 to 225",
+              "limit_status": "IN_USE",
+              "meaning": "Average brightness in the middle, 0 to 255."
+            },
+            {
+              "name": "resolution",
+              "status": "OK",
+              "value": 256.0,
+              "limit": ">= 224",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Shorter side in pixels. Below 224 the photo must be enlarged for the model."
+            },
+            {
+              "name": "blur_whole_photo",
+              "status": "NOTE",
+              "value": 8.7364,
+              "limit": ">= 23.28",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Sharpness of the whole photo. A soft background also lowers it."
+            },
+            {
+              "name": "contrast",
+              "status": "NOTE",
+              "value": 1.968,
+              "limit": ">= 22.59",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Spread of light and dark."
+            },
+            {
+              "name": "noise",
+              "status": "OK",
+              "value": 0.3847,
+              "limit": "<= 3.243",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Grain. Fine texture of a leaf also raises it."
+            },
+            {
+              "name": "lost_shadows",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.0003389",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely black."
+            },
+            {
+              "name": "lost_highlights",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.03166",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely white. A white background also raises it."
+            },
+            {
+              "name": "leaf_coloured_share",
+              "status": "OK",
+              "value": 0.6407,
+              "limit": ">= 0.132",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share with colours that leaves can have. It does not show that there is a leaf."
+            },
+            {
+              "name": "occlusion",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Whether something covers the leaf cannot be measured without a model for leaf outlines."
+            },
+            {
+              "name": "distance",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "The distance is unknown. No object of known size is in the photo."
+            },
+            {
+              "name": "leaf_orientation",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Only the rotation that the camera noted is corrected."
+            }
+          ],
+          "enhancement_applied": true,
+          "enhancement_steps": [
+            "LIGHT_AND_CONTRAST_CORRECTED"
+          ],
+          "enhanced_result": "SAME_RESULT"
+        },
+        "crop_identification": {
+          "crop": "cotton",
+          "status": "SIGNAL_MATCHES",
+          "confirmed": false,
+          "signal_confidence": 0.97,
+          "validation": "NOT_VALIDATED"
+        },
+        "disease_analysis": {
+          "predicted_class": "bacterial_blight",
+          "candidates": [
+            {
+              "class": "bacterial_blight",
+              "confidence": 0.91,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "alternaria_leaf_spot",
+              "confidence": 0.05,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "curl_virus",
+              "confidence": 0.02,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            }
+          ],
+          "localization": [
+            {
+              "class_name": "bacterial_blight",
+              "method": "GRAD_CAM",
+              "model_version": "cotton_efficientnet_b0@1.0.0",
+              "grid": [
+                7,
+                7
+              ],
+              "regions": [
+                {
+                  "left": 0.4286,
+                  "top": 0.2857,
+                  "right": 0.7143,
+                  "bottom": 0.5714
+                }
+              ],
+              "region_meaning": "AREA_USED_BY_THE_MODEL",
+              "evidence_quality": "NOT_VALIDATED"
+            }
+          ],
+          "multi_disease": {
+            "status": "NOT_SUPPORTED_BY_MODEL",
+            "more_than_one_possible": false,
+            "same_region": null,
+            "confirmed_diseases": []
+          },
+          "unknown": {
+            "category": "POOR_QUALITY_IMAGE",
+            "familiarity": "LIKE_TRAINING_PHOTOS",
+            "score": 9.0,
+            "limit": 5.0123,
+            "limit_status": "NOT_APPROVED"
+          }
+        },
+        "environmental_context": {
+          "status": "NOT_PROVIDED",
+          "source": null,
+          "assessment": null,
+          "weather_provider": "NOT_AVAILABLE",
+          "rainfall": "NOT_AVAILABLE",
+          "used_for_diagnosis": false
+        },
+        "second_opinion": {
+          "status": "AGREES",
+          "predicted_class": "bacterial_blight",
+          "confidence": 0.93,
+          "model_version": "cotton_resnet18@baseline",
+          "independence": "SAME_TRAINING_SOURCES",
+          "can_confirm": false
+        },
+        "research_case": {
+          "case_id": "00000000000000000000000000000003",
+          "created_at": "2026-12-27T06:00:00Z",
+          "crop": "cotton",
+          "category": "POOR_QUALITY_IMAGE",
+          "reasons": [
+            "TOO_DARK"
+          ],
+          "crop_status": "SIGNAL_MATCHES",
+          "quality_status": "RECAPTURE_REQUIRED",
+          "model_outputs": {
+            "top_3": [
+              {
+                "class": "bacterial_blight",
+                "confidence": 0.91
+              },
+              {
+                "class": "alternaria_leaf_spot",
+                "confidence": 0.05
+              },
+              {
+                "class": "curl_virus",
+                "confidence": 0.02
+              }
+            ],
+            "second_class": "bacterial_blight",
+            "familiarity": {
+              "score": 9.0,
+              "limit": 5.0123
+            },
+            "versions": {
+              "pipeline": "image-analysis@0.1.0",
+              "disease": "cotton_efficientnet_b0@1.0.0",
+              "crop_signal": "e5b2_weighted_calibrated_v2",
+              "second_opinion": "cotton_resnet18@baseline"
+            }
+          },
+          "consent_status": "NOT_RECORDED",
+          "expert_review_status": "NOT_REVIEWED",
+          "label_history": [],
+          "may_be_used_for_training": false,
+          "is_a_new_disease": false
+        },
+        "pictures": null,
+        "model_versions": {
+          "pipeline": "image-analysis@0.1.0",
+          "disease": "cotton_efficientnet_b0@1.0.0",
+          "crop_signal": "e5b2_weighted_calibrated_v2",
+          "second_opinion": "cotton_resnet18@baseline"
+        },
+        "limitations": [
+          "RESEARCH_ONLY_NOT_VALIDATED_IN_THE_FIELD",
+          "NO_EXPERT_CHECKED_THIS_RESULT",
+          "CROP_IS_NOT_CONFIRMED",
+          "PEOPLE_ANIMALS_VEHICLES_BUILDINGS_AND_SOIL_ARE_NOT_RECOGNISED_AS_SUCH",
+          "HEAT_MAP_IS_NO_OUTLINE_OF_A_SYMPTOM",
+          "ONLY_ONE_DISEASE_CAN_BE_NAMED",
+          "AGREEMENT_OF_TWO_MODELS_IS_NO_CONFIRMATION",
+          "ENVIRONMENT_IS_NOT_USED_FOR_THE_DIAGNOSIS"
+        ],
+        "trace": [
+          {
+            "step": "image_quality",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_classification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "crop_identification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "image_enhancement",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "unknown_detection",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_localization",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "environmental_context",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "second_opinion",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "verification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          }
+        ],
+        "inference_time_ms": 230.0,
+        "diagnosis_confirmed": false,
+        "approved_for_farmer_display": false,
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "two_classes_close",
+      "method": "POST",
+      "path": "/v1/image-analyses",
+      "request": "multipart/form-data: file, crop=cotton",
+      "status": 200,
+      "response": {
+        "prediction_status": "AMBIGUOUS",
+        "decision_reasons": [
+          "LOW_CONFIDENCE",
+          "TWO_CLASSES_CLOSE"
+        ],
+        "confidence_margin": 0.04,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "schema_version": "1.0",
+        "analysis_id": "00000000000000000000000000000002",
+        "prediction_id": "00000000000000000000000000000001",
+        "final_status": "AMBIGUOUS",
+        "requires_expert_review": true,
+        "advisory_message": "The photo looks like more than one condition. Take another sharp, well-lit photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+        "image_analysis": {
+          "image_type": "UNKNOWN",
+          "image_type_validation": "NOT_VALIDATED",
+          "quality_status": "ACCEPTABLE",
+          "quality_indicators": [
+            {
+              "name": "blur",
+              "status": "OK",
+              "value": 4779.35,
+              "limit": ">= 76.09",
+              "limit_status": "IN_USE",
+              "meaning": "Sharpness in the middle of the photo."
+            },
+            {
+              "name": "exposure",
+              "status": "OK",
+              "value": 99.42,
+              "limit": "35 to 225",
+              "limit_status": "IN_USE",
+              "meaning": "Average brightness in the middle, 0 to 255."
+            },
+            {
+              "name": "resolution",
+              "status": "OK",
+              "value": 256.0,
+              "limit": ">= 224",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Shorter side in pixels. Below 224 the photo must be enlarged for the model."
+            },
+            {
+              "name": "blur_whole_photo",
+              "status": "OK",
+              "value": 160.9207,
+              "limit": ">= 23.28",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Sharpness of the whole photo. A soft background also lowers it."
+            },
+            {
+              "name": "contrast",
+              "status": "NOTE",
+              "value": 9.6917,
+              "limit": ">= 22.59",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Spread of light and dark."
+            },
+            {
+              "name": "noise",
+              "status": "OK",
+              "value": 1.0284,
+              "limit": "<= 3.243",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Grain. Fine texture of a leaf also raises it."
+            },
+            {
+              "name": "lost_shadows",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.0003389",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely black."
+            },
+            {
+              "name": "lost_highlights",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.03166",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely white. A white background also raises it."
+            },
+            {
+              "name": "leaf_coloured_share",
+              "status": "OK",
+              "value": 1.0,
+              "limit": ">= 0.132",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share with colours that leaves can have. It does not show that there is a leaf."
+            },
+            {
+              "name": "occlusion",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Whether something covers the leaf cannot be measured without a model for leaf outlines."
+            },
+            {
+              "name": "distance",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "The distance is unknown. No object of known size is in the photo."
+            },
+            {
+              "name": "leaf_orientation",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Only the rotation that the camera noted is corrected."
+            }
+          ],
+          "enhancement_applied": true,
+          "enhancement_steps": [
+            "LIGHT_AND_CONTRAST_CORRECTED"
+          ],
+          "enhanced_result": "SAME_RESULT"
+        },
+        "crop_identification": {
+          "crop": "cotton",
+          "status": "SIGNAL_MATCHES",
+          "confirmed": false,
+          "signal_confidence": 0.97,
+          "validation": "NOT_VALIDATED"
+        },
+        "disease_analysis": {
+          "predicted_class": "bacterial_blight",
+          "candidates": [
+            {
+              "class": "bacterial_blight",
+              "confidence": 0.48,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "alternaria_leaf_spot",
+              "confidence": 0.44,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "curl_virus",
+              "confidence": 0.03,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            }
+          ],
+          "localization": [
+            {
+              "class_name": "bacterial_blight",
+              "method": "GRAD_CAM",
+              "model_version": "cotton_efficientnet_b0@1.0.0",
+              "grid": [
+                7,
+                7
+              ],
+              "regions": [
+                {
+                  "left": 0.4286,
+                  "top": 0.2857,
+                  "right": 0.7143,
+                  "bottom": 0.5714
+                }
+              ],
+              "region_meaning": "AREA_USED_BY_THE_MODEL",
+              "evidence_quality": "NOT_VALIDATED"
+            },
+            {
+              "class_name": "alternaria_leaf_spot",
+              "method": "GRAD_CAM",
+              "model_version": "cotton_efficientnet_b0@1.0.0",
+              "grid": [
+                7,
+                7
+              ],
+              "regions": [
+                {
+                  "left": 0.4286,
+                  "top": 0.2857,
+                  "right": 0.7143,
+                  "bottom": 0.5714
+                }
+              ],
+              "region_meaning": "AREA_USED_BY_THE_MODEL",
+              "evidence_quality": "NOT_VALIDATED"
+            }
+          ],
+          "multi_disease": {
+            "status": "NOT_SUPPORTED_BY_MODEL",
+            "more_than_one_possible": true,
+            "same_region": 1.0,
+            "confirmed_diseases": []
+          },
+          "unknown": {
+            "category": "UNCERTAIN_RESULT",
+            "familiarity": "LIKE_TRAINING_PHOTOS",
+            "score": 9.0,
+            "limit": 5.0123,
+            "limit_status": "NOT_APPROVED"
+          }
+        },
+        "environmental_context": {
+          "status": "NOT_PROVIDED",
+          "source": null,
+          "assessment": null,
+          "weather_provider": "NOT_AVAILABLE",
+          "rainfall": "NOT_AVAILABLE",
+          "used_for_diagnosis": false
+        },
+        "second_opinion": {
+          "status": "AGREES",
+          "predicted_class": "bacterial_blight",
+          "confidence": 0.93,
+          "model_version": "cotton_resnet18@baseline",
+          "independence": "SAME_TRAINING_SOURCES",
+          "can_confirm": false
+        },
+        "research_case": {
+          "case_id": "00000000000000000000000000000003",
+          "created_at": "2026-12-27T06:00:00Z",
+          "crop": "cotton",
+          "category": "UNCERTAIN_RESULT",
+          "reasons": [
+            "LOW_CONFIDENCE",
+            "TWO_CLASSES_CLOSE"
+          ],
+          "crop_status": "SIGNAL_MATCHES",
+          "quality_status": "ACCEPTABLE",
+          "model_outputs": {
+            "top_3": [
+              {
+                "class": "bacterial_blight",
+                "confidence": 0.48
+              },
+              {
+                "class": "alternaria_leaf_spot",
+                "confidence": 0.44
+              },
+              {
+                "class": "curl_virus",
+                "confidence": 0.03
+              }
+            ],
+            "second_class": "bacterial_blight",
+            "familiarity": {
+              "score": 9.0,
+              "limit": 5.0123
+            },
+            "versions": {
+              "pipeline": "image-analysis@0.1.0",
+              "disease": "cotton_efficientnet_b0@1.0.0",
+              "crop_signal": "e5b2_weighted_calibrated_v2",
+              "second_opinion": "cotton_resnet18@baseline"
+            }
+          },
+          "consent_status": "NOT_RECORDED",
+          "expert_review_status": "NOT_REVIEWED",
+          "label_history": [],
+          "may_be_used_for_training": false,
+          "is_a_new_disease": false
+        },
+        "pictures": null,
+        "model_versions": {
+          "pipeline": "image-analysis@0.1.0",
+          "disease": "cotton_efficientnet_b0@1.0.0",
+          "crop_signal": "e5b2_weighted_calibrated_v2",
+          "second_opinion": "cotton_resnet18@baseline"
+        },
+        "limitations": [
+          "RESEARCH_ONLY_NOT_VALIDATED_IN_THE_FIELD",
+          "NO_EXPERT_CHECKED_THIS_RESULT",
+          "CROP_IS_NOT_CONFIRMED",
+          "PEOPLE_ANIMALS_VEHICLES_BUILDINGS_AND_SOIL_ARE_NOT_RECOGNISED_AS_SUCH",
+          "HEAT_MAP_IS_NO_OUTLINE_OF_A_SYMPTOM",
+          "ONLY_ONE_DISEASE_CAN_BE_NAMED",
+          "AGREEMENT_OF_TWO_MODELS_IS_NO_CONFIRMATION",
+          "ENVIRONMENT_IS_NOT_USED_FOR_THE_DIAGNOSIS"
+        ],
+        "trace": [
+          {
+            "step": "image_quality",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_classification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "crop_identification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "image_enhancement",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "unknown_detection",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_localization",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "environmental_context",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "second_opinion",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "verification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          }
+        ],
+        "inference_time_ms": 230.0,
+        "diagnosis_confirmed": false,
+        "approved_for_farmer_display": false,
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "crop_check_missing",
+      "method": "POST",
+      "path": "/v1/image-analyses",
+      "request": "multipart/form-data: file, crop=cotton",
+      "status": 200,
+      "response": {
+        "prediction_status": "REVIEW_REQUIRED",
+        "decision_reasons": [
+          "CHECK_MISSING"
+        ],
+        "confidence_margin": 0.86,
+        "displayable_class": null,
+        "crop_identity_checked": false,
+        "schema_version": "1.0",
+        "analysis_id": "00000000000000000000000000000002",
+        "prediction_id": "00000000000000000000000000000001",
+        "final_status": "REVIEW_REQUIRED",
+        "requires_expert_review": true,
+        "advisory_message": "The checks of this photo do not agree, so no disease is named. Take another sharp photo of one leaf, or ask an agricultural expert. Do not spray based only on this result.",
+        "image_analysis": {
+          "image_type": "UNKNOWN",
+          "image_type_validation": "NOT_VALIDATED",
+          "quality_status": "ACCEPTABLE",
+          "quality_indicators": [
+            {
+              "name": "blur",
+              "status": "OK",
+              "value": 4779.35,
+              "limit": ">= 76.09",
+              "limit_status": "IN_USE",
+              "meaning": "Sharpness in the middle of the photo."
+            },
+            {
+              "name": "exposure",
+              "status": "OK",
+              "value": 99.42,
+              "limit": "35 to 225",
+              "limit_status": "IN_USE",
+              "meaning": "Average brightness in the middle, 0 to 255."
+            },
+            {
+              "name": "resolution",
+              "status": "OK",
+              "value": 256.0,
+              "limit": ">= 224",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Shorter side in pixels. Below 224 the photo must be enlarged for the model."
+            },
+            {
+              "name": "blur_whole_photo",
+              "status": "OK",
+              "value": 160.9207,
+              "limit": ">= 23.28",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Sharpness of the whole photo. A soft background also lowers it."
+            },
+            {
+              "name": "contrast",
+              "status": "NOTE",
+              "value": 9.6917,
+              "limit": ">= 22.59",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Spread of light and dark."
+            },
+            {
+              "name": "noise",
+              "status": "OK",
+              "value": 1.0284,
+              "limit": "<= 3.243",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Grain. Fine texture of a leaf also raises it."
+            },
+            {
+              "name": "lost_shadows",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.0003389",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely black."
+            },
+            {
+              "name": "lost_highlights",
+              "status": "OK",
+              "value": 0.0,
+              "limit": "<= 0.03166",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share that is completely white. A white background also raises it."
+            },
+            {
+              "name": "leaf_coloured_share",
+              "status": "OK",
+              "value": 1.0,
+              "limit": ">= 0.132",
+              "limit_status": "NOT_APPROVED",
+              "meaning": "Share with colours that leaves can have. It does not show that there is a leaf."
+            },
+            {
+              "name": "occlusion",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Whether something covers the leaf cannot be measured without a model for leaf outlines."
+            },
+            {
+              "name": "distance",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "The distance is unknown. No object of known size is in the photo."
+            },
+            {
+              "name": "leaf_orientation",
+              "status": "NOT_MEASURED",
+              "value": null,
+              "limit": null,
+              "limit_status": "NONE",
+              "meaning": "Only the rotation that the camera noted is corrected."
+            }
+          ],
+          "enhancement_applied": true,
+          "enhancement_steps": [
+            "LIGHT_AND_CONTRAST_CORRECTED"
+          ],
+          "enhanced_result": "SAME_RESULT"
+        },
+        "crop_identification": {
+          "crop": "cotton",
+          "status": "NOT_CHECKED",
+          "confirmed": false,
+          "signal_confidence": null,
+          "validation": "NOT_VALIDATED"
+        },
+        "disease_analysis": {
+          "predicted_class": "bacterial_blight",
+          "candidates": [
+            {
+              "class": "bacterial_blight",
+              "confidence": 0.91,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "alternaria_leaf_spot",
+              "confidence": 0.05,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            },
+            {
+              "class": "curl_virus",
+              "confidence": 0.02,
+              "evidence": "SHARE_OF_ONE_CHOICE"
+            }
+          ],
+          "localization": [
+            {
+              "class_name": "bacterial_blight",
+              "method": "GRAD_CAM",
+              "model_version": "cotton_efficientnet_b0@1.0.0",
+              "grid": [
+                7,
+                7
+              ],
+              "regions": [
+                {
+                  "left": 0.4286,
+                  "top": 0.2857,
+                  "right": 0.7143,
+                  "bottom": 0.5714
+                }
+              ],
+              "region_meaning": "AREA_USED_BY_THE_MODEL",
+              "evidence_quality": "NOT_VALIDATED"
+            }
+          ],
+          "multi_disease": {
+            "status": "NOT_SUPPORTED_BY_MODEL",
+            "more_than_one_possible": false,
+            "same_region": null,
+            "confirmed_diseases": []
+          },
+          "unknown": {
+            "category": "UNCERTAIN_RESULT",
+            "familiarity": "LIKE_TRAINING_PHOTOS",
+            "score": 9.0,
+            "limit": 5.0123,
+            "limit_status": "NOT_APPROVED"
+          }
+        },
+        "environmental_context": {
+          "status": "NOT_PROVIDED",
+          "source": null,
+          "assessment": null,
+          "weather_provider": "NOT_AVAILABLE",
+          "rainfall": "NOT_AVAILABLE",
+          "used_for_diagnosis": false
+        },
+        "second_opinion": {
+          "status": "AGREES",
+          "predicted_class": "bacterial_blight",
+          "confidence": 0.93,
+          "model_version": "cotton_resnet18@baseline",
+          "independence": "SAME_TRAINING_SOURCES",
+          "can_confirm": false
+        },
+        "research_case": {
+          "case_id": "00000000000000000000000000000003",
+          "created_at": "2026-12-27T06:00:00Z",
+          "crop": "cotton",
+          "category": "UNCERTAIN_RESULT",
+          "reasons": [
+            "CHECK_MISSING"
+          ],
+          "crop_status": "NOT_CHECKED",
+          "quality_status": "ACCEPTABLE",
+          "model_outputs": {
+            "top_3": [
+              {
+                "class": "bacterial_blight",
+                "confidence": 0.91
+              },
+              {
+                "class": "alternaria_leaf_spot",
+                "confidence": 0.05
+              },
+              {
+                "class": "curl_virus",
+                "confidence": 0.02
+              }
+            ],
+            "second_class": "bacterial_blight",
+            "familiarity": {
+              "score": 9.0,
+              "limit": 5.0123
+            },
+            "versions": {
+              "pipeline": "image-analysis@0.1.0",
+              "disease": "cotton_efficientnet_b0@1.0.0",
+              "second_opinion": "cotton_resnet18@baseline"
+            }
+          },
+          "consent_status": "NOT_RECORDED",
+          "expert_review_status": "NOT_REVIEWED",
+          "label_history": [],
+          "may_be_used_for_training": false,
+          "is_a_new_disease": false
+        },
+        "pictures": null,
+        "model_versions": {
+          "pipeline": "image-analysis@0.1.0",
+          "disease": "cotton_efficientnet_b0@1.0.0",
+          "second_opinion": "cotton_resnet18@baseline"
+        },
+        "limitations": [
+          "RESEARCH_ONLY_NOT_VALIDATED_IN_THE_FIELD",
+          "NO_EXPERT_CHECKED_THIS_RESULT",
+          "CROP_IS_NOT_CONFIRMED",
+          "PEOPLE_ANIMALS_VEHICLES_BUILDINGS_AND_SOIL_ARE_NOT_RECOGNISED_AS_SUCH",
+          "HEAT_MAP_IS_NO_OUTLINE_OF_A_SYMPTOM",
+          "ONLY_ONE_DISEASE_CAN_BE_NAMED",
+          "AGREEMENT_OF_TWO_MODELS_IS_NO_CONFIRMATION",
+          "ENVIRONMENT_IS_NOT_USED_FOR_THE_DIAGNOSIS"
+        ],
+        "trace": [
+          {
+            "step": "image_quality",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_classification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "crop_identification",
+            "status": "NOT_AVAILABLE",
+            "reasons": [
+              "CHECK_MISSING"
+            ],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "image_enhancement",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "unknown_detection",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "disease_localization",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "environmental_context",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "second_opinion",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          },
+          {
+            "step": "verification",
+            "status": "COMPLETED",
+            "reasons": [],
+            "duration_ms": 25.0
+          }
+        ],
+        "inference_time_ms": 230.0,
+        "diagnosis_confirmed": false,
+        "approved_for_farmer_display": false,
+        "do_not_rely_on_prediction": true
+      }
+    },
+    {
+      "name": "no_earlier_photo",
+      "method": "POST",
+      "path": "/v1/observation-comparisons",
+      "request": "multipart/form-data: current, current_observation, previous, previous_observation",
+      "status": 200,
+      "response": {
+        "schema_version": "1.0",
+        "comparison_id": "00000000000000000000000000000004",
+        "current_observation_id": "obs-8",
+        "previous_observation_id": null,
+        "comparison_status": "NO_PREVIOUS_OBSERVATION",
+        "change_status": null,
+        "reasons": [
+          "NO_PREVIOUS_PHOTO"
+        ],
+        "similarity": null,
+        "shared_share": null,
+        "discoloured_share_before": null,
+        "discoloured_share_now": null,
+        "limit_status": "NOT_APPROVED",
+        "limitations": [
+          "VISIBLE_COLOUR_ONLY_NO_SEVERITY",
+          "NOT_TESTED_WITH_REAL_PLANTS_OVER_TIME",
+          "OTHER_LIGHT_CAN_CHANGE_COLOURS",
+          "NO_CONCLUSION_ABOUT_RECOVERY_OR_TREATMENT"
+        ],
+        "confirmed_by_expert": false,
+        "approved_for_farmer_display": false,
+        "duration_ms": 90.0
+      }
+    },
+    {
+      "name": "same_plant_no_change",
+      "method": "POST",
+      "path": "/v1/observation-comparisons",
+      "request": "multipart/form-data: current, current_observation, previous, previous_observation",
+      "status": 200,
+      "response": {
+        "schema_version": "1.0",
+        "comparison_id": "00000000000000000000000000000004",
+        "current_observation_id": "obs-8",
+        "previous_observation_id": "obs-1",
+        "comparison_status": "COMPARISON_RELIABLE",
+        "change_status": "NO_SIGNIFICANT_VISIBLE_CHANGE",
+        "reasons": [],
+        "similarity": 1.0,
+        "shared_share": 1.0,
+        "discoloured_share_before": 0.0167,
+        "discoloured_share_now": 0.0167,
+        "limit_status": "NOT_APPROVED",
+        "limitations": [
+          "VISIBLE_COLOUR_ONLY_NO_SEVERITY",
+          "NOT_TESTED_WITH_REAL_PLANTS_OVER_TIME",
+          "OTHER_LIGHT_CAN_CHANGE_COLOURS",
+          "NO_CONCLUSION_ABOUT_RECOVERY_OR_TREATMENT"
+        ],
+        "confirmed_by_expert": false,
+        "approved_for_farmer_display": false,
+        "duration_ms": 90.0
+      }
+    },
+    {
+      "name": "other_plant",
+      "method": "POST",
+      "path": "/v1/observation-comparisons",
+      "request": "multipart/form-data: current, current_observation, previous, previous_observation",
+      "status": 200,
+      "response": {
+        "schema_version": "1.0",
+        "comparison_id": "00000000000000000000000000000004",
+        "current_observation_id": "obs-8",
+        "previous_observation_id": "obs-1",
+        "comparison_status": "COMPARISON_UNRELIABLE",
+        "change_status": null,
+        "reasons": [
+          "DIFFERENT_PLANT"
+        ],
+        "similarity": null,
+        "shared_share": null,
+        "discoloured_share_before": null,
+        "discoloured_share_now": null,
+        "limit_status": "NOT_APPROVED",
+        "limitations": [
+          "VISIBLE_COLOUR_ONLY_NO_SEVERITY",
+          "NOT_TESTED_WITH_REAL_PLANTS_OVER_TIME",
+          "OTHER_LIGHT_CAN_CHANGE_COLOURS",
+          "NO_CONCLUSION_ABOUT_RECOVERY_OR_TREATMENT"
+        ],
+        "confirmed_by_expert": false,
+        "approved_for_farmer_display": false,
+        "duration_ms": 90.0
+      }
+    },
+    {
+      "name": "photos_do_not_match",
+      "method": "POST",
+      "path": "/v1/observation-comparisons",
+      "request": "multipart/form-data: current, current_observation, previous, previous_observation",
+      "status": 200,
+      "response": {
+        "schema_version": "1.0",
+        "comparison_id": "00000000000000000000000000000004",
+        "current_observation_id": "obs-8",
+        "previous_observation_id": "obs-1",
+        "comparison_status": "COMPARISON_UNRELIABLE",
+        "change_status": null,
+        "reasons": [
+          "PHOTOS_DO_NOT_MATCH"
+        ],
+        "similarity": 0.1149,
+        "shared_share": 1.0,
+        "discoloured_share_before": null,
+        "discoloured_share_now": null,
+        "limit_status": "NOT_APPROVED",
+        "limitations": [
+          "VISIBLE_COLOUR_ONLY_NO_SEVERITY",
+          "NOT_TESTED_WITH_REAL_PLANTS_OVER_TIME",
+          "OTHER_LIGHT_CAN_CHANGE_COLOURS",
+          "NO_CONCLUSION_ABOUT_RECOVERY_OR_TREATMENT"
+        ],
+        "confirmed_by_expert": false,
+        "approved_for_farmer_display": false,
+        "duration_ms": 90.0
+      }
+    }
+  ]
+}

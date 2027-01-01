@@ -13,20 +13,28 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api.advisory_routes import advisory_router
+from app.api.analysis_routes import analysis_router
 from app.api.disease_risk_routes import disease_risk_router
 from app.api.environment_routes import environment_router
 from app.api.knowledge_routes import knowledge_router
 from app.api.recommendation_routes import recommendation_router
 from app.api.routes import router
+from app.api.tomato_routes import tomato_router
 from app.api.v2_routes import v2_router
 from app.core.config import settings
 from app.core.errors import error_code_for
 from app.core.logging import configure_logging, log_event, request_id_var
 from app.core.metrics import metrics
+from app.services import crop_identity_shadow
+from app.services.agentic_advisory.configuration import AdvisoryConfig
+from app.services.agentic_advisory.orchestrator import AdvisoryService
+from app.services.image_analysis.models import AnalysisModels
 from app.services.knowledge import KnowledgeBase
 from app.services.model_manager import ModelManager
 from app.services.quality import load_quality_config
 from app.services.reliability_manager import ReliabilityManager
+from app.services.tomato_service import TomatoPredictor
 
 configure_logging(settings.log_level, settings.log_format)
 logger = logging.getLogger("ai_service")
@@ -38,6 +46,11 @@ async def lifespan(app: FastAPI):
     manager = ModelManager(settings.device, settings.models_dir, settings.model_registry_path)
     manager.load_all()
     app.state.model_manager = manager
+
+    # Isolated experimental Tomato model (never blocks or alters Cotton/Groundnut readiness).
+    tomato_predictor = TomatoPredictor(device_pref=settings.device)
+    tomato_predictor.load()
+    app.state.tomato_predictor = tomato_predictor
 
     # Only used for V1 advisory warnings, so V1 keeps working without it.
     try:
@@ -52,6 +65,21 @@ async def lifespan(app: FastAPI):
     except (OSError, ValueError, KeyError, TypeError):
         app.state.knowledge_base = None
         logger.warning("knowledge_base_unavailable knowledge_endpoints=disabled")
+
+    if settings.enable_advanced_analysis:
+        app.state.analysis_models = AnalysisModels(
+            settings.models_dir, settings.reliability_artifacts_dir, settings.reliability_gate_config_relpath, manager.device, manager.registry)
+
+    if settings.enable_agentic_advisory:
+        try:
+            app.state.advisory_service = AdvisoryService.from_config(AdvisoryConfig.from_env())
+        except ValueError:  # a wrong setting switches off the advisory, never the predictions
+            app.state.advisory_service = None
+            logger.warning("advisory_unavailable reason=invalid_setting")
+
+    if settings.enable_crop_identity_shadow:
+        app.state.crop_identity_shadow = crop_identity_shadow.start(
+            settings.reliability_artifacts_dir, settings.reliability_gate_config_relpath)
 
     rel_manager = None
     if settings.enable_v2_reliability_pipeline:
@@ -72,6 +100,9 @@ async def lifespan(app: FastAPI):
         if getattr(app.state, "reliability_manager", None) is not None:
             app.state.reliability_manager.unload()
             app.state.reliability_manager = None
+        if getattr(app.state, "crop_identity_shadow", None) is not None:
+            app.state.crop_identity_shadow.close()
+            app.state.crop_identity_shadow = None
 
 
 app = FastAPI(
@@ -164,6 +195,8 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
         message = "Invalid request. Send the sensor message in 'environmental_message' as JSON. See 'detail' for the field."
     elif request.url.path.startswith(environment_router.prefix):
         message = "Invalid request. Send the sensor message as JSON. See 'detail' for the field."
+    elif request.url.path.startswith(advisory_router.prefix):
+        message = "Invalid request. See 'detail' for the field."
     return _error_response(422, "INVALID_REQUEST", message, detail=detail)
 
 
@@ -176,9 +209,15 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
     return response
 
 
+# Register isolated experimental Tomato route BEFORE router's /predict/{crop} catch-all.
+app.include_router(tomato_router)
 app.include_router(router)
 app.include_router(v2_router)
 app.include_router(knowledge_router)
 app.include_router(recommendation_router)
 app.include_router(environment_router)
 app.include_router(disease_risk_router)
+# Not part of the agreed contract with the backend, so not in its schema: docs/advanced-ai/contracts has its own.
+app.include_router(analysis_router, include_in_schema=False)
+# Research only and called by the backend alone: docs/agentic-advisory/contracts.
+app.include_router(advisory_router, include_in_schema=False)

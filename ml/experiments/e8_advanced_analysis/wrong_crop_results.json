@@ -1,0 +1,535 @@
+{
+  "status": "MEASUREMENT_ONLY_NOTHING_CHANGED",
+  "photos": 598,
+  "seconds": 110,
+  "crop_identity_checked": [
+    false
+  ],
+  "groups": [
+    {
+      "group": "other crops",
+      "chosen_crop": "cotton",
+      "photos": 60,
+      "named": {
+        "today": {
+          "right": 0,
+          "wrong": 17
+        },
+        "limit 0.80": {
+          "right": 0,
+          "wrong": 14
+        },
+        "limit 0.90": {
+          "right": 0,
+          "wrong": 10
+        },
+        "limit 0.95": {
+          "right": 0,
+          "wrong": 4
+        },
+        "limit 0.99": {
+          "right": 0,
+          "wrong": 1
+        },
+        "model of the other crop is less sure": {
+          "right": 0,
+          "wrong": 14
+        },
+        "model of the other crop accepts nothing": {
+          "right": 0,
+          "wrong": 9
+        }
+      }
+    },
+    {
+      "group": "other crops",
+      "chosen_crop": "groundnut",
+      "photos": 60,
+      "named": {
+        "today": {
+          "right": 0,
+          "wrong": 20
+        },
+        "limit 0.80": {
+          "right": 0,
+          "wrong": 16
+        },
+        "limit 0.90": {
+          "right": 0,
+          "wrong": 9
+        },
+        "limit 0.95": {
+          "right": 0,
+          "wrong": 5
+        },
+        "limit 0.99": {
+          "right": 0,
+          "wrong": 2
+        },
+        "model of the other crop is less sure": {
+          "right": 0,
+          "wrong": 15
+        },
+        "model of the other crop accepts nothing": {
+          "right": 0,
+          "wrong": 13
+        }
+      }
+    },
+    {
+      "group": "other crops",
+      "chosen_crop": "both",
+      "photos": 120,
+      "named": {
+        "today": {
+          "right": 0,
+          "wrong": 37
+        },
+        "limit 0.80": {
+          "right": 0,
+          "wrong": 30
+        },
+        "limit 0.90": {
+          "right": 0,
+          "wrong": 19
+        },
+        "limit 0.95": {
+          "right": 0,
+          "wrong": 9
+        },
+        "limit 0.99": {
+          "right": 0,
+          "wrong": 3
+        },
+        "model of the other crop is less sure": {
+          "right": 0,
+          "wrong": 29
+        },
+        "model of the other crop accepts nothing": {
+          "right": 0,
+          "wrong": 22
+        }
+      }
+    },
+    {
+      "group": "right crop, new source",
+      "chosen_crop": "cotton",
+      "photos": 58,
+      "named": {
+        "today": {
+          "right": 14,
+          "wrong": 37
+        },
+        "limit 0.80": {
+          "right": 12,
+          "wrong": 36
+        },
+        "limit 0.90": {
+          "right": 8,
+          "wrong": 31
+        },
+        "limit 0.95": {
+          "right": 8,
+          "wrong": 23
+        },
+        "limit 0.99": {
+          "right": 7,
+          "wrong": 9
+        },
+        "model of the other crop is less sure": {
+          "right": 12,
+          "wrong": 33
+        },
+        "model of the other crop accepts nothing": {
+          "right": 9,
+          "wrong": 18
+        }
+      }
+    },
+    {
+      "group": "right crop, new source",
+      "chosen_crop": "groundnut",
+      "photos": 60,
+      "named": {
+        "today": {
+          "right": 7,
+          "wrong": 7
+        },
+        "limit 0.80": {
+          "right": 2,
+          "wrong": 5
+        },
+        "limit 0.90": {
+          "right": 1,
+          "wrong": 1
+        },
+        "limit 0.95": {
+          "right": 0,
+          "wrong": 1
+        },
+        "limit 0.99": {
+          "right": 0,
+          "wrong": 0
+        },
+        "model of the other crop is less sure": {
+          "right": 6,
+          "wrong": 4
+        },
+        "model of the other crop accepts nothing": {
+          "right": 6,
+          "wrong": 3
+        }
+      }
+    },
+    {
+      "group": "right crop, new source",
+      "chosen_crop": "both",
+      "photos": 118,
+      "named": {
+        "today": {
+          "right": 21,
+          "wrong": 44
+        },
+        "limit 0.80": {
+          "right": 14,
+          "wrong": 41
+        },
+        "limit 0.90": {
+          "right": 9,
+          "wrong": 32
+        },
+        "limit 0.95": {
+          "right": 8,
+          "wrong": 24
+        },
+        "limit 0.99": {
+          "right": 7,
+          "wrong": 9
+        },
+        "model of the other crop is less sure": {
+          "right": 18,
+          "wrong": 37
+        },
+        "model of the other crop accepts nothing": {
+          "right": 15,
+          "wrong": 21
+        }
+      }
+    },
+    {
+      "group": "right crop, same sources",
+      "chosen_crop": "cotton",
+      "photos": 60,
+      "named": {
+        "today": {
+          "right": 58,
+          "wrong": 0
+        },
+        "limit 0.80": {
+          "right": 58,
+          "wrong": 0
+        },
+        "limit 0.90": {
+          "right": 57,
+          "wrong": 0
+        },
+        "limit 0.95": {
+          "right": 56,
+          "wrong": 0
+        },
+        "limit 0.99": {
+          "right": 54,
+          "wrong": 0
+        },
+        "model of the other crop is less sure": {
+          "right": 58,
+          "wrong": 0
+        },
+        "model of the other crop accepts nothing": {
+          "right": 41,
+          "wrong": 0
+        }
+      }
+    },
+    {
+      "group": "right crop, same sources",
+      "chosen_crop": "groundnut",
+      "photos": 60,
+      "named": {
+        "today": {
+          "right": 50,
+          "wrong": 3
+        },
+        "limit 0.80": {
+          "right": 49,
+          "wrong": 2
+        },
+        "limit 0.90": {
+          "right": 47,
+          "wrong": 1
+        },
+        "limit 0.95": {
+          "right": 46,
+          "wrong": 0
+        },
+        "limit 0.99": {
+          "right": 36,
+          "wrong": 0
+        },
+        "model of the other crop is less sure": {
+          "right": 47,
+          "wrong": 2
+        },
+        "model of the other crop accepts nothing": {
+          "right": 17,
+          "wrong": 0
+        }
+      }
+    },
+    {
+      "group": "right crop, same sources",
+      "chosen_crop": "both",
+      "photos": 120,
+      "named": {
+        "today": {
+          "right": 108,
+          "wrong": 3
+        },
+        "limit 0.80": {
+          "right": 107,
+          "wrong": 2
+        },
+        "limit 0.90": {
+          "right": 104,
+          "wrong": 1
+        },
+        "limit 0.95": {
+          "right": 102,
+          "wrong": 0
+        },
+        "limit 0.99": {
+          "right": 90,
+          "wrong": 0
+        },
+        "model of the other crop is less sure": {
+          "right": 105,
+          "wrong": 2
+        },
+        "model of the other crop accepts nothing": {
+          "right": 58,
+          "wrong": 0
+        }
+      }
+    },
+    {
+      "group": "wrong crop, new source",
+      "chosen_crop": "cotton",
+      "photos": 60,
+      "named": {
+        "today": {
+          "right": 0,
+          "wrong": 39
+        },
+        "limit 0.80": {
+          "right": 0,
+          "wrong": 29
+        },
+        "limit 0.90": {
+          "right": 0,
+          "wrong": 19
+        },
+        "limit 0.95": {
+          "right": 0,
+          "wrong": 17
+        },
+        "limit 0.99": {
+          "right": 0,
+          "wrong": 4
+        },
+        "model of the other crop is less sure": {
+          "right": 0,
+          "wrong": 35
+        },
+        "model of the other crop accepts nothing": {
+          "right": 0,
+          "wrong": 30
+        }
+      }
+    },
+    {
+      "group": "wrong crop, new source",
+      "chosen_crop": "groundnut",
+      "photos": 60,
+      "named": {
+        "today": {
+          "right": 0,
+          "wrong": 28
+        },
+        "limit 0.80": {
+          "right": 0,
+          "wrong": 18
+        },
+        "limit 0.90": {
+          "right": 0,
+          "wrong": 10
+        },
+        "limit 0.95": {
+          "right": 0,
+          "wrong": 4
+        },
+        "limit 0.99": {
+          "right": 0,
+          "wrong": 1
+        },
+        "model of the other crop is less sure": {
+          "right": 0,
+          "wrong": 8
+        },
+        "model of the other crop accepts nothing": {
+          "right": 0,
+          "wrong": 4
+        }
+      }
+    },
+    {
+      "group": "wrong crop, new source",
+      "chosen_crop": "both",
+      "photos": 120,
+      "named": {
+        "today": {
+          "right": 0,
+          "wrong": 67
+        },
+        "limit 0.80": {
+          "right": 0,
+          "wrong": 47
+        },
+        "limit 0.90": {
+          "right": 0,
+          "wrong": 29
+        },
+        "limit 0.95": {
+          "right": 0,
+          "wrong": 21
+        },
+        "limit 0.99": {
+          "right": 0,
+          "wrong": 5
+        },
+        "model of the other crop is less sure": {
+          "right": 0,
+          "wrong": 43
+        },
+        "model of the other crop accepts nothing": {
+          "right": 0,
+          "wrong": 34
+        }
+      }
+    },
+    {
+      "group": "wrong crop, same sources",
+      "chosen_crop": "cotton",
+      "photos": 60,
+      "named": {
+        "today": {
+          "right": 0,
+          "wrong": 37
+        },
+        "limit 0.80": {
+          "right": 0,
+          "wrong": 27
+        },
+        "limit 0.90": {
+          "right": 0,
+          "wrong": 16
+        },
+        "limit 0.95": {
+          "right": 0,
+          "wrong": 11
+        },
+        "limit 0.99": {
+          "right": 0,
+          "wrong": 3
+        },
+        "model of the other crop is less sure": {
+          "right": 0,
+          "wrong": 9
+        },
+        "model of the other crop accepts nothing": {
+          "right": 0,
+          "wrong": 4
+        }
+      }
+    },
+    {
+      "group": "wrong crop, same sources",
+      "chosen_crop": "groundnut",
+      "photos": 60,
+      "named": {
+        "today": {
+          "right": 0,
+          "wrong": 22
+        },
+        "limit 0.80": {
+          "right": 0,
+          "wrong": 17
+        },
+        "limit 0.90": {
+          "right": 0,
+          "wrong": 9
+        },
+        "limit 0.95": {
+          "right": 0,
+          "wrong": 7
+        },
+        "limit 0.99": {
+          "right": 0,
+          "wrong": 1
+        },
+        "model of the other crop is less sure": {
+          "right": 0,
+          "wrong": 4
+        },
+        "model of the other crop accepts nothing": {
+          "right": 0,
+          "wrong": 0
+        }
+      }
+    },
+    {
+      "group": "wrong crop, same sources",
+      "chosen_crop": "both",
+      "photos": 120,
+      "named": {
+        "today": {
+          "right": 0,
+          "wrong": 59
+        },
+        "limit 0.80": {
+          "right": 0,
+          "wrong": 44
+        },
+        "limit 0.90": {
+          "right": 0,
+          "wrong": 25
+        },
+        "limit 0.95": {
+          "right": 0,
+          "wrong": 18
+        },
+        "limit 0.99": {
+          "right": 0,
+          "wrong": 4
+        },
+        "model of the other crop is less sure": {
+          "right": 0,
+          "wrong": 13
+        },
+        "model of the other crop accepts nothing": {
+          "right": 0,
+          "wrong": 4
+        }
+      }
+    }
+  ]
+}

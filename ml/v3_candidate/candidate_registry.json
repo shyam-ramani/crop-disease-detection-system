@@ -1,0 +1,62 @@
+{
+ "note": "Research candidates. The service does not read this file.",
+ "candidates": [
+  {
+   "name": "v3_joint_efficientnet_b0_x2",
+   "version": "3.0.0-candidate.1",
+   "status": "REVIEW_REQUIRED",
+   "use": "RESEARCH_ONLY",
+   "used_by_the_service": false,
+   "commercial_use": "BLOCKED_LICENCE_UNRESOLVED",
+   "expert_review": "PENDING",
+   "gujarat_validation": "NOT_DONE",
+   "chosen_by": "X2 is the candidate, unless its macro F1 on the tuning photos that all experiments share is more than 0.02 lower than that of X1. Test photos have no part in the choice.",
+   "tuning_macro_f1": {
+    "X0": 0.9694,
+    "X1": 0.9527,
+    "X2": 0.9625
+   },
+   "checkpoint": "ml/v3_candidate/checkpoints/v3_x2_best.pt",
+   "checkpoint_sha256": "7e88391360bdb8dc76f173919b80aee91a01b0bbf9544810bb899174eef3fe80",
+   "weights_checksum": "5791b218ee05a4384d44faa14f9d4481b38e58aaa47999f3076d02fceafddf66",
+   "classes": [
+    "cotton/alternaria_leaf_spot",
+    "cotton/bacterial_blight",
+    "cotton/curl_virus",
+    "cotton/fusarium_wilt",
+    "cotton/healthy",
+    "cotton/herbicide_growth_damage",
+    "cotton/leaf_hopper_jassids",
+    "cotton/leaf_reddening",
+    "cotton/leaf_variegation",
+    "cotton/verticillium_wilt",
+    "groundnut/alternaria_leaf_spot",
+    "groundnut/early_leaf_spot",
+    "groundnut/healthy",
+    "groundnut/late_leaf_spot",
+    "groundnut/leaf_spot_combined",
+    "groundnut/nutrition_deficiency",
+    "groundnut/rust",
+    "other_crop"
+   ],
+   "manifest_sha256": "8ea2e933790644acfe74c96445213a6e2408ac1566bdb42e90364215b041a37c",
+   "input": "upright, RGB, shorter side reduced to 256 (bilinear), JPEG quality 92, squashed to 224 x 224 (ml/v3_candidate/prepare_tests.py: v3_input)",
+   "limits": {
+    "temperature": 1.0063,
+    "limits": {
+     "cotton": {
+      "confidence": 0.5,
+      "crop_share": 0.9948,
+      "energy": 5.9315
+     },
+     "groundnut": {
+      "confidence": 0.72,
+      "crop_share": 0.9933,
+      "energy": 5.4748
+     }
+    }
+   },
+   "report": "docs/model-v3/FINAL_V3_TRAINING_REPORT.md"
+  }
+ ]
+}

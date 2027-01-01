@@ -1,0 +1,255 @@
+{
+  "note": "Made-up users, farms and coordinates. Says nothing about crops, farmers or Gujarat.",
+  "count": {
+    "OK": 35,
+    "GAP": 0,
+    "NOT_RUN": 0
+  },
+  "checks": [
+    {
+      "topic": "switch",
+      "owner": "Member 2",
+      "must": "Without a setting the advisory is off: 404, nothing sent. The prediction works",
+      "result": "OK",
+      "seen": "404, 0 sent"
+    },
+    {
+      "topic": "accepted",
+      "owner": "Both",
+      "must": "V1 gives an accepted result with a name",
+      "result": "OK",
+      "seen": "ACCEPTED"
+    },
+    {
+      "topic": "accepted",
+      "owner": "Both",
+      "must": "The signed request is accepted by the real advisory",
+      "result": "OK",
+      "seen": "200, 200"
+    },
+    {
+      "topic": "contract",
+      "owner": "Member 2",
+      "must": "Class, version and owner come from the database, not from the browser",
+      "result": "OK",
+      "seen": "stored values sent"
+    },
+    {
+      "topic": "contract",
+      "owner": "Member 2",
+      "must": "No village, coordinate, email or name leaves the backend",
+      "result": "OK",
+      "seen": "none of them"
+    },
+    {
+      "topic": "approval",
+      "owner": "Both",
+      "must": "The advisory gives drafts, and the backend passes none of them on",
+      "result": "OK",
+      "seen": "3 drafts, 0 passed on"
+    },
+    {
+      "topic": "farm data",
+      "owner": "Member 1",
+      "must": "Missing soil values stay missing: no number, no soil step",
+      "result": "OK",
+      "seen": "missing: state, district, crop_stage, sowing_date, variety, irrigation_method, soil_ph, soil_organic_carbon, soil_moisture, soil_nitrogen, soil_phosphorus, soil_potassium"
+    },
+    {
+      "topic": "farm data",
+      "owner": "Member 1",
+      "must": "Missing state, district and crop stage are named, not guessed",
+      "result": "OK",
+      "seen": "named"
+    },
+    {
+      "topic": "accepted",
+      "owner": "Both",
+      "must": "The stored prediction did not change",
+      "result": "OK",
+      "seen": "same rows"
+    },
+    {
+      "topic": "signature",
+      "owner": "Member 1",
+      "must": "The same signed request a second time is refused",
+      "result": "OK",
+      "seen": "409 REQUEST_REPLAYED"
+    },
+    {
+      "topic": "signature",
+      "owner": "Member 1",
+      "must": "A changed body is refused",
+      "result": "OK",
+      "seen": "401 NOT_AUTHENTICATED"
+    },
+    {
+      "topic": "signature",
+      "owner": "Member 1",
+      "must": "A wrong key is refused",
+      "result": "OK",
+      "seen": "401 NOT_AUTHENTICATED"
+    },
+    {
+      "topic": "signature",
+      "owner": "Member 1",
+      "must": "A signature older than 5 minutes is refused",
+      "result": "OK",
+      "seen": "401 NOT_AUTHENTICATED"
+    },
+    {
+      "topic": "signature",
+      "owner": "Member 1",
+      "must": "A request without a signature is refused",
+      "result": "OK",
+      "seen": "401 NOT_AUTHENTICATED"
+    },
+    {
+      "topic": "signature",
+      "owner": "Member 1",
+      "must": "A signed request for somebody else's prediction is refused",
+      "result": "OK",
+      "seen": "403 ADVISORY_NOT_ALLOWED"
+    },
+    {
+      "topic": "owner",
+      "owner": "Member 2",
+      "must": "other: the prediction of somebody else gives no advisory",
+      "result": "OK",
+      "seen": "403, 0 sent"
+    },
+    {
+      "topic": "owner",
+      "owner": "Member 2",
+      "must": "agronomist: the prediction of somebody else gives no advisory",
+      "result": "OK",
+      "seen": "403, 0 sent"
+    },
+    {
+      "topic": "owner",
+      "owner": "Member 2",
+      "must": "admin: the prediction of somebody else gives no advisory",
+      "result": "OK",
+      "seen": "403, 0 sent"
+    },
+    {
+      "topic": "owner",
+      "owner": "Member 2",
+      "must": "An unknown prediction gives 404",
+      "result": "OK",
+      "seen": "404, 0 sent"
+    },
+    {
+      "topic": "owner",
+      "owner": "Member 2",
+      "must": "An invalid prediction ID gives 400",
+      "result": "OK",
+      "seen": "400, 0 sent"
+    },
+    {
+      "topic": "owner",
+      "owner": "Member 2",
+      "must": "The farm of somebody else gives no advisory",
+      "result": "OK",
+      "seen": "403, 0 sent"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "A really blurred photo: no name, no verdict, no confidence",
+      "result": "OK",
+      "seen": "LOW_CONFIDENCE"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "The complete AI answer stays in the database",
+      "result": "OK",
+      "seen": "class still stored for checks"
+    },
+    {
+      "topic": "held back",
+      "owner": "Member 2",
+      "must": "Nobody is asked for advice, and the message names a new photo or an expert",
+      "result": "OK",
+      "seen": "EXPERT_REVIEW_REQUIRED"
+    },
+    {
+      "topic": "farm data",
+      "owner": "Member 2",
+      "must": "A prediction without a farm gives no advice",
+      "result": "OK",
+      "seen": "This photo is not linked to a farm, so there is no advice for it."
+    },
+    {
+      "topic": "wrong crop",
+      "owner": "Member 2",
+      "must": "A crop that contradicts the field is refused before the model runs",
+      "result": "OK",
+      "seen": "400"
+    },
+    {
+      "topic": "wrong crop",
+      "owner": "Both",
+      "must": "The answer says that the crop was not checked",
+      "result": "OK",
+      "seen": "a cotton leaf sent as groundnut: AMBIGUOUS"
+    },
+    {
+      "topic": "failure",
+      "owner": "Both",
+      "must": "After 409 the backend asks once more with a new one-time value",
+      "result": "OK",
+      "seen": "200 after 2 calls"
+    },
+    {
+      "topic": "failure",
+      "owner": "Member 2",
+      "must": "The advisory does not answer: error after 12 s, no advice",
+      "result": "OK",
+      "seen": "504 after 12 s"
+    },
+    {
+      "topic": "failure",
+      "owner": "Member 2",
+      "must": "The advisory is not there: error, no advice",
+      "result": "OK",
+      "seen": "503"
+    },
+    {
+      "topic": "failure",
+      "owner": "Member 2",
+      "must": "A made-up answer is refused",
+      "result": "OK",
+      "seen": "502"
+    },
+    {
+      "topic": "failure",
+      "owner": "Member 2",
+      "must": "The page of the prediction works without the advisory",
+      "result": "OK",
+      "seen": "200"
+    },
+    {
+      "topic": "failure",
+      "owner": "Member 2",
+      "must": "A farmer can ask 6 times in a minute",
+      "result": "OK",
+      "seen": "[200, 200, 429, 429]"
+    },
+    {
+      "topic": "secrets",
+      "owner": "Both",
+      "must": "Neither log holds the key, a signature or farm data",
+      "result": "OK",
+      "seen": "not found"
+    },
+    {
+      "topic": "secrets",
+      "owner": "Member 2",
+      "must": "The built app holds no key and no word of the advisory address",
+      "result": "OK",
+      "seen": "not found"
+    }
+  ]
+}

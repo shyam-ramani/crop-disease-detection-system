@@ -1,0 +1,241 @@
+{
+  "note": "Made-up users, farms, devices and AI answers. No hardware.",
+  "count": {
+    "OK": 33,
+    "GAP": 0,
+    "NOT_RUN": 0
+  },
+  "checks": [
+    {
+      "topic": "migration",
+      "owner": "Member 2",
+      "must": "Both migrations run on a database that already holds rows",
+      "result": "OK",
+      "seen": "applied"
+    },
+    {
+      "topic": "migration",
+      "owner": "Member 2",
+      "must": "No old row or value changes",
+      "result": "OK",
+      "seen": "users, farms, predictions, devices, sensors: same"
+    },
+    {
+      "topic": "migration",
+      "owner": "Member 2",
+      "must": "Old devices and predictions get harmless start values",
+      "result": "OK",
+      "seen": "VIRTUAL|t|t; 2"
+    },
+    {
+      "topic": "migration",
+      "owner": "Member 2",
+      "must": "A second start changes nothing",
+      "result": "OK",
+      "seen": "nothing pending"
+    },
+    {
+      "topic": "migration",
+      "owner": "Member 2",
+      "must": "Database and schema.prisma agree afterwards",
+      "result": "OK",
+      "seen": "no difference"
+    },
+    {
+      "topic": "migration",
+      "owner": "Member 2",
+      "must": "An old device gets no secret by itself and cannot sign in before one is made",
+      "result": "OK",
+      "seen": "no secret"
+    },
+    {
+      "topic": "repeat",
+      "owner": "Member 2",
+      "must": "The same request twice gives one prediction and one call of the AI",
+      "result": "OK",
+      "seen": "1 call"
+    },
+    {
+      "topic": "repeat",
+      "owner": "Member 2",
+      "must": "It keeps its photo",
+      "result": "OK",
+      "seen": "1 photo"
+    },
+    {
+      "topic": "repeat",
+      "owner": "Member 2",
+      "must": "The same key of another farmer opens nothing of this farmer",
+      "result": "OK",
+      "seen": "own new prediction"
+    },
+    {
+      "topic": "repeat",
+      "owner": "Both",
+      "must": "A repeated held-back result still shows no name, percentage or advice",
+      "result": "OK",
+      "seen": "nothing shown"
+    },
+    {
+      "topic": "repeat",
+      "owner": "Both",
+      "must": "Same key with another photo is not answered with the result of the first photo",
+      "result": "OK",
+      "seen": "409"
+    },
+    {
+      "topic": "repeat",
+      "owner": "Both",
+      "must": "Same key with a crop that contradicts the field is refused",
+      "result": "OK",
+      "seen": "409"
+    },
+    {
+      "topic": "repeat",
+      "owner": "Member 2",
+      "must": "A key that is too short is refused",
+      "result": "OK",
+      "seen": "400"
+    },
+    {
+      "topic": "repeat",
+      "owner": "Member 2",
+      "must": "Three at the same time store one prediction and give no server error",
+      "result": "OK",
+      "seen": "[201, 409, 409], 1 stored, 3 AI calls"
+    },
+    {
+      "topic": "repeat",
+      "owner": "Member 2",
+      "must": "AI service not available: tried again at most twice, then an error, nothing stored",
+      "result": "OK",
+      "seen": "503, 3 calls"
+    },
+    {
+      "topic": "repeat",
+      "owner": "Both",
+      "must": "The audit table holds no disease name",
+      "result": "OK",
+      "seen": "not found"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "A farmer registers a device for the own farm",
+      "result": "OK",
+      "seen": "201"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "Nobody else registers a device for this farm",
+      "result": "OK",
+      "seen": "[403, 403, 403]"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "Other farmers and agronomists: no reading, changing, new secret or switching off",
+      "result": "OK",
+      "seen": "[403, 403, 403, 403, 403]"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "An administrator reads a device, but changes nothing",
+      "result": "OK",
+      "seen": "[200, 403, 403, 403, 403]"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "Without a login nothing opens",
+      "result": "OK",
+      "seen": "401"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "The list of another farmer does not hold the device",
+      "result": "OK",
+      "seen": "0 devices"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "The secret is shown once and stored only as a hash",
+      "result": "OK",
+      "seen": "not shown again"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "Wrong limits of a sensor are refused",
+      "result": "OK",
+      "seen": "400"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "A device signs in with its own secret and is shown as online",
+      "result": "OK",
+      "seen": "200, ONLINE|t"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "Wrong or missing secret, unknown device, or the login of a farmer: refused",
+      "result": "OK",
+      "seen": "[401, 401, 401, 401]"
+    },
+    {
+      "topic": "device",
+      "owner": "Both",
+      "must": "The secret of a device opens no farm, prediction or advisory",
+      "result": "OK",
+      "seen": "[401, 401, 401, 401]"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "After a new secret the old one is refused",
+      "result": "OK",
+      "seen": "[401, 200]"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "An expired secret is refused",
+      "result": "OK",
+      "seen": "401"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "A withdrawn secret is refused",
+      "result": "OK",
+      "seen": "200, then 401"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "A device that is switched off cannot sign in or be changed",
+      "result": "OK",
+      "seen": "[200, 200, 401, 400]"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "No secret of a device or user is in the audit table or the log",
+      "result": "OK",
+      "seen": "not found"
+    },
+    {
+      "topic": "device",
+      "owner": "Member 2",
+      "must": "Changes to devices and refused secrets are written down",
+      "result": "OK",
+      "seen": "DEVICE_CREDENTIAL_REVOKED DEVICE_CREDENTIAL_ROTATED DEVICE_DEACTIVATED DEVICE_HEARTBEAT_AUTH_FAILED DEVICE_REGISTERED"
+    }
+  ]
+}

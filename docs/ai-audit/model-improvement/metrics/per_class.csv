@@ -1,0 +1,184 @@
+crop,photos_of,model,class,photos,precision,recall,f1,accepted_right,accepted_wrong
+cotton,known sources,V1,alternaria_leaf_spot,20,1.0,1.0,1.0,20,0
+cotton,known sources,V1,bacterial_blight,66,0.9701,0.9848,0.9774,62,1
+cotton,known sources,V1,curl_virus,64,1.0,0.9844,0.9921,63,1
+cotton,known sources,V1,fusarium_wilt,48,1.0,0.9375,0.9677,45,0
+cotton,known sources,V1,healthy,64,0.9697,1.0,0.9846,62,0
+cotton,known sources,V1,herbicide_growth_damage,42,1.0,1.0,1.0,33,0
+cotton,known sources,V1,leaf_hopper_jassids,33,0.9412,0.9697,0.9552,31,0
+cotton,known sources,V1,leaf_reddening,87,0.9885,0.9885,0.9885,84,1
+cotton,known sources,V1,leaf_variegation,18,1.0,1.0,1.0,18,0
+cotton,known sources,V1,verticillium_wilt,43,0.9535,0.9535,0.9535,40,1
+cotton,known sources,V3 X2,alternaria_leaf_spot,20,1.0,1.0,1.0,20,0
+cotton,known sources,V3 X2,bacterial_blight,66,0.9296,1.0,0.9635,61,0
+cotton,known sources,V3 X2,curl_virus,64,1.0,1.0,1.0,54,0
+cotton,known sources,V3 X2,fusarium_wilt,48,1.0,0.9792,0.9895,47,0
+cotton,known sources,V3 X2,healthy,64,1.0,1.0,1.0,58,0
+cotton,known sources,V3 X2,herbicide_growth_damage,42,1.0,1.0,1.0,42,0
+cotton,known sources,V3 X2,leaf_hopper_jassids,33,0.9697,0.9697,0.9697,28,0
+cotton,known sources,V3 X2,leaf_reddening,87,0.9882,0.9655,0.9767,67,2
+cotton,known sources,V3 X2,leaf_variegation,18,1.0,1.0,1.0,17,0
+cotton,known sources,V3 X2,verticillium_wilt,43,1.0,0.9535,0.9762,41,1
+cotton,known sources,V3 X0,alternaria_leaf_spot,20,1.0,1.0,1.0,19,0
+cotton,known sources,V3 X0,bacterial_blight,66,0.9538,0.9394,0.9466,57,1
+cotton,known sources,V3 X0,curl_virus,64,1.0,1.0,1.0,58,0
+cotton,known sources,V3 X0,fusarium_wilt,48,1.0,0.9375,0.9677,45,1
+cotton,known sources,V3 X0,healthy,64,0.9552,1.0,0.9771,63,0
+cotton,known sources,V3 X0,herbicide_growth_damage,42,0.9767,1.0,0.9882,42,0
+cotton,known sources,V3 X0,leaf_hopper_jassids,33,0.9697,0.9697,0.9697,30,0
+cotton,known sources,V3 X0,leaf_reddening,87,0.977,0.977,0.977,69,2
+cotton,known sources,V3 X0,leaf_variegation,18,1.0,1.0,1.0,17,0
+cotton,known sources,V3 X0,verticillium_wilt,43,0.9535,0.9535,0.9535,40,1
+cotton,known sources,V3 X1,alternaria_leaf_spot,20,1.0,1.0,1.0,20,0
+cotton,known sources,V3 X1,bacterial_blight,66,0.9697,0.9697,0.9697,56,0
+cotton,known sources,V3 X1,curl_virus,64,1.0,1.0,1.0,58,0
+cotton,known sources,V3 X1,fusarium_wilt,48,1.0,1.0,1.0,47,0
+cotton,known sources,V3 X1,healthy,64,0.9846,1.0,0.9922,61,0
+cotton,known sources,V3 X1,herbicide_growth_damage,42,0.9767,1.0,0.9882,42,0
+cotton,known sources,V3 X1,leaf_hopper_jassids,33,0.9688,0.9394,0.9538,30,0
+cotton,known sources,V3 X1,leaf_reddening,87,0.9773,0.9885,0.9829,68,1
+cotton,known sources,V3 X1,leaf_variegation,18,1.0,1.0,1.0,17,0
+cotton,known sources,V3 X1,verticillium_wilt,43,1.0,0.9535,0.9762,40,2
+cotton,known sources,ResNet18 (unused),alternaria_leaf_spot,20,1.0,1.0,1.0,20,0
+cotton,known sources,ResNet18 (unused),bacterial_blight,66,0.9552,0.9697,0.9624,62,1
+cotton,known sources,ResNet18 (unused),curl_virus,64,0.9846,1.0,0.9922,63,0
+cotton,known sources,ResNet18 (unused),fusarium_wilt,48,0.9783,0.9375,0.9574,45,1
+cotton,known sources,ResNet18 (unused),healthy,64,0.9846,1.0,0.9922,63,0
+cotton,known sources,ResNet18 (unused),herbicide_growth_damage,42,1.0,1.0,1.0,33,0
+cotton,known sources,ResNet18 (unused),leaf_hopper_jassids,33,0.9688,0.9394,0.9538,30,1
+cotton,known sources,ResNet18 (unused),leaf_reddening,87,0.9773,0.9885,0.9829,84,1
+cotton,known sources,ResNet18 (unused),leaf_variegation,18,1.0,0.9444,0.9714,17,0
+cotton,known sources,ResNet18 (unused),verticillium_wilt,43,0.9302,0.9302,0.9302,40,2
+cotton,"known sources, complete V1 test set",V1,alternaria_leaf_spot,26,1.0,0.9231,0.96,24,2
+cotton,"known sources, complete V1 test set",V1,bacterial_blight,67,0.9701,0.9701,0.9701,62,2
+cotton,"known sources, complete V1 test set",V1,curl_virus,64,1.0,0.9844,0.9921,63,1
+cotton,"known sources, complete V1 test set",V1,fusarium_wilt,48,1.0,0.9375,0.9677,45,0
+cotton,"known sources, complete V1 test set",V1,healthy,64,0.9697,1.0,0.9846,62,0
+cotton,"known sources, complete V1 test set",V1,herbicide_growth_damage,42,1.0,1.0,1.0,33,0
+cotton,"known sources, complete V1 test set",V1,leaf_hopper_jassids,33,0.9412,0.9697,0.9552,31,0
+cotton,"known sources, complete V1 test set",V1,leaf_reddening,87,0.9885,0.9885,0.9885,84,1
+cotton,"known sources, complete V1 test set",V1,leaf_variegation,18,1.0,1.0,1.0,18,0
+cotton,"known sources, complete V1 test set",V1,verticillium_wilt,43,0.8913,0.9535,0.9213,40,1
+cotton,"known sources, complete V1 test set",ResNet18 (unused),alternaria_leaf_spot,26,1.0,0.8462,0.9167,22,3
+cotton,"known sources, complete V1 test set",ResNet18 (unused),bacterial_blight,67,0.9559,0.9701,0.963,63,1
+cotton,"known sources, complete V1 test set",ResNet18 (unused),curl_virus,64,0.9846,1.0,0.9922,63,0
+cotton,"known sources, complete V1 test set",ResNet18 (unused),fusarium_wilt,48,0.9783,0.9375,0.9574,45,1
+cotton,"known sources, complete V1 test set",ResNet18 (unused),healthy,64,0.9846,1.0,0.9922,63,0
+cotton,"known sources, complete V1 test set",ResNet18 (unused),herbicide_growth_damage,42,1.0,1.0,1.0,33,0
+cotton,"known sources, complete V1 test set",ResNet18 (unused),leaf_hopper_jassids,33,0.9688,0.9394,0.9538,30,1
+cotton,"known sources, complete V1 test set",ResNet18 (unused),leaf_reddening,87,0.9773,0.9885,0.9829,84,1
+cotton,"known sources, complete V1 test set",ResNet18 (unused),leaf_variegation,18,1.0,0.9444,0.9714,17,0
+cotton,"known sources, complete V1 test set",ResNet18 (unused),verticillium_wilt,43,0.8511,0.9302,0.8889,40,2
+cotton,"new source Pakistan (CoSEV), common test photos",V1,curl_virus,50,0.6154,0.16,0.254,3,31
+cotton,"new source Pakistan (CoSEV), common test photos",V1,healthy,48,0.4792,0.4792,0.4792,16,13
+cotton,"new source Pakistan (CoSEV), common test photos",V3 X2,curl_virus,50,1.0,1.0,1.0,45,0
+cotton,"new source Pakistan (CoSEV), common test photos",V3 X2,healthy,48,1.0,1.0,1.0,48,0
+cotton,"new source Pakistan (CoSEV), common test photos",V3 X0,curl_virus,50,,0.0,0.0,0,1
+cotton,"new source Pakistan (CoSEV), common test photos",V3 X0,healthy,48,0.6316,0.75,0.6857,7,0
+cotton,"new source Pakistan (CoSEV), common test photos",V3 X1,curl_virus,50,0.3333,0.16,0.2162,0,1
+cotton,"new source Pakistan (CoSEV), common test photos",V3 X1,healthy,48,0.5652,0.5417,0.5532,8,0
+cotton,"new source Pakistan (CoSEV), common test photos",ResNet18 (unused),curl_virus,50,0.875,0.28,0.4242,9,28
+cotton,"new source Pakistan (CoSEV), common test photos",ResNet18 (unused),healthy,48,0.5526,0.4375,0.4884,16,19
+cotton,"new source Pakistan (CoSEV), all photos (V1 only)",V1,curl_virus,148,0.6765,0.1554,0.2527,7,82
+cotton,"new source Pakistan (CoSEV), all photos (V1 only)",V1,healthy,140,0.5036,0.5,0.5018,52,42
+cotton,"new source Pakistan (CoSEV), all photos (V1 only)",ResNet18 (unused),curl_virus,148,0.6981,0.25,0.3682,21,81
+cotton,"new source Pakistan (CoSEV), all photos (V1 only)",ResNet18 (unused),healthy,140,0.5091,0.4,0.448,45,46
+cotton,"new source 6hm6pc3y43, common test photos",V1,alternaria_leaf_spot,18,,0.0,0.0,0,16
+cotton,"new source 6hm6pc3y43, common test photos",V1,bacterial_blight,22,0.0,0.0,0.0,0,20
+cotton,"new source 6hm6pc3y43, common test photos",V1,healthy,18,0.9444,0.9444,0.9444,14,1
+cotton,"new source 6hm6pc3y43, common test photos",V3 X2,alternaria_leaf_spot,18,,0.0,0.0,0,0
+cotton,"new source 6hm6pc3y43, common test photos",V3 X2,bacterial_blight,22,0.5,0.1364,0.2143,0,0
+cotton,"new source 6hm6pc3y43, common test photos",V3 X2,healthy,18,1.0,1.0,1.0,1,0
+cotton,"new source 6hm6pc3y43, common test photos",V3 X0,alternaria_leaf_spot,18,,0.0,0.0,0,1
+cotton,"new source 6hm6pc3y43, common test photos",V3 X0,bacterial_blight,22,0.5217,0.5455,0.5333,0,0
+cotton,"new source 6hm6pc3y43, common test photos",V3 X0,healthy,18,1.0,1.0,1.0,5,0
+cotton,"new source 6hm6pc3y43, common test photos",V3 X1,alternaria_leaf_spot,18,,0.0,0.0,0,0
+cotton,"new source 6hm6pc3y43, common test photos",V3 X1,bacterial_blight,22,0.6,0.2727,0.375,0,0
+cotton,"new source 6hm6pc3y43, common test photos",V3 X1,healthy,18,1.0,0.8889,0.9412,0,0
+cotton,"new source 6hm6pc3y43, common test photos",ResNet18 (unused),alternaria_leaf_spot,18,,0.0,0.0,0,17
+cotton,"new source 6hm6pc3y43, common test photos",ResNet18 (unused),bacterial_blight,22,,0.0,0.0,0,21
+cotton,"new source 6hm6pc3y43, common test photos",ResNet18 (unused),healthy,18,1.0,1.0,1.0,18,0
+cotton,"new source, healthy leaves (Zenodo 17011709)",V1,healthy,500,1.0,0.922,0.9594,430,10
+cotton,"new source, healthy leaves (Zenodo 17011709)",V3 X2,healthy,500,1.0,0.99,0.995,178,0
+cotton,"new source, healthy leaves (Zenodo 17011709)",V3 X0,healthy,500,1.0,0.99,0.995,294,0
+cotton,"new source, healthy leaves (Zenodo 17011709)",V3 X1,healthy,500,1.0,0.998,0.999,214,0
+cotton,"new source, healthy leaves (Zenodo 17011709)",ResNet18 (unused),healthy,500,1.0,0.986,0.993,484,2
+groundnut,known sources,V1,alternaria_leaf_spot,66,1.0,0.9848,0.9924,63,1
+groundnut,known sources,V1,early_leaf_spot,132,0.8972,0.7273,0.8033,80,24
+groundnut,known sources,V1,healthy,229,0.8544,0.9738,0.9102,212,4
+groundnut,known sources,V1,late_leaf_spot,104,0.9717,0.9904,0.981,100,1
+groundnut,known sources,V1,leaf_spot_combined,65,1.0,0.9385,0.9683,58,3
+groundnut,known sources,V1,nutrition_deficiency,50,0.9038,0.94,0.9216,46,1
+groundnut,known sources,V1,rust,51,0.9778,0.8627,0.9167,42,4
+groundnut,known sources,V3 X2,alternaria_leaf_spot,66,0.9846,0.9697,0.9771,61,1
+groundnut,known sources,V3 X2,early_leaf_spot,132,0.8692,0.7045,0.7782,63,15
+groundnut,known sources,V3 X2,healthy,229,0.8423,0.9563,0.8957,192,2
+groundnut,known sources,V3 X2,late_leaf_spot,104,0.9802,0.9519,0.9659,89,3
+groundnut,known sources,V3 X2,leaf_spot_combined,65,0.9667,0.8923,0.928,51,3
+groundnut,known sources,V3 X2,nutrition_deficiency,50,0.9038,0.94,0.9216,44,1
+groundnut,known sources,V3 X2,rust,51,0.9423,0.9608,0.9515,41,1
+groundnut,known sources,V3 X0,alternaria_leaf_spot,66,0.9839,0.9242,0.9531,54,3
+groundnut,known sources,V3 X0,early_leaf_spot,132,0.8148,0.8333,0.824,88,13
+groundnut,known sources,V3 X0,healthy,229,0.9123,0.9083,0.9103,199,12
+groundnut,known sources,V3 X0,late_leaf_spot,104,0.9802,0.9519,0.9659,93,1
+groundnut,known sources,V3 X0,leaf_spot_combined,65,0.9545,0.9692,0.9618,60,0
+groundnut,known sources,V3 X0,nutrition_deficiency,50,0.92,0.92,0.92,44,2
+groundnut,known sources,V3 X0,rust,51,0.8727,0.9412,0.9057,42,2
+groundnut,known sources,V3 X1,alternaria_leaf_spot,66,0.9688,0.9394,0.9538,54,2
+groundnut,known sources,V3 X1,early_leaf_spot,132,0.85,0.6439,0.7328,54,22
+groundnut,known sources,V3 X1,healthy,229,0.8022,0.9563,0.8725,200,0
+groundnut,known sources,V3 X1,late_leaf_spot,104,0.99,0.9519,0.9706,86,1
+groundnut,known sources,V3 X1,leaf_spot_combined,65,0.9643,0.8308,0.8926,49,5
+groundnut,known sources,V3 X1,nutrition_deficiency,50,0.8868,0.94,0.9126,44,2
+groundnut,known sources,V3 X1,rust,51,0.9412,0.9412,0.9412,40,2
+groundnut,known sources,ResNet18 (unused),alternaria_leaf_spot,66,1.0,0.8939,0.944,56,4
+groundnut,known sources,ResNet18 (unused),early_leaf_spot,132,0.885,0.7576,0.8163,87,24
+groundnut,known sources,ResNet18 (unused),healthy,229,0.8784,0.9782,0.9256,214,4
+groundnut,known sources,ResNet18 (unused),late_leaf_spot,104,1.0,0.9904,0.9952,101,1
+groundnut,known sources,ResNet18 (unused),leaf_spot_combined,65,0.9143,0.9846,0.9481,64,1
+groundnut,known sources,ResNet18 (unused),nutrition_deficiency,50,0.9,0.9,0.9,42,2
+groundnut,known sources,ResNet18 (unused),rust,51,0.9787,0.902,0.9388,44,5
+groundnut,"known sources, complete V1 test set",V1,alternaria_leaf_spot,66,1.0,0.9848,0.9924,63,1
+groundnut,"known sources, complete V1 test set",V1,early_leaf_spot,132,0.8972,0.7273,0.8033,80,24
+groundnut,"known sources, complete V1 test set",V1,healthy,229,0.8511,0.9738,0.9084,212,4
+groundnut,"known sources, complete V1 test set",V1,late_leaf_spot,104,0.9717,0.9904,0.981,100,1
+groundnut,"known sources, complete V1 test set",V1,leaf_spot_combined,65,1.0,0.9385,0.9683,58,3
+groundnut,"known sources, complete V1 test set",V1,nutrition_deficiency,50,0.9038,0.94,0.9216,46,1
+groundnut,"known sources, complete V1 test set",V1,rosette_virus,15,1.0,0.9333,0.9655,0,1
+groundnut,"known sources, complete V1 test set",V1,rust,51,0.9778,0.8627,0.9167,42,4
+groundnut,"known sources, complete V1 test set",ResNet18 (unused),alternaria_leaf_spot,66,1.0,0.8939,0.944,56,4
+groundnut,"known sources, complete V1 test set",ResNet18 (unused),early_leaf_spot,132,0.885,0.7576,0.8163,87,24
+groundnut,"known sources, complete V1 test set",ResNet18 (unused),healthy,229,0.875,0.9782,0.9237,214,4
+groundnut,"known sources, complete V1 test set",ResNet18 (unused),late_leaf_spot,104,1.0,0.9904,0.9952,101,1
+groundnut,"known sources, complete V1 test set",ResNet18 (unused),leaf_spot_combined,65,0.9143,0.9846,0.9481,64,1
+groundnut,"known sources, complete V1 test set",ResNet18 (unused),nutrition_deficiency,50,0.8824,0.9,0.8911,42,2
+groundnut,"known sources, complete V1 test set",ResNet18 (unused),rosette_virus,15,1.0,0.8667,0.9286,0,1
+groundnut,"known sources, complete V1 test set",ResNet18 (unused),rust,51,0.9787,0.902,0.9388,44,5
+groundnut,"new source Kenya, common test photos",V1,early_leaf_spot,24,0.0952,0.0833,0.0889,0,9
+groundnut,"new source Kenya, common test photos",V1,healthy,33,0.9375,0.4545,0.6122,3,3
+groundnut,"new source Kenya, common test photos",V1,late_leaf_spot,17,,0.0,0.0,0,5
+groundnut,"new source Kenya, common test photos",V1,rust,18,0.7368,0.7778,0.7568,4,0
+groundnut,"new source Kenya, common test photos",V3 X2,early_leaf_spot,24,0.8077,0.875,0.84,19,3
+groundnut,"new source Kenya, common test photos",V3 X2,healthy,33,1.0,1.0,1.0,32,0
+groundnut,"new source Kenya, common test photos",V3 X2,late_leaf_spot,17,0.8,0.7059,0.75,11,3
+groundnut,"new source Kenya, common test photos",V3 X2,rust,18,1.0,1.0,1.0,15,0
+groundnut,"new source Kenya, common test photos",V3 X0,early_leaf_spot,24,0.0,0.0,0.0,0,0
+groundnut,"new source Kenya, common test photos",V3 X0,healthy,33,1.0,0.0303,0.0588,0,0
+groundnut,"new source Kenya, common test photos",V3 X0,late_leaf_spot,17,0.0,0.0,0.0,0,0
+groundnut,"new source Kenya, common test photos",V3 X0,rust,18,0.2951,1.0,0.4557,0,0
+groundnut,"new source Kenya, common test photos",V3 X1,early_leaf_spot,24,0.3333,0.1667,0.2222,0,0
+groundnut,"new source Kenya, common test photos",V3 X1,healthy,33,1.0,0.7273,0.8421,0,0
+groundnut,"new source Kenya, common test photos",V3 X1,late_leaf_spot,17,0.0,0.0,0.0,0,0
+groundnut,"new source Kenya, common test photos",V3 X1,rust,18,0.4722,0.9444,0.6296,0,0
+groundnut,"new source Kenya, common test photos",ResNet18 (unused),early_leaf_spot,24,0.3077,0.1667,0.2162,3,14
+groundnut,"new source Kenya, common test photos",ResNet18 (unused),healthy,33,1.0,0.0909,0.1667,0,16
+groundnut,"new source Kenya, common test photos",ResNet18 (unused),late_leaf_spot,17,0.0,0.0,0.0,0,16
+groundnut,"new source Kenya, common test photos",ResNet18 (unused),rust,18,0.2535,1.0,0.4045,18,0
+groundnut,"new source Kenya, all photos (V1 only)",V1,early_leaf_spot,115,0.2188,0.2435,0.2305,6,32
+groundnut,"new source Kenya, all photos (V1 only)",V1,healthy,165,0.913,0.5091,0.6537,15,12
+groundnut,"new source Kenya, all photos (V1 only)",V1,late_leaf_spot,88,1.0,0.0227,0.0444,0,22
+groundnut,"new source Kenya, all photos (V1 only)",V1,rust,88,0.6364,0.6364,0.6364,23,6
+groundnut,"new source Kenya, all photos (V1 only)",ResNet18 (unused),early_leaf_spot,115,0.2389,0.2348,0.2368,12,57
+groundnut,"new source Kenya, all photos (V1 only)",ResNet18 (unused),healthy,165,1.0,0.0182,0.0357,0,93
+groundnut,"new source Kenya, all photos (V1 only)",ResNet18 (unused),late_leaf_spot,88,0.375,0.0341,0.0625,2,68
+groundnut,"new source Kenya, all photos (V1 only)",ResNet18 (unused),rust,88,0.2446,0.8977,0.3844,75,5

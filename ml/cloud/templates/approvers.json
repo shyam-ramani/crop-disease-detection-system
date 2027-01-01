@@ -1,0 +1,22 @@
+{
+ "note": "Copy to <storage folder>/records/approvers.json. An empty name makes the pipeline refuse the whole file, so nobody can approve before the real names are in. Nobody here is an external agricultural expert. Nobody has the role release_manager, because deployment is blocked.",
+ "approvers": [
+  {
+   "id": "project-lead",
+   "name": "",
+   "roles": [
+    "release_approver"
+   ],
+   "note": "Project Lead: final permission to train and final approval of a model. PLACEHOLDER: write the name here. The repository names no Project Lead"
+  },
+  {
+   "id": "member-2",
+   "name": "ramit7707 (GitHub)",
+   "roles": [
+    "reviewer",
+    "data_reviewer"
+   ],
+   "note": "Member 2: independent technical review and second assessment. Account from .github/CODEOWNERS"
+  }
+ ]
+}
