@@ -11,6 +11,7 @@ import { buildFieldEvidencePayload } from "../services/intelligence.service.js";
 import { describePrediction } from "../services/predictionDisplay.js";
 import { predictionService } from "../services/prediction.service.js";
 import { uploadService } from "../services/upload.service.js";
+import { compressImageForLowBandwidth } from "../utils/rural-cache.js";
 
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
@@ -212,9 +213,12 @@ export function DiagnosePage() {
     setPrediction(null);
 
     try {
+      setStepStatus("Preparing leaf image...");
+      const optimizedFile = await compressImageForLowBandwidth(selectedFile);
+
       setStepStatus("Uploading crop image...");
       const uploadedImage = await uploadService.uploadImage({
-        file: selectedFile,
+        file: optimizedFile,
         farmId: farmId || undefined,
         cropId: cropId || undefined,
       });

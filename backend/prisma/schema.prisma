@@ -103,6 +103,15 @@ enum AlertSeverity {
   CRITICAL
 }
 
+enum AlertType {
+  DEVICE_OFFLINE
+  DEVICE_RECONNECTED
+  MISSING_TELEMETRY
+  SENSOR_MALFUNCTION
+  ENVIRONMENTAL_RISK
+  SYSTEM_NOTIFICATION
+}
+
 enum DeviceCommandStatus {
   PENDING
   SENT
@@ -132,9 +141,10 @@ model User {
   farms         Farm[]
   uploadedImages CropImage[]
   predictions   Prediction[]
-  alerts            Alert[]
-  auditLogs         AuditLog[]
-  registeredDevices IotDevice[] @relation("RegisteredDevices")
+  alerts                 Alert[]
+  auditLogs              AuditLog[]
+  registeredDevices      IotDevice[]             @relation("RegisteredDevices")
+  notificationPreference NotificationPreference?
 
   @@index([role])
   @@index([isActive])
@@ -556,11 +566,18 @@ model Alert {
   farmId         String?       @map("farm_id") @db.Uuid
   cropId         String?       @map("crop_id") @db.Uuid
   deviceId       String?       @map("device_id") @db.Uuid
+  alertType      AlertType     @default(SYSTEM_NOTIFICATION) @map("alert_type")
   severity       AlertSeverity @default(INFO)
+  dedupKey       String?       @map("dedup_key")
   title          String
   message        String
+  metadata       Json?
+  isRead         Boolean       @default(false) @map("is_read")
+  readAt         DateTime?     @map("read_at")
   isAcknowledged Boolean       @default(false) @map("is_acknowledged")
   acknowledgedAt DateTime?     @map("acknowledged_at")
+  isResolved     Boolean       @default(false) @map("is_resolved")
+  resolvedAt     DateTime?     @map("resolved_at")
   createdAt      DateTime      @default(now()) @map("created_at")
 
   user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -569,8 +586,29 @@ model Alert {
   device IotDevice? @relation(fields: [deviceId], references: [id], onDelete: SetNull)
 
   @@index([userId, isAcknowledged])
+  @@index([userId, isRead, createdAt])
+  @@index([userId, dedupKey, createdAt])
   @@index([farmId])
   @@map("alerts")
+}
+
+model NotificationPreference {
+  id                      String   @id @default(uuid()) @db.Uuid
+  userId                  String   @unique @map("user_id") @db.Uuid
+  inAppEnabled            Boolean  @default(true) @map("in_app_enabled")
+  emailEnabled            Boolean  @default(false) @map("email_enabled")
+  pushEnabled             Boolean  @default(false) @map("push_enabled")
+  offlineAlerts           Boolean  @default(true) @map("offline_alerts")
+  missingTelemetryAlerts  Boolean  @default(true) @map("missing_telemetry_alerts")
+  malfunctionAlerts       Boolean  @default(true) @map("malfunction_alerts")
+  environmentalRiskAlerts Boolean  @default(true) @map("environmental_risk_alerts")
+  cooldownMinutes         Int      @default(30) @map("cooldown_minutes")
+  createdAt               DateTime @default(now()) @map("created_at")
+  updatedAt               DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notification_preferences")
 }
 
 // ============================================================================

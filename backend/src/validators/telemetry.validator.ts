@@ -65,6 +65,7 @@ export const mqttCommandAckPayloadSchema = z.object({
 export const querySensorReadingsSchema = z.object({
   page: z.coerce.number().int().min(1).default(DEFAULT_PAGE),
   limit: z.coerce.number().int().min(1).max(MAX_PAGE_SIZE).default(DEFAULT_PAGE_SIZE),
+  cursor: z.string().uuid("Cursor must be a valid reading UUID").optional(),
   farmId: z.string().uuid("Farm ID must be a valid UUID").optional(),
   deviceId: z.string().uuid("Device ID must be a valid UUID").optional(),
   sensorId: z.string().uuid("Sensor ID must be a valid UUID").optional(),
@@ -85,6 +86,27 @@ export const querySensorReadingsSchema = z.object({
   to: z.string().datetime({ offset: true }).optional(),
 });
 
+export const queryAggregatedReadingsSchema = z.object({
+  farmId: z.string().uuid("Farm ID must be a valid UUID"),
+  deviceId: z.string().uuid("Device ID must be a valid UUID").optional(),
+  sensorType: z
+    .enum([
+      "TEMPERATURE",
+      "HUMIDITY",
+      "SOIL_MOISTURE",
+      "SOIL_TEMPERATURE",
+      "SOIL_PH",
+      "LIGHT_INTENSITY",
+      "LEAF_WETNESS",
+      "RAINFALL",
+    ])
+    .default("TEMPERATURE"),
+  bucket: z.enum(["hour", "day"]).default("hour"),
+  range: z.enum(["24h", "7d", "30d"]).default("7d"),
+  from: z.string().datetime({ offset: true }).optional(),
+  to: z.string().datetime({ offset: true }).optional(),
+});
+
 export const farmTelemetryParamsSchema = z.object({
   farmId: z.string().uuid("Farm ID must be a valid UUID"),
 });
@@ -98,5 +120,6 @@ export type MqttTelemetryPayload = z.infer<typeof mqttTelemetryPayloadSchema>;
 export type MqttStatusPayload = z.infer<typeof mqttStatusPayloadSchema>;
 export type MqttCommandAckPayload = z.infer<typeof mqttCommandAckPayloadSchema>;
 export type QuerySensorReadingsInput = z.infer<typeof querySensorReadingsSchema>;
+export type QueryAggregatedReadingsInput = z.infer<typeof queryAggregatedReadingsSchema>;
 export type FarmTelemetryParams = z.infer<typeof farmTelemetryParamsSchema>;
 export type IssueDeviceCommandInput = z.infer<typeof issueDeviceCommandBodySchema>;

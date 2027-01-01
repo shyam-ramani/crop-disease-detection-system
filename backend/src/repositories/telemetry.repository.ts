@@ -32,6 +32,7 @@ export interface QueryReadingsOptions {
   sensorType?: SensorType;
   from?: Date;
   to?: Date;
+  cursor?: string;
   skip?: number;
   take?: number;
 }
@@ -210,6 +211,7 @@ export async function querySensorReadingsHistory(
   items: ReadingWithSensorDevice[];
   total: number;
   summary: ReadingAggregateSummary;
+  nextCursor?: string | null;
 }> {
   const recordedWindow: Prisma.DateTimeFilter | undefined =
     options.from || options.to
@@ -232,12 +234,21 @@ export async function querySensorReadingsHistory(
     },
   };
 
-  const [items, total, agg] = await Promise.all([
+  const take = options.take ?? DEFAULT_PAGE_SIZE;
+
+  const [fetched, total, agg] = await Promise.all([
     db.sensorReading.findMany({
       where,
-      skip: options.skip ?? 0,
-      take: options.take ?? DEFAULT_PAGE_SIZE,
-      orderBy: [{ deviceRecordedAt: "desc" }, { recordedAt: "desc" }],
+      ...(options.cursor
+        ? {
+            cursor: { id: options.cursor },
+            skip: 1,
+          }
+        : {
+            skip: options.skip ?? 0,
+          }),
+      take: take + 1,
+      orderBy: [{ deviceRecordedAt: "desc" }, { recordedAt: "desc" }, { id: "desc" }],
       include: {
         sensor: {
           select: {
@@ -270,9 +281,14 @@ export async function querySensorReadingsHistory(
     }),
   ]);
 
+  const hasMore = fetched.length > take;
+  const items = hasMore ? fetched.slice(0, take) : fetched;
+  const nextCursor = hasMore ? (items[items.length - 1]?.id ?? null) : null;
+
   return {
     items,
     total,
+    nextCursor,
     summary: {
       count: agg._count,
       min: agg._min.value,
@@ -280,6 +296,49 @@ export async function querySensorReadingsHistory(
       avg: agg._avg.value !== null ? Number(agg._avg.value.toFixed(2)) : null,
     },
   };
+}
+
+export async function listSensorReadingsForAggregation(
+  options: {
+    farmId: string;
+    deviceId?: string;
+    sensorType: SensorType;
+    from: Date;
+    to: Date;
+  },
+  db: DbClient = getPrismaClient(),
+): Promise<Array<{ value: number; recordedAt: Date; deviceRecordedAt: Date | null }>> {
+  return db.sensorReading.findMany({
+    where: {
+      recordedAt: { gte: options.from, lte: options.to },
+      sensor: {
+        sensorType: options.sensorType,
+        device: {
+          farmId: options.farmId,
+          ...(options.deviceId ? { id: options.deviceId } : {}),
+        },
+      },
+    },
+    select: {
+      value: true,
+      recordedAt: true,
+      deviceRecordedAt: true,
+    },
+    orderBy: { recordedAt: "asc" },
+    take: 25_000,
+  });
+}
+
+export async function deleteSensorReadingsBefore(
+  cutoffDate: Date,
+  db: DbClient = getPrismaClient(),
+): Promise<number> {
+  const result = await db.sensorReading.deleteMany({
+    where: {
+      recordedAt: { lt: cutoffDate },
+    },
+  });
+  return result.count;
 }
 
 export async function getFarmDevicesWithLatestReadings(

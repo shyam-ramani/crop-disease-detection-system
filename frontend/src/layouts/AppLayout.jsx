@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   Activity,
+  Bell,
   Camera,
   Cpu,
   History,
@@ -11,28 +12,37 @@ import {
   Menu,
   Sprout,
   User,
+  WifiOff,
   X,
 } from "lucide-react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { StatusBadge } from "../components/StatusBadge.jsx";
 import { useAuth } from "../context/auth-context.js";
+import { useI18n } from "../context/i18n-context.js";
+import { SUPPORTED_LANGUAGES } from "../i18n/translations.js";
 import { authService } from "../services/auth.service.js";
 
 const NAV_ITEMS = [
-  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/farms", label: "Farms", icon: MapPin },
-  { to: "/crops", label: "Crops", icon: Sprout },
-  { to: "/diagnose", label: "Diagnose Leaf", icon: Camera },
-  { to: "/history", label: "Prediction History", icon: History },
-  { to: "/iot", label: "IoT & Sensors", icon: Cpu },
-  { to: "/profile", label: "Profile", icon: User },
+  { to: "/dashboard", labelKey: "nav.dashboard", icon: LayoutDashboard },
+  { to: "/farms", labelKey: "nav.farms", icon: MapPin },
+  { to: "/crops", labelKey: "nav.crops", icon: Sprout },
+  { to: "/diagnose", labelKey: "nav.diagnose", icon: Camera },
+  { to: "/history", labelKey: "nav.history", icon: History },
+  { to: "/iot", labelKey: "nav.iot", icon: Cpu },
+  { to: "/alerts", labelKey: "nav.alerts", icon: Bell },
+  { to: "/profile", labelKey: "nav.profile", icon: User },
 ];
 
 export function AppLayout() {
   const { user, logout } = useAuth();
+  const { language, setLanguage, t } = useI18n();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [apiStatus, setApiStatus] = useState("checking");
+  const [lastSyncTime, setLastSyncTime] = useState("");
+  const [isBrowserOnline, setIsBrowserOnline] = useState(() =>
+    typeof navigator !== "undefined" ? navigator.onLine : true,
+  );
 
   useEffect(() => {
     let active = true;
@@ -41,6 +51,7 @@ export function AppLayout() {
       .then(() => {
         if (active) {
           setApiStatus("online");
+          setLastSyncTime(new Date().toLocaleTimeString());
         }
       })
       .catch(() => {
@@ -49,8 +60,15 @@ export function AppLayout() {
         }
       });
 
+    const handleOnline = () => setIsBrowserOnline(true);
+    const handleOffline = () => setIsBrowserOnline(false);
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
+
     return () => {
       active = false;
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
     };
   }, []);
 
@@ -60,6 +78,7 @@ export function AppLayout() {
   }
 
   const displayName = user?.profile?.fullName || user?.email || "Farmer";
+  const effectiveOnline = isBrowserOnline && apiStatus !== "offline";
 
   return (
     <div className="app-shell">
@@ -75,7 +94,7 @@ export function AppLayout() {
         </div>
 
         <nav className={`sidebar-nav ${menuOpen ? "open" : ""}`} aria-label="Main navigation">
-          {NAV_ITEMS.map(({ to, label, icon: IconComponent }) => (
+          {NAV_ITEMS.map(({ to, labelKey, icon: IconComponent }) => (
             <NavLink
               key={to}
               to={to}
@@ -83,14 +102,29 @@ export function AppLayout() {
               onClick={() => setMenuOpen(false)}
             >
               <IconComponent size={18} />
-              <span>{label}</span>
+              <span>{t(labelKey)}</span>
             </NavLink>
           ))}
         </nav>
 
         <div className="sidebar-footer">
           <div>Role: {user?.role || "FARMER"}</div>
-          <div>Language: {user?.profile?.preferredLanguage || "en"}</div>
+          <label style={{ display: "block", marginTop: 6 }}>
+            <span style={{ display: "block", marginBottom: 4 }}>Language</span>
+            <select
+              aria-label="Select display language"
+              className="form-control"
+              style={{ padding: "4px 8px", fontSize: "0.8rem" }}
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+            >
+              {SUPPORTED_LANGUAGES.map((opt) => (
+                <option key={opt.code} value={opt.code}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
       </aside>
 
@@ -107,30 +141,34 @@ export function AppLayout() {
             </button>
             <StatusBadge
               variant={
-                apiStatus === "online"
-                  ? "success"
-                  : apiStatus === "offline"
-                    ? "danger"
+                !effectiveOnline
+                  ? "danger"
+                  : apiStatus === "online"
+                    ? "success"
                     : "neutral"
               }
             >
-              <Activity size={13} />
+              {!effectiveOnline ? <WifiOff size={13} /> : <Activity size={13} />}
               <span>
-                API{" "}
-                {apiStatus === "online"
-                  ? "Connected"
-                  : apiStatus === "offline"
-                    ? "Unavailable"
-                    : "Checking..."}
+                {!effectiveOnline
+                  ? t("status.offline")
+                  : apiStatus === "online"
+                    ? t("status.online")
+                    : t("status.checking")}
               </span>
             </StatusBadge>
+            {lastSyncTime ? (
+              <span style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>
+                Sync: {lastSyncTime}
+              </span>
+            ) : null}
           </div>
 
           <div className="topbar-right">
             <span style={{ fontSize: "0.9rem", fontWeight: 600 }}>{displayName}</span>
             <button type="button" className="btn btn-secondary" onClick={handleLogout}>
               <LogOut size={16} />
-              <span>Logout</span>
+              <span>{t("actions.logout")}</span>
             </button>
           </div>
         </header>
