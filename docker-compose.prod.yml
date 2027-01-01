@@ -1,0 +1,56 @@
+# Production & Staging Docker Compose Override (Phase 16)
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file deploy/.env.production up -d --build
+
+services:
+  postgres:
+    ports: !reset []
+
+  mosquitto:
+    ports:
+      - "${MOSQUITTO_TLS_PORT:-8883}:8883"
+    volumes:
+      - ./iot/mosquitto/config/mosquitto.prod.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./iot/mosquitto/config/acl.conf.example:/mosquitto/config/acl.conf.example:ro
+      - ./deploy/mosquitto/pwfile:/mosquitto/config/pwfile:ro
+      - ./deploy/mosquitto/certs:/mosquitto/certs:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+
+  ai-service:
+    ports: !reset []
+
+  backend:
+    ports: !reset []
+    environment:
+      NODE_ENV: production
+      TRUST_PROXY: "true"
+      AUTH_COOKIE_SECURE: "true"
+      AI_PROVIDER: ${AI_PROVIDER:-fastapi}
+      AI_FALLBACK_TO_MOCK: "false"
+      MQTT_ENABLED: "true"
+      MQTT_BROKER_URL: ${MQTT_BROKER_URL:-mqtts://mosquitto:8883}
+
+  frontend:
+    ports: !reset []
+
+  caddy:
+    image: caddy:2.8-alpine
+    container_name: smart-crop-caddy
+    restart: unless-stopped
+    depends_on:
+      - frontend
+      - backend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - smart_crop_net
+
+volumes:
+  caddy_data:
+  caddy_config:
