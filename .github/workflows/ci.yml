@@ -9,6 +9,7 @@ on:
       - main
       - ramit
       - "feature/**"
+      - "feat/**"
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -77,6 +78,9 @@ jobs:
       - name: Install backend dependencies
         run: npm ci
 
+      - name: Dependency security audit
+        run: npm audit --omit=dev --audit-level=critical
+
       - name: Check code formatting
         run: npm run format:check
 
@@ -128,7 +132,7 @@ jobs:
           echo ""
 
   frontend-ci:
-    name: Frontend CI (Lint & Build Readiness)
+    name: Frontend CI (Lint, Tests, Build)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -147,6 +151,9 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Dependency security audit
+        run: npm audit --omit=dev --audit-level=critical
+
       - name: Run ESLint
         run: npm run lint
 
@@ -155,6 +162,32 @@ jobs:
 
       - name: Build frontend production bundle
         run: npm run build
+
+  simulator-ci:
+    name: Virtual IoT Simulator CI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: iot/simulator
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: iot/simulator/package-lock.json
+
+      - name: Install simulator dependencies
+        run: npm ci
+
+      - name: Dependency security audit
+        run: npm audit --omit=dev --audit-level=critical
+
+      - name: Run simulator unit tests
+        run: npm test
 
   ai-service-check:
     name: AI Service Syntax Check
@@ -172,11 +205,20 @@ jobs:
         run: python -m compileall -q ai-service/app
 
   docker-compose-check:
-    name: Docker Compose Configuration Check
+    name: Docker Compose & Container Build Check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate docker-compose.yml syntax
-        run: docker compose config >/dev/null
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Validate docker-compose.yml syntax (with simulator profile)
+        run: docker compose --profile simulator config -q
+
+      - name: Build backend, frontend, and simulator images
+        run: docker compose --profile simulator build backend frontend iot-simulator
+
+      - name: Lint ai-service Dockerfile configuration
+        run: docker build --check ai-service

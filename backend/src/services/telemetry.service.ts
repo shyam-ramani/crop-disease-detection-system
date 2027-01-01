@@ -36,6 +36,7 @@ import {
 } from "../validators/telemetry.validator.js";
 import { notifyDeviceOffline, notifyDeviceReconnected } from "./alert.service.js";
 import { recordAuditEvent } from "./audit-log.service.js";
+import { recordTelemetryIngestionMetric } from "./metrics.service.js";
 
 export interface TelemetryIngestionOutcome {
   accepted: boolean;
@@ -135,6 +136,17 @@ export async function ingestMqttTelemetryMessage(
   rawPayload: string | Buffer,
   serverNow: Date = new Date(),
   deps: TelemetryIngestionDeps = {},
+): Promise<TelemetryIngestionOutcome> {
+  const outcome = await ingestMqttTelemetryInternal(topic, rawPayload, serverNow, deps);
+  recordTelemetryIngestionMetric(outcome);
+  return outcome;
+}
+
+async function ingestMqttTelemetryInternal(
+  topic: string,
+  rawPayload: string | Buffer,
+  serverNow: Date,
+  deps: TelemetryIngestionDeps,
 ): Promise<TelemetryIngestionOutcome> {
   const parsedTopic = parseDeviceTopic(topic);
   if (!parsedTopic || parsedTopic.channel !== "telemetry") {

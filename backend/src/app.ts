@@ -14,6 +14,7 @@ import { notFoundMiddleware } from "./middlewares/not-found.middleware.js";
 import { apiRateLimiter } from "./middlewares/rate-limit.middleware.js";
 import { requestIdMiddleware } from "./middlewares/request-id.middleware.js";
 import { apiRouter } from "./routes/index.js";
+import { recordHttpRequestMetric } from "./services/metrics.service.js";
 
 export interface CreateAppOptions {
   rateLimiter?: RateLimitRequestHandler;
@@ -29,6 +30,14 @@ export function createApp(options: CreateAppOptions = {}): Express {
   }
 
   app.use(requestIdMiddleware);
+  app.use((_req, res, next) => {
+    const startNs = process.hrtime.bigint();
+    res.on("finish", () => {
+      const durationMs = Number(process.hrtime.bigint() - startNs) / 1_000_000;
+      recordHttpRequestMetric(durationMs, res.statusCode);
+    });
+    next();
+  });
   app.use(helmet());
   app.use(cors(createCorsOptions(options.corsOrigins)));
   app.use(httpLogger);

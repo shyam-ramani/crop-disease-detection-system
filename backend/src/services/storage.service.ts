@@ -22,6 +22,7 @@ import {
   getExtensionForMimeType,
 } from "../utils/image-validation.js";
 import { recordAuditEvent } from "./audit-log.service.js";
+import { recordStorageFailureMetric } from "./metrics.service.js";
 import { buildPaginationMeta, parsePaginationParams } from "../utils/pagination.js";
 import type { ListImagesQuery, UploadImageInput } from "../validators/upload.validator.js";
 
@@ -116,11 +117,17 @@ export async function uploadCropImage(
   const checksum = computeBufferSha256(file.buffer);
   const safeOriginalFilename = sanitizeOriginalFilename(file.originalname);
 
-  const stored = await storage.save({
-    storageKey,
-    buffer: file.buffer,
-    mimeType: detectedMime,
-  });
+  let stored;
+  try {
+    stored = await storage.save({
+      storageKey,
+      buffer: file.buffer,
+      mimeType: detectedMime,
+    });
+  } catch (error) {
+    recordStorageFailureMetric();
+    throw error;
+  }
 
   try {
     const created = await createCropImage({
@@ -155,6 +162,7 @@ export async function uploadCropImage(
 
     return created;
   } catch (error) {
+    recordStorageFailureMetric();
     await storage.delete(stored.storageKey);
     throw error;
   }
